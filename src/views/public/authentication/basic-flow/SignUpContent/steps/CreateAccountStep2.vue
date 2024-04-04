@@ -1,0 +1,360 @@
+<template>
+  <div data-kt-stepper-element="content">
+    <div class="w-100">
+      <div class="mb-5">
+        <h2 class="fw-bold text-gray-900">Informasi Mitra</h2>
+        <div class="text-gray-500 fw-semibold fs-6 mb-0">
+          If you need more info, please check out
+          <a href="#" class="text-primary fw-bold">Help Page</a>.
+        </div>
+      </div>
+      <div class="d-flex flex-column gap-5">
+        <div id="form_npwp_1" class="card shadow-sm">
+          <div
+            style="content: ''; position: absolute; display: block; top: 10px; left: 0px; width: 6px; height: 50px; background-color: var(--bs-primary); border-top-right-radius: 10px; border-bottom-right-radius: 10px;">
+          </div>
+          <div class="card-header">
+            <div class="card-title text-muted">Perusahaan</div>
+          </div>
+          <div class="card-body">
+            <div class="row mb-5">
+              <div class="d-flex align-items-center form-label mb-3 required">
+                NPWP
+                <i class="fas fa-exclamation-circle ms-2 fs-7" v-tooltip
+                  title="Provide your team size to help us setup your billing"></i>
+              </div>
+              <Field v-model="formData.npwp_perusahaan" name="npwp_perusahaan" v-slot="{ value, field, errorMessage }">
+                <el-input :model-value="value" v-bind="field" :validate-event="false" placeholder="Isikan NPWP" clearable
+                  size="large" :formatter="(value) => `${value}`.replace(/\$\s?|\D/g, '')"
+                  :parser="(value) => value.replace(/\$\s?|\D/g, '')" @change="onChangeNpwp1" />
+              </Field>
+              <ErrorMessage name="npwp_perusahaan" class="fv-plugins-message-container invalid-feedback"></ErrorMessage>
+            </div>
+            <template v-if="displayInfoNpwp1">
+              <div ref="info-npwp-1" v-loading="loadingNpwp1" class="row mb-5 px-3">
+                <div class="rounded bg-light-primary p-5 fs-7 text-muted min-h-50px">
+                  <div v-if="infoDataNpwp1.hasOwnProperty('data') && Object.keys(infoDataNpwp1.data).length !== 0">
+                    <div class="fs-4 fw-bold">{{ infoDataNpwp1.data.nama }}</div>
+                    <div>{{ infoDataNpwp1.data.alamat }}</div>
+                    <div>
+                      {{ infoDataNpwp1.data.kota }}
+                      {{ (infoDataNpwp1.data.kecamatan) ? ' | ' + infoDataNpwp1.data.kecamatan : '' }}
+                      {{ (infoDataNpwp1.data.kelurahan) ? ' | ' + infoDataNpwp1.data.kelurahan : '' }}
+                    </div>
+                  </div>
+                  <div v-else-if="infoDataNpwp1.hasOwnProperty('data') && Object.keys(infoDataNpwp1.data).length == 0">
+                    <div class="fs-7 fw-semobold text-danger text-center">{{ infoDataNpwp1.message }}</div>
+                  </div>
+                </div>
+
+              </div>
+            </template>
+            <div class="row my-5">
+              <div class="col-12 col-md-6">
+                <div class="d-flex align-items-center form-label mb-3 required">
+                  Email
+                </div>
+                <Field v-model="formData.email_perusahaan" name="email_perusahaan"
+                  v-slot="{ value, field, errorMessage }">
+                  <el-input :model-value="value" v-bind="field" :validate-event="false" placeholder="Isikan Email"
+                    clearable size="large" />
+                </Field>
+                <ErrorMessage name="email_perusahaan" class="fv-plugins-message-container invalid-feedback">
+                </ErrorMessage>
+              </div>
+              <div class="col-12 col-md-6">
+                <div class="d-flex align-items-center form-label mb-3 required">
+                  Telepon
+                </div>
+                <Field v-model="formData.telepon_perusahaan" name="telepon_perusahaan"
+                  v-slot="{ value, field, errorMessage }">
+                  <el-input :model-value="value" v-bind="field" :validate-event="false" placeholder="Isikan Telepon"
+                    clearable size="large" :formatter="(value) => `${value}`.replace(/\$\s?|\D/g, '')"
+                    :parser="(value) => value.replace(/\$\s?|\D/g, '')" />
+                </Field>
+                <ErrorMessage name="telepon_perusahaan" class="fv-plugins-message-container invalid-feedback">
+                </ErrorMessage>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="form_npwp_2" class="card shadow-sm">
+          <div
+            style="content: ''; position: absolute; display: block; top: 10px; left: 0px; width: 6px; height: 50px; background-color: var(--bs-primary); border-top-right-radius: 10px; border-bottom-right-radius: 10px;">
+          </div>
+          <div class="card-header">
+            <div class="card-title text-muted">Pimpinan Perusahaan</div>
+          </div>
+          <div class="card-body">
+            <div class="row mb-5">
+              <div class="d-flex align-items-center form-label mb-3 required">
+                NPWP
+                <i class="fas fa-exclamation-circle ms-2 fs-7" v-tooltip
+                  title="Provide your team size to help us setup your billing"></i>
+              </div>
+              <Field v-model="formData.npwp_pimpinan_perusahaan" name="npwp_pimpinan_perusahaan"
+                v-slot="{ value, field, errorMessage }">
+                <el-input :model-value="value" v-bind="field" :validate-event="false" placeholder="Isikan NPWP" clearable
+                  size="large" :formatter="(value) => `${value}`.replace(/\$\s?|\D/g, '')"
+                  :parser="(value) => value.replace(/\$\s?|\D/g, '')" @change="onChangeNpwp2" />
+              </Field>
+              <ErrorMessage name="npwp_pimpinan_perusahaan" class="fv-plugins-message-container invalid-feedback">
+              </ErrorMessage>
+            </div>
+            <template v-if="displayInfoNpwp2">
+              <div ref="info-npwp-1" v-loading="loadingNpwp2" class="row mb-5 px-3">
+                <div class="rounded bg-light-primary p-5 fs-7 text-muted min-h-50px">
+                  <div v-if="infoDataNpwp2.hasOwnProperty('data') && Object.keys(infoDataNpwp2.data).length !== 0">
+                    <div class="fs-4 fw-bold">{{ infoDataNpwp2.data.nama }}</div>
+                    <div>{{ infoDataNpwp2.data.alamat }}</div>
+                    <div>
+                      {{ infoDataNpwp2.data.kota }}
+                      {{ (infoDataNpwp2.data.kecamatan) ? ' | ' + infoDataNpwp2.data.kecamatan : '' }}
+                      {{ (infoDataNpwp2.data.kelurahan) ? ' | ' + infoDataNpwp2.data.kelurahan : '' }}
+                    </div>
+                  </div>
+                  <div v-else-if="infoDataNpwp2.hasOwnProperty('data') && Object.keys(infoDataNpwp2.data).length == 0">
+                    <div class="fs-7 fw-semobold text-danger text-center">{{ infoDataNpwp2.message }}</div>
+                  </div>
+                </div>
+              </div>
+            </template>
+            <div class="row my-5">
+              <div class="col-12 col-md-6">
+                <div class="d-flex align-items-center form-label mb-3 required">
+                  Email
+                </div>
+                <Field v-model="formData.email_pimpinan_perusahaan" name="email_pimpinan_perusahaan"
+                  v-slot="{ value, field, errorMessage }">
+                  <el-input :model-value="value" v-bind="field" :validate-event="false" placeholder="Isikan Email"
+                    clearable size="large" />
+                </Field>
+                <ErrorMessage name="email_pimpinan_perusahaan" class="fv-plugins-message-container invalid-feedback">
+                </ErrorMessage>
+              </div>
+              <div class="col-12 col-md-6">
+                <div class="d-flex align-items-center form-label mb-3 required">
+                  Telepon
+                </div>
+                <Field v-model="formData.telepon_pimpinan_perusahaan" name="telepon_pimpinan_perusahaan"
+                  v-slot="{ value, field, errorMessage }">
+                  <el-input :model-value="value" v-bind="field" :validate-event="false" placeholder="Isikan Telepon"
+                    clearable size="large" :formatter="(value) => `${value}`.replace(/\$\s?|\D/g, '')"
+                    :parser="(value) => value.replace(/\$\s?|\D/g, '')" />
+                </Field>
+                <ErrorMessage name="telepon_pimpinan_perusahaan" class="fv-plugins-message-container invalid-feedback">
+                </ErrorMessage>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="form_npwp_3" class="card shadow-sm">
+          <div
+            style="content: ''; position: absolute; display: block; top: 10px; left: 0px; width: 6px; height: 50px; background-color: var(--bs-primary); border-top-right-radius: 10px; border-bottom-right-radius: 10px;">
+          </div>
+          <div class="card-header">
+            <div class="card-title text-muted">Penanggung Jawab Perusahaan</div>
+          </div>
+          <div class="card-body">
+            <div class="row mb-5">
+              <div class="d-flex align-items-center form-label mb-3 required">
+                NPWP
+                <i class="fas fa-exclamation-circle ms-2 fs-7" v-tooltip
+                  title="Provide your team size to help us setup your billing"></i>
+              </div>
+              <Field v-model="formData.npwp_pj_perusahaan" name="npwp_pj_perusahaan"
+                v-slot="{ value, field, errorMessage }">
+                <el-input :model-value="value" v-bind="field" :validate-event="false" placeholder="Isikan NPWP" clearable
+                  size="large" :formatter="(value) => `${value}`.replace(/\$\s?|\D/g, '')"
+                  :parser="(value) => value.replace(/\$\s?|\D/g, '')" @change="onChangeNpwp3" />
+              </Field>
+              <ErrorMessage name="npwp_pj_perusahaan" class="fv-plugins-message-container invalid-feedback">
+              </ErrorMessage>
+            </div>
+            <template v-if="displayInfoNpwp3">
+              <div ref="info-npwp-1" v-loading="loadingNpwp3" class="row mb-5 px-3">
+                <div class="rounded bg-light-primary p-5 fs-7 text-muted min-h-50px">
+                  <div v-if="infoDataNpwp3.hasOwnProperty('data') && Object.keys(infoDataNpwp3.data).length !== 0">
+                    <div class="fs-4 fw-bold">{{ infoDataNpwp3.data.nama }}</div>
+                    <div>{{ infoDataNpwp3.data.alamat }}</div>
+                    <div>
+                      {{ infoDataNpwp3.data.kota }}
+                      {{ (infoDataNpwp3.data.kecamatan) ? ' | ' + infoDataNpwp3.data.kecamatan : '' }}
+                      {{ (infoDataNpwp3.data.kelurahan) ? ' | ' + infoDataNpwp3.data.kelurahan : '' }}
+                    </div>
+                  </div>
+                  <div v-else-if="infoDataNpwp3.hasOwnProperty('data') && Object.keys(infoDataNpwp3.data).length == 0">
+                    <div class="fs-7 fw-semobold text-danger text-center">{{ infoDataNpwp3.message }}</div>
+                  </div>
+                </div>
+              </div>
+            </template>
+            <div class="row my-5">
+              <div class="col-12 col-md-6">
+                <div class="d-flex align-items-center form-label mb-3 required">
+                  Email
+                </div>
+                <Field v-model="formData.email_pj_perusahaan" name="email_pj_perusahaan"
+                  v-slot="{ value, field, errorMessage }">
+                  <el-input :model-value="value" v-bind="field" :validate-event="false" placeholder="Isikan Email"
+                    clearable size="large" />
+                </Field>
+                <ErrorMessage name="email_pj_perusahaan" class="fv-plugins-message-container invalid-feedback">
+                </ErrorMessage>
+              </div>
+              <div class="col-12 col-md-6">
+                <div class="d-flex align-items-center form-label mb-3 required">
+                  Telepon
+                </div>
+                <Field v-model="formData.telepon_pj_perusahaan" name="telepon_pj_perusahaan"
+                  v-slot="{ value, field, errorMessage }">
+                  <el-input :model-value="value" v-bind="field" :validate-event="false" placeholder="Isikan Telepon"
+                    clearable size="large" :formatter="(value) => `${value}`.replace(/\$\s?|\D/g, '')"
+                    :parser="(value) => value.replace(/\$\s?|\D/g, '')" />
+                </Field>
+                <ErrorMessage name="telepon_pj_perusahaan" class="fv-plugins-message-container invalid-feedback">
+                </ErrorMessage>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script lang="ts">
+import { defineComponent, ref } from "vue";
+import { ErrorMessage, Field, Form as VForm } from "vee-validate";
+export default defineComponent({
+  name: "create-account-step-2",
+  components: {
+    ErrorMessage,
+    Field
+  },
+  props: {
+    formData: { type: Object, required: true }
+  },
+  setup(props, { emit }) {
+    /* NPWP 1 */
+    const loadingNpwp1 = ref(false);
+    const displayInfoNpwp1 = ref<Boolean>(false);
+    const infoDataNpwp1 = ref<any>({});
+    const onChangeNpwp1 = async (value: any) => {
+      infoDataNpwp1.value = {};
+      if (value) {
+        displayInfoNpwp1.value = true;
+        loadingNpwp1.value = true;
+        infoDataNpwp1.value = await checkNpwp(value, 0);
+        props.formData.email_perusahaan = infoDataNpwp1.value.data.email;
+        props.formData.telepon_perusahaan = infoDataNpwp1.value.data.telepon;
+        loadingNpwp1.value = false;
+      } else {
+        displayInfoNpwp1.value = false;
+      };
+    };
+    /* NPWP 2 */
+    const loadingNpwp2 = ref(false);
+    const displayInfoNpwp2 = ref<Boolean>(false);
+    const infoDataNpwp2 = ref<any>({});
+    const onChangeNpwp2 = async (value: any) => {
+      infoDataNpwp2.value = {};
+      if (value) {
+        displayInfoNpwp2.value = true;
+        loadingNpwp2.value = true;
+        infoDataNpwp2.value = await checkNpwp(value, 1);
+        props.formData.email_pimpinan_perusahaan = infoDataNpwp2.value.data.email;
+        props.formData.telepon_pimpinan_perusahaan = infoDataNpwp2.value.data.telepon;
+        loadingNpwp2.value = false;
+      } else {
+        displayInfoNpwp2.value = false;
+      };
+    };
+    /* NPWP 3 */
+    const loadingNpwp3 = ref(false);
+    const displayInfoNpwp3 = ref<Boolean>(false);
+    const infoDataNpwp3 = ref<any>({});
+    const onChangeNpwp3 = async (value: any) => {
+      infoDataNpwp3.value = {};
+      if (value) {
+        displayInfoNpwp3.value = true;
+        loadingNpwp3.value = true;
+        infoDataNpwp3.value = await checkNpwp(value, 2);
+        props.formData.email_pj_perusahaan = infoDataNpwp3.value.data.email;
+        props.formData.telepon_pj_perusahaan = infoDataNpwp3.value.data.telepon;
+        loadingNpwp3.value = false;
+      } else {
+        displayInfoNpwp3.value = false;
+      };
+    };
+    const dummDataNpwp = [
+      {
+        npwp: '12345',
+        nama: 'PT Banjkorp Aplikasi Sejahtera',
+        email: 'info@banjkorp.com',
+        telepon: '085640937357',
+        alamat: 'Jalan Gombel Lama No 105 RT02/RW05 Semarang',
+        kota: 'Semarang',
+        kecamatan: 'Banyumanik',
+        kelurahan: 'Tinjomoyo',
+      },
+      {
+        npwp: '54321',
+        nama: 'Aldy Hernawan',
+        email: 'aldy@banjkorp.com',
+        telepon: '08768889199109',
+        alamat: 'Jalan Gombel Lama No 105 RT02/RW05 Semarang',
+        kota: 'Semarang',
+        kecamatan: 'Banyumanik',
+        kelurahan: 'Tinjomoyo',
+      },
+      {
+        npwp: '98765',
+        nama: 'Bambang',
+        email: 'pj@banjkorp.com',
+        telepon: '0854678888112',
+        alamat: 'Jalan Gombel Lama No 105 RT02/RW05 Semarang',
+        kota: 'Semarang',
+        kecamatan: 'Banyumanik',
+        kelurahan: 'Tinjomoyo',
+      },
+    ];
+    const checkNpwp = (npwp: any, data: any) => {
+      return new Promise((resolve, reject) => {
+        setTimeout(() => {
+          const rand = npwp % 2;
+          let resApi = {};
+          if (rand == 0) {
+            resApi = {
+              data: dummDataNpwp[data],
+              message: 'Data NPWP Ditemukan'
+            };
+          } else {
+            resApi = {
+              data: {},
+              message: 'Data NPWP Tidak Ditemukan'
+            }
+          }
+          resolve(resApi); // Resolve the promise after 2000ms
+        }, 500);
+      });
+    };
+    return {
+      onChangeNpwp1,
+      loadingNpwp1,
+      displayInfoNpwp1,
+      infoDataNpwp1,
+
+      onChangeNpwp2,
+      loadingNpwp2,
+      displayInfoNpwp2,
+      infoDataNpwp2,
+
+      onChangeNpwp3,
+      loadingNpwp3,
+      displayInfoNpwp3,
+      infoDataNpwp3,
+    };
+  }
+});
+</script>

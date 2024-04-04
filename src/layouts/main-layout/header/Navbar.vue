@@ -1,0 +1,76 @@
+<template>
+  <div class="app-navbar flex-shrink-0">
+    <!-- <div class="app-navbar-item align-items-stretch ms-1 ms-lg-3">
+      <KTSearch />
+    </div> -->
+    <!-- <div class="app-navbar-item ms-1 ms-lg-3">
+      <div
+        class="btn btn-icon btn-custom btn-icon-muted btn-active-light btn-active-color-primary w-30px h-30px w-md-40px h-md-40px"
+        data-kt-menu-trigger="click" data-kt-menu-attach="parent" data-kt-menu-placement="bottom-end">
+        <span class="svg-icon svg-icon-1">
+          <inline-svg :src="getAssetPath('media/icons/duotune/general/gen025.svg')" />
+        </span>
+      </div>
+      <KTQuickLinksMenu />
+    </div> -->
+    <div class="app-navbar-item ms-1 ms-lg-3">
+      <a href="#" class="btn btn-icon btn-active-light-primary btn-custom w-30px h-30px w-md-40px h-md-40px"
+        data-kt-menu-trigger="{default:'click', lg: 'hover'}" data-kt-menu-attach="parent"
+        data-kt-menu-placement="bottom-end">
+        <span v-if="themeMode === 'light'" class="svg-icon theme-dark-hide svg-icon-2">
+          <inline-svg :src="getAssetPath('media/icons/duotune/general/gen060.svg')" />
+        </span>
+        <span v-else class="svg-icon theme-light-hide svg-icon-2">
+          <inline-svg :src="getAssetPath('media/icons/duotune/general/gen061.svg')" />
+        </span>
+      </a>
+      <KTThemeModeSwitcher />
+    </div>
+    <div class="app-navbar-item ms-1 ms-lg-3" id="kt_header_user_menu_toggle">
+      <div class="cursor-pointer symbol symbol-30px symbol-md-40px" data-kt-menu-trigger="click"
+        data-kt-menu-attach="parent" data-kt-menu-placement="bottom-end">
+        <img :src="getAssetPath('media/avatars/300-1.jpg')" alt="user" />
+      </div>
+      <KTUserMenu />
+    </div>
+    <div class="app-navbar-item d-lg-none ms-2 me-n3" title="Show header menu">
+      <div class="btn btn-icon btn-active-color-primary w-30px h-30px" id="kt_app_header_menu_toggle">
+        <span class="svg-icon svg-icon-1">
+          <inline-svg :src="getAssetPath('media/icons/duotune/text/txt001.svg')" />
+        </span>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script lang="ts">
+import { getAssetPath } from "@/core/helpers/assets";
+import { defineComponent, computed } from "vue";
+import KTSearch from "@/layouts/main-layout/search/Search.vue";
+import KTQuickLinksMenu from "@/layouts/main-layout/menus/QuickLinksMenu.vue";
+import KTUserMenu from "@/layouts/main-layout/menus/UserAccountMenu.vue";
+import KTThemeModeSwitcher from "@/layouts/main-layout/theme-mode/ThemeModeSwitcher.vue";
+import { useThemeStore } from "@/stores/theme";
+
+export default defineComponent({
+  name: "header-navbar",
+  components: {
+    KTSearch,
+    KTQuickLinksMenu,
+    KTUserMenu,
+    KTThemeModeSwitcher,
+  },
+  setup() {
+    const store = useThemeStore();
+
+    const themeMode = computed(() => {
+      return store.mode;
+    });
+
+    return {
+      themeMode,
+      getAssetPath,
+    };
+  },
+});
+</script>
