@@ -1,11 +1,11 @@
 <template>
   <div class="d-flex flex-column flex-lg-row gap-5 mb-5">
     <div class="flex-column flex-lg-row-auto w-100 w-lg-500px">
-      <div class="card h-500px">
-        <el-carousel class="h-100" height="500px" :interval='5000'>
+      <div class="card" style="height: 50vh;">
+        <el-carousel class="h-100" height="50vh" :interval='5000'>
           <el-carousel-item v-for="(item, index) in dataShown.carousel_img" :key="index">
             <div class="h-100 w-100 bgi-no-repeat bgi-size-cover bgi-position-x-center bgi-position-y-bottom"
-              :style="{ 'background-image': 'url(' + item.path + ')', 'background-size': 'cover', 'background-repeat': 'no-repeat' }">
+              :style="{ backgroundImage: `url(${item.path})` }">
               <div class="hover-scale p-5" style="position: fixed; top:0; right: 0;">
                 <i class="bi bi-arrows-fullscreen text-white"></i>
               </div>
@@ -15,7 +15,7 @@
       </div>
     </div>
     <div class="d-flex flex-column flex-lg-row-fluid ">
-      <div class="card h-500px">
+      <div class="card" style="height: 50vh;">
         <div class="d-flex flex-column flex-md-row justify-content-between align-items-center p-5 gap-4 border-bottom">
           <div class="fs-1 fw-bolder">
             {{ dataShown.nama_paket }}
@@ -26,32 +26,20 @@
             </el-button>
           </div>
         </div>
-        <div class="card-body">
+        <div class="card-body py-5">
           <div class="fs-7 fs-md-4 d-flex flex-column flex-md-row flex-wrap justify-content-between gap-2">
-            <div>
-              <i class="bi bi-cash fs-3 me-2 text-primary"></i>Nilai Batas Bawah : <span class="fw-bold">{{
-                parserColumnValue('numberNoFractionCurrency', dataShown.nilai_batas_bawah) }}</span>
-            </div>
-            <div>
-              <i class="bi bi-hourglass-split fs-3 me-2 text-danger"></i>Masa Sewa : <span class="fw-bold">{{
-                dataShown.masa_sewa }}</span>
-            </div>
-            <div>
-              <i class="bi bi-whatsapp fs-3 me-2 text-success"></i>PIC : <span class="fw-bold">{{ dataShown.pic
-              }}</span>
-            </div>
-            <div>
-              <i class="bi bi-projector-fill fs-3 me-2 text-info"></i>Jumlah Objek : <span class="fw-bold">{{
-                dataShown.jumlah_objek }}</span>
+            <div v-for="(value, name) in dataShown.details" :key="name">
+              <i :class="`bi ${value.icon} fs-3 me-2 text-${value.color}`"></i>{{ name }} : <span class="fw-bold">{{ value.text }}</span>
             </div>
           </div>
+          <div></div>
         </div>
         <div class="separator border-secondary my-2"></div>
         <div class="card-body pt-4 overflow-auto">
           <div class="fs-6 fs-md-3 text-success fw-bolder mb-4">Deskripsi</div>
           <p class="fs-7 fs-md-6">{{ dataShown.deskripsi }}</p>
         </div>
-        <div class="card-footer">
+        <div class="card-footer p-4">
         </div>
       </div>
     </div>
@@ -64,7 +52,11 @@
         <el-table-column prop="lokasi" label="Lokasi" width="350">
           <template #default="scope">
             <div>{{ scope.row.lokasi }}</div>
-            <div class="text-info cursor-pointer text-hover-primary"><u>Lihat Map</u></div>
+            <div>
+              <a class="text-info cursor-pointer text-hover-primary"
+                :href="`http://maps.google.com?q=${scope.row.maps.lat},${scope.row.maps.lng}`" target="_blank">Lihat
+                Map</a>
+            </div>
           </template>
         </el-table-column>
         <el-table-column prop="jenis_sarpras" label="Jenis Sarpras" width="180" />
@@ -148,7 +140,13 @@ export default defineComponent({
         {
           path: getAssetPath(`media/stock/900x600/${rndNumber()}.jpg`)
         },
-      ]
+      ],
+      details: {
+        'Nilai Batas Bawah': { text: parserColumnValue('numberNoFractionCurrency', 1000), icon: 'bi-cash', color: 'primary' },
+        'Masa Sewa': { text: '0 Tahun 20 Hari', icon: 'bi-hourglass-split', color: 'danger' },
+        'PIC': { text: 'Nyoman', icon: 'bi-whatsapp', color: 'success' },
+        'Jumlah Objek': { text: 90, icon: 'bi-projector-fill', color: 'info' },
+      }
     });
 
     const tableData = [

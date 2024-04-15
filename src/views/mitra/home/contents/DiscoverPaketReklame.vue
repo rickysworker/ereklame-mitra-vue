@@ -1,7 +1,7 @@
 <template>
   <section>
     <div class="mt-10">
-      <div class="fs-3x fw-bold" style="font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif ;">
+      <div class="fs-3x fw-bold" style="font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;">
         Discover paket Reklame
       </div>
     </div>
@@ -52,6 +52,11 @@
                 {{ item.deskripsi }}
               </div>
             </div>
+            <div class="d-flex justify-content-end px-5">
+              <div class="d-flex">
+                <i class="bi bi-stopwatch-fill fs-3 me-2 text-danger"></i>Ends in :
+              </div>
+            </div>
             <div class="card-footer p-5 d-flex flex-column gap-2">
               <div class="fs-6 d-flex flex-column flex-md-row flex-wrap justify-content-between gap-4">
                 <div>
@@ -78,9 +83,8 @@
         </div>
       </template>
       <div class="mt-10 text-center">
-        <el-button tabindex="3" color="#e9f3ff" :loading="false" size="large" ref="submitButton" id="kt_sign_in_submit_1"
-          class="">
-          Tamplkan lebih banyak
+        <el-button tabindex="3" color="#e9f3ff" :loading="false" size="large" ref="submitButton" id="kt_sign_in_submit_1">
+          Tampilkan lebih banyak
         </el-button>
       </div>
     </div>
@@ -96,7 +100,7 @@ import { v4 as uuidv4 } from "uuid";
 import { Search as SearchIcon } from '@element-plus/icons-vue';
 
 export default defineComponent({
-  name: "create-account-step-1",
+  name: "DiscoverPaketReklame",
   components: {
     ErrorMessage,
     Field,
@@ -111,7 +115,7 @@ export default defineComponent({
       { label: 'Batas Bawah: Tinggi ke Rendah', value: 'price-limit:htl' },
       { label: 'Batas Bawah: Rendah ke Tinggi', value: 'price-limit:lth' },
       { label: 'Akan Berakhir', value: 'ending-soon' },
-    ])
+    ]);
 
     const dataList = ref<any>({
       data: [
@@ -170,10 +174,8 @@ export default defineComponent({
       }
     });
 
-    const rndNumber = () => {
-      let number = Math.floor(Math.random() * 80) + 1;
-      return number
-    };
+    const rndNumber = () => Math.floor(Math.random() * 80) + 1;
+
     return {
       getAssetPath,
       parserColumnValue,
@@ -186,4 +188,3 @@ export default defineComponent({
   }
 });
 </script>
-  
