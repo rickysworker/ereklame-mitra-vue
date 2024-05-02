@@ -26,7 +26,6 @@
           </el-tooltip>
         </div>
       </div>
-
     </div>
     <div v-loading="false" class="pt-5 row g-5">
       <template v-for="(item, index) in dataList.data" :key="item">
