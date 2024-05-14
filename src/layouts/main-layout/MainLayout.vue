@@ -27,7 +27,7 @@
   </div>
   <!--end::App-->
 
-  <KTDrawers />
+  <!-- <KTDrawers /> -->
   <KTScrollTop />
   <KTModals />
 </template>

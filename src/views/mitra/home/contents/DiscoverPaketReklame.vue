@@ -1,8 +1,7 @@
 <template>
-  <section>
     <div class="mt-10">
       <div class="fs-3x fw-bold" style="font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;">
-        Discover paket Reklame
+        Discover Paket Reklame
       </div>
     </div>
     <div class="my-5 d-flex flex-column flex-md-row justify-content-between align-items-center gap-4">
@@ -27,7 +26,7 @@
         </div>
       </div>
     </div>
-    <div v-loading="false" class="pt-5 row g-5">
+    <div v-loading="false" class="pt-5 row g-5 ">
       <template v-for="(item, index) in dataList.data" :key="item">
         <div class="col-12 col-md-4">
           <div class="card card-rounded-top shadow-sm h-100 hover-elevate-up">
@@ -87,7 +86,6 @@
         </el-button>
       </div>
     </div>
-  </section>
 </template>
   
 <script lang="ts">
@@ -105,10 +103,12 @@ export default defineComponent({
     Field,
   },
   setup(props, { emit }) {
+    
     /* Sort & Filter Components */
     const sortFilterValue = ref<any>({
       sort_by_time: 'newest'
     });
+    const section = ref(null);
     const optSortTime = ref([
       { label: 'Terbaru', value: 'newest' },
       { label: 'Batas Bawah: Tinggi ke Rendah', value: 'price-limit:htl' },
@@ -186,4 +186,56 @@ export default defineComponent({
     };
   }
 });
+
 </script>
+
+<style>
+
+section {
+  height: 100vh;
+}
+
+.tag {
+  opacity: 0;
+  transform: translate(0, 10vh);
+  transition: all 1s;
+}
+
+.tag.visible {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+.moveSection { 
+  animation: fadeIn 5s;
+  -webkit-animation: fadeIn 5s;
+  -moz-animation: fadeIn 5s;
+  -o-animation: fadeIn 5s;
+  -ms-animation: fadeIn 5s; }
+
+
+@keyframes fadeIn {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@-moz-keyframes fadeIn {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@-webkit-keyframes fadeIn {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@-o-keyframes fadeIn {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@-ms-keyframes fadeIn {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+</style>

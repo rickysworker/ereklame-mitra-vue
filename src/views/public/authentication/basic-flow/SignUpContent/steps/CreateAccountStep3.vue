@@ -4,23 +4,19 @@
     <div class="w-100">
       <div class="mb-5">
         <h2 class="fw-bold text-gray-900">Credential Akun</h2>
-        <div class="text-gray-500 fw-semibold fs-6 mb-0">
-          If you need more info, please check out
-          <a href="#" class="text-primary fw-bold">Help Page</a>.
-        </div>
       </div>
       <div>
         <div class="row mb-5">
-          <div class="d-flex align-items-center form-label mb-3 required">
+          <div class="d-flex align-items-center form-label mb-3">
             Username
-            <i class="fas fa-exclamation-circle ms-2 fs-7" v-tooltip
-              title="Provide your team size to help us setup your billing"></i>
+            <!-- <i class="fas fa-exclamation-circle ms-2 fs-7" v-tooltip
+              title="Silahkan lengkapi email sebagai "></i> -->
           </div>
-          <Field v-model="formData.username" name="username" v-slot="{ value, field, errorMessage }">
-            <el-input :model-value="value" v-bind="field" :validate-event="false" placeholder="Isikan Username" clearable
-              size="large" />
+          <Field v-model="formData.npwp_perusahaan" name="npwp_perusahaan" v-slot="{ value, field, errorMessage }">
+            <el-input :model-value="value" v-bind="field" :validate-event="false" placeholder="Isikan Email"
+              clearable size="large" disabled/>
           </Field>
-          <ErrorMessage name="username" class="fv-plugins-message-container invalid-feedback"></ErrorMessage>
+          <!-- <ErrorMessage name="email_credential" class="fv-plugins-message-container invalid-feedback"></ErrorMessage> -->
         </div>
         <div class="row mb-5">
           <div class="d-flex align-items-center form-label mb-3 required">
@@ -46,21 +42,11 @@
           </Field>
           <ErrorMessage name="password_confirmation" class="fv-plugins-message-container invalid-feedback"></ErrorMessage>
         </div>
-        <div class="row mb-0">
-          <div class="d-flex align-items-center form-label mb-3">
-            <div class="form-check form-check-custom form-check-solid">
-              <Field v-model="formData.term_agreement" name="term_agreement" v-slot="{ value, field, errorMessage }">
-                <el-switch v-model="formData.term_agreement" style="--el-switch-on-color: var(--bs-primary);"
-                  :active-value='true' :inactive-value='false' size="large" />
-              </Field>
-              <!-- <Field class="form-check-input" type="checkbox" name="toc" value="1" /> -->
-              <span class="form-check-label fw-semibold text-gray-700 fs-6">
-                Saya menyetujui
-                <a href="#" class="ms-1 link-primary">Prasyarat dan kondisi</a>.
+        <div  v-if="formData.term_agreement === true"  class="row mb-0" >
+              <span class="text-muted ">
+                Saya telah menyetujui
+                <a class="ms-1 link-primary">Prasyarat dan kondisi</a>.
               </span>
-            </div>
-          </div>
-          <ErrorMessage name="term_agreement" class="fv-plugins-message-container invalid-feedback"></ErrorMessage>
         </div>
       </div>
     </div>

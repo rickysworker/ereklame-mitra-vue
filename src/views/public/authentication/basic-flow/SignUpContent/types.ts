@@ -15,10 +15,11 @@ interface IStep2 {
   npwp_pj_perusahaan: string | null;
   email_pj_perusahaan: string | null;
   telepon_pj_perusahaan: string | null;
+  jabatan_pj_perusahaan: string | null;
 }
 
 interface IStep3 {
-  username: string | null;
+  email_credential: string | null;
   password: string | null;
   password_confirmation: string | null;
   term_agreement: boolean | null;

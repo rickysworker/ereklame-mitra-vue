@@ -26,7 +26,12 @@
       </a>
       <KTThemeModeSwitcher />
     </div>
-    <div class="app-navbar-item ms-1 ms-lg-3" id="kt_header_user_menu_toggle">
+    <div v-if="displayGetStarted === false"  class="app-navbar-item ms-1 ms-lg-3">
+      <router-link :to="'/sign-in'">
+                <span class="btn btn-custom btn-light-primary fs-6">Get Started</span>
+      </router-link>
+    </div>
+    <div v-else class="app-navbar-item ms-1 ms-lg-3" id="kt_header_user_menu_toggle">
       <div class="cursor-pointer symbol symbol-30px symbol-md-40px" data-kt-menu-trigger="click"
         data-kt-menu-attach="parent" data-kt-menu-placement="bottom-end">
         <img :src="getAssetPath('media/avatars/300-1.jpg')" alt="user" />
@@ -45,12 +50,14 @@
 
 <script lang="ts">
 import { getAssetPath } from "@/core/helpers/assets";
-import { defineComponent, computed } from "vue";
+import { defineComponent, computed ,ref, onMounted} from "vue";
 import KTSearch from "@/layouts/main-layout/search/Search.vue";
 import KTQuickLinksMenu from "@/layouts/main-layout/menus/QuickLinksMenu.vue";
 import KTUserMenu from "@/layouts/main-layout/menus/UserAccountMenu.vue";
 import KTThemeModeSwitcher from "@/layouts/main-layout/theme-mode/ThemeModeSwitcher.vue";
 import { useThemeStore } from "@/stores/theme";
+import JwtService from "@/core/services/JwtService";
+import { useAuthStore } from "@/stores/auth";
 
 export default defineComponent({
   name: "header-navbar",
@@ -62,14 +69,24 @@ export default defineComponent({
   },
   setup() {
     const store = useThemeStore();
+    const displayGetStarted = ref<Boolean>(false);
 
+    onMounted(() => {
+      if(JwtService.getToken()){
+        displayGetStarted.value = true
+      }
+      console.log(JwtService.getToken())
+    });
     const themeMode = computed(() => {
+      // showButtonGetStarted
       return store.mode;
     });
+
 
     return {
       themeMode,
       getAssetPath,
+      displayGetStarted
     };
   },
 });

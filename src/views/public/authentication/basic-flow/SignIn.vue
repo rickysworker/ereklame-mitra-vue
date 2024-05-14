@@ -13,8 +13,8 @@
       </div>
       <div class="mb-10 bg-light-info p-8 rounded">
         <div class="text-info">
-          Use account <strong>admin@demo.com</strong> and password
-          <strong>demo</strong> to continue.
+          Gunakan email : <strong>admin@demo.com</strong> dan password :
+          <strong>demo</strong> untuk masuk.
         </div>
       </div>
       <div class="fv-row mb-10">
@@ -63,7 +63,7 @@ import { useAuthStore, type User } from "@/stores/auth";
 import { useRouter } from "vue-router";
 import Swal from "sweetalert2/dist/sweetalert2.js";
 import * as Yup from "yup";
-import { ElNotification } from 'element-plus';
+import { ElMessageBox, ElNotification } from 'element-plus';
 import ApiService from "@/core/services/ApiService";
 
 export default defineComponent({
@@ -76,6 +76,7 @@ export default defineComponent({
   setup() {
     const store = useAuthStore();
     const router = useRouter();
+    const loadingRegister = ref<Boolean>(false);
 
     /* New */
     const refVFormData = ref<HTMLElement | any>();
@@ -83,6 +84,12 @@ export default defineComponent({
     const formData = ref<any>({
       email: 'admin@demo.com',
       password: 'demo'
+    });
+
+    const formDataVal = ref<any>({
+      email: 'admin@demo.com',
+      password: 'demo',
+      email_verified: false
     });
     const formDataValSchema = Yup.object().shape({
       email: Yup.string().required('Email Harus Diisi'),
@@ -95,10 +102,35 @@ export default defineComponent({
           loadingOnSubmit.value = true;
           store.logout();
           ApiService.post("login", formData.value).then((response) => {
+            // if(formDataVal.email_verified){
+            //   store.setAuth(response.data);
+            //   router.push({ name: "homepage" });
+            // }
+            // else{
+            //   ElMessageBox.confirm(
+            //     'Silahkan verifikasi pada email anda atau kirim ulang verifikasi akun anda',
+            //     'Email anda belum dilakukan verifikasi',{ confirmButtonText: 'Kirim Ulang', cancelButtonText: 'Tutup', type: 'warning', }
+            //   ).then(() => {
+            //     loadingRegister.value = true;
+            //     // API
+            //     setTimeout(() => {
+
+            //       // add function send email
+            //       console.log(formData)
+            //       loadingRegister.value = false;
+            //       ElNotification({ title: 'Success', message: 'Berhasil Membuat Akun', type: 'success', duration: 1500, })
+            //       router.push({
+            //         name: 'sign-in',
+            //       });
+            //     }, 3000)
+
+            //   }).catch(() => { })
+            // }
             store.setAuth(response.data);
             router.push({ name: "homepage" });
             loadingOnSubmit.value = false;
           }).catch((err) => {
+            console.log(formData.value)
             loadingOnSubmit.value = false;
             ElNotification({ title: 'Error', message: err.response.data.message, type: 'error', duration: 2500, })
           });

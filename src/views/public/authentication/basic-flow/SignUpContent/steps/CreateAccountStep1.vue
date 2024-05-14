@@ -3,16 +3,16 @@
     <div class="w-100">
       <div class="mb-5">
         <h2 class="fw-bold text-gray-900">Informasi Mitra</h2>
-        <div class="text-gray-500 fw-semibold fs-6 mb-0">
+        <!-- <div class="text-gray-500 fw-semibold fs-6 mb-0">
           If you need more info, please check out
           <a href="#" class="text-primary fw-bold">Help Page</a>.
-        </div>
+        </div> -->
       </div>
       <div class="mb-0">
         <div class="d-flex align-items-center form-label mb-3 required">
           Jenis Penyelenggara
           <i class="fas fa-exclamation-circle ms-2 fs-7" v-tooltip
-            title="Provide your team size to help us setup your billing"></i>
+            title="Silahkan pilih jenis penyelenggara"></i>
         </div>
         <div class="row g-4 mb-10">
           <div class="col-lg-6">
@@ -46,7 +46,7 @@
         <label class="d-flex align-items-center form-label mb-3 required">
           Jenis Entitas
           <i class="fas fa-exclamation-circle ms-2 fs-7" v-tooltip
-            title="Provide your team size to help us setup your billing"></i>
+            title="Silahkan Pilih Jenis Entitas"></i>
         </label>
         <div class="row g-4">
           <div class="col-lg-6">

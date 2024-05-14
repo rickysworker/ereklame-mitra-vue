@@ -121,6 +121,7 @@
               </tr>
             </template>
           </tbody>
+
           <!--end::Table body-->
         </table>
       </div>

@@ -1,14 +1,16 @@
 <template>
   <div class="text-center">
-    <el-carousel height="400px" :interval='5000'>
+    <el-carousel height="400px" :interval='5000' :style="{'border-radius':'10px'}">
       <el-carousel-item v-for="(item, index) in carouselData" :key="index">
         <div class="h-100 w-100 bgi-no-repeat bgi-size-cover bgi-position-x-center bgi-position-y-bottom"
-          :style="{ 'background-image': 'url(' + item.path + ')', 'background-size': 'cover', 'background-repeat': 'no-repeat' }">
+          :style="{ 'background-image': 'url(' + item.path + ')', 'background-size': 'cover', 'background-repeat': 'no-repeat', 'border-radius':'10px' }">
         </div>
       </el-carousel-item>
     </el-carousel>
   </div>
-  <DiscoverPaketReklame />
+
+    <DiscoverPaketReklame />
+      
 </template>
       
 <script lang="ts">

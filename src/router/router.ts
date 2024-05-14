@@ -9,7 +9,7 @@ import { useConfigStore } from "@/stores/config";
 const routes: Array<RouteRecordRaw> = [
   {
     path: "/",
-    redirect: "/public/landing",
+    redirect: "/public-landing",
     component: () => import("@/layouts/public-layout/PublicDefaultLayout.vue"),
     children: [
       {
@@ -17,8 +17,8 @@ const routes: Array<RouteRecordRaw> = [
         name: "public-landing",
         component: () => import("@/views/public/Landing.vue"),
         meta: {
-          pageTitle: "Landing",
-          breadcrumbs: ["Landing"],
+          pageTitle: "Landing Page",
+          breadcrumbs: ["Landing Page"],
         },
       },
       {
@@ -66,6 +66,26 @@ const routes: Array<RouteRecordRaw> = [
           pageTitle: "HomePage",
           breadcrumbs: ["HomePage"],
         },
+      },
+      {
+        path: "/profile-mitra",
+        name: "profile-mitra",
+        component: () => import("@/views/mitra/profile/ProfileMitra.vue"),
+        meta: {
+          pageTitle: "Profile",
+          breadcrumbs: ["Profile","Mitra"],
+        },
+        children: [
+          {
+            path: "myReklame",
+            name: "profile-myReklame",
+            component: () =>
+              import("@/views/mitra/profile/MyReklame.vue"),
+            meta: {
+              pageTitle: "My Reklame",
+            },
+          },
+        ]
       },
       {
         path: "/paket-reklame/show/:id",
@@ -465,9 +485,18 @@ const routes: Array<RouteRecordRaw> = [
         path: "/password-reset",
         name: "password-reset",
         component: () =>
-          import("@/views/crafted/authentication/basic-flow/PasswordReset.vue"),
+          import("@/views/public/authentication/basic-flow/PasswordReset.vue"),
         meta: {
           pageTitle: "Password reset",
+        },
+      },
+      {
+        path: "/verifikasi-email",
+        name: "verifikasi-email",
+        component: () =>
+          import("@/views/public/authentication/basic-flow/VerifikasiEmail.vue"),
+        meta: {
+          pageTitle: "Verified Email",
         },
       },
     ],
@@ -533,8 +562,8 @@ router.beforeEach((to, from, next) => {
     if (authStore.isAuthenticated) {
       next();
     } else {
-      next();
-      // next({ name: "sign-in" });
+      // next();
+      next({ name: "sign-in" });
     }
   } else {
     next();

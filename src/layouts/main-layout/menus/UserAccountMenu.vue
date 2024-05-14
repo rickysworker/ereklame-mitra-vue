@@ -9,20 +9,18 @@
       <div class="menu-content d-flex align-items-center px-3">
         <!--begin::Avatar-->
         <div class="symbol symbol-50px me-5">
-          <img alt="Logo" :src="getAssetPath('media/avatars/300-1.jpg')" />
+          <img alt="Logo" :src="getAssetPath('media/avatars/300-30.jpg')" />
         </div>
         <!--end::Avatar-->
 
         <!--begin::Username-->
         <div class="d-flex flex-column">
           <div class="fw-bold d-flex align-items-center fs-5">
-            Max Smith
-            <span class="badge badge-light-success fw-bold fs-8 px-2 py-1 ms-2"
-              >Pro</span
-            >
+            WELCOME
+            <span class="badge badge-light-success fw-bold fs-8 px-2 py-1 ms-2">Pro</span>
           </div>
           <a href="#" class="fw-semobold text-muted text-hover-primary fs-7"
-            >max@kt.com</a
+            >PT HARCODE TESTING</a
           >
         </div>
         <!--end::Username-->
@@ -36,7 +34,7 @@
 
     <!--begin::Menu item-->
     <div class="menu-item px-5">
-      <router-link to="/pages/profile/overview" class="menu-link px-5">
+      <router-link to="/profile-mitra" class="menu-link px-5">
         My Profile
       </router-link>
     </div>
