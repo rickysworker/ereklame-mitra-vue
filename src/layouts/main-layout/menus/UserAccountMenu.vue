@@ -9,7 +9,7 @@
       <div class="menu-content d-flex align-items-center px-3">
         <!--begin::Avatar-->
         <div class="symbol symbol-50px me-5">
-          <img alt="Logo" :src="getAssetPath('media/avatars/300-30.jpg')" />
+          <img alt="Logo" :src="getAssetPath('media/avatars/300-1.jpg')" />
         </div>
         <!--end::Avatar-->
 
@@ -41,7 +41,7 @@
     <!--end::Menu item-->
 
     <!--begin::Menu item-->
-    <div class="menu-item px-5">
+    <!-- <div class="menu-item px-5">
       <router-link to="/pages/profile/overview" class="menu-link px-5">
         <span class="menu-text">My Projects</span>
         <span class="menu-badge">
@@ -50,11 +50,11 @@
           >
         </span>
       </router-link>
-    </div>
+    </div> -->
     <!--end::Menu item-->
 
     <!--begin::Menu item-->
-    <div
+    <!-- <div
       class="menu-item px-5"
       data-kt-menu-trigger="hover"
       data-kt-menu-placement="left-start"
@@ -65,33 +65,22 @@
         <span class="menu-arrow"></span>
       </router-link>
 
-      <!--begin::Menu sub-->
       <div class="menu-sub menu-sub-dropdown w-175px py-4">
-        <!--begin::Menu item-->
         <div class="menu-item px-3">
           <router-link to="/pages/profile/overview" class="menu-link px-5">
             Referrals
           </router-link>
         </div>
-        <!--end::Menu item-->
-
-        <!--begin::Menu item-->
         <div class="menu-item px-3">
           <router-link to="/pages/profile/overview" class="menu-link px-5">
             Billing
           </router-link>
         </div>
-        <!--end::Menu item-->
-
-        <!--begin::Menu item-->
         <div class="menu-item px-3">
           <router-link to="/pages/profile/overview" class="menu-link px-5">
             Payments
           </router-link>
         </div>
-        <!--end::Menu item-->
-
-        <!--begin::Menu item-->
         <div class="menu-item px-3">
           <router-link
             to="/pages/profile/overview"
@@ -106,13 +95,9 @@
             ></i>
           </router-link>
         </div>
-        <!--end::Menu item-->
 
-        <!--begin::Menu separator-->
         <div class="separator my-2"></div>
-        <!--end::Menu separator-->
 
-        <!--begin::Menu item-->
         <div class="menu-item px-3">
           <div class="menu-content px-3">
             <label
@@ -131,26 +116,23 @@
             </label>
           </div>
         </div>
-        <!--end::Menu item-->
       </div>
-      <!--end::Menu sub-->
-    </div>
-    <!--end::Menu item-->
+    </div> -->
 
     <!--begin::Menu item-->
-    <div class="menu-item px-5">
+    <!-- <div class="menu-item px-5">
       <router-link to="/pages/profile/overview" class="menu-link px-5">
         My Statements
       </router-link>
-    </div>
+    </div> -->
     <!--end::Menu item-->
 
     <!--begin::Menu separator-->
-    <div class="separator my-2"></div>
+    <!-- <div class="separator my-2"></div> -->
     <!--end::Menu separator-->
 
     <!--begin::Menu item-->
-    <div
+    <!-- <div
       class="menu-item px-5"
       data-kt-menu-trigger="hover"
       data-kt-menu-placement="left-start"
@@ -172,9 +154,7 @@
         </span>
       </router-link>
 
-      <!--begin::Menu sub-->
       <div class="menu-sub menu-sub-dropdown w-175px py-4">
-        <!--begin::Menu item-->
         <div class="menu-item px-3">
           <a
             @click="setLang('en')"
@@ -192,9 +172,6 @@
             English
           </a>
         </div>
-        <!--end::Menu item-->
-
-        <!--begin::Menu item-->
         <div class="menu-item px-3">
           <a
             @click="setLang('es')"
@@ -212,9 +189,6 @@
             Spanish
           </a>
         </div>
-        <!--end::Menu item-->
-
-        <!--begin::Menu item-->
         <div class="menu-item px-3">
           <a
             @click="setLang('de')"
@@ -232,9 +206,6 @@
             German
           </a>
         </div>
-        <!--end::Menu item-->
-
-        <!--begin::Menu item-->
         <div class="menu-item px-3">
           <a
             @click="setLang('ja')"
@@ -252,9 +223,6 @@
             Japanese
           </a>
         </div>
-        <!--end::Menu item-->
-
-        <!--begin::Menu item-->
         <div class="menu-item px-3">
           <a
             @click="setLang('fr')"
@@ -272,18 +240,16 @@
             French
           </a>
         </div>
-        <!--end::Menu item-->
       </div>
-      <!--end::Menu sub-->
-    </div>
+    </div> -->
     <!--end::Menu item-->
 
     <!--begin::Menu item-->
-    <div class="menu-item px-5 my-1">
+    <!-- <div class="menu-item px-5 my-1">
       <router-link to="/pages/profile/overview" class="menu-link px-5">
         Account Settings
       </router-link>
-    </div>
+    </div> -->
     <!--end::Menu item-->
 
     <!--begin::Menu item-->

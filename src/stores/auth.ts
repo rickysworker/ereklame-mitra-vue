@@ -6,6 +6,7 @@ import JwtService from "@/core/services/JwtService";
 export interface User {
   name: string;
   surname: string;
+  npwp: string;
   email: string;
   password: string;
   api_token: string;

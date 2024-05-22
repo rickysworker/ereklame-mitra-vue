@@ -9,7 +9,7 @@ import { useConfigStore } from "@/stores/config";
 const routes: Array<RouteRecordRaw> = [
   {
     path: "/",
-    redirect: "/public-landing",
+    redirect: "/public/landing",
     component: () => import("@/layouts/public-layout/PublicDefaultLayout.vue"),
     children: [
       {
@@ -31,12 +31,21 @@ const routes: Array<RouteRecordRaw> = [
         },
       },
       {
-        path: "/public/syarat-ketentuan",
-        name: "public-syarat-ketentuan",
-        component: () => import("@/views/public/SyaratKetentuan.vue"),
+        path: "/public/reklame-list",
+        name: "reklame-list",
+        component: () => import("@/views/public/content/PaketReklameListPublic.vue"),
         meta: {
-          pageTitle: "Syarat & Ketentuan",
-          breadcrumbs: ["Layout"],
+          pageTitle: "Paket Reklame",
+          breadcrumbs: ["Paket Reklame"],
+        },
+      },
+      {
+        path: "public/paket-reklame/show/:id",
+        name: "paket-reklame-show-public",
+        component: () => import("@/views/public/content/PaketReklameShowPublic.vue"),
+        meta: {
+          pageTitle: "Detail Paket Reklame",
+          breadcrumbs: ["Paket Reklame"],
         },
       },
       {
@@ -65,6 +74,15 @@ const routes: Array<RouteRecordRaw> = [
         meta: {
           pageTitle: "HomePage",
           breadcrumbs: ["HomePage"],
+        },
+      },
+      {
+        path: "/reklame-list",
+        name: "reklame",
+        component: () => import("@/views/mitra/home/contents/PaketReklameList.vue"),
+        meta: {
+          pageTitle: "Paket Reklame",
+          breadcrumbs: ["Paket Reklame"],
         },
       },
       {
@@ -555,16 +573,17 @@ router.beforeEach((to, from, next) => {
   configStore.resetLayoutConfig();
 
   // verify auth token before each page change
-  authStore.verifyAuth();
+  // authStore.verifyAuth();
 
   // before page access check if page requires authentication
   if (to.meta.middleware == "auth") {
-    if (authStore.isAuthenticated) {
-      next();
-    } else {
-      // next();
-      next({ name: "sign-in" });
-    }
+    // if (authStore.isAuthenticated) {
+    //   next();
+    // } else {
+    //   // next();
+    //   next({ name: "sign-in" });
+    // }
+    next()
   } else {
     next();
   }

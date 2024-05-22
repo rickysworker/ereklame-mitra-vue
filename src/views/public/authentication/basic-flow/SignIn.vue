@@ -13,17 +13,18 @@
       </div>
       <div class="mb-10 bg-light-info p-8 rounded">
         <div class="text-info">
-          Gunakan email : <strong>admin@demo.com</strong> dan password :
+          Gunakan NPWP : <strong>1234567812345678</strong> dan password :
           <strong>demo</strong> untuk masuk.
         </div>
       </div>
       <div class="fv-row mb-10">
-        <label class="form-label fs-6 fw-bold text-gray-900">Email</label>
-        <Field tabindex="1" v-model="formData.email" name="email" v-slot="{ value, field, errorMessage }">
-          <el-input :model-value="value" v-bind="field" :validate-event="false" placeholder="Isikan email" clearable
-            size="large" />
+        <label class="form-label fs-6 fw-bold text-gray-900">NPWP</label>
+        <Field tabindex="1" v-model="formData.npwp" name="npwp" v-slot="{ value, field, errorMessage }">
+          <el-input :model-value="value" v-bind="field" :validate-event="false" placeholder="Isikan NPWP" clearable
+                  size="large" :formatter="(value) => `${value}`.replace(/\$\s?|\D/g, '')"
+                  :parser="(value) => value.replace(/\$\s?|\D/g, '')" />
         </Field>
-        <ErrorMessage name="email" class="fv-plugins-message-container invalid-feedback"></ErrorMessage>
+        <ErrorMessage name="npwp" class="fv-plugins-message-container invalid-feedback"></ErrorMessage>
       </div>
       <div class="fv-row mb-10">
         <div class="d-flex flex-stack mb-2">
@@ -82,17 +83,19 @@ export default defineComponent({
     const refVFormData = ref<HTMLElement | any>();
     const loadingOnSubmit = ref<Boolean>(false);
     const formData = ref<any>({
+      npwp: '1234567812345678',
       email: 'admin@demo.com',
-      password: 'demo'
+      password: 'demo',
     });
 
     const formDataVal = ref<any>({
-      email: 'admin@demo.com',
+      npwp: '1234567812345678',
       password: 'demo',
       email_verified: false
     });
+
     const formDataValSchema = Yup.object().shape({
-      email: Yup.string().required('Email Harus Diisi'),
+      npwp: Yup.string().required('NPWP Harus Diisi'),
       password: Yup.string().required('Password Harus Diisi'),
     });
 
@@ -101,39 +104,20 @@ export default defineComponent({
         if (result.valid) {
           loadingOnSubmit.value = true;
           store.logout();
-          ApiService.post("login", formData.value).then((response) => {
-            // if(formDataVal.email_verified){
-            //   store.setAuth(response.data);
-            //   router.push({ name: "homepage" });
-            // }
-            // else{
-            //   ElMessageBox.confirm(
-            //     'Silahkan verifikasi pada email anda atau kirim ulang verifikasi akun anda',
-            //     'Email anda belum dilakukan verifikasi',{ confirmButtonText: 'Kirim Ulang', cancelButtonText: 'Tutup', type: 'warning', }
-            //   ).then(() => {
-            //     loadingRegister.value = true;
-            //     // API
-            //     setTimeout(() => {
-
-            //       // add function send email
-            //       console.log(formData)
-            //       loadingRegister.value = false;
-            //       ElNotification({ title: 'Success', message: 'Berhasil Membuat Akun', type: 'success', duration: 1500, })
-            //       router.push({
-            //         name: 'sign-in',
-            //       });
-            //     }, 3000)
-
-            //   }).catch(() => { })
-            // }
-            store.setAuth(response.data);
-            router.push({ name: "homepage" });
-            loadingOnSubmit.value = false;
-          }).catch((err) => {
-            console.log(formData.value)
-            loadingOnSubmit.value = false;
-            ElNotification({ title: 'Error', message: err.response.data.message, type: 'error', duration: 2500, })
-          });
+            // store.setAuth(formData.value);
+          router.push({ name: "homepage" });
+          loadingOnSubmit.value = false;
+          // console.log(formData.value)
+          // ApiService.post("login", formData.value).then((response) => {
+          //   store.setAuth(response.data);
+          //   router.push({ name: "homepage" });
+          //   loadingOnSubmit.value = false;
+          // }).catch((err) => {
+          //   console.log(err)
+          //   loadingOnSubmit.value = false;
+          //   console.log(Response)
+          //   ElNotification({ title: 'Error', message: err.response.data.message, type: 'error', duration: 2500, })
+          // });
         }
       });
     };
@@ -145,9 +129,9 @@ export default defineComponent({
 
     //Create form validation object
     const login = Yup.object().shape({
-      email: Yup.string().email().required().label("Email"),
+      npwp: Yup.string().required(),
       password: Yup.string().min(4).required().label("Password"),
-    });
+    }); 
 
     //Form submit function
     const onSubmitLogin_ = async (values: any) => {

@@ -99,6 +99,7 @@ import { useRoute } from "vue-router";
 import { useI18n } from "vue-i18n";
 import MainMenuConfig from "@/core/config/MainMenuConfig";
 import { headerMenuIcons } from "@/core/helpers/config";
+import JwtService from "@/core/services/JwtService";
 
 export default defineComponent({
   name: "KTMenu",
@@ -108,7 +109,7 @@ export default defineComponent({
     const route = useRoute();
 
     const hasActiveChildren = (match: string) => {
-      return route.path.indexOf(match) !== -1;
+        return route.path.indexOf(match) !== -1;
     };
 
     const translate = (text: string) => {

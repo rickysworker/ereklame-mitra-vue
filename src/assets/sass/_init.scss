@@ -26,3 +26,91 @@
 // Custom layout variables
 @import "./core/layout/base/variables";
 @import "layout/variables.custom";
+
+@-webkit-keyframes fade-in-bottom {
+    0% {
+        -webkit-transform: translateY(20px);
+        transform: translateY(20px);
+        opacity: 0;
+    }
+
+    100% {
+        -webkit-transform: translateY(0);
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes fade-in-bottom {
+    0% {
+        -webkit-transform: translateY(20px);
+        transform: translateY(20px);
+        opacity: 0;
+    }
+
+    100% {
+        -webkit-transform: translateY(0);
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@-webkit-keyframes fade-out-bottom {
+    0% {
+        -webkit-transform: translateY(0);
+        transform: translateY(0);
+        opacity: 1;
+    }
+
+    100% {
+        -webkit-transform: translateY(50px);
+        transform: translateY(50px);
+        opacity: 0;
+    }
+}
+
+@keyframes fade-out-bottom {
+    0% {
+        -webkit-transform: translateY(0);
+        transform: translateY(0);
+        opacity: 1;
+    }
+
+    100% {
+        -webkit-transform: translateY(50px);
+        transform: translateY(50px);
+        opacity: 0;
+    }
+}
+
+.slide-fade-enter-active {
+    -webkit-transition: all 3s ease-out 0s;
+    transition: all 3s ease-out 0s;
+    -webkit-animation: fade-in-bottom .6s cubic-bezier(0.390, 0.575, 0.565, 1.000) both;
+    animation: fade-in-bottom .6s cubic-bezier(0.390, 0.575, 0.565, 1.000) both;
+}
+
+.animated {
+    -webkit-transition: all 3s ease-out 0s;
+    transition: all 3s ease-out 0s;
+    -webkit-animation: fade-in-bottom .6s cubic-bezier(0.390, 0.575, 0.565, 1.000) both;
+    animation: fade-in-bottom .6s cubic-bezier(0.390, 0.575, 0.565, 1.000) both;
+}
+
+.animated-in {
+    -webkit-transition: all 3s ease-out 0s;
+    transition: all 3s ease-out 0s;
+    -webkit-animation: fade-in-bottom .6s cubic-bezier(0.390, 0.575, 0.565, 1.000) both;
+    animation: fade-in-bottom .6s cubic-bezier(0.390, 0.575, 0.565, 1.000) both;
+}
+
+.animated-out {
+    -webkit-transition: all 3s ease-out 0s;
+    transition: all 3s ease-out 0s;
+    -webkit-animation: fade-out-bottom .6s cubic-bezier(0.390, 0.575, 0.565, 1.000) both;
+    animation: fade-out-bottom .6s cubic-bezier(0.390, 0.575, 0.565, 1.000) both;
+}
+
+.el-dialog {
+    border-radius :10px;
+}

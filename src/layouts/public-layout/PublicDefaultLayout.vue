@@ -40,14 +40,14 @@
     onMounted,
     watch,
   } from "vue";
-  import KTHeader from "@/layouts/main-layout/header/Header.vue";
-  import KTSidebar from "@/layouts/main-layout/sidebar/Sidebar.vue";
-  import KTContent from "@/layouts/main-layout/content/Content.vue";
-  import KTToolbar from "@/layouts/main-layout/toolbar/Toolbar.vue";
-  import KTFooter from "@/layouts/main-layout/footer/Footer.vue";
-  import KTDrawers from "@/layouts/main-layout/drawers/Drawers.vue";
-  import KTModals from "@/layouts/main-layout/modals/Modals.vue";
-  import KTScrollTop from "@/layouts/main-layout/extras/ScrollTop.vue";
+  import KTHeader from "@/layouts/public-layout/header/Header.vue";
+  import KTSidebar from "@/layouts/public-layout/sidebar/Sidebar.vue";
+  import KTContent from "@/layouts/public-layout/content/Content.vue";
+  import KTToolbar from "@/layouts/public-layout/toolbar/Toolbar.vue";
+  import KTFooter from "@/layouts/public-layout/footer/Footer.vue";
+  import KTDrawers from "@/layouts/public-layout/drawers/Drawers.vue";
+  import KTModals from "@/layouts/public-layout/modals/Modals.vue";
+  import KTScrollTop from "@/layouts/public-layout/extras/ScrollTop.vue";
   import { useRoute } from "vue-router";
   import { reinitializeComponents } from "@/core/plugins/keenthemes";
   import LayoutService from "@/core/services/LayoutService";

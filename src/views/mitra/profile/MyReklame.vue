@@ -16,8 +16,6 @@
                 />
             </span>
             <input type="text"
-                v-model="search"
-                @input="searchItems()"
                 class="form-control form-control-solid w-250px ps-15"
                 placeholder="Search"/>
 
@@ -268,16 +266,16 @@
 
         const search = ref<string>("");
         const searchItems = () => {
-        table.value.splice(0, table.value.length, ...initCustomers.value);
-        if (search.value !== "") {
-            let results: Array<ICustomer> = [];
-            for (let j = 0; j < table.value.length; j++) {
-            if (searchingFunc(tableData.value[j], search.value)) {
-                results.push(tableData.value[j]);
-            }
-            }
-            tableData.value.splice(0, tableData.value.length, ...results);
-        }
+          // table.value.splice(0, table.value.length, ...initCustomers.value);
+          // if (search.value !== "") {
+          //     let results: Array<ICustomer> = [];
+          //     for (let j = 0; j < table.value.length; j++) {
+          //     if (searchingFunc(tableData.value[j], search.value)) {
+          //         results.push(tableData.value[j]);
+          //     }
+          //     }
+          //     tableData.value.splice(0, tableData.value.length, ...results);
+          // }
         };
 
       return {

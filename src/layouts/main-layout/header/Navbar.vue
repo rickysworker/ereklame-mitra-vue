@@ -72,10 +72,11 @@ export default defineComponent({
     const displayGetStarted = ref<Boolean>(false);
 
     onMounted(() => {
-      if(JwtService.getToken()){
-        displayGetStarted.value = true
-      }
-      console.log(JwtService.getToken())
+      displayGetStarted.value = true
+      // if(JwtService.getToken()){
+      //   displayGetStarted.value = true
+      // }
+      // console.log(JwtService.getToken())
     });
     const themeMode = computed(() => {
       // showButtonGetStarted

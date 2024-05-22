@@ -20,8 +20,8 @@ const MainMenuConfig: Array<MenuItem> = [
         fontIcon: "bi-app-indicator",
       },
       {
-        heading: "My Reklame",
-        route: "/dashboard",
+        heading: "Paket Reklame",
+        route: "/reklame-list",
         svgIcon: getAssetPath("media/icons/duotune/art/art002.svg"),
         fontIcon: "bi-app-indicator",
       },

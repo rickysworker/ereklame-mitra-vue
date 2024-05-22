@@ -259,6 +259,7 @@
 <script lang="ts">
 import { defineComponent, ref } from "vue";
 import { ErrorMessage, Field, Form as VForm } from "vee-validate";
+import ApiService from "@/core/services/ApiService";
 export default defineComponent({
   name: "create-account-step-2",
   components: {
@@ -283,17 +284,18 @@ export default defineComponent({
         displayInfoNpwp1.value = true;
         loadingNpwp1.value = true;
         if( value.length >= 15 && value.length <= 16 ){
-          infoDataNpwp1.value = await checkNpwp(value, 0);
+          infoDataNpwp1.value = await checkNpwp(value);
           props.formData.email_perusahaan = infoDataNpwp1.value.data.email;
-          props.formData.telepon_perusahaan = infoDataNpwp1.value.data.telepon;
+          props.formData.telepon_perusahaan = infoDataNpwp1.value.data.telp;
+        loadingNpwp1.value = false;
         }
         else{
         infoDataNpwp1.value = {
               data: {},
               message: 'Data NPWP harus 15 atau 16 digit'
             }
-        }
         loadingNpwp1.value = false;
+        }
       } else {
         displayInfoNpwp1.value = false;
       };
@@ -308,17 +310,18 @@ export default defineComponent({
         displayInfoNpwp2.value = true;
         loadingNpwp2.value = true;
         if( value.length >= 15 && value.length <= 16 ){
-          infoDataNpwp2.value = await checkNpwp(value, 1);
+          infoDataNpwp2.value = await checkNpwp(value);
           props.formData.email_pimpinan_perusahaan = infoDataNpwp2.value.data.email;
-          props.formData.telepon_pimpinan_perusahaan = infoDataNpwp2.value.data.telepon;
+          props.formData.telepon_pimpinan_perusahaan = infoDataNpwp2.value.data.telp;
+          loadingNpwp2.value = false;
         }
         else{
           infoDataNpwp2.value = {
               data: {},
               message: 'Data NPWP harus 15 atau 16 digit'
           }
+          loadingNpwp2.value = false;
         }
-        loadingNpwp2.value = false;
       } else {
         displayInfoNpwp2.value = false;
       };
@@ -333,17 +336,18 @@ export default defineComponent({
         displayInfoNpwp3.value = true;
         loadingNpwp3.value = true;
         if( value.length >= 15 && value.length <= 16 ){
-          infoDataNpwp3.value = await checkNpwp(value, 2);
+          infoDataNpwp3.value = await checkNpwp(value);
           props.formData.email_pj_perusahaan = infoDataNpwp3.value.data.email;
-          props.formData.telepon_pj_perusahaan = infoDataNpwp3.value.data.telepon;
+          props.formData.telepon_pj_perusahaan = infoDataNpwp3.value.data.telp;
+          loadingNpwp3.value = false;
         }
         else{
           infoDataNpwp3.value = {
               data: {},
               message: 'Data NPWP harus 15 atau 16 digit'
           }
+          loadingNpwp3.value = false;
         }
-        loadingNpwp3.value = false;
       } else {
         displayInfoNpwp3.value = false;
       };
@@ -380,23 +384,35 @@ export default defineComponent({
         kelurahan: 'Tinjomoyo',
       },
     ];
-    const checkNpwp = (npwp: any, data: any) => {
+    const checkNpwp = (npwp: any) => {
+      // console.log(npwp)
       return new Promise((resolve, reject) => {
         setTimeout(() => {
-          const rand = npwp % 2;
-          let resApi = {};
-            if (rand == 0) {
-              resApi = {
-                data: dummDataNpwp[data],
-                message: 'Data NPWP Ditemukan'
-              };
-            } else {
-              resApi = {
-                data: {},
-                message: 'Data NPWP Tidak Ditemukan'
+          // 907351191036000
+          ApiService.post('/referensi/get-npwp', { npwp: npwp }).then((resp) => {
+            console.log(resp)
+            let resApi = {};
+              if (resp.status === 200) {
+                if(resp.data.success === false){
+                  resApi = {
+                    data: {},
+                    message: 'Data NPWP Tidak Ditemukan'
+                  }
+                }
+                else{
+                  resApi = {
+                    data: resp.data.data,
+                    message: 'Data NPWP Ditemukan'
+                  };
+                }
+              } else {
+                resApi = {
+                  data: {},
+                  message: 'Data NPWP Tidak Ditemukan'
+                }
               }
-            }
-          resolve(resApi); // Resolve the promise after 2000ms
+            resolve(resApi); // Resolve the promise after 2000ms
+          })
         }, 500);
       });
     };
