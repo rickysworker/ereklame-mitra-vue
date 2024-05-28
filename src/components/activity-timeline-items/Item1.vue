@@ -1,157 +1,140 @@
 <template>
   <!--begin::Timeline item-->
-  <div class="timeline-item">
+  <!-- <div class="timeline-item"> -->
     <!--begin::Timeline line-->
     <div class="timeline-line w-40px"></div>
     <!--end::Timeline line-->
 
     <!--begin::Timeline icon-->
-    <div class="timeline-icon symbol symbol-circle symbol-40px me-4">
+    <div class="timeline-icon symbol symbol-circle symbol-40px">
       <div class="symbol-label bg-light">
         <span class="svg-icon svg-icon-2 svg-icon-gray-500">
-          <inline-svg :src="getAssetPath('media/icons/duotune/communication/com003.svg')" />
+          <inline-svg :src="getAssetPath(iconsdata)" />
         </span>
       </div>
     </div>
     <!--end::Timeline icon-->
 
     <!--begin::Timeline content-->
-    <div class="timeline-content mb-10 mt-n1">
+    <div class="timeline-content mt-n1">
       <!--begin::Timeline heading-->
-      <div class="pe-3 mb-5">
+      <div class="pe-3 mb-2">
         <!--begin::Title-->
         <div class="fs-5 fw-semobold mb-2">
-          There are 2 new tasks for you in “AirPlus Mobile APp” project:
+          {{labeldata}}
         </div>
         <!--end::Title-->
 
         <!--begin::Description-->
         <div class="d-flex align-items-center mt-1 fs-6">
           <!--begin::Info-->
-          <div class="text-muted me-2 fs-7">Added at 4:23 PM by</div>
+          <div v-if='statusFinish' class="text-success me-2 fs-7">Selesai
+            <i class="bi bi-patch-check-fill text-success"></i>
+          </div>
+          
+          <div v-else-if='!statusFinish && statusProcess' class="text-primary me-2 fs-7">Sedang Berlangsung
+            <i class="bi bi-hourglass-split text-primary" ></i>
+          </div>
+          <div v-else-if='!statusFinish && !statusProcess' class="text-muted me-2 fs-7">Waiting
+          </div>
           <!--end::Info-->
 
           <!--begin::User-->
-          <div class="symbol symbol-circle symbol-25px" data-bs-toggle="tooltip" data-bs-boundary="window"
-            data-bs-placement="top" title="Nina Nilson">
+          <!-- <div class="symbol symbol-circle symbol-25px" data-bs-toggle="tooltip" data-bs-boundary="window"
+            data-bs-placement="top" title="Nina Nilson"> 
             <img :src="getAssetPath('media/avatars/300-14.jpg')" alt="img" />
-          </div>
+          </div> -->
           <!--end::User-->
+        </div>
+        <!--begin::Description-->
+        <div class="d-flex align-items-center mt-1 fs-6">
+          <!--begin::Info-->
+          <div class="text-info me-2 fs-7">{{ dateStart }} - {{ dateEnd }}</div>
+          <!--end::Info-->
         </div>
         <!--end::Description-->
       </div>
       <!--end::Timeline heading-->
 
       <!--begin::Timeline details-->
-      <div class="overflow-auto pb-5">
-        <!--begin::Record-->
-        <div class="d-flex align-items-center border border-dashed border-gray-300 rounded min-w-750px px-7 py-3 mb-5">
-          <!--begin::Title-->
-          <a href="#" class="fs-5 text-dark text-hover-primary fw-semobold w-375px min-w-200px">Meeting with customer</a>
-          <!--end::Title-->
-
-          <!--begin::Label-->
-          <div class="min-w-175px pe-2">
-            <span class="badge badge-light text-muted">Application Design</span>
-          </div>
-          <!--end::Label-->
-
-          <!--begin::Users-->
-          <div class="symbol-group symbol-hover flex-nowrap flex-grow-1 min-w-100px pe-2">
-            <!--begin::User-->
-            <div class="symbol symbol-circle symbol-25px">
-              <img :src="getAssetPath('media/avatars/300-2.jpg')" alt="img" />
-            </div>
-            <!--end::User-->
-
-            <!--begin::User-->
-            <div class="symbol symbol-circle symbol-25px">
-              <img :src="getAssetPath('media/avatars/300-14.jpg')" alt="img" />
-            </div>
-            <!--end::User-->
-
-            <!--begin::User-->
-            <div class="symbol symbol-circle symbol-25px">
-              <div class="symbol-label fs-8 fw-semobold bg-primary text-inverse-primary">
-                A
-              </div>
-            </div>
-            <!--end::User-->
-          </div>
-          <!--end::Users-->
-
-          <!--begin::Progress-->
-          <div class="min-w-125px pe-2">
-            <span class="badge badge-light-primary">In Progress</span>
-          </div>
-          <!--end::Progress-->
-
-          <!--begin::Action-->
-          <a href="#" class="btn btn-sm btn-light btn-active-light-primary">View</a>
-          <!--end::Action-->
-        </div>
-        <!--end::Record-->
-
-        <!--begin::Record-->
-        <div class="d-flex align-items-center border border-dashed border-gray-300 rounded min-w-750px px-7 py-3 mb-0">
-          <!--begin::Title-->
-          <a href="#" class="fs-5 text-dark text-hover-primary fw-semobold w-375px min-w-200px">Project Delivery
-            Preparation</a>
-          <!--end::Title-->
-
-          <!--begin::Label-->
-          <div class="min-w-175px">
-            <span class="badge badge-light text-muted">CRM System Development</span>
-          </div>
-          <!--end::Label-->
-
-          <!--begin::Users-->
-          <div class="symbol-group symbol-hover flex-nowrap flex-grow-1 min-w-100px">
-            <!--begin::User-->
-            <div class="symbol symbol-circle symbol-25px">
-              <img :src="getAssetPath('media/avatars/300-20.jpg')" alt="img" />
-            </div>
-            <!--end::User-->
-
-            <!--begin::User-->
-            <div class="symbol symbol-circle symbol-25px">
-              <div class="symbol-label fs-8 fw-semobold bg-success text-inverse-primary">
-                B
-              </div>
-            </div>
-            <!--end::User-->
-          </div>
-          <!--end::Users-->
-
-          <!--begin::Progress-->
-          <div class="min-w-125px">
-            <span class="badge badge-light-success">Completed</span>
-          </div>
-          <!--end::Progress-->
-
-          <!--begin::Action-->
-          <a href="#" class="btn btn-sm btn-light btn-active-light-primary">View</a>
-          <!--end::Action-->
-        </div>
-        <!--end::Record-->
+      <div class="overflow-auto">
+        <div class="text-info me-2 fs-7"> </div>
       </div>
       <!--end::Timeline details-->
     </div>
     <!--end::Timeline content-->
-  </div>
+  <!-- </div> -->
+  
   <!--end::Timeline item-->
 </template>
 
 <script lang="ts">
 import { getAssetPath } from "@/core/helpers/assets";
-import { defineComponent } from "vue";
+import { defineComponent, ref, onMounted, watch } from "vue";
 
 export default defineComponent({
   name: "item-1",
   components: {},
-  setup() {
+  props: {
+        objectValue: String,
+        object: { type: Object || null, required: false },
+        label:{type:String, required : false},
+        status:{type:String, required : false},
+        dateStart:{type:String, required : false},
+        dateEnd:{type:String, required : false},
+        icon:{type:String, required : false}
+    },
+    emit: ['itemTimeline'],
+  setup(props, { emit }) {
+    const labeldata = ref<any>(props.label)
+    const statusdata = ref<any>(props.status)
+    const dateStartdata = ref<any>(props.dateStart)
+    const dateEnddata = ref<any>(props.dateEnd)
+    const iconsdata = ref<any>(props.icon)
+    const statusFinish = ref<Boolean>(false)
+    const statusProcess = ref<Boolean>(false)
+    
+    
+  
+  onMounted(() => {
+        if(statusdata.value){
+          if(statusdata.value == 'Done'){
+            statusFinish.value = true
+            statusProcess.value = false
+          }
+          else if(statusdata.value == 'Process'){
+            statusFinish.value = false
+            statusProcess.value = true
+          }
+          else{
+            statusFinish.value = false
+            statusProcess.value = false
+          }
+        }
+      })
+
+  watch(
+      () => props.label,
+      (nD, oD) => {
+          if(props.label){
+            labeldata.value = props.label
+            statusdata.value = props.status
+            dateStartdata.value = props.dateStart
+            dateEnddata.value = props.dateEnd
+          }
+      },
+      { deep: true } // Enable deep watch
+  );
+
     return {
       getAssetPath,
+      labeldata, 
+      statusdata, 
+      dateStartdata, 
+      dateEnddata,
+      iconsdata,
+      statusFinish,
+      statusProcess
     };
   },
 });

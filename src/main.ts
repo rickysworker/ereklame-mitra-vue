@@ -11,7 +11,7 @@ import i18n from "@/core/plugins/i18n";
 
 //imports for app initialization
 import ApiService from "@/core/services/ApiService";
-import { initApexCharts } from "@/core/plugins/apexcharts";
+// import { initApexCharts } from "@/core/plugins/apexcharts";
 import { initInlineSvg } from "@/core/plugins/inline-svg";
 import { initVeeValidate } from "@/core/plugins/vee-validate";
 import { initKtIcon } from "@/core/plugins/keenthemes";
@@ -24,7 +24,7 @@ app.use(router);
 app.use(ElementPlus);
 
 ApiService.init(app);
-initApexCharts(app);
+// initApexCharts(app);
 initInlineSvg(app);
 initKtIcon(app);
 initVeeValidate();

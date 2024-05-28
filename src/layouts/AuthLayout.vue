@@ -29,9 +29,7 @@
 
         <!--begin::Text-->
         <!-- <div class="d-none d-lg-block text-white fs-base text-center">
-          In this kind of post,
-          <a href="#" class="opacity-75-hover text-warning fw-bold me-1">the blogger</a>
-
+          Sistem untuk memberikan informasi terkait paket lelang secara lengkap, terperinci, jadwal terupdate, 
           introduces a person they’ve interviewed <br />
           and provides some background information about
 
