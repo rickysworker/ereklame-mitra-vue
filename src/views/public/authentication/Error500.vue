@@ -15,23 +15,13 @@
           <!--end::Text-->
           <!--begin::Illustration-->
           <div class="mb-11">
-            <img
-              :src="getAssetPath('media/auth/500-error.png')"
-              class="mw-100 mh-300px theme-light-show"
-              alt=""
-            />
-            <img
-              :src="getAssetPath('media/auth/500-error-dark.png')"
-              class="mw-100 mh-300px theme-dark-show"
-              alt=""
-            />
+            <img :src="getAssetPath('media/auth/500-error.png')" class="mw-100 mh-300px theme-light-show" alt="" />
+            <img :src="getAssetPath('media/auth/500-error-dark.png')" class="mw-100 mh-300px theme-dark-show" alt="" />
           </div>
           <!--end::Illustration-->
           <!--begin::Link-->
           <div class="mb-0">
-            <router-link to="/" class="btn btn-sm btn-primary"
-              >Return Home</router-link
-            >
+            <router-link to="/" class="btn btn-sm btn-primary">Return Home</router-link>
           </div>
           <!--end::Link-->
         </div>
@@ -43,22 +33,27 @@
 </template>
 
 <script lang="ts">
-import { getAssetPath, getIllustrationsPath } from "@/core/helpers/assets";
-import { defineComponent, onMounted } from "vue";
+import { getAssetPath } from "@/core/helpers/assets";
+import { computed, defineComponent, onMounted } from "vue";
 import { useBodyStore } from "@/stores/body";
+import { useThemeStore } from "@/stores/theme";
+import { getIllustrationsPath } from "@/core/helpers/assets";
 import LayoutService from "@/core/services/LayoutService";
-import { themeMode } from "@/layouts/default-layout/config/helper";
 
 export default defineComponent({
   name: "error-500",
   components: {},
   setup() {
     const bodyStore = useBodyStore();
+    const themeStore = useThemeStore();
 
+    const themeMode = computed(() => {
+      return themeStore.mode;
+    });
     const bgImage =
       themeMode.value !== "dark"
-        ? getAssetPath("media/auth/bg1.jpg")
-        : getAssetPath("media/auth/bg1-dark.jpg");
+        ? getAssetPath("media/auth/bg7.jpg")
+        : getAssetPath("media/auth/bg7-dark.jpg");
 
     onMounted(() => {
       LayoutService.emptyElementClassesAndAttributes(document.body);

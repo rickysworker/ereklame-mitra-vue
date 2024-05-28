@@ -1830,7 +1830,7 @@ export default defineComponent({
       confirmpassword: Yup.string()
         .min(4)
         .required()
-        .oneOf([Yup.ref("newpassword"), null], "Passwords must match")
+        .oneOf([Yup.ref("newpassword")], "Passwords must match")
         .label("Password Confirmation"),
     });
 

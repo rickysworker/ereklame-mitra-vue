@@ -15,23 +15,13 @@
           <!--end::Text-->
           <!--begin::Illustration-->
           <div class="mb-3">
-            <img
-              :src="getAssetPath('media/auth/404-error.png')"
-              class="mw-100 mh-300px theme-light-show"
-              alt=""
-            />
-            <img
-              :src="getAssetPath('media/auth/404-error-dark.png')"
-              class="mw-100 mh-300px theme-dark-show"
-              alt=""
-            />
+            <img :src="getAssetPath('media/auth/404-error.png')" class="mw-100 mh-300px theme-light-show" alt="" />
+            <img :src="getAssetPath('media/auth/404-error-dark.png')" class="mw-100 mh-300px theme-dark-show" alt="" />
           </div>
           <!--end::Illustration-->
           <!--begin::Link-->
           <div class="mb-0">
-            <router-link to="/" class="btn btn-sm btn-primary"
-              >Return Home</router-link
-            >
+            <router-link to="/" class="btn btn-sm btn-primary">Return Home</router-link>
           </div>
           <!--end::Link-->
         </div>
@@ -43,18 +33,22 @@
 </template>
 
 <script lang="ts">
-import { getAssetPath, getIllustrationsPath } from "@/core/helpers/assets";
-import { defineComponent, onMounted } from "vue";
+import { getAssetPath } from "@/core/helpers/assets";
+import { computed, defineComponent, onMounted } from "vue";
 import LayoutService from "@/core/services/LayoutService";
 import { useBodyStore } from "@/stores/body";
-import { themeMode } from "@/layouts/default-layout/config/helper";
+import { getIllustrationsPath } from "@/core/helpers/assets";
+import { useThemeStore } from "@/stores/theme";
 
 export default defineComponent({
   name: "error-404",
   components: {},
   setup() {
     const storeBody = useBodyStore();
-
+    const storeTheme = useThemeStore();
+    const themeMode = computed(() => {
+      return storeTheme.mode;
+    });
     const bgImage =
       themeMode.value !== "dark"
         ? getAssetPath("media/auth/bg1.jpg")

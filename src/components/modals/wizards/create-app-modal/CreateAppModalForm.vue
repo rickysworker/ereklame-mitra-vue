@@ -938,7 +938,8 @@ export default defineComponent({
 
     const totalSteps = computed(() => {
       if (stepperObj.value) {
-        return stepperObj.value.totatStepsNumber;
+        return 1;
+        // return stepperObj.value.totatStepsNumber;
       } else {
         return 1;
       }

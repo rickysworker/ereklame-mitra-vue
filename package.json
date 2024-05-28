@@ -5,8 +5,11 @@
   "scripts": {
     "dev": "vite --mode development",
     "staging": "vite --mode staging",
-    "build-staging": "vite build --mode staging",
-    "build-production": "run-p type-check vite build --mode production",
+    "build-staging": "run-p type-check st",
+    "build-production": "run-p type-check pr",
+    "check": "run-p type-check",
+    "st": "vite build --mode staging",
+    "pr": "vite build -- --mode production",
     "type-check": "vue-tsc --noEmit",
     "lint": "eslint . --ext .vue,.js,.jsx,.cjs,.mjs,.ts,.tsx,.cts,.mts --fix --ignore-path .gitignore"
   },

@@ -423,7 +423,8 @@ export default defineComponent({
     });
 
     const totalSteps = computed(() => {
-      return _stepperObj.value!.totatStepsNumber;
+      return 1;
+      // return _stepperObj.value!.totatStepsNumber;
     });
 
     resetForm({

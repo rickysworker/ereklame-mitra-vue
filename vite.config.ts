@@ -40,9 +40,10 @@ export default defineConfig(({ mode }) => {
         "@": fileURLToPath(new URL("./src", import.meta.url)),
       },
     },
-    base: `/ereklame-cms/${mode}/`,
+    base: `/ereklame-mitra/${mode}/`,
     build: {
       chunkSizeWarningLimit: 3000,
+      outDir: `dist/${mode}`
     },
     server: {
       host: true,
@@ -64,7 +65,7 @@ export default defineConfig(({ mode }) => {
   } else if (mode === 'staging') {
     return {
       ...baseConfig,
-      base: `/ereklame-cms/st/`,
+      base: `/ereklame-mitra/st/`,
     }
   } else {
     return {
