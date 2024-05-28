@@ -1,12 +1,12 @@
 <template>
   <div class="d-flex flex-column flex-lg-row gap-5 mb-5">
-    <div class="flex-column flex-lg-row-auto w-100 w-lg-500px">
-      <div class="card" style="height: 50vh;">
-        <el-carousel class="h-100" height="50vh" :interval='5000'>
+    <div class="flex-column flex-lg-row-auto w-100 w-lg-500px" style="">
+      <div class="card" style="height: 60vh;border-radius: 10px;">
+        <el-carousel class="h-100" height="60vh" :interval='5000' >
           <el-carousel-item v-for="(item, index) in dataShown.carousel_img" :key="index">
             <div class="h-100 w-100 bgi-no-repeat bgi-size-cover bgi-position-x-center bgi-position-y-bottom"
               :style="{ backgroundImage: `url(${item.path})` }">
-              <div class="hover-scale p-5" style="position: fixed; top:0; right: 0;">
+              <div class="hover-scale p-5" style="position: fixed; top:0; right: 0; ">
                 <i class="bi bi-arrows-fullscreen text-white"></i>
               </div>
             </div>
@@ -15,7 +15,7 @@
       </div>
     </div>
     <div class="d-flex flex-column flex-lg-row-fluid ">
-      <div class="card" style="height: 50vh;">
+      <div class="card" style="height: 60vh;">
         <div class="d-flex flex-column flex-md-row justify-content-between align-items-center p-5 gap-4 border-bottom">
           <div class="fs-1 fw-bolder">
             {{ dataShown.nama_paket }}
@@ -45,7 +45,7 @@
                 <div class="col-12 col-md-12">
                   <i class='bi bi-projector-fill fs-3 me-2 text-info'></i>
                     Jumlah Object : 
-                  <span class="fw-bold">10</span>
+                  <span class="fw-bold">3</span>
                 </div>
                 <div class="col-12 col-md-12">
                   <i class='bi bi-whatsapp fs-3 me-2 text-success'></i>
@@ -69,113 +69,153 @@
           <div class="fs-6 fs-md-3 text-success fw-bolder mb-4">Deskripsi</div>
           <p class="fs-7 fs-md-6">{{ dataShown.deskripsi }}</p>
         </div>
-        <div class="card-footer p-4 d-flex justify-content-end">
-          <el-button color="#0305095e" :loading="false" size="large" @click="goToBack()">
+        <div class="card-footer d-flex flex-column flex-lg-row ">
+          
+          <div class="d-flex flex-column flex-lg-row gap-5 w-100 w-lg-600px mb-3">
+            <span class=" fw-bolder text-primary mt-3 text-decoration-underline"> Sedang Menunggu Hasil Verifikasi 
+            <i class="bi bi-hourglass-split text-primary" ></i></span>
+          </div>
+          <div class="d-flex flex-column flex-lg-row gap-5 ">
+
+            <el-button color="#0305095e" :loading="false" size="large" @click="goToBack()">
             <span class="fw-bolder me-2">Kembali</span><i class="bi bi-arrow-left-circle-fill fs-4 text-white"></i>
-          </el-button>
+            </el-button>
+          </div>
         </div>
       </div>
     </div>
   </div>
-  <div class="separator mb-5 border-secondary"></div>
-  <div class="card mb-5">
-    <div class="card-header ">
-      <div class="fw-bolder fs-6 fs-md-3 text-success text-decoration-underline" style="place-content: center;">Timeline</div>
-      
-    </div>
-    <div class="card-body ">
-      <el-steps :active="1" finish-status="finish">      
-        <el-step description="Penyampaian Dokumen" :icon="CircleCheck"/>
-        <el-step description="Pengumuman Hasil Verifikasi" :icon="CircleCheck" />
-        <el-step description="AanWijzing" :icon="CircleCheck"/>
-        <el-step description="Peninjauan Kondisi Exisiting" :icon="CircleCheck"/>
-        <el-step description="Jaminan Penawaran" :icon="CircleCheck"/>
-        <el-step description="Pengumuman Mitra Tahap Penawaran" :icon="CircleCheck"/>
-        <el-step description="Penawaran" :icon="CircleCheck"/>
-        <el-step description="Pengumuman Pemenang" :icon="CircleCheck"/>
-        <el-step description="Pelunasan" :icon="CircleCheck"/>
-        <el-step description="PKS" :icon="CircleCheck"/>
-      </el-steps>
-    </div>
-  </div>
-  <div class="card mb-5">
-    <div class="card-body">
-      <div class="fw-bolder fs-6 fs-md-3 text-success mb-4">Daftar Objek Reklame</div>
-      <el-table :data="tableData" header-cell-class-name="bg-light-primary fs-6 text-uppercase" style="width: 100%"
-        size="large" scrollbar-always-on>
-        <el-table-column prop="lokasi" label="Lokasi" width="350">
-          <template #default="scope">
-            <div class="d-flex align-items-center">
-              <div class="symbol symbol-50px me-3">
-                <el-popover
-                  placement="right"
-                  :width="400"
-                  popper-style="box-shadow: rgb(14 18 22 / 35%) 0px 10px 38px -10px, rgb(14 18 22 / 20%) 0px 10px 20px -15px; padding: 20px;"
-                >
-                  <template #reference>
-                    <el-avatar :src="scope.row.img" />
-                  </template>
-                  <template #default>
-                    <div
-                      class="demo-rich-conent"
-                      style="display: flex; gap: 16px; flex-direction: column"
+  <div class="d-flex d-flex flex-column flex-lg-row gap-5 mb-5">
+    <div class="flex-column flex-lg-row-auto w-100 w-lg-750px">
+      <!-- <div class="card mb-5">
+        <div class="card-header ">
+          <div class="fw-bolder fs-6 fs-md-3 text-success text-decoration-underline" style="place-content: center;">Timeline</div>
+          
+        </div>
+        <div class="card-body ">
+          <el-steps :active="1" finish-status="finish">      
+            <el-step description="Penyampaian Dokumen" :icon="CircleCheck"/>
+            <el-step description="Pengumuman Hasil Verifikasi" :icon="CircleCheck" />
+            <el-step description="AanWijzing" :icon="CircleCheck"/>
+            <el-step description="Peninjauan Kondisi Exisiting" :icon="CircleCheck"/>
+            <el-step description="Jaminan Penawaran" :icon="CircleCheck"/>
+            <el-step description="Pengumuman Mitra Tahap Penawaran" :icon="CircleCheck"/>
+            <el-step description="Penawaran" :icon="CircleCheck"/>
+            <el-step description="Pengumuman Pemenang" :icon="CircleCheck"/>
+            <el-step description="Pelunasan" :icon="CircleCheck"/>
+            <el-step description="PKS" :icon="CircleCheck"/>
+          </el-steps>
+        </div>
+      </div> -->
+      <div class="card mb-5">
+        <div class="card-header ">
+          <div class="fw-bolder fs-6 fs-md-3 text-success " style="place-content: center;">Daftar Objek Reklame</div>
+        </div>
+        <div class="card-body">
+          <el-table :data="tableData" header-cell-class-name="bg-light-primary fs-6 text-uppercase" style="width: 100%"
+            size="large" scrollbar-always-on>
+            <el-table-column prop="lokasi" label="Lokasi" width="350">
+              <template #default="scope">
+                <div class="d-flex align-items-center">
+                  <div class="symbol symbol-50px me-3">
+                    <el-popover
+                      placement="right"
+                      :width="400"
+                      popper-style="box-shadow: rgb(14 18 22 / 35%) 0px 10px 38px -10px, rgb(14 18 22 / 20%) 0px 10px 20px -15px; padding: 20px;"
                     >
-                      <el-avatar
-                        :size="300"
-                        :src="scope.row.img"
-                        style="margin-bottom: 8px;margin-left:25px"
-                      />
-                    </div>
-                  </template>
-                </el-popover>
-              </div>
-              <div class="d-flex justify-content-start flex-column">
-                <a
-                  href="#"
-                  class="text-gray-800 fw-bold text-hover-primary mb-1 fs-6"
-                  >{{ scope.row.lokasi }}</a
-                >
-                <a class="text-info cursor-pointer text-hover-primary"
-                  :href="`http://maps.google.com?q=${scope.row.maps.lat},${scope.row.maps.lng}`" target="_blank">Lihat
-                  Map</a>
-                <a :href='scope.row.img' target="_blank" >Download Image</a>
-              </div>
-            </div>
-          </template>
-        </el-table-column>
-        <el-table-column prop="jenis_sarpras" label="Jenis Sarpras" width="180" />
-        <el-table-column prop="jenis_reklame" label="Jenis Reklame" width="180" />
-        <el-table-column prop="jumlah_titik" label="Jumlah Titik" width="180" />
-        <el-table-column prop="dimensi" label="Dimensi" />
-      </el-table>
-    </div>
-  </div>
-  <div class="card">
-    <div class="card-body">
-      <div class="fw-bolder fs-6 fs-md-3 text-success mb-4">Sebaran Objek Reklame</div>
-      <GoogleMap api-key="AIzaSyDUU8IPDFerF_UYu_7Dk1M6G31DObHvTM4" style="width: 100%; height: 500px" :center="center"
-        :zoom="20">
-        <MarkerCluster>
-          <Marker v-for="(item, i) in tableData" :key="i" :options="{ position: item.maps }">
-            <InfoWindow>
-              <div id="content">
-                <div id="siteNotice"></div>
-                <h1 id="firstHeading" class="ps-2 fs-4">Objek {{ i + 1 }}</h1>
-                <div class="separator border-secondary my-2"></div>
-                <div id="bodyContent" class="ps-2 pe-5 pb-5">
-                  <div class="d-flex flex-column gap-2">
-                    <div>Lokasi : {{ item.lokasi }} </div>
-                    <div>Jenis Sarpras : {{ item.jenis_sarpras }} </div>
-                    <div>Jenis Reklame : {{ item.jenis_reklame }} </div>
-                    <div>Jumlah Titik : {{ item.jumlah_titik }} </div>
-                    <div>Dimensi : {{ item.dimensi }} </div>
+                      <template #reference>
+                        <el-avatar :src="scope.row.img" />
+                      </template>
+                      <template #default>
+                        <div
+                          class="demo-rich-conent"
+                          style="display: flex; gap: 16px; flex-direction: column"
+                        >
+                          <el-avatar
+                            :size="300"
+                            :src="scope.row.img"
+                            style="margin-bottom: 8px;margin-left:25px"
+                          />
+                        </div>
+                      </template>
+                    </el-popover>
+                  </div>
+                  <div class="d-flex justify-content-start flex-column">
+                    <a
+                      href="#"
+                      class="text-gray-800 fw-bold text-hover-primary mb-1 fs-6"
+                      >{{ scope.row.lokasi }}</a
+                    >
+                    <a class="text-info cursor-pointer text-hover-primary"
+                      :href="`http://maps.google.com?q=${scope.row.maps.lat},${scope.row.maps.lng}`" target="_blank">Lihat
+                      Map</a>
+                    <a :href='scope.row.img' target="_blank" >Download Image</a>
                   </div>
                 </div>
-              </div>
-            </InfoWindow>
-          </Marker>
-        </MarkerCluster>
-      </GoogleMap>
+              </template>
+            </el-table-column>
+            <el-table-column prop="jenis_sarpras" label="Jenis Sarpras" width="180" />
+            <el-table-column prop="jenis_reklame" label="Jenis Reklame" width="180" />
+            <el-table-column prop="jumlah_titik" label="Jumlah Titik" width="180" />
+            <el-table-column prop="dimensi" label="Dimensi" />
+          </el-table>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header ">
+          <div class="fw-bolder fs-6 fs-md-3 text-success " style="place-content: center;">Sebaran Objek Reklame</div>
+        </div>
+        <div class="card-body">
+          <GoogleMap api-key="AIzaSyDUU8IPDFerF_UYu_7Dk1M6G31DObHvTM4" style="width: 100%; height: 500px" :center="center"
+            :zoom="20">
+            <MarkerCluster>
+              <Marker v-for="(item, i) in tableData" :key="i" :options="{ position: item.maps }">
+                <InfoWindow>
+                  <div id="content">
+                    <div id="siteNotice"></div>
+                    <h1 id="firstHeading" class="ps-2 fs-4">Objek {{ i + 1 }}</h1>
+                    <div class="separator border-secondary my-2"></div>
+                    <div id="bodyContent" class="ps-2 pe-5 pb-5">
+                      <div class="d-flex flex-column gap-2">
+                        <div>Lokasi : {{ item.lokasi }} </div>
+                        <div>Jenis Sarpras : {{ item.jenis_sarpras }} </div>
+                        <div>Jenis Reklame : {{ item.jenis_reklame }} </div>
+                        <div>Jumlah Titik : {{ item.jumlah_titik }} </div>
+                        <div>Dimensi : {{ item.dimensi }} </div>
+                      </div>
+                    </div>
+                  </div>
+                </InfoWindow>
+              </Marker>
+            </MarkerCluster>
+          </GoogleMap>
+        </div>
+      </div>
+    </div>
+    <div class="d-flex flex-column flex-lg-row-fluid ">
+      <div class="card">
+        <div class="card-header ">
+          <div class="fw-bolder fs-6 fs-md-3 text-success text-decoration-underline" style="place-content: center;">Timeline</div>
+        </div>
+        <div class="card-body">
+        <!--begin::Tab Content-->
+        <div class="tab-content">
+          <!--begin::Tab panel-->
+          <div id="kt_activity_today" class="card-body p-0 tab-pane fade show active" role="tabpanel"
+            aria-labelledby="kt_activity_today_tab">
+            <!--begin::Timeline-->
+            <div class="timeline" >
+               <div class="timeline-item" v-for="item in timelines">
+                  <KTActivityItem1 :label="item.label" :status="item.status" :dateStart="item.tanggal_awal" :dateEnd="item.tanggal_akhir" :icon='item.icons'></KTActivityItem1>
+                </div>
+            </div>
+            <!--end::Timeline-->
+          </div>
+          <!--end::Tab panel-->
+        </div>
+        <!--end::Tab Content-->
+        </div>
+      </div>
     </div>
   </div>
 
@@ -372,6 +412,7 @@ import axios from "axios";
 import type { ICreateAccount } from "@/views/public/authentication/basic-flow/SignUpContent/types";
 import { ElNotification } from "element-plus";
 import Swal from "sweetalert2";
+import KTActivityItem1 from "@/components/activity-timeline-items/Item1.vue";
 
 export default defineComponent({
   name: "mitra-detail-paket-reklame",
@@ -385,6 +426,7 @@ export default defineComponent({
     Field,
     UploadSingleFile,
     VForm,
+    KTActivityItem1,
   },
 
   setup() {
@@ -394,6 +436,78 @@ export default defineComponent({
       let number = Math.floor(Math.random() * 85) + 1;
       return number
     };
+    const timelines = ref([
+      {
+        label:'Penyampaian Dokumen',
+        status:'Done',
+        tanggal_awal:'05 Mei 2024',
+        tanggal_akhir:'05 Juni 2024',
+        icons:'media/icons/duotune/files/fil013.svg'
+      },
+      {
+        label:'Pengumuman Hasil Verifikasi',
+        status:'Process',
+        tanggal_awal:'06 Juni 2024',
+        tanggal_akhir:'10 Juni 2024',
+        icons:'media/icons/duotune/general/gen007.svg'
+      },
+      {
+        label:'AanWijzing',
+        status:'',
+        tanggal_awal:'10 Juni 2024',
+        tanggal_akhir:'14 Juni 2024',
+        icons:'media/icons/duotune/communication/com007.svg'
+      },
+      {
+        label:'Peninjauan Kondisi Exisiting',
+        status:'',
+        tanggal_awal:'10 Juni 2024',
+        tanggal_akhir:'14 Juni 2024',
+        icons:'media/icons/duotune/communication/com009.svg'
+      },
+      {
+        label:'Jaminan Penawaran',
+        status:'',
+        tanggal_awal:'15 Juni 2024',
+        tanggal_akhir:'17 Juni 2024',
+        icons:'media/icons/duotune/general/gen003.svg'
+      },
+      {
+        label:'Pengumuman Mitra Tahap Penawaran',
+        status:'',
+        tanggal_awal:'18 Juni 2024',
+        tanggal_akhir:'19 Juni 2024',
+        icons:'media/icons/duotune/general/gen007.svg'
+      },
+      {
+        label:'Penawaran',
+        status:'',
+        tanggal_awal:'20 Juni 2024',
+        tanggal_akhir:'21 Juni 2024',
+        icons:'media/icons/duotune/general/gen005.svg'
+      },
+      {
+        label:'Pengumuman Pemenang',
+        status:'',
+        tanggal_awal:'22 Juni 2024',
+        tanggal_akhir:'23 Juni 2024',
+        icons:'media/icons/duotune/general/gen007.svg'
+      },
+      {
+        label:'Pelunasan',
+        status:'',
+        tanggal_awal:'24 Juni 2024',
+        tanggal_akhir:'25 Juni 2024',
+        icons:'media/icons/duotune/finance/fin008.svg'
+      },
+      {
+        label:'PKS',
+        status:'',
+        tanggal_awal:'26 Juni 2024',
+        tanggal_akhir:'27 Juni 2024',
+        icons:'media/icons/duotune/files/fil025.svg'
+      },
+    ])
     const checkdataBiro = Yup.object().shape({
       formPernyataanPeserta: Yup.string().nullable().required('Form Pernyataan Peserta Harap di isi'),
       formRekeningAtasNamaPerusahaan: Yup.string().nullable().required('Form Rekening Harap di isi'),
@@ -853,7 +967,8 @@ export default defineComponent({
       resetformUploadPersonal,
       checkdataCorporate,
       resetformUploadCorporate,
-      CircleCheck
+      CircleCheck,
+      timelines
     };
   },
 });
