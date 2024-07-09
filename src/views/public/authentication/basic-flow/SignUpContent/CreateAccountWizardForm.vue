@@ -118,6 +118,7 @@ import CreateAccountStep2 from "./steps/CreateAccountStep2.vue";
 import CreateAccountStep3 from "./steps/CreateAccountStep3.vue";
 import { ElNotification, ElMessageBox } from 'element-plus';
 import { useRouter } from "vue-router";
+import ApiService from "@/core/services/ApiService";
 // import form_npwp_body_1  from './steps/CreateAccountStep2.vue';
 
 export default defineComponent({
@@ -148,14 +149,19 @@ export default defineComponent({
       npwp_perusahaan: null,
       email_perusahaan: null,
       telepon_perusahaan: null,
+      nama_perusahaan:null,
+      alamat_perusahaan:null,
       npwp_pimpinan_perusahaan: null,
       email_pimpinan_perusahaan: null,
       telepon_pimpinan_perusahaan: null,
+      nama_pimpinan_perusahaan:null,
+      alamat_pimpinan_perusahaan:null,
       npwp_pj_perusahaan: null,
       email_pj_perusahaan: null,
       telepon_pj_perusahaan: null,
       jabatan_pj_perusahaan: null,
-      email_credential: null,
+      nama_pj_perusahaan:null,
+      alamat_pj_perusahaan:null,
       password: null,
       password_confirmation: null,
       term_agreement: null,
@@ -276,26 +282,94 @@ export default defineComponent({
       refVFormData.value.validate().then(result => {
           // console.log(result)
         if (result.valid) {
-          ElMessageBox.confirm(
-            'Sudah yakin dengan data yang diinput?',
-            'Konfirmasi', { confirmButtonText: 'Ok', cancelButtonText: 'Batal', type: 'warning', }
-          ).then(() => {
-            loadingRegister.value = true;
-            // API
-            setTimeout(() => {
-              stepperObj.value?.goFirst();
-              currentStepIndex.value = 0;
-              refVFormData.value.resetForm();
+          Swal.fire({
+          title: 'Perhatian',
+          text: `Apakah anda yakin dengan data yang telah diinput?` ,
+          icon: 'warning',
+          showCancelButton: true,
+          confirmButtonText: 'Ya, saya yakin!',
+          cancelButtonText: 'Tidak, saya tidak yakin'
+        }).then((result) => {
+          if (result.isConfirmed) {
+            return new Promise((resolve, reject) => {
+              setTimeout(() => {
+                // 907351191036000
+                console.log(formData.value)
+                ApiService.post('/referensi/get-npwp', { data: formData.value }).then((resp) => {
+                  console.log(resp.data)
+                  loadingRegister.value = true;
+                  let resApi = {};
+                  if (resp.status === 200) {
+                    if(resp.data.success === false){
+                      resApi = {
+                        data: {},
+                        status : resp.data.success,
+                        message: 'Data tidak dapat di simpan'
+                      }
+                      Swal.fire(
+                        'Batal',
+                        'Silahkan periksa kembali data anda.',
+                        'error'
+                      );
+                    }
+                    else{
+                      resApi = {
+                        data: resp.data.data,
+                        status : resp.data.success,
+                        message: 'Data berhasil simpan'
+                      };
 
-              //////
-              loadingRegister.value = false;
-              ElNotification({ title: 'Success', message: 'Berhasil Membuat Akun', type: 'success', duration: 1500, })
-              router.push({
-                name: 'sign-in',
-              });
-            }, 3000)
+                      Swal.fire(
+                        'Submitted!',
+                        `Data anda telah berhasil disimpan`,
+                        'success'
+                      );
+                    }
+                  } else {
+                    resApi = {
+                      data: {},
+                      status : resp.data.success,
+                      message: 'Data tidak dapat di simpan'
+                    }
+                    Swal.fire(
+                      'Batal',
+                      'Silahkan periksa kembali data anda.',
+                      'error'
+                    );
+                  }
+                  resolve(resApi); // Resolve the promise after 2000ms
+                })
+              }, 500);
+            });
+            // Perform the confirmed action here, such as form submission
+          } else if (result.dismiss === Swal.DismissReason.cancel) {
+            Swal.fire(
+              'Batal',
+              'Silahkan periksa kembali data anda.',
+              'error'
+            );
+          }
+        });
+          // ElMessageBox.confirm(
+          //   'Sudah yakin dengan data yang diinput?',
+          //   'Konfirmasi', { confirmButtonText: 'Ok', cancelButtonText: 'Batal', type: 'warning', }
+          // ).then(() => {
+          //   loadingRegister.value = true;
+          //   // API
+          //   setTimeout(() => {
+          //     stepperObj.value?.goFirst();
+          //     currentStepIndex.value = 0;
+          //     refVFormData.value.resetForm();
 
-          }).catch(() => { })
+          //     //////
+          //     loadingRegister.value = false;
+          //     ElNotification({ title: 'Success', message: 'Berhasil Membuat Akun', type: 'success', duration: 1500, })
+          //     router.push({
+          //       name: 'sign-in',
+          //     });
+          //   }, 3000)
+
+          // }).catch(() => { })
         }
       })
     };

@@ -73,10 +73,10 @@
       <div class="container">
         <div class="d-flex flex-column flex-md-row flex-stack py-7 py-lg-10">
           <div class="d-flex align-items-center order-2 order-md-1">
-            <div>
+            <!-- <div>
               <img alt="Logo" :src="getAssetPath('media/landing/jakarta-kolaborasi.png')"
                 class="logo-default h-25px h-lg-30px" />
-            </div>
+            </div> -->
             <span class="mx-5 fs-6 fw-semibold text-gray-600 pt-1" href="https://keenthemes.com">&copy; 2024 Badan
               Pengelolaan Aset Daerah DKI Jakarta</span>
           </div>

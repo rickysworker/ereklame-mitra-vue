@@ -2,50 +2,45 @@
   <!--begin::Timeline item-->
   <!-- <div class="timeline-item"> -->
     <!--begin::Timeline line-->
-    <div class="timeline-line w-40px"></div>
+    <div class="timeline-line w-20px"></div>
     <!--end::Timeline line-->
 
     <!--begin::Timeline icon-->
-    <div class="timeline-icon symbol symbol-circle symbol-40px">
-      <div class="symbol-label bg-light">
-        <span class="svg-icon svg-icon-2 svg-icon-gray-500">
-          <inline-svg :src="getAssetPath(iconsdata)" />
-        </span>
+    
+    <div class="timeline-icon symbol symbol-circle symbol-20px me-4">
+      <div class='symbol-label' :class="colorStatus">
+          <span class="pulse-ring"></span>
       </div>
     </div>
     <!--end::Timeline icon-->
 
     <!--begin::Timeline content-->
-    <div class="timeline-content mt-n1">
+    <div class="timeline-content  mt-n4" :class="labelActive">
       <!--begin::Timeline heading-->
-      <div class="pe-3 mb-2">
+      <div class="pe-3 mb-2" >
         <!--begin::Title-->
-        <div class="fs-5 fw-semobold mb-2">
-          {{labeldata}}
+        <div class=" mb-2" >
+
+          <div class="cursor-pointer" :class="[labelHoverTL]"  @click="goToDetail()">
+            <span class="active">{{labeldata}}</span>
+            <i class="bi bi-chevron-right ms-1 fs-8 text-primary"></i> &nbsp;
+              <div v-if='statusFinish && statusProcess && !statusReject' class="badge badge-light-success fw-bolder mb-2">Berakhir &nbsp;
+                <i class="bi bi-patch-check-fill text-success"></i>
+              </div>
+              
+              <div v-else-if='!statusFinish && statusProcess && !statusReject' class="badge badge-light-primary fw-bolder mb-2">Sedang Berlangsung &nbsp;
+                <i class="bi bi-hourglass-split text-primary" ></i>
+              </div>
+              <div v-else-if='(!statusFinish && !statusProcess && !statusReject) || (!statusProcess && statusFinish && !statusReject )' class="badge badge-light-secondary text-muted fw-bolder me-2 fs-7 mb-2">Mendatang ...
+              </div>
+              <div v-else-if='!statusFinish && statusProcess && statusReject' class="badge badge-light-danger text-danger fw-bolder me-2 fs-7 mb-2">Tidak Lolos &nbsp;<i class="bi bi-x-circle-fill text-danger " ></i>
+              </div>
+          </div>
         </div>
         <!--end::Title-->
 
         <!--begin::Description-->
-        <div class="d-flex align-items-center mt-1 fs-6">
-          <!--begin::Info-->
-          <div v-if='statusFinish' class="text-success me-2 fs-7">Selesai
-            <i class="bi bi-patch-check-fill text-success"></i>
-          </div>
-          
-          <div v-else-if='!statusFinish && statusProcess' class="text-primary me-2 fs-7">Sedang Berlangsung
-            <i class="bi bi-hourglass-split text-primary" ></i>
-          </div>
-          <div v-else-if='!statusFinish && !statusProcess' class="text-muted me-2 fs-7">Waiting
-          </div>
-          <!--end::Info-->
-
-          <!--begin::User-->
-          <!-- <div class="symbol symbol-circle symbol-25px" data-bs-toggle="tooltip" data-bs-boundary="window"
-            data-bs-placement="top" title="Nina Nilson"> 
-            <img :src="getAssetPath('media/avatars/300-14.jpg')" alt="img" />
-          </div> -->
-          <!--end::User-->
-        </div>
+        
         <!--begin::Description-->
         <div class="d-flex align-items-center mt-1 fs-6">
           <!--begin::Info-->
@@ -82,34 +77,76 @@ export default defineComponent({
         status:{type:String, required : false},
         dateStart:{type:String, required : false},
         dateEnd:{type:String, required : false},
-        icon:{type:String, required : false}
+        icon:{type:String, required : false},
+        dataset: { type: Object || null, required: false },
+        current_timeline: { type: Object || null, required: false },
     },
-    emit: ['itemTimeline'],
+  emits: ['itemTimeline'],
   setup(props, { emit }) {
     const labeldata = ref<any>(props.label)
     const statusdata = ref<any>(props.status)
     const dateStartdata = ref<any>(props.dateStart)
     const dateEnddata = ref<any>(props.dateEnd)
+    const colorStatus = ref<any>()
     const iconsdata = ref<any>(props.icon)
     const statusFinish = ref<Boolean>(false)
     const statusProcess = ref<Boolean>(false)
+    const statusReject = ref<Boolean>(false)
+    const current_tl = ref<any>(props.current_timeline)
+    const datasets = ref<any>(props.dataset)
+    const labelHoverTL = ref<any>()
+    const labelActive = ref<any>()
     
     
+    const goToDetail = () => {
+      labelActive.value = ''
+      if(statusdata.value){
+        // labelActive.value = 'fw-bolder'
+        emit("itemTimeline", datasets.value);
+      }
+      // router.push('/reklame-list')
+    };
   
   onMounted(() => {
         if(statusdata.value){
-          if(statusdata.value == 'Done'){
-            statusFinish.value = true
+          let tanggal_awal = dateStartdata.value ? new Date(dateStartdata.value) : null
+          let today = new Date()
+          labelHoverTL.value = ''
+          if (tanggal_awal && tanggal_awal > today) {
             statusProcess.value = false
-          }
-          else if(statusdata.value == 'Process'){
-            statusFinish.value = false
-            statusProcess.value = true
-          }
-          else{
-            statusFinish.value = false
-            statusProcess.value = false
-          }
+            colorStatus.value = 'bg-secondary'
+          } 
+          else {
+            if(statusdata.value === 'Done'){
+              statusFinish.value = true
+              colorStatus.value = 'bg-success'
+              labelHoverTL.value = 'text-hover-success'
+            }
+            else if(statusdata.value === 'Open'){
+              statusFinish.value = false
+              colorStatus.value = 'bg-primary'
+              // labelActive.value = 'fw-bolder'
+              labelHoverTL.value = 'text-hover-primary'
+            }
+            else if(statusdata.value === 'Fail'){
+              statusReject.value = true
+              statusFinish.value = false
+              colorStatus.value = 'bg-danger'
+              labelHoverTL.value = 'text-hover-danger'
+            }
+            else {
+              colorStatus.value = 'bg-secondary'
+            }
+            if(datasets.value.code === current_tl.value.code){
+              labelActive.value = 'bg-light-warning p-3 fw-bolder'
+            }
+            else{
+              labelActive.value = ''
+            }
+              // console.log(statusdata.value)
+              statusProcess.value = true
+            }
+
         }
       })
 
@@ -121,7 +158,23 @@ export default defineComponent({
             statusdata.value = props.status
             dateStartdata.value = props.dateStart
             dateEnddata.value = props.dateEnd
+            console.log(datasets.value.code)
+            console.log(current_tl.value.code)
           }
+          
+      },
+      { deep: true } // Enable deep watch
+  );
+  watch(
+      () => props.current_timeline,
+      (nD, oD) => {
+        if(datasets.value.code === props.current_timeline?.code){
+          labelActive.value = 'bg-light-warning p-3 fw-bolder'
+        }
+        else{
+          labelActive.value = ''
+        }
+          
       },
       { deep: true } // Enable deep watch
   );
@@ -134,8 +187,18 @@ export default defineComponent({
       dateEnddata,
       iconsdata,
       statusFinish,
-      statusProcess
+      statusProcess,
+      statusReject,
+      colorStatus,
+      datasets,
+      labelActive,
+      labelHoverTL,
+      goToDetail
     };
   },
 });
 </script>
+
+<style>
+
+</style>

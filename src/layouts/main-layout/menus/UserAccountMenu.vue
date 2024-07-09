@@ -20,7 +20,7 @@
             <span class="badge badge-light-success fw-bold fs-8 px-2 py-1 ms-2">Pro</span>
           </div>
           <a href="#" class="fw-semobold text-muted text-hover-primary fs-7"
-            >PT HARCODE TESTING</a
+            >PT Komara</a
           >
         </div>
         <!--end::Username-->

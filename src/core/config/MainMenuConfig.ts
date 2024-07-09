@@ -16,13 +16,19 @@ const MainMenuConfig: Array<MenuItem> = [
       {
         heading: "HomePage",
         route: "/homepage",
-        svgIcon: getAssetPath("media/icons/duotune/art/art002.svg"),
+        svgIcon: getAssetPath("media/icons/duotune/general/gen001.svg"),
         fontIcon: "bi-app-indicator",
       },
       {
         heading: "Paket Reklame",
         route: "/reklame-list",
-        svgIcon: getAssetPath("media/icons/duotune/art/art002.svg"),
+        svgIcon: getAssetPath("media/icons/duotune/general/gen017.svg"),
+        fontIcon: "bi-app-indicator",
+      },
+      {
+        heading: "Timeline Saya",
+        route: "/my-reklame?cfgMenu=verif-dok-kualif",
+        svgIcon: getAssetPath("media/icons/duotune/general/gen022.svg"),
         fontIcon: "bi-app-indicator",
       },
     ],

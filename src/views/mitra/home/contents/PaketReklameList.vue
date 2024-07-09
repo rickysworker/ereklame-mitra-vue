@@ -1,53 +1,49 @@
 <template>
-  <div class="card animated">
-    <div class="card-body card-rounded bgi-no-repeat bgi-position-x-end bgi-size-cover" :style=" { 'background-color':'#c1e1ec', 'background-image': 'url('+  getAssetPath(`media/svg/misc/taieri.svg`) + ')', 'background-size': 'auto 100%'}">
-      <div class="my-5 d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
-            <div class="fs-2x fw-bold" style="font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;">
-              135 Paket Reklame Tersedia
-            </div>
-            <div class=" d-flex flex-md-row gap-2 " >
-                <el-button color="#1B84FF" size="large" @click="showFilter">
-                  <i class="bi bi-funnel-fill fs-5 text-white"></i>
-                </el-button>
-                <Field v-model="dataSearch.sort" name="sort" class="col-7" v-slot="{ value, field, errorMessage }">
-                  <el-tooltip class="box-item" effect="light" content="Urutakan Berdasarkan" placement="top">
-                      <el-select :model-value="value" v-bind="field" placeholder="Select" size="large" style="width: 240px;background-color: white; font-weight: bold;" class="rounded">
-                        <el-option v-for="item in optSortTime" :key="item.value" :label="item.label" :value="item.value" />
-                      </el-select>
-                  </el-tooltip>
-                </Field>
-            </div>
+  <div class="d-flex gap-2 overflow-auto animated">
+      <div class="d-flex align-items-center position-relative w-100">
+          <span class="svg-icon svg-icon-1 position-absolute ms-6">
+              <i class="bi bi-search fs-2"></i>
+          </span>
+          <input type="text"
+              class="form-control form-control-lg form-control-solid min-w-100px w-100 ps-15"
+              placeholder="Ketikan kata kunci pencarian, kemudian tekan 'enter' ..." />
       </div>
-        
-      <!-- <div class="separator mb-2" style="border: groove;"></div> -->
+      <div>
+        <el-tooltip content="Filter Pencarian" placement="top">
+            <div class="btn btn-icon btn-light-info btn-lg" @click="showFilter">
+                <i class="bi bi-funnel fs-3"></i>
+            </div>
+        </el-tooltip>
+      </div>
       
-      <div v-if='showFilterConst' class="my-5 d-flex flex-column flex-md-row justify-content-between align-items-center gap-4 animated" id="divFilter">
-        <div class="card col-12">
+      <!-- <Field v-model="dataSearch.sort" name="sort" class="col-7" v-slot="{ value, field, errorMessage }">
+          <el-tooltip class="box-item " effect="light" content="Urutakan Berdasarkan" placement="top">
+              <el-select :model-value="value" v-bind="field" placeholder="Select" size="large" style="width: 240px;font-weight: bold;" class="rounded">
+                <el-option v-for="item in optSortTime" :key="item.value" :label="item.label" :value="item.value" />
+              </el-select>
+          </el-tooltip>
+      </Field> -->
+  </div>
+
+  <div v-if='showFilterConst' class="my-5 d-flex flex-column flex-md-row justify-content-between align-items-center gap-4 animated" id="divFilter">
+        <div class="card col-12" style="background-color: #f6f8fa;">
           <div class="card-body">
             <div class="row">
-              <dt class="col-6">
-                <label class="col-5">Nama Paket</label>
-                <Field v-model="dataSearch.nama_paket" name="nama_paket" class="col-7" v-slot="{ value, field, errorMessage }">
-                  <el-input  :model-value="value" v-bind="field" class="col-7" placeholder="Isikan Nama Paket" clearable  />
+              <dt class="col-12">
+                <label class="col-2">Nama Paket</label>
+                <Field v-model="dataSearch.nama_paket" name="nama_paket" class="col-8" v-slot="{ value, field, errorMessage }">
+                  <el-input  :model-value="value" v-bind="field" class="col-10" placeholder="Isikan Nama Paket" clearable  />
                 </Field>
               </dt>
-              <dt class="col-6">
-                <label class="col-5">Deskripsi</label>
-                <Field v-model="dataSearch.deskripsi" name="deskripsi" class="col-7" v-slot="{ value, field, errorMessage }">
-                  <el-input  :model-value="value" v-bind="field" class="col-7" placeholder="Isikan Deskripsi" clearable  />
-                </Field>
-              </dt>
-              <dt class="col-6 mt-5 slider-demo-block">
-                <label class="col-5">Nilai Batas Bawah</label>
-                <Field v-model="dataSearch.nilai_batas_bawah" name="batas_bawah" class="col-7" v-slot="{ value, field, errorMessage }">
-                  <el-input :model-value="value" v-bind="field" validate-event="false" placeholder="Isikan Batas Bawah" clearable size="large" :formatter="(value) => parserColumnValue('numberNoFractionCurrency', `${value}`.replace(/\$\s?|\D/g, ''))"
+              <dt class="col-12 mt-5 slider-demo-block">
+                <label class="col-2">Nilai Batas</label>
+                <Field v-model="dataSearch.nilai_batas_bawah" name="batas_bawah" class="col-3" v-slot="{ value, field, errorMessage }">
+                  <el-input :model-value="value" v-bind="field" validate-event="false" placeholder="Rp. (Batas Bawah)" clearable size="large" :formatter="(value) => parserColumnValue('numberNoFractionCurrency', `${value}`.replace(/\$\s?|\D/g, ''))"
                           :parser="(value) => parserColumnValue('numberNoFractionCurrency', value.replace(/\$\s?|\D/g, ''))"/>
                 </Field>
-              </dt>
-              <dt class="col-6 mt-5 slider-demo-block">
-                <label class="col-5">Nilai Batas Atas</label>
-                <Field v-model="dataSearch.nilai_batas_atas" name="batas_atas" class="col-7" v-slot="{ value, field, errorMessage }">
-                  <el-input :model-value="value" v-bind="field" validate-event="false" placeholder="Isikan Batas Atas" clearable
+                <div class="col-1 text-center">-</div>
+                <Field v-model="dataSearch.nilai_batas_atas" name="batas_atas" class="col-3" v-slot="{ value, field, errorMessage }">
+                  <el-input :model-value="value" v-bind="field" validate-event="false" placeholder="Rp. (Batas Bawah)" clearable
                           size="large" :formatter="(value) => parserColumnValue('numberNoFractionCurrency', `${value}`.replace(/\$\s?|\D/g, ''))"
                           :parser="(value) => parserColumnValue('numberNoFractionCurrency', value.replace(/\$\s?|\D/g, ''))" />
                 </Field>
@@ -60,13 +56,12 @@
             </div>
           </div>
         </div>
-      </div>
-    </div>
   </div>
 
   <div v-loading="false" class="pt-5 row g-5 mt-2 animated ">
     <template v-for="(item, index) in dataList.data" :key="item">
-      <div class="col-12 col-md-4">
+      <ContentTimelineVue :item="item"></ContentTimelineVue>
+      <!-- <div class="col-12 col-md-4">
         <div class="card card-rounded-top shadow-sm h-100 hover-elevate-up">
           <div class="p-0 overlay overflow-hidden">
             <div class="overlay-wrapper">
@@ -74,48 +69,59 @@
             </div>
             <div class="overlay-layer bg-dark bg-opacity-25 align-items-center justify-content-center">
               <div class="d-flex flex-grow-1 flex-center py-5">
-                <router-link :to="`/paket-reklame/show/${item.uuid}`">
+                <router-link :to="`/paket-reklame/show/${item.id}`">
                   <span class="btn btn-light-primary btn-shadow ms-2">Detail Paket</span>
                 </router-link>
               </div>
             </div>
           </div>
           <div class="card-body p-5 d-flex flex-column">
-            <div class="text-truncate mb-5">
+            <div clas s="text-truncate mb-5">
               <span class="fs-4 fs-lg-2 fw-bolder">{{ item.nama_paket }}</span>
             </div>
             <div class="fs-5">
-              {{ item.deskripsi }}
+              {{ item.paket_desc }}
             </div>
           </div>
           <div class="d-flex justify-content-end px-5">
-            <div class="d-flex">
-              <i class="bi bi-stopwatch-fill fs-3 me-2 text-danger"></i>Ends in :
+            <div class="d-flex badge badge-light-warning text-dark">
+              <i class="bi bi-stopwatch-fill fs-3 me-2 text-danger"></i>Periode :
+              <span >
+                {{ item.start_date }} - {{ item.end_date }}
+              </span>
             </div>
           </div>
           <div class="card-footer p-5 d-flex flex-column gap-2">
             <div class="fs-6 d-flex flex-column flex-md-row flex-wrap justify-content-between gap-4">
-              <div>
-                <i class="bi bi-cash fs-3 me-2 text-primary"></i>Nilai Batas Bawah : <span class="fw-bold">{{
-                  parserColumnValue('numberNoFractionCurrency', item.nilai_batas_bawah) }}</span>
-              </div>
-              <div>
-                <i class="bi bi-hourglass-split fs-3 me-2 text-danger"></i>Masa Sewa : <span class="fw-bold">{{
-                  item.masa_sewa }}</span>
-              </div>
-              <div>
-                <i class="bi bi-whatsapp fs-3 me-2 text-success"></i>PIC : <span class="fw-bold">{{ item.pic
-                }}</span>
-              </div>
-              <div>
-                <i class="bi bi-projector-fill fs-3 me-2 text-info"></i>Jumlah Objek : <span class="fw-bold">{{
-                  item.jumlah_objek }}</span>
-              </div>
+              <dd class="row col-12 col-lg-12">
+                <label class="col-7 col-md-7 fs-7 w-lg-200px"><i class='bi bi-cash text-primary'></i>&nbsp; Nilai Batas Bawah</label>
+                <span class="col-1 col-md-1 fs-7" style="text-align: right;">:</span>
+                <span class="col-4 col-md-4 fs-7 badge badge-light-primary fw-bold">{{
+                    parserColumnValue('numberNoFractionCurrency', item.nilai_batas_bawah) }}
+                </span>
+              </dd>
+              <dd class="row col-12 col-lg-12">
+                <label class="col-6 col-md-6 fs-7 w-lg-200px ">
+                <i class=' bi bi-hourglass-split text-danger'></i>  &nbsp;Masa Sewa</label>
+                <span class="col-1 col-md-1 fs-7" style="text-align: right;">:</span>
+                <span class="col-4 col-md-4 fs-7 badge badge-light-danger fw-bold" >{{item.masa_sewa_tahun }} Tahun {{item.masa_sewa_bulan }} Bulan {{item.masa_sewa_hari }} Hari</span>
+              </dd>
+              <dd class="row col-12 col-lg-12">
+                <label class="col-md-7 col-7 fs-7 w-lg-200px">
+                <i class='bi bi-projector-fill text-info fs-7'></i> &nbsp;Jumlah Objek</label>
+                <span class="col-1 col-md-1 fs-7" style="text-align: right;">:</span>
+                <span class="col-md-4 col-4 fs-7 badge badge-light-info fw-bold">{{ item.jumlah_objek }} </span>
+              </dd>
+              <dd class="row col-12 col-lg-12">
+                <label class="col-md-7 col-7 fs-7 w-lg-200px "> 
+                <i class='bi bi-projector-fill text-primary fs-7'></i> &nbsp;Surat Pengumuman Paket</label>
+                <span class="col-1 col-md-1 fs-7" style="text-align: right;">:</span>
+                <a :href=item.file_pengumuman_paket.url class="col-4 col-md-4 badge badge-light-primary fw-bold fs-7" :download=item.file_pengumuman_paket.nama_file>{{item.file_pengumuman_paket.nama_file }} &nbsp;</a>
+              </dd>
             </div>
-
           </div>
         </div>
-      </div>
+      </div> -->
     </template>
 
     <div class="mt-10 text-center">
@@ -139,18 +145,21 @@
   
 <script lang="ts">
 import { getAssetPath } from "@/core/helpers/assets";
-import { defineComponent, ref,reactive } from "vue";
+import { defineComponent, ref,reactive ,onMounted} from "vue";
 import { ErrorMessage, Field, Form as VForm } from "vee-validate";
 import { parserColumnValue } from "@/core/helpers/parser";
 import { v4 as uuidv4 } from "uuid";
 import { Search as SearchIcon } from '@element-plus/icons-vue';
+import dataTemplate from "@/core/data/paket";
+import  ContentTimelineVue from "./ContentTimeline.vue";
 
 export default defineComponent({
   name: "PaketReklameList",
   components: {
     ErrorMessage,
     Field,
-  },
+    ContentTimelineVue
+},
   setup(props, { emit }) {
     
     /* Sort & Filter Components */
@@ -158,6 +167,7 @@ export default defineComponent({
       sort_by_time: 'newest'
     });
     const currentPage4 = ref(1)
+    const range = ref([0,0])
     const pageSize4 = ref(6)
     const background = ref(true)
     const section = ref(null);
@@ -177,64 +187,139 @@ export default defineComponent({
       nilai_batas_atas: '',
       sort:'newest'
     })
-    const dataList = ref<any>({
-      data: [
-        {
-          uuid: uuidv4(),
-          nama_paket: 'Reklame Jalan Sudirman',
-          masa_sewa: '0 Tahun 90 Hari',
-          deskripsi: 'Justo pulvinar cubilia ac hac curabitur pellentesque nunc lobortis class accumsan, ridiculus phasellus massa pretium a suscipit ultrices tincidunt euismod habitant, sed platea sollicitudin sem tristique dis',
-          nilai_batas_bawah: 1500000,
-          jumlah_objek: 23,
-          pic: "Nyoman Darma",
-        },
-        {
-          uuid: uuidv4(),
-          nama_paket: 'Paket Reklame Gatot Subroto',
-          masa_sewa: '2 Tahun 20 Hari',
-          deskripsi: 'Lorem ipsum dolor sit amet consectetur adipiscing elit, laoreet faucibus vitae ultricies eget morbi eleifend quam, sapien platea lacus',
-          nilai_batas_bawah: 35000000,
-          jumlah_objek: 45,
-          pic: "Aldy Hernawan",
-        },
-        {
-          uuid: uuidv4(),
-          nama_paket: 'Reklame Sarinah',
-          masa_sewa: '1 Tahun 5 Hari',
-          deskripsi: 'Lorem ipsum dolor sit amet consectetur adipiscing elit, laoreet faucibus vitae ultricies eget morbi eleifend quam, sapien platea lacus',
-          nilai_batas_bawah: 235400,
-          jumlah_objek: 21,
-          pic: "Rizki Asmanu",
-        },
-        {
-          uuid: uuidv4(),
-          nama_paket: 'Reklame Monas',
-          masa_sewa: '1 Tahun 5 Hari',
-          deskripsi: 'Felis vitae semper commodo aliquam tellus dis sem, vivamus sociosqu ac urna cras faucibus auctor, duis orci neque sapien dapibus magnis',
-          nilai_batas_bawah: 23500400,
-          jumlah_objek: 21,
-          pic: "Rizki Asmanu",
-        },
-        {
-          uuid: uuidv4(),
-          nama_paket: 'Reklame Sarinah',
-          masa_sewa: '1 Tahun 5 Hari',
-          deskripsi: 'Lorem ipsum dolor sit amet consectetur adipiscing elit, laoreet faucibus vitae ultricies eget morbi eleifend quam, sapien platea lacus',
-          nilai_batas_bawah: 235400,
-          jumlah_objek: 21,
-          pic: "Rizki Asmanu",
+
+    const dataList = ref<any>({})
+
+    onMounted(() => {
+        let datas = [{}]
+        for(let data2 of dataTemplate){
+          if(data2.timeline_process == 'submit-dok-kualif'){
+              for(let item of data2.timeline){
+                if(item.code === 'submit-dok-kualif' && item.status === 'Open' 
+                // && (new Date() <= new Date(item.end_date)) 
+                ){
+                    datas.push(data2)
+                }
+              }
+          }
         }
-      ],
-      meta: {
-        record_shown: 10,
-        record_total: 100,
-        item_per_page: 10,
-        page: 1,
-        page_total: 10
-      }
-    });
+        // console.log(datas)
+        datas.splice(0, 1);
+        dataList.value = {
+          data: datas,
+          meta: {
+            record_shown: 10,
+            record_total: 100,
+            item_per_page: 10,
+            page: 1,
+            page_total: 10
+          }
+        };
+      })
 
     const rndNumber = () => Math.floor(Math.random() * 80) + 1;
+    // const dataList = ref<any>({
+    //   data: [
+    //     {
+    //       "id":'0', // String
+    //       "nama_paket": 'Reklame Jalan Sudirman', // String
+    //       "paket_desc": 'Justo pulvinar cubilia ac hac curabitur pellentesque nunc lobortis class accumsan, ridiculus phasellus massa pretium a suscipit ultrices tincidunt euismod habitant, sed platea sollicitudin sem tristique dis', // String
+    //       "nilai_batas_bawah": 2500000000, // Number
+    //       "masa_sewa_tahun": 1, // Number
+    //       "masa_sewa_bulan": 2,// Number
+    //       "masa_sewa_hari": 3,// Number
+    //       "jumlah_objek": 3,// Number
+    //       "file_pengumuman_paket": {'nama_file':'test1.pdf','url':'#'},// Object
+    //       "data_cover": [],// Array
+    //       "status_paket": 'open' ,// String
+    //       "start_date": "2024-05-01", //StartDate Timeline Penyampaian Dokumen
+    //       "end_date": "2024-06-01" //EndDate Timeline Penyampaian Dokumen
+    //     },
+    //     {
+    //       "id":'2', // String
+    //       "nama_paket": 'Reklame Gatot Subroto', // String
+    //       "paket_desc": 'Lorem ipsum dolor sit amet consectetur adipiscing elit, laoreet faucibus vitae ultricies eget morbi eleifend quam, sapien platea lacus', // String
+    //       "nilai_batas_bawah": 3500000000, // Number
+    //       "masa_sewa_tahun": 2, // Number
+    //       "masa_sewa_bulan": 1,// Number
+    //       "masa_sewa_hari": 20,// Number
+    //       "jumlah_objek": 3,// Number
+    //       "file_pengumuman_paket": {'nama_file':'test2.pdf','url':'#'},// Object
+    //       "data_cover": [],// Array
+    //       "status_paket": 'open' ,// String
+    //       "start_date": "2024-05-01", //StartDate Timeline Penyampaian Dokumen
+    //       "end_date": "2024-06-01" //EndDate Timeline Penyampaian Dokumen
+    //     },
+    //     {
+    //       "id":'3', // String
+    //       "nama_paket": 'Reklame Sarinah', // String
+    //       "paket_desc": 'Justo pulvinar cubilia ac hac curabitur pellentesque nunc lobortis class accumsan, ridiculus phasellus massa pretium a suscipit ultrices tincidunt euismod habitant, sed platea sollicitudin sem tristique dis', // String
+    //       "nilai_batas_bawah": 1500000000, // Number
+    //       "masa_sewa_tahun": 1, // Number
+    //       "masa_sewa_bulan": 5,// Number
+    //       "masa_sewa_hari": 1,// Number
+    //       "jumlah_objek": 3,// Number
+    //       "file_pengumuman_paket": {'nama_file':'test3.pdf','url':'#'},// Object
+    //       "data_cover": [],// Array
+    //       "status_paket": 'open' ,// String
+    //       "start_date": "2024-05-01", //StartDate Timeline Penyampaian Dokumen
+    //       "end_date": "2024-06-01" //EndDate Timeline Penyampaian Dokumen
+    //     },
+    //     {
+    //       "id":'4', // String
+    //       "nama_paket": 'Reklame Kemakmuran', // String
+    //       "paket_desc": 'Justo pulvinar cubilia ac hac curabitur pellentesque nunc lobortis class accumsan, ridiculus phasellus massa pretium a suscipit ultrices tincidunt euismod habitant, sed platea sollicitudin sem tristique dis', // String
+    //       "nilai_batas_bawah": 1500000000, // Number
+    //       "masa_sewa_tahun": 1, // Number
+    //       "masa_sewa_bulan": 5,// Number
+    //       "masa_sewa_hari": 1,// Number
+    //       "jumlah_objek": 3,// Number
+    //       "file_pengumuman_paket": {'nama_file':'test3.pdf','url':'#'},// Object
+    //       "data_cover": [],// Array
+    //       "status_paket": 'open' ,// String
+    //       "start_date": "2024-05-01", //StartDate Timeline Penyampaian Dokumen
+    //       "end_date": "2024-06-01" //EndDate Timeline Penyampaian Dokumen
+    //     },
+    //     {
+    //       "id":'5', // String
+    //       "nama_paket": 'Reklame Kebenaran', // String
+    //       "paket_desc": 'Justo pulvinar cubilia ac hac curabitur pellentesque nunc lobortis class accumsan, ridiculus phasellus massa pretium a suscipit ultrices tincidunt euismod habitant, sed platea sollicitudin sem tristique dis', // String
+    //       "nilai_batas_bawah": 1500000000, // Number
+    //       "masa_sewa_tahun": 1, // Number
+    //       "masa_sewa_bulan": 5,// Number
+    //       "masa_sewa_hari": 1,// Number
+    //       "jumlah_objek": 3,// Number
+    //       "file_pengumuman_paket": {'nama_file':'test3.pdf','url':'#'},// Object
+    //       "data_cover": [],// Array
+    //       "status_paket": 'open' ,// String
+    //       "start_date": "2024-05-01", //StartDate Timeline Penyampaian Dokumen
+    //       "end_date": "2024-06-01" //EndDate Timeline Penyampaian Dokumen
+    //     },
+    //     {
+    //       "id":'6', // String
+    //       "nama_paket": 'Reklame Keadilan', // String
+    //       "paket_desc": 'Justo pulvinar cubilia ac hac curabitur pellentesque nunc lobortis class accumsan, ridiculus phasellus massa pretium a suscipit ultrices tincidunt euismod habitant, sed platea sollicitudin sem tristique dis', // String
+    //       "nilai_batas_bawah": 1500000000, // Number
+    //       "masa_sewa_tahun": 1, // Number
+    //       "masa_sewa_bulan": 5,// Number
+    //       "masa_sewa_hari": 1,// Number
+    //       "jumlah_objek": 3,// Number
+    //       "file_pengumuman_paket": {'nama_file':'test3.pdf','url':'#'},// Object
+    //       "data_cover": [],// Array
+    //       "status_paket": 'open' ,// String
+    //       "start_date": "2024-05-01", //StartDate Timeline Penyampaian Dokumen
+    //       "end_date": "2024-06-01" //EndDate Timeline Penyampaian Dokumen
+    //     },
+    //   ],
+    //   meta: {
+    //     record_shown: 10,
+    //     record_total: 100,
+    //     item_per_page: 10,
+    //     page: 1,
+    //     page_total: 10
+    //   }
+    // });
+
     const limitbatas = ref<any>(parserColumnValue('numberNoFractionCurrency', 1000000000))
     const showFilter = () => {
       if(showFilterConst.value === false){
@@ -266,6 +351,7 @@ export default defineComponent({
       background,
       handleSizeChange,
       handleCurrentChange,
+      range
       // SearchIcon
     };
   }

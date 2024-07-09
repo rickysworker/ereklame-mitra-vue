@@ -67,6 +67,21 @@ class ApiService {
     return ApiService.vueInstance.axios.post(`${resource}`, params);
   }
 
+  public static postFormData(resource: string, data: Object, files: Object = {}, onUploadProgress: any = null): Promise<AxiosResponse> {
+    let formData = new FormData()
+    Object.entries(files).forEach(([key, value]) => {
+      formData.append(key, value)
+      delete data[key]; // delete aja yang ada di file karena kosong juga isinya
+    });
+    formData.append('data', JSON.stringify(data))
+    return ApiService.vueInstance.axios.post(`${resource}`, formData, {
+      headers: {
+        'Content-Type': 'multipart/form-data'
+      },
+      onUploadProgress
+    });
+  }
+
   /**
    * @description send the UPDATE HTTP request
    * @param resource: string

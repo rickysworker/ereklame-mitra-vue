@@ -86,6 +86,15 @@ const routes: Array<RouteRecordRaw> = [
         },
       },
       {
+        path: "/my-reklame",
+        name: "My Reklame",
+        component: () => import("@/views/mitra/my-reklame/myReklamePaket.vue"),
+        meta: {
+          pageTitle: "Timeline Saya",
+          breadcrumbs: ["Timeline Saya"],
+        },
+      },
+      {
         path: "/profile-mitra",
         name: "profile-mitra",
         component: () => import("@/views/mitra/profile/ProfileMitra.vue"),

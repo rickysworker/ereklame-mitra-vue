@@ -4,6 +4,7 @@
       <template v-for="(menuItem, j) in item.pages" :key="j">
         <div v-if="menuItem.heading" class="menu-item me-lg-1">
           <router-link v-if="menuItem.route" class="menu-link" :to="menuItem.route" active-class="active">
+            <img style="width: 20%;" :src="menuItem.svgIcon" alt="image" /> &nbsp;
             <span class="menu-title">{{ translate(menuItem.heading) }}</span>
           </router-link>
         </div>

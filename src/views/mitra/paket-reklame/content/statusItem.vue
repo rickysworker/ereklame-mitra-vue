@@ -1,0 +1,2152 @@
+<template>
+  <!--begin::Timeline item-->
+      <div v-if="penyampaianDokumenStatus">
+        <div class="overflow-auto">
+          <div v-if="(!status && !statusDone ) || (!status && statusDone )" class="notice d-flex bg-light-info rounded border-secondary border w-100 flex-shrink-0 p-2"  >
+            <span class="svg-icon svg-icon-2tx svg-icon-danger me-4">
+              <inline-svg
+                :src="getAssetPath('media/icons/duotune/arrows/arr011.svg')"
+              />
+            </span>
+            <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
+              <div class="mb-3 mb-md-0 fw-semobold text-wrap">
+                <h6 class="text-dark fw-bold">
+                  Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>, paket ini belum dapat di ikuti.
+                </h6>
+                <label class="text-dark ">
+                  Silangkan menunggu hingga pemilihan paket yang dilakukan pada tanggal 
+                  <span class="text-info fw-bold pe-7 text-decoration-underline">{{ timelines_process.start_date }}  - {{ timelines_process.end_date }} </span>
+                </label>
+              </div>
+            </div>
+          </div>
+          <div v-if="status && !statusDone" class="notice d-flex bg-light-primary rounded border-secondary border w-100 flex-shrink-0 p-2" >
+            <span class="svg-icon svg-icon-2tx svg-icon-primary me-4  ">
+              <inline-svg
+                :src="getAssetPath('media/icons/duotune/coding/cod002.svg')"
+              />
+            </span>
+            <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
+              <div class="mb-3 mb-md-0 fw-semobold text-wrap">
+                <h6 class="text-dark fw-bold">
+                  Halo <span class="text-decoration-underline">{{ dataUser.nama_perusahaan }}</span>, pemilihan paket sudah dapat dilakukan.
+                </h6>
+                <label class="text-dark">Silahkan ikuti paket dan unggah dokumen persyaratan administrasi.
+                </label>
+              </div>
+            </div>
+          </div>
+          <div v-if="status && statusDone" class="notice d-flex bg-light-success rounded border-secondary border w-100 flex-shrink-0 p-2" >
+            <span class="svg-icon svg-icon-2tx svg-icon-success me-4  ">
+              <inline-svg
+                :src="getAssetPath('media/icons/duotune/general/gen003.svg')"
+              />
+            </span>
+            <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
+              <div class="mb-3 mb-md-0 fw-semobold text-wrap">
+                <h6 class="text-dark fw-bold">
+                  Halo <span class="text-decoration-underline">{{ dataUser.nama_perusahaan }}</span>, paket ini telah berhasil di ikuti.
+                </h6>
+                <label class="text-dark ">Mohon menunggu verifikasi pada periode selanjutnya.
+                </label>
+              </div>
+              <el-button class='bg-primary my-1' color="#1B84FF" :loading="false" @click="popUpDialogCekDokumen = true" size="small" style="float: right;">
+                <span class="fw-bolder me-2">Cek Dokumen</span><i class="bi bi-file-check-fill fs-4 text-white"></i>
+              </el-button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div v-else-if="verifDokKualifStatus" >
+        <div class="overflow-auto">
+          <div v-if="(!status && !statusDone ) || (!status && statusDone )" class="notice d-flex bg-light-secondary rounded border-secondary border w-100 flex-shrink-0 p-2"  >
+            <span class="svg-icon svg-icon-2tx svg-icon-info me-4">
+              <inline-svg :src="getAssetPath('media/icons/duotune/general/gen007.svg')"
+              />
+            </span>
+            <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
+              <div class="mb-3 mb-md-0 fw-semobold text-wrap">
+                <h6 class="text-dark fw-bold">
+                  Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>, silahkan menunggu proses verifikasi dokumen.
+                </h6>
+                <label class="text-dark  ">Verifikasi dokumen akan berlangsung pada periode : 
+                  <span class="text-info  pe-7 text-decoration-underline">{{ timelines_process.start_date }}  - {{ timelines_process.end_date }} </span>
+                </label>
+              </div>
+            </div>
+          </div>
+          <div v-if="status && !statusDone" class="notice d-flex bg-light-primary rounded border-secondary border w-100 flex-shrink-0 p-2" >
+            <span class="svg-icon svg-icon-2tx svg-icon-primary me-4  ">
+              <inline-svg
+                :src="getAssetPath('media/icons/duotune/coding/cod002.svg')"
+              />
+            </span>
+            <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
+              <div class="mb-3 mb-md-0 fw-semobold text-wrap">
+                <h6 class="text-dark fw-bold fc-red">
+                 Halo <span class="text-decoration-underline "> {{dataUser.nama_perusahaan}} </span>, dokumen persyaratan adminitrasi anda sedang kami verifikasi.
+                </h6>
+                <label class="text-dark text-primary">Silahkan menunggu hingga proses verifikasi dokumen berakhir.
+                </label>
+              </div>
+
+            </div>
+          </div>
+          <div v-if="status && statusDone" class="notice d-flex bg-light-success rounded border-secondary border w-100 flex-shrink-0 p-2" >
+            <span class="svg-icon svg-icon-2tx svg-icon-success me-4  ">
+              <inline-svg
+                :src="getAssetPath('media/icons/duotune/general/gen003.svg')"
+              />
+            </span>
+            <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
+              <div class="mb-3 mb-md-0 fw-semobold text-wrap ">
+                <h6 class="text-dark fw-bold">
+                  Halo <span class="text-decoration-underline">{{ dataUser.nama_perusahaan }}</span>, tahap verifikasi dokumen kualifikasi telah berakhir.
+                </h6>
+                <label class="text-dark ">Mohon menunggu tahap pengumuman verifikasi.
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div v-else-if="pengumumanVerifikasiStatus" >
+        <div class="overflow-auto">
+          <div v-if="(!status && !statusDone ) || (!status && statusDone )" class="notice d-flex bg-light-secondary rounded border-secondary border w-100 flex-shrink-0 p-2"  >
+            <span class="svg-icon svg-icon-2tx svg-icon-info me-4">
+              <inline-svg :src="getAssetPath('media/icons/duotune/general/gen007.svg')"
+              />
+            </span>
+            <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
+              <div class="mb-3 mb-md-0 fw-semobold text-wrap">
+                <h6 class="text-dark fw-bold">
+                  Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>, mohon menunggu periode pengumuman hasil verifikasi.
+                </h6>
+                <label class="text-dark  ">Verifikasi akan diumumkan pada tanggal : 
+                  <span class="text-info  pe-7 text-decoration-underline">{{ timelines_process.start_date }}  - {{ timelines_process.end_date }} </span>
+                </label>
+              </div>
+            </div>
+          </div>
+          <div v-if="status && !statusDone" class="notice d-flex bg-light-primary rounded border-secondary border w-100 flex-shrink-0 p-2" >
+            <span class="svg-icon svg-icon-2tx svg-icon-primary me-4  ">
+              <inline-svg
+                :src="getAssetPath('media/icons/duotune/coding/cod002.svg')"
+              />
+            </span>
+            <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
+              <div class="mb-3 mb-md-0 fw-semobold text-wrap">
+                <h6 class="text-dark fw-bold">
+                  Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>, tahap pengumuman hasil verifikasi sedang berlangsung.
+                </h6>
+                <label class="text-dark ">Silahkan menunggu hingga proses verifikasi berakhir.
+                </label>
+              </div>
+            </div>
+          </div>
+          <div v-if="status && statusDone" class="notice d-flex bg-light-success rounded border-secondary border w-100 flex-shrink-0 p-2" >
+            <span class="svg-icon svg-icon-2tx svg-icon-success me-4  ">
+              <inline-svg
+                :src="getAssetPath('media/icons/duotune/general/gen003.svg')"
+              />
+            </span>
+            <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
+              <div class="mb-3 mb-md-0 fw-semobold text-wrap">
+                <h6 class="text-dark fw-bold">
+                  Selamat <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>, dokumen anda telah di setujui dari hasil verifikasi.
+                </h6>
+                <div class="card mb-3">
+                  <div class="card-body py-3 px-4 border rounded border-dashed border-primary">
+                    <p>Aanwijzing akan dilakukan secara online menggunakan zoom meeting dengan keterangan sebagai berikut:</p>
+                    <div class="row mb-2">
+                      <dd class="col-3 col-md-3">Hari / Tanggal</dd>
+                      <dd class="col-1"><span style="float:right">:</span></dd>
+                      <dd class="col-8 col-md-8">Selasa, 05 Juni 2024</dd>
+                    </div>
+                    <div class="row mb-2">
+                      <dd class="col-3 col-md-3">Waktu</dd>
+                      <dd class="col-1"><span style="float:right">:</span></dd>
+                      <dd class="col-8 col-md-8">09.00 WIB</dd>
+                    </div>
+                    <div class="row mb-2">
+                      <dd class="col-3 col-md-3">Link</dd>
+                      <dd class="col-1"><span style="float:right">:</span></dd>
+                      <dd class="col-8 col-md-8"><a class='flex flex-md-warp' href="https://zoom.us/hdjafha2asodihf208y32hhv9q34=3498hg">Link Zoom</a></dd>
+                    </div>
+                    <p>Diharapkan kepada bapak/ibu calon mitra untuk mengikuti kegiatan ini</p>
+                  </div>
+                </div>
+                <label>
+                  Silahkan download file berita acara : <a href='#' class='badge badge-light-primary' download>berita_acara.pdf</a> pengumuman hasil verifikasi dokumen persyaratan administrasi dan mohon menunggu tahap pengumuman verifikasi.</label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div v-else-if="AanWijzingStatus">
+        <div class="overflow-auto">
+          <div v-if="(!status && !statusDone ) || (!status && statusDone )" class="notice d-flex bg-light-info rounded border-secondary border w-100 flex-shrink-0 p-2"  >
+            <span class="svg-icon svg-icon-2tx svg-icon-info me-4">
+              <inline-svg
+                :src="getAssetPath('media/icons/duotune/arrows/arr011.svg')"
+              />
+            </span>
+            <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
+              <div class="mb-3 mb-md-0 fw-semobold text-wrap">
+                <h6 class="text-dark fw-bold">
+                  Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>, mohon menunggu tahap Aanwijzing.
+                </h6>
+                <div class="card mb-3">
+                  <div class="card-body py-3 px-4 border rounded border-dashed border-primary">
+                    <p>Aanwijzing akan dilakukan secara online menggunakan zoom meeting dengan keterangan sebagai berikut:</p>
+                    <div class="row mb-2">
+                      <dd class="col-3 col-md-3">Hari / Tanggal</dd>
+                      <dd class="col-1"><span style="float:right">:</span></dd>
+                      <dd class="col-8 col-md-8">Selasa, 05 Juni 2024</dd>
+                    </div>
+                    <div class="row mb-2">
+                      <dd class="col-3 col-md-3">Waktu</dd>
+                      <dd class="col-1"><span style="float:right">:</span></dd>
+                      <dd class="col-8 col-md-8">09.00 WIB</dd>
+                    </div>
+                    <div class="row mb-2">
+                      <dd class="col-3 col-md-3">Link</dd>
+                      <dd class="col-1"><span style="float:right">:</span></dd>
+                      <dd class="col-8 col-md-8"><a class='flex flex-md-warp' href="https://zoom.us/hdjafha2asodihf208y32hhv9q34=3498hg">Link Zoom</a></dd>
+                    </div>
+                    <p>Diharapkan kepada bapak/ibu calon mitra untuk mengikuti kegiatan ini</p>
+                  </div>
+                </div>
+                <label class="text-dark  ">Aanwijzing akan berlangsung pada tanggal : 
+                  <span class="text-info  pe-7 text-decoration-underline">{{ timelines_process.start_date }}  - {{ timelines_process.end_date }} </span>
+                </label>
+              </div>
+            </div>
+          </div>
+          <div v-if="status && !statusDone" class="notice d-flex bg-light-primary rounded border-secondary border w-100 flex-shrink-0 p-2" >
+            <span class="svg-icon svg-icon-2tx svg-icon-primary me-4  ">
+              <inline-svg
+                :src="getAssetPath('media/icons/duotune/coding/cod002.svg')"
+              />
+            </span>
+            <div class="d-flex flex-column flex-md-row flex-wrap flex-md-nowrap align-items-start">
+              <div class="mb-3 mb-md-0 fw-semibold text-wrap w-100">
+                <h5 class="text-dark fw-bold mb-3 mt-3">Informasi Aanwijzing</h5>
+                <div class="card mb-3">
+                  <div class="card-body py-3 px-4 border rounded border-dashed border-primary">
+                    <p>Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>, kami sampaikan bahwa Aanwijzing akan dilakukan secara online menggunakan zoom meeting pada:</p>
+                    <div class="row mb-2">
+                      <dd class="col-3 col-md-3">Hari / Tanggal</dd>
+                      <dd class="col-1"><span style="float:right">:</span></dd>
+                      <dd class="col-8 col-md-8">Selasa, 27 Juni 2024</dd>
+                    </div>
+                    <div class="row mb-2">
+                      <dd class="col-3 col-md-3">Waktu</dd>
+                      <dd class="col-1"><span style="float:right">:</span></dd>
+                      <dd class="col-8 col-md-8">09.00 WIB</dd>
+                    </div>
+                    <div class="row mb-2">
+                      <dd class="col-3 col-md-3">Link</dd>
+                      <dd class="col-1"><span style="float:right">:</span></dd>
+                      <dd class="col-8 col-md-8"><a class='flex flex-md-warp' href="https://zoom.us/hdjafha2asodihf208y32hhv9q34=3498hg">Link Zoom</a></dd>
+                    </div>
+                    <p>Diharapkan kepada bapak/ibu calon mitra untuk mengikuti kegiatan ini</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div v-if="status && statusDone" class="notice d-flex bg-light-success rounded border-secondary border w-100 flex-shrink-0 p-2" >
+            <span class="svg-icon svg-icon-2tx svg-icon-success me-4  ">
+              <inline-svg
+                :src="getAssetPath('media/icons/duotune/general/gen003.svg')"
+              />
+            </span>
+            <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
+              <div class="mb-3 mb-md-0 fw-semobold text-wrap">
+                <h6 class="text-dark fw-bold">
+                  Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>, Aanwijzing telah dilaksanakan.
+                </h6>
+                <div class="card mb-3">
+                  <div class="card-body py-3 px-4 border rounded border-dashed border-primary">
+                    <p>Kami sampaikan bahwa Peninjauan Kondisi Eksisting akan dilakukan pada:</p>
+                    <div class="row mb-2">
+                      <dd class="col-3 col-md-3">Hari / Tanggal</dd>
+                      <dd class="col-1"><span style="float:right">:</span></dd>
+                      <dd class="col-8 col-md-8">Selasa, 28 Juni 2024</dd>
+                    </div>
+                    <div class="row mb-2">
+                      <dd class="col-3 col-md-3">Waktu</dd>
+                      <dd class="col-1"><span style="float:right">:</span></dd>
+                      <dd class="col-8 col-md-8">09.00 WIB</dd>
+                    </div>
+                    <div class="row mb-2">
+                      <dd class="col-3 col-md-3">Lokasi</dd>
+                      <dd class="col-1"><span style="float:right">:</span></dd>
+                      <dd class="col-8 col-md-8">Kantor JAMC</dd>
+                    </div>
+                    <p>Diharapkan kepada bapak/ibu calon mitra untuk mengikuti kegiatan ini.</p>
+                    <p>Berikut rundown acara untuk peninjauan kondisi existing : <a class="badge badge-light-primary" href="#">rundown acara.pdf</a></p>
+                  </div>
+                </div>
+                <label class="text-dark">Silahkan download BA Aanwijzing : <a href="">berita acara.pdf</a></label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div v-else-if="peninjauanKondisiStatus"> 
+        <div class="overflow-auto">
+          <div v-if="status && !statusDone" class="notice d-flex bg-light-primary rounded border-secondary border w-100 flex-shrink-0 p-2" >
+            <span class="svg-icon svg-icon-2tx svg-icon-primary me-4  ">
+              <inline-svg
+                :src="getAssetPath('media/icons/duotune/coding/cod002.svg')"
+              />
+            </span>
+            <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
+              <div class="mb-3 mb-md-0 fw-semobold text-wrap">
+                <h6 class="text-dark fw-bold mb-3 mt-3">
+                  Informasi Peninjauan Kondisi Existing
+                </h6>
+                <div class="card mb-3">
+                  <div class="card-body py-3 px-4 border rounded border-dashed border-primary">
+                    <p>Peninjauan Kondisi Existing Objek Reklame akan dilakukan dengan informasi sebagai berikut:</p>
+                    <div class="row mb-2">
+                      <dd class="col-3 col-md-3">Hari / Tanggal</dd>
+                      <dd class="col-1"><span style="float:right">:</span></dd>
+                      <dd class="col-8 col-md-8">Selasa, 04 Juni 2024 s/d 14 Juni 2024</dd>
+                    </div>
+                    <div class="row mb-2">
+                      <dd class="col-3 col-md-3">Waktu</dd>
+                      <dd class="col-1"><span style="float:right">:</span></dd>
+                      <dd class="col-8 col-md-8">09.00 WIB</dd>
+                    </div>
+                    <div class="row mb-2">
+                      <dd class="col-3 col-md-3">Lokasi</dd>
+                      <dd class="col-1"><span style="float:right">:</span></dd>
+                      <dd class="col-8 col-md-8">Kantor JAMC</dd>
+                    </div>
+                    <p>Bagi bapak/ibu calon mitra yang ingin mengikuti kegiatan ini, diharapkan hadir sesuai dengan waktu dan lokasi yang telah ditentukan. </p>
+                    <p>Berikut rundown acara untuk peninjauan kondisi existing : <a class="badge badge-light-primary" href="#">rundown acara.pdf</a></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div v-if="(!status && !statusDone ) || (!status && statusDone )" class="notice d-flex bg-light-info rounded border-secondary border w-100 flex-shrink-0 p-2"  >
+            <span class="svg-icon svg-icon-2tx svg-icon-info me-4">
+              <inline-svg
+                :src="getAssetPath('media/icons/duotune/arrows/arr011.svg')"
+              />
+            </span>
+            <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
+              <div class="mb-3 mb-md-0 fw-semobold text-wrap">
+                <h6 class="text-dark fw-bold">
+                  Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>, mohon menunggu tahap Peninjauan Kondisi.
+                </h6>
+                <div class="card mb-3">
+                  <div class="card-body py-3 px-4 border rounded border-dashed border-primary">
+                    <p>Kami sampaikan bahwa Peninjauan Kondisi Eksisting akan dilakukan pada:</p>
+                    <div class="row mb-2">
+                      <dd class="col-3 col-md-3">Hari / Tanggal</dd>
+                      <dd class="col-1"><span style="float:right">:</span></dd>
+                      <dd class="col-8 col-md-8">Selasa, 28 Juni 2024</dd>
+                    </div>
+                    <div class="row mb-2">
+                      <dd class="col-3 col-md-3">Waktu</dd>
+                      <dd class="col-1"><span style="float:right">:</span></dd>
+                      <dd class="col-8 col-md-8">09.00 WIB</dd>
+                    </div>
+                    <div class="row mb-2">
+                      <dd class="col-3 col-md-3">Lokasi</dd>
+                      <dd class="col-1"><span style="float:right">:</span></dd>
+                      <dd class="col-8 col-md-8">Kantor JAMC</dd>
+                    </div>
+                    <p>Diharapkan kepada bapak/ibu calon mitra untuk mengikuti kegiatan ini</p>
+                    <p>Berikut rundown acara untuk peninjauan kondisi existing : <a class="badge badge-light-primary" href="#">rundown acara.pdf</a></p>
+                  </div>
+                </div>
+                <label class="text-dark ">Peninjauan kondisi akan berlangsung pada tanggal : 
+                  <span class="text-info  pe-7 text-decoration-underline">{{ timelines_process.start_date }}  - {{ timelines_process.end_date }} </span>
+                </label>
+              </div>
+            </div>
+          </div>
+          <div v-if="status && statusDone" class="notice d-flex bg-light-success rounded border-secondary border w-100 flex-shrink-0 p-2" >
+            <span class="svg-icon svg-icon-2tx svg-icon-success me-4  ">
+              <inline-svg
+                :src="getAssetPath('media/icons/duotune/general/gen003.svg')"
+              />
+            </span>
+            <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
+              <div class="mb-3 mb-md-0 fw-semobold text-wrap">
+                <h6 class="text-dark fw-bold">
+                  Tahap Peninjauan Kondisi Existing telah berakhir.
+                </h6>
+                <label class="text-dark ">Silahkan download Berita Acara : <a href="">berita acara.pdf</a>, mohon menunggu tahap selanjutnya.</label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div v-else-if="jaminanPenawaranStatus">
+        <div class="overflow-auto">
+          <div v-if="(!status && !statusDone ) || (!status && statusDone )" class="notice d-flex bg-light-info rounded border-secondary border w-100 flex-shrink-0 p-2"  >
+            <span class="svg-icon svg-icon-2tx svg-icon-info me-4">
+              <inline-svg
+                :src="getAssetPath('media/icons/duotune/arrows/arr011.svg')"
+              />
+            </span>
+            <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
+              <div class="mb-3 mb-md-0 fw-semobold text-wrap">
+                <h6 class="text-dark fw-bold">
+                  Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>, silahkan menunggu tahap jaminan penawaran.
+                </h6>
+                <label class="text-dark ">Jaminan penawaran akan di lakukan pada periode : 
+                  <span class="text-info  pe-7 text-decoration-underline">{{ timelines_process.start_date }}  - {{ timelines_process.end_date }} </span>
+                </label>
+              </div>
+            </div>
+          </div>
+          <div v-if="status && !statusDone" class="notice d-flex bg-light-primary rounded border-secondary border w-100 flex-shrink-0 p-2" >
+            <span class="svg-icon svg-icon-2tx svg-icon-primary me-4  ">
+              <inline-svg
+                :src="getAssetPath('media/icons/duotune/coding/cod002.svg')"
+              />
+            </span>
+            <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
+              <div class="mb-3 mb-md-0 fw-semobold text-wrap">
+                <h6 class="text-dark fw-bold mb-3 mt-3">
+                  Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>, tahap jaminan penawaran sedang berlangsung.
+                </h6>
+                <div class="card mb-3">
+                  <div class="card-body py-3 px-5 border rounded border-dashed border-primary">
+                    <VForm ref="refFormJaminan" :model="formUploadJaminan" :validation-schema="checkdataJaminan">
+                      <div class="row col-12 col-lg-12">
+                        <div class="col-6 col-lg-6">
+                            <label class=" text-dark">Nominal Batas Bawah </label>
+                        </div>
+                        <div class="col-1 col-lg-1"><span style="float:right">:</span></div>
+                        <div class="col-5 col-lg-5">
+                          <span class=" text-info text-decoration-underline"> {{nilaiBatasBawah}} </span>
+                        </div>
+                      </div>
+                      <div class="row col-12 col-lg-12 mt-2">
+                        <div class="col-6 col-lg-6">
+                            <label class=" text-dark">Nominal Jaminan (20%) &nbsp;</label>
+                        </div>
+                        <div class="col-1 col-lg-1"><span style="float:right">:</span></div>
+                        <div class="col-5 col-lg-5">
+                          <span class=" text-info text-decoration-underline"> {{nilaiBatasBawah_number}} </span>
+                          <!-- <el-input :model-value="value" v-bind="field" :validate-event="false" placeholder="Isikan Email" clearable size="large" disabled/> -->
+                        </div>
+                      </div>
+                      <div class="separator my-2 border-secondary"></div>
+                      <div class="row col-12 col-lg-12">
+                        <div class="col-6 col-lg-6">
+                          <label class=" text-dark">Upload STS Jaminan</label>
+                          <ul>
+                            <li class="fs-9 text-muted">
+                              Download Template STS ( <a class="badge badge-light" href="#">template_sts.pdf</a>)
+                            </li>
+                            <li class="fs-9 text-muted">
+                              File Extension  (
+                              <span class="badge badge-light">.pdf</span>)
+                            </li>
+                            <li class="fs-9 text-muted">
+                              Aspect Ratio ( 1 : 1 )
+                            </li>
+                          </ul>
+                        </div>
+                        <div class="col-1 col-lg-1"><span style="float:right">:</span></div>
+                        <div class="col-5 col-lg-5">
+                          <Field v-model="formUploadJaminan.uploadSTS"  name="uploadSTS" v-slot="{ value, field, errorMessage }">
+                            <uploadFileMini :model-value="value" :object="value" 
+                              v-bind="field" :file-acceptable="'application/pdf'" @uploadSingleMini="setUploadSTS">
+                            </uploadFileMini>
+                          </Field>
+                        </div>
+                      </div>
+                      <div class="row col-12 col-lg-12 mt-4">
+                        <div class="col-6 col-lg-6">
+                          <label class=" text-dark">Upload Bukti Bayar </label> 
+                          <ul>
+                            <li class="fs-9 text-muted">
+                              Max File Size ( 500 KB )
+                            </li>
+                            <li class="fs-9 text-muted">
+                              File Extension (
+                              <span class="badge badge-light">.jpg</span> |
+                              <span class="badge badge-light">.jpeg</span> |
+                              <span class="badge badge-light">.png</span> )
+                            </li>
+                            <li class="fs-9 text-muted">
+                              Aspect Ratio ( 1 : 1 )
+                            </li>
+                          </ul>
+                        </div>
+                        <div class="col-1 col-lg-1"><span style="float:right">:</span></div>
+                        <div class="col-5 col-lg-5">
+                          <Field v-model="formUploadJaminan.uploadBuktiJaminan" name="uploadBuktiJaminan" v-slot="{ value, field, errorMessage }">
+                            <uploadFileMini v-bind="field" :model-value="value" :object="value" :file-acceptable="'image/jpg, image/jpeg, image/png'" @uploadSingleMini="setUploadBuktiJaminan" >
+                            </uploadFileMini>
+                          </Field>
+                        </div>
+                      </div>
+                      <div class="row col-12 col-lg-12">
+                        <div class="col-6 col-lg-6">
+                            <label class=" text-dark">Tanggal Bayar</label>
+                        </div>
+                        <div class="col-1 col-lg-1"><span style="float:right">:</span></div>
+                        <div class="col-5 col-lg-5">
+                          <Field v-model="formUploadJaminan.tanggal_bayar" name="tanggal_bayar" v-slot="{ value, field, errorMessage }">
+                            <el-date-picker
+                              v-bind="field"
+                              :model-value="value"
+                              type="date"
+                              placeholder="Pick a date"
+                              size="small" 
+                              class="w-50"
+                            />
+                          </Field>
+                          <ErrorMessage name="tanggal_bayar" class="fv-plugins-message-container invalid-feedback" style="font-size: 11px"></ErrorMessage>
+                        </div>
+                      </div>
+                    </VForm>
+                    <!-- <div class="d-flex flex-column flex-md-row justify-content-between"> -->
+                      <!-- <el-button class='bg-primary my-1' color="#1B84FF" :loading="false" size="small" style="">
+                        <span class="fw-bolder me-2">Download STS</span>
+                        <i class="bi bi-cloud-download-fill fs-4 text-white"></i>
+                      </el-button> -->
+                      <el-button class='bg-primary my-1 mt-5' color="#1B84FF" :loading="false" size="small"   @click="submitJaminan" style="float:right">
+                        <span class="fw-bolder me-2">Submit Jaminan</span>
+                        <i class="bi bi-cloud-upload-fill fs-4 text-white"></i>
+                      </el-button>
+                    <!-- </div> -->
+                    <!-- <pre>
+                    {{ formUploadJaminan }}
+                    </pre> -->
+                  </div>
+                </div>
+                <label class="text-dark ">Silahkan upload bukti pembayaran uang jaminan sesuai dengan Surat Tanda Setoran (STS) pada periode
+                  <span class="text-info text-decoration-underline">{{ timelines_process.start_date }}  - {{ timelines_process.end_date }}</span>.
+                </label>
+              </div>
+            </div>
+          </div>
+          <div v-if="status && statusDone" class="notice d-flex bg-light-success rounded border-secondary border w-100 flex-shrink-0 p-2" >
+            <span class="svg-icon svg-icon-2tx svg-icon-success me-4  ">
+              <inline-svg
+                :src="getAssetPath('media/icons/duotune/general/gen003.svg')"
+              />
+            </span>
+            <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
+              <div class="mb-3 mb-md-0 fw-semobold text-wrap">
+                <h6 class="text-dark fw-bold">
+                  Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>, tahap Pembayaran Jaminan telah berakhir.
+                </h6>
+                <label class="text-dark">Mohon menunggu tahap selanjutnya.</label>
+              </div>
+              <el-button class='bg-primary my-1' color="#1B84FF" :loading="false" size="small" style="float: right;">
+                <span class="fw-bolder me-2">Lihat Dokumen</span><i class="bi bi-file-eye-fill fs-4 text-white"></i>
+              </el-button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div v-else-if="verifPembayaranJaminanStatus" >
+        <div class="overflow-auto">
+          <div v-if="(!status && !statusDone ) || (!status && statusDone )" class="notice d-flex bg-light-secondary rounded border-secondary border w-100 flex-shrink-0 p-2">
+            <span class="svg-icon svg-icon-2tx svg-icon-info me-4">
+              <inline-svg :src="getAssetPath('media/icons/duotune/general/gen007.svg')"
+              />
+            </span>
+            <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
+              <div class="mb-3 mb-md-0 fw-semobold text-wrap">
+                <h6 class="text-dark fw-bold">
+                  Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>, silahkan menunggu proses verifikasi pembayaran jaminan.
+                </h6>
+                <label class="text-dark ">Tahap akan berlangsung pada periode : 
+                  <span class="text-info pe-7 text-decoration-underline">{{ timelines_process.start_date }}  - {{ timelines_process.end_date }} </span>
+                </label>
+              </div>
+            </div>
+          </div>
+          <div v-if="status && !statusDone" class="notice d-flex bg-light-primary rounded border-secondary border w-100 flex-shrink-0 p-2" >
+            <span class="svg-icon svg-icon-2tx svg-icon-primary me-4  ">
+              <inline-svg
+                :src="getAssetPath('media/icons/duotune/coding/cod002.svg')"
+              />
+            </span>
+            <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
+              <div class="mb-3 mb-md-0 fw-semobold text-wrap">
+                <h6 class="text-dark fw-bold">
+                 Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>,tahap verifikasi pembayaran jaminan anda sedang dilakukan.
+                </h6>
+                <label class="text-dark">Silahkan menunggu hingga proses verifikasi berakhir.
+                </label>
+              </div>
+
+            </div>
+          </div>
+          <div v-if="status && statusDone" class="notice d-flex bg-light-success rounded border-secondary border w-100 flex-shrink-0 p-2" >
+            <span class="svg-icon svg-icon-2tx svg-icon-success me-4  ">
+              <inline-svg
+                :src="getAssetPath('media/icons/duotune/general/gen003.svg')"
+              />
+            </span>
+            <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
+              <div class="mb-3 mb-md-0 fw-semobold text-wrap">
+                <h6 class="text-dark fw-bold">
+                  Halo <span class="text-decoration-underline">{{ dataUser.nama_perusahaan }}</span>, tahap verifikasi pembayaran jaminan telah berakhir.
+                </h6>
+                <label class="text-dark">Mohon menunggu pengumuman hasil verifikasi pembayaran jaminan.
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div v-else-if="pengumumanPenawaranStatus">
+        <div class="overflow-auto">
+          <div v-if="(!status && !statusDone ) || (!status && statusDone )" class="notice d-flex bg-light-info rounded border-secondary border w-100 flex-shrink-0 p-2"  >
+            <span class="svg-icon svg-icon-2tx svg-icon-info me-4">
+              <inline-svg
+                :src="getAssetPath('media/icons/duotune/arrows/arr011.svg')"
+              />
+            </span>
+            <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
+              <div class="mb-3 mb-md-0 fw-semobold text-wrap">
+                <h6 class="text-dark fw-bold">
+                 Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>, pengumuman mitra yang dapat mengikuti tahapan penawaran akan berlangsung.
+                </h6>
+                <label class="text-dark">Silahkan menunggu hingga periode pengumuman berlangsung.
+                </label>
+              </div>
+            </div>
+          </div>
+          <div v-if="status && !statusDone" class="notice d-flex bg-light-primary rounded border-secondary border w-100 flex-shrink-0 p-2" >
+            <span class="svg-icon svg-icon-2tx svg-icon-primary me-4  ">
+              <inline-svg
+                :src="getAssetPath('media/icons/duotune/coding/cod002.svg')"
+              />
+            </span>
+            <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
+              <div class="mb-3 mb-md-0 fw-semobold text-wrap">
+                <h6 class="text-dark fw-bold">
+                Pengumuman mitra tahap penawaran sedang berlangsung.
+                </h6>
+                <label class="text-dark">Mohon menunggu pengumuman mitra tahap penawaran karena sedang dilakukan penyeleksian mitra sampai periode :
+                  <span class="text-info text-decoration-underline">{{ timelines_process.start_date }} - {{ timelines_process.end_date }} </span>.
+                </label>
+              </div>
+            </div>
+          </div>
+          <div v-if="status && statusDone" class="notice d-flex bg-light-success rounded border-secondary border w-100 flex-shrink-0 p-2" >
+            <span class="svg-icon svg-icon-2tx svg-icon-success me-4  ">
+              <inline-svg
+                :src="getAssetPath('media/icons/duotune/general/gen003.svg')"
+              />
+            </span>
+            <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
+              <div class="mb-3 mb-md-0 fw-semobold text-wrap">
+                <h6 class="text-dark fw-bold">
+                  Pengumuman Mitra Tahap Penawaran telah berakhir.
+                </h6>
+                <label class="text-dark ">Berita Acara : <a href="">berita acara.pdf</a>, mohon menunggu tahap selanjutnya.</label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div v-else-if="pengembalianUangJaminanPenawaranStatus" >
+        <div class="overflow-auto">
+          <div v-if="(!status && !statusDone ) || (!status && statusDone )" class="notice d-flex bg-light-secondary rounded border-secondary border w-100 flex-shrink-0 p-2">
+            <span class="svg-icon svg-icon-2tx svg-icon-info me-4">
+              <inline-svg :src="getAssetPath('media/icons/duotune/general/gen007.svg')"
+              />
+            </span>
+            <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
+              <div class="mb-3 mb-md-0 fw-semobold text-wrap">
+                <h6 class="text-dark fw-bold">
+                  Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>, tahap pengembalian uang jaminan penawaran segera berlangsung.
+                </h6>
+                <label class="text-dark ">Mohon untuk menunggu tahap pengembalian uang jaminan penawaran yang akan berlangsung pada periode : 
+                  <span class="text-info fw-bold pe-7 text-decoration-underline">{{ timelines_process.start_date }}  - {{ timelines_process.end_date }} </span>
+                </label>
+              </div>
+            </div>
+          </div>
+          <div v-if="status && !statusDone" class="notice d-flex bg-light-primary rounded border-secondary border w-100 flex-shrink-0 p-2" >
+            <span class="svg-icon svg-icon-2tx svg-icon-primary me-4  ">
+              <inline-svg
+                :src="getAssetPath('media/icons/duotune/coding/cod002.svg')"
+              />
+            </span>
+            <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
+              <div class="mb-3 mb-md-0 fw-semobold text-wrap">
+                <h6 class="text-dark fw-bold">
+                 Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>, tahap pengembalian uang jaminan penawaran sedang berlansung.
+                </h6>
+                <label class="text-dark my-3">Silahkan cek data anda dibawah ini.
+                </label>
+                <div class="card mb-3">
+                  <div class="card-body py-3 px-5 border rounded border-dashed border-muted">
+                    <div class="row col-12 col-lg-12">
+                      <div class="col-6 col-lg-6">
+                          <label class=" text-dark">Nominal Batas Bawah </label>
+                      </div>
+                      <div class="col-1 col-lg-1"><span style="float:right">:</span></div>
+                      <div class="col-5 col-lg-5">
+                        <span class=" text-info text-decoration-underline"> {{nilaiBatasBawah}} </span>
+                      </div>
+                    </div>
+                    <div class="row col-12 col-lg-12 mt-1">
+                      <div class="col-6 col-lg-6">
+                          <label class=" text-dark">Download Bukti Pengembalian </label>
+                      </div>
+                      <div class="col-1 col-lg-1"><span style="float:right">:</span></div>
+                      <div class="col-5 col-lg-5">
+                        <a href="">Bukti Pengembalian Jaminan.pdf</a>
+                      </div>
+                    </div>
+                    <!-- <div class="row col-12 col-lg-12 mt-1">
+                      <div class="col-6 col-lg-6">
+                          <label class=" text-dark">Download Peserta PMSTR yang dapat Mengikuti Penawaran </label>
+                      </div>
+                      <div class="col-1 col-lg-1"><span style="float:right">:</span></div>
+                      <div class="col-5 col-lg-5">
+                        <a href="">SK Pengembalian.pdf</a>
+                      </div>
+                    </div> -->
+                  </div>
+                </div>
+                <label class="text-dark ">Mohon menunggu atau menghubungi Admin bila bukti bayar belum dapat di download sampai periode berakhir.
+                </label>
+              </div>
+
+            </div>
+          </div>
+          <div v-if="status && statusDone" class="notice d-flex bg-light-success rounded border-secondary border w-100 flex-shrink-0 p-2" >
+            <span class="svg-icon svg-icon-2tx svg-icon-success me-4  ">
+              <inline-svg
+                :src="getAssetPath('media/icons/duotune/general/gen003.svg')"
+              />
+            </span>
+            <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
+              <div class="mb-3 mb-md-0 fw-semobold text-wrap">
+                <h6 class="text-dark fw-bold">
+                  Halo <span class="text-decoration-underline">{{ dataUser.nama_perusahaan }}</span>, tahap pengembalian uang jaminan penawaran telah berakhir.
+                </h6>
+                <div class="card mb-3">
+                  <div class="card-body py-3 px-5 border rounded border-dashed border-muted">
+                    <div class="row col-12 col-lg-12">
+                      <div class="col-6 col-lg-6">
+                          <label class=" text-dark">Nominal Batas Bawah </label>
+                      </div>
+                      <div class="col-1 col-lg-1"><span style="float:right">:</span></div>
+                      <div class="col-5 col-lg-5">
+                        <span class=" text-info text-decoration-underline"> {{nilaiBatasBawah}} </span>
+                      </div>
+                    </div>
+                    <div class="row col-12 col-lg-12 mt-1">
+                      <div class="col-6 col-lg-6">
+                          <label class=" text-dark">Download Bukti Pengembalian </label>
+                      </div>
+                      <div class="col-1 col-lg-1"><span style="float:right">:</span></div>
+                      <div class="col-5 col-lg-5">
+                        <a href="">Bukti Pengembalian Jaminan.pdf</a>
+                      </div>
+                    </div>
+                    <div class="row col-12 col-lg-12 mt-1">
+                      <div class="col-6 col-lg-6">
+                          <label class=" text-dark">Download Peserta PMSTR yang dapat Mengikuti Penawaran </label>
+                      </div>
+                      <div class="col-1 col-lg-1"><span style="float:right">:</span></div>
+                      <div class="col-5 col-lg-5">
+                        <a href="">SK Pengembalian.pdf</a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <label class="text-dark">Terima kasih telah mengikuti paket ini, sampai jumpa di paket lainya.
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div v-else-if="penawaranStatus">
+        <div class="overflow-auto">
+          <div v-if="(!status && !statusDone ) || (!status && statusDone )" class="notice d-flex bg-light-info rounded border-secondary border w-100 flex-shrink-0 p-2"  >
+            <span class="svg-icon svg-icon-2tx svg-icon-info me-4">
+              <inline-svg
+                :src="getAssetPath('media/icons/duotune/arrows/arr011.svg')"
+              />
+            </span>
+            <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
+              <div class="mb-3 mb-md-0 fw-semobold text-wrap">
+                <h6 class="text-dark fw-bold">
+                  Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>, tahap penyampaian dokumen penawaran segera berlangsung.
+                </h6>
+                <label class="text-dark "> Silahkan menunggu tahap penyampaian dokumen penawaran yang akan dilakukan pada periode : 
+                  <span class="text-info fw-bold pe-7 text-decoration-underline">{{ timelines_process.start_date }}  - {{ timelines_process.end_date }} </span>
+                </label>
+              </div>
+            </div>
+          </div>
+          <div v-if="status && !statusDone" class="notice d-flex bg-light-primary rounded border-secondary border w-100 flex-shrink-0 p-2" >
+            <span class="svg-icon svg-icon-2tx svg-icon-primary me-4  ">
+              <inline-svg
+                :src="getAssetPath('media/icons/duotune/coding/cod002.svg')"
+              />
+            </span>
+            <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
+              <div class="mb-3 mb-md-0 fw-semobold text-wrap">
+                <h6 class="text-dark fw-bold mb-5">
+                  Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>, tahap penawaran sedang berlangsung.
+                </h6>
+                <div class="card mb-3">
+                  <div class="card-body py-3 px-5 border rounded border-dashed border-primary w-100">
+                  <label class="text-dark mb-5">Silahkan Memasukan Nominal Penawaran yang akan anda tawarkan.</label>
+                  <div class="d-flex flex-column w-100 flex-lg-row ">
+                    <label class="text-dark">Nominal Penawaran : &nbsp;</label>
+                    <div class="mb-5">
+                      <el-input v-model="nominalPenawaran" size='small' :validate-event="false" placeholder="Rp . 0," clearable :formatter="formatCurrency" :parser="parseCurrency" @keyup.enter="submitPenawaran" :disabled="disablePenawaran"/>
+                    </div>
+                    <div v-if='!showBAPenawaran' class="mb-3 text-center" style="margin-left: 20px;">
+                      <el-button class='bg-primary' color="#1B84FF" :loading="false" size="small"   @click="submitPenawaran" >
+                        <span class="fw-bolder me-2">Submit</span><i class="bi bi-send-fill text-white"></i>
+                      </el-button>
+                    </div>
+                  </div>
+                </div>
+                </div>
+                <div v-if='showBAPenawaran' class="d-flex flex-column w-100 flex-lg-row ">
+                  <label class="text-dark">Download Penawaran yang anda ajukan : &nbsp;</label>
+                  <a href="#"> Dokumen penawaran.pdf </a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div v-if="status && statusDone" class="notice d-flex bg-light-success rounded border-secondary border w-100 flex-shrink-0 p-2" >
+            <span class="svg-icon svg-icon-2tx svg-icon-success me-4  ">
+              <inline-svg
+                :src="getAssetPath('media/icons/duotune/general/gen003.svg')"
+              />
+            </span>
+            <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
+              <div class="mb-3 mb-md-0 fw-semobold text-wrap">
+                <h6 class="text-dark fw-bold">
+                  Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>, tahap penawaran telah berakhir.
+                </h6>
+                <label class="text-dark">Silahkan download penawaran yang anda ajukan : </label>
+                  <a href="#"> Dokumen penawaran.pdf </a>. 
+                <label class="">Mohon menunggu tahap selanjutnya. </label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div v-else-if="verifPenawaranStatus" >
+        <div class="overflow-auto">
+          <div v-if="(!status && !statusDone ) || (!status && statusDone )" class="notice d-flex bg-light-secondary rounded border-secondary border w-100 flex-shrink-0 p-2">
+            <span class="svg-icon svg-icon-2tx svg-icon-info me-4">
+              <inline-svg :src="getAssetPath('media/icons/duotune/general/gen007.svg')"
+              />
+            </span>
+            <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
+              <div class="mb-3 mb-md-0 fw-semobold text-wrap">
+                <h6 class="text-dark fw-bold">
+                  Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>, silahkan menunggu proses verifikasi penawaran anda.
+                </h6>
+                <label class="text-dark ">Tahap akan berlangsung pada periode : 
+                  <span class="text-info pe-7 text-decoration-underline">{{ timelines_process.start_date }}  - {{ timelines_process.end_date }} </span>
+                </label>
+              </div>
+            </div>
+          </div>
+          <div v-if="status && !statusDone" class="notice d-flex bg-light-primary rounded border-secondary border w-100 flex-shrink-0 p-2" >
+            <span class="svg-icon svg-icon-2tx svg-icon-primary me-4  ">
+              <inline-svg
+                :src="getAssetPath('media/icons/duotune/coding/cod002.svg')"
+              />
+            </span>
+            <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
+              <div class="mb-3 mb-md-0 fw-semobold text-wrap">
+                <h6 class="text-dark fw-bold">
+                 Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>,tahap verifikasi penawaran anda sedang dilakukan.
+                </h6>
+                <label class="text-dark">Silahkan menunggu hingga proses verifikasi berakhir.
+                </label>
+              </div>
+
+            </div>
+          </div>
+          <div v-if="status && statusDone" class="notice d-flex bg-light-success rounded border-secondary border w-100 flex-shrink-0 p-2" >
+            <span class="svg-icon svg-icon-2tx svg-icon-success me-4  ">
+              <inline-svg
+                :src="getAssetPath('media/icons/duotune/general/gen003.svg')"
+              />
+            </span>
+            <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
+              <div class="mb-3 mb-md-0 fw-semobold text-wrap">
+                <h6 class="text-dark fw-bold">
+                  Halo <span class="text-decoration-underline">{{ dataUser.nama_perusahaan }}</span>, tahap verifikasi penawaran anda telah berakhir.
+                </h6>
+                <label class="text-dark">Mohon menunggu pengumuman hasil verifikasi penawaran.
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div v-else-if="pengumumanPemenangStatus">
+        <div class="overflow-auto">
+          <div v-if="status && !statusDone" class="notice d-flex bg-light-primary rounded border-secondary border w-100 flex-shrink-0 p-2" >
+            <span class="svg-icon svg-icon-2tx svg-icon-primary me-4  ">
+              <inline-svg
+                :src="getAssetPath('media/icons/duotune/coding/cod002.svg')"
+              />
+            </span>
+            <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
+              <div class="mb-3 mb-md-0 fw-semobold text-wrap">
+                <h6 class="text-dark fw-bold">
+                  Halo <span class="text-decoration-underline">{{ dataUser.nama_perusahaan }}</span>, tahap pengumuman pemenang penawaran sedang berlangsung.
+                </h6>
+                <label class="text-dark ">Mohon menunggu pengumuman pemenang penawaran yang dilakukan pada periode :
+                  <span class="text-info pe-7 text-decoration-underline">{{ timelines_process.start_date }}  - {{ timelines_process.end_date }} </span>
+                </label>
+              </div>
+
+            </div>
+          </div>
+          <div v-if="(!status && !statusDone ) || (!status && statusDone )" class="notice d-flex bg-light-info rounded border-secondary border w-100 flex-shrink-0 p-2"  >
+            <span class="svg-icon svg-icon-2tx svg-icon-info me-4">
+              <inline-svg
+                :src="getAssetPath('media/icons/duotune/arrows/arr011.svg')"
+              />
+            </span>
+            <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
+              <div class="mb-3 mb-md-0 fw-semobold text-wrap">
+                <h6 class="text-dark fw-bold">
+                  Halo <span class="text-decoration-underline">{{ dataUser.nama_perusahaan }}</span>, silahkan menunggu pengumuman pemenang penawaran.
+                </h6>
+                <label class="text-dark ">Pengumuman pemenang penawaran akan di informasikan pada periode : 
+                  <span class="text-info  pe-7 text-decoration-underline">{{ timelines_process.start_date }}  - {{ timelines_process.end_date }} </span>
+                </label>
+              </div>
+            </div>
+          </div>
+          <div v-if="status && statusDone" class="notice d-flex bg-light-success rounded border-secondary border w-100 flex-shrink-0 p-2" >
+            <span class="svg-icon svg-icon-2tx svg-icon-success me-4  ">
+              <inline-svg
+                :src="getAssetPath('media/icons/duotune/general/gen003.svg')"
+              />
+            </span>
+            <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
+              <div class="mb-3 mb-md-0 fw-semobold text-wrap">
+                <h6 class="text-dark fw-bold">
+                  Halo <span class="text-decoration-underline">{{ dataUser.nama_perusahaan }}</span>, Selamat! Anda adalah pemenang pemilihan mitra pada paket ini!
+                </h6>
+                <label class="text-dark ">Berita Acara : <a href="">berita acara.pdf</a></label><br>
+                <label class="text-dark ">SK Kepala BPAD : <a href="">SK Kepala BPAD.pdf</a></label><br>
+                <label class="text-dark mt-2">Mohon menunggu tahap selanjutnya.</label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div v-else-if="pengembalianUangJaminanStatus" >
+        <div class="overflow-auto">
+          <div v-if="(!status && !statusDone ) || (!status && statusDone )" class="notice d-flex bg-light-secondary rounded border-secondary border w-100 flex-shrink-0 p-2">
+            <span class="svg-icon svg-icon-2tx svg-icon-info me-4">
+              <inline-svg :src="getAssetPath('media/icons/duotune/general/gen007.svg')"
+              />
+            </span>
+            <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
+              <div class="mb-3 mb-md-0 fw-semobold text-wrap">
+                <h6 class="text-dark fw-bold">
+                  Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>, tahap pengembalian uang jaminan segera berlangsung.
+                </h6>
+                <label class="text-dark ">Mohon untuk menunggu tahap pengembalian uang jaminan yang akan berlangsung pada periode : 
+                  <span class="text-info fw-bold pe-7 text-decoration-underline">{{ timelines_process.start_date }}  - {{ timelines_process.end_date }} </span>
+                </label>
+              </div>
+            </div>
+          </div>
+          <div v-if="status && !statusDone" class="notice d-flex bg-light-primary rounded border-secondary border w-100 flex-shrink-0 p-2" >
+            <span class="svg-icon svg-icon-2tx svg-icon-primary me-4  ">
+              <inline-svg
+                :src="getAssetPath('media/icons/duotune/coding/cod002.svg')"
+              />
+            </span>
+            <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
+              <div class="mb-3 mb-md-0 fw-semobold text-wrap">
+                <h6 class="text-dark fw-bold">
+                 Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>, tahap pengembalian uang jaminan sedang berlansung.
+                </h6>
+                <label class="text-dark my-3">Silahkan cek data anda dibawah ini.
+                </label>
+                <div class="card mb-3">
+                  <div class="card-body py-3 px-5 border rounded border-dashed border-muted">
+                    <div class="row col-12 col-lg-12">
+                      <div class="col-6 col-lg-6">
+                          <label class=" text-dark">Nominal Batas Bawah </label>
+                      </div>
+                      <div class="col-1 col-lg-1"><span style="float:right">:</span></div>
+                      <div class="col-5 col-lg-5">
+                        <span class=" text-info text-decoration-underline"> {{nilaiBatasBawah}} </span>
+                      </div>
+                    </div>
+                    <div class="row col-12 col-lg-12 mt-1">
+                      <div class="col-6 col-lg-6">
+                          <label class=" text-dark">Download Bukti Pengembalian </label>
+                      </div>
+                      <div class="col-1 col-lg-1"><span style="float:right">:</span></div>
+                      <div class="col-5 col-lg-5">
+                        <a href="">Bukti Pengembalian Jaminan.pdf</a>
+                      </div>
+                    </div>
+                    <!-- <div class="row col-12 col-lg-12 mt-1">
+                      <div class="col-6 col-lg-6">
+                          <label class=" text-dark">Berita Acara hasil pemilihan Mitra Sewa Titik Reklame :</label>
+                      </div>
+                      <div class="col-1 col-lg-1"><span style="float:right">:</span></div>
+                      <div class="col-5 col-lg-5">
+                        <a href="">SK Pengembalian.pdf</a>
+                      </div>
+                    </div> -->
+                  </div>
+                </div>
+                <label class="text-dark ">Mohon menunggu atau menghubungi Admin bila bukti bayar belum dapat di download sampai periode berakhir.
+                </label>
+              </div>
+
+            </div>
+          </div>
+          <div v-if="status && statusDone" class="notice d-flex bg-light-success rounded border-secondary border w-100 flex-shrink-0 p-2" >
+            <span class="svg-icon svg-icon-2tx svg-icon-success me-4  ">
+              <inline-svg
+                :src="getAssetPath('media/icons/duotune/general/gen003.svg')"
+              />
+            </span>
+            <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
+              <div class="mb-3 mb-md-0 fw-semobold text-wrap">
+                <h6 class="text-dark fw-bold">
+                  Halo <span class="text-decoration-underline">{{ dataUser.nama_perusahaan }}</span>, tahap pengembalian uang jaminan telah berakhir.
+                </h6>
+                <div class="card mb-3">
+                  <div class="card-body py-3 px-5 border rounded border-dashed border-muted">
+                    <div class="row col-12 col-lg-12">
+                      <div class="col-6 col-lg-6">
+                          <label class=" text-dark">Nominal Batas Bawah </label>
+                      </div>
+                      <div class="col-1 col-lg-1"><span style="float:right">:</span></div>
+                      <div class="col-5 col-lg-5">
+                        <span class=" text-info text-decoration-underline"> {{nilaiBatasBawah}} </span>
+                      </div>
+                    </div>
+                    <div class="row col-12 col-lg-12 mt-1">
+                      <div class="col-6 col-lg-6">
+                          <label class=" text-dark">Download Bukti Pengembalian </label>
+                      </div>
+                      <div class="col-1 col-lg-1"><span style="float:right">:</span></div>
+                      <div class="col-5 col-lg-5">
+                        <a href="">Bukti Pengembalian Jaminan.pdf</a>
+                      </div>
+                    </div>
+                    <!-- <div class="row col-12 col-lg-12 mt-1">
+                      <div class="col-6 col-lg-6">
+                          <label class=" text-dark">Berita Acara hasil pemilihan Mitra Sewa Titik Reklame : </label>
+                      </div>
+                      <div class="col-1 col-lg-1"><span style="float:right">:</span></div>
+                      <div class="col-5 col-lg-5">
+                        <a href="">SK Pengembalian.pdf</a>
+                      </div>
+                    </div> -->
+                  </div>
+                </div>
+                <label class="text-dark">Terima kasih telah mengikuti paket ini, sampai jumpa di paket lainya.
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div v-else-if="pelunasanStatus">
+        <div class="overflow-auto">
+          <div v-if="(!status && !statusDone ) || (!status && statusDone )" class="notice d-flex bg-light-info rounded border-secondary border w-100 flex-shrink-0 p-2"  >
+            <span class="svg-icon svg-icon-2tx svg-icon-info me-4">
+              <inline-svg
+                :src="getAssetPath('media/icons/duotune/arrows/arr011.svg')"
+              />
+            </span>
+            <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
+              <div class="mb-3 mb-md-0 fw-semobold text-wrap">
+                <h6 class="text-dark fw-bold">
+                  Halo <span class="text-decoration-underline">{{ dataUser.nama_perusahaan }}</span>, silahkan menunggu tahap pelunasan.
+                </h6>
+                <label class="text-dark">Tahap pelunasan akan di lakukan pada periode : 
+                  <span class="text-info pe-7 text-decoration-underline">{{ timelines_process.start_date }}  - {{ timelines_process.end_date }} </span>
+                </label>
+              </div>
+            </div>
+          </div>
+          <div v-if="status && !statusDone" class="notice d-flex bg-light-primary rounded border-secondary border w-100 flex-shrink-0 p-2" >
+            <span class="svg-icon svg-icon-2tx svg-icon-primary me-4  ">
+              <inline-svg
+                :src="getAssetPath('media/icons/duotune/coding/cod002.svg')"
+              />
+            </span>
+            <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
+              <div class="mb-3 mb-md-0 fw-semobold text-wrap">
+                <h6 class="text-dark fw-bold">
+                  Halo <span class="text-decoration-underline">{{ dataUser.nama_perusahaan }}</span>, tahap pelunasan sedang berlangsung.
+                </h6>
+                <div class="card mb-3">
+                  <div class="card-body py-3 px-5 border rounded border-dashed border-primary">
+                    <div class="row col-12 col-lg-12">
+                      <div class="col-6 col-lg-6">
+                        <label class="text-dark">Nominal Penawaran &nbsp;</label>
+                      </div>
+                      <div class="col-1 col-md-1"><span class="" style="float:right">:</span></div>
+                      <div class="col-5 col-lg-5">
+                        <span class="fw-bolder text-info text-decoration-underline"> Rp. 300.000.000 </span>
+                        <!-- <span class="fw-bolder text-info text-decoration-underline"> {{nominalPenawaran}} </span> -->
+                      </div>
+                    </div>
+                    <div class="row col-12 col-lg-12">
+                      <div class="col-6 col-lg-6">
+                          <label class="text-dark">Nominal Jaminan (20%)</label>
+                      </div>
+                      <div class="col-1 col-md-1"><span class="" style="float:right">:</span></div>
+                      <div class="col-5 col-lg-5">
+                        <span class="fw-bolder text-info text-decoration-underline"> Rp. 50.000.000 </span>
+                        <!-- <span class="fw-bolder text-info text-decoration-underline"> {{nilaiBatasBawah_number}} </span> -->
+                        
+                      </div>
+                    </div>
+                    <div class="row col-12 col-lg-12">
+                      <div class="col-6 col-lg-6">
+                          <label class="text-dark">Sisa Pembayaran </label>
+                      </div>
+                      <div class="col-1 col-md-1"><span class="" style="float:right">:</span></div>
+                      <div class="col-5 col-lg-5">
+                        <span class="fw-bolder text-info text-decoration-underline"> Rp. 250.000.000 </span>
+                        <!-- <span class="fw-bolder text-info text-decoration-underline"> {{nilaiBatasBawah_number}} </span> -->
+                        
+                      </div>
+                    </div>
+                    <div class="separator my-2 border-secondary"></div>
+                    <VForm ref="refFormPelunasan" :model="formUploadPelunasan" :validation-schema="checkDataPelunasan">
+                      
+                      <div class="row col-12 col-lg-12">
+                        <div class="col-6 col-lg-6">
+                          <label class=" text-dark">Upload STS</label>
+                          <ul>
+                            <li class="fs-9 text-muted">
+                              Download Template STS ( <a class="badge badge-light" href="#">template_sts.pdf</a>)
+                            </li>
+                            <li class="fs-9 text-muted">
+                              File Extension  (
+                              <span class="badge badge-light">.pdf</span>)
+                            </li>
+                            <li class="fs-9 text-muted">
+                              Aspect Ratio ( 1 : 1 )
+                            </li>
+                          </ul>
+                        </div>
+                        <div class="col-1 col-lg-1"><span style="float:right">:</span></div>
+                        <div class="col-5 col-lg-5">
+                          <Field v-model="formUploadPelunasan.uploadSTS"  name="uploadSTS" v-slot="{ value, field, errorMessage }">
+                            <uploadFileMini :model-value="value" :object="value" 
+                              v-bind="field" :file-acceptable="'application/pdf'" @uploadSingleMini="setUploadSTSPelunasan">
+                            </uploadFileMini>
+                          </Field>
+                        </div>
+                      </div>
+                      <div class="row col-12 col-lg-12 mt-4">
+                        <div class="col-6 col-lg-6">
+                          <label class=" text-dark">Upload Bukti Bayar </label> 
+                          <ul>
+                            <li class="fs-9 text-muted">
+                              Max File Size ( 500 KB )
+                            </li>
+                            <li class="fs-9 text-muted">
+                              File Extension (
+                              <span class="badge badge-light">.jpg</span> |
+                              <span class="badge badge-light">.jpeg</span> |
+                              <span class="badge badge-light">.png</span> )
+                            </li>
+                            <li class="fs-9 text-muted">
+                              Aspect Ratio ( 1 : 1 )
+                            </li>
+                          </ul>
+                        </div>
+                        <div class="col-1 col-lg-1"><span style="float:right">:</span></div>
+                        <div class="col-5 col-lg-5">
+                          <Field v-model="formUploadPelunasan.uploadBuktiPelunasan" name="uploadBuktiPelunasan" v-slot="{ value, field, errorMessage }">
+                            <uploadFileMini v-bind="field" :model-value="value" :object="value" :file-acceptable="'image/jpg, image/jpeg, image/png'" @uploadSingleMini="setUploadBuktiPelunasan" >
+                            </uploadFileMini>
+                          </Field>
+                        </div>
+                      </div>
+                      <div class="row col-12 col-lg-12">
+                        <div class="col-6 col-lg-6">
+                            <label class=" text-dark">Tanggal Bayar</label>
+                        </div>
+                        <div class="col-1 col-lg-1"><span style="float:right">:</span></div>
+                        <div class="col-5 col-lg-5">
+                          <Field v-model="formUploadPelunasan.tanggal_bayar" name="tanggal_bayar" v-slot="{ value, field, errorMessage }">
+                            <el-date-picker
+                              v-bind="field"
+                              :model-value="value"
+                              type="date"
+                              placeholder="Pick a date"
+                              size="small" 
+                              class="w-50"
+                            />
+                          </Field>
+                          <ErrorMessage name="tanggal_bayar" class="fv-plugins-message-container invalid-feedback" style="font-size: 11px"></ErrorMessage>
+                        </div>
+                      </div>
+                    </VForm>
+                      <el-button class='bg-primary my-1' color="#1B84FF" :loading="false" size="small"   @click="submitPelunasan" style="float:right">
+                        <span class="fw-bolder me-2">Submit</span>
+                        <i class="bi bi-cloud-upload-fill fs-4 text-white"></i>
+                      </el-button>
+                  </div>
+                </div>
+                <label class="text-dark ">Silahkan upload bukti pembayaran pelunasan sesuai dengan Surat Tanda Setoran (STS) pada periode
+                  <span class="text-info text-decoration-underline">{{ timelines_process.start_date }}  - {{ timelines_process.end_date }}</span>.
+                </label>
+              </div>
+            </div>
+          </div>
+          <div v-if="status && statusDone" class="notice d-flex bg-light-success rounded border-secondary border w-100 flex-shrink-0 p-2" >
+            <span class="svg-icon svg-icon-2tx svg-icon-success me-4  ">
+              <inline-svg
+                :src="getAssetPath('media/icons/duotune/general/gen003.svg')"
+              />
+            </span>
+            <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
+              <div class="mb-3 mb-md-0 fw-semobold text-wrap">
+                <h6 class="text-dark fw-bold">
+                  Halo <span class="text-decoration-underline">{{ dataUser.nama_perusahaan }}</span>, tahap pelunasan telah berakhir.
+                </h6>
+                <label class="text-dark ">Mohon menunggu tahap selanjutnya.</label>
+              </div>
+              <el-button class='bg-primary my-1' color="#1B84FF" :loading="false" size="small" style="float: right;">
+                <span class="fw-bolder me-2">Lihat Dokumen</span><i class="bi bi-file-eye-fill fs-4 text-white"></i>
+              </el-button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div v-else-if="verifPelunasanStatus" >
+        <div class="overflow-auto">
+          <div v-if="(!status && !statusDone ) || (!status && statusDone )" class="notice d-flex bg-light-secondary rounded border-secondary border w-100 flex-shrink-0 p-2">
+            <span class="svg-icon svg-icon-2tx svg-icon-info me-4">
+              <inline-svg :src="getAssetPath('media/icons/duotune/general/gen007.svg')"
+              />
+            </span>
+            <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
+              <div class="mb-3 mb-md-0 fw-semobold text-wrap">
+                <h6 class="text-dark fw-bold">
+                  Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>, silahkan menunggu proses verifikasi pelunasan anda.
+                </h6>
+                <label class="text-dark ">Tahap akan berlangsung pada periode : 
+                  <span class="text-info pe-7 text-decoration-underline">{{ timelines_process.start_date }}  - {{ timelines_process.end_date }} </span>
+                </label>
+              </div>
+            </div>
+          </div>
+          <div v-if="status && !statusDone" class="notice d-flex bg-light-primary rounded border-secondary border w-100 flex-shrink-0 p-2" >
+            <span class="svg-icon svg-icon-2tx svg-icon-primary me-4  ">
+              <inline-svg
+                :src="getAssetPath('media/icons/duotune/coding/cod002.svg')"
+              />
+            </span>
+            <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
+              <div class="mb-3 mb-md-0 fw-semobold text-wrap">
+                <h6 class="text-dark fw-bold">
+                 Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>,tahap verifikasi pelunasan anda sedang dilakukan.
+                </h6>
+                <label class="text-dark">Silahkan menunggu hingga proses verifikasi berakhir.
+                </label>
+              </div>
+
+            </div>
+          </div>
+          <div v-if="status && statusDone" class="notice d-flex bg-light-success rounded border-secondary border w-100 flex-shrink-0 p-2" >
+            <span class="svg-icon svg-icon-2tx svg-icon-success me-4  ">
+              <inline-svg
+                :src="getAssetPath('media/icons/duotune/general/gen003.svg')"
+              />
+            </span>
+            <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
+              <div class="mb-3 mb-md-0 fw-semobold text-wrap">
+                <h6 class="text-dark fw-bold">
+                  Halo <span class="text-decoration-underline">{{ dataUser.nama_perusahaan }}</span>, tahap verifikasi pelunasan anda telah berakhir.
+                </h6>
+                <label class="text-dark">Mohon menunggu tahap penandatanganan PKS.
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div v-else-if="PKSStatus">
+        <div class="overflow-auto">
+          <div v-if="(!status && !statusDone ) || (!status && statusDone )" class="notice d-flex bg-light-info rounded border-secondary border w-100 flex-shrink-0 p-2"  >
+            <span class="svg-icon svg-icon-2tx svg-icon-info me-4">
+              <inline-svg
+                :src="getAssetPath('media/icons/duotune/arrows/arr011.svg')"
+              />
+            </span>
+            <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
+              <div class="mb-3 mb-md-0 fw-semobold text-wrap">
+                <h6 class="text-dark fw-bold">
+                   Halo <span class="text-decoration-underline">{{ dataUser.nama_perusahaan }}</span>, mohon menunggu tahap penandatangan PKS.
+                </h6>
+                <label class="text-dark ">Penandatanganan PKS akan dilaksanakan pada periode : 
+                  <span class="text-info  pe-7 text-decoration-underline">{{ timelines_process.start_date }}  - {{ timelines_process.end_date }} </span>
+                </label>
+              </div>
+            </div>
+          </div>
+          <div v-if="status && !statusDone" class="notice d-flex bg-light-primary rounded border-secondary border w-100 flex-shrink-0 p-2" >
+            <span class="svg-icon svg-icon-2tx svg-icon-primary me-4  ">
+              <inline-svg
+                :src="getAssetPath('media/icons/duotune/coding/cod002.svg')"
+              />
+            </span>
+            <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
+              <div class="mb-3 mb-md-0 fw-semobold text-wrap">
+                <h6 class="text-dark fw-bold">
+                  Halo <span class="text-decoration-underline">{{ dataUser.nama_perusahaan }}</span>, tahap Pendandatangan PKS sedang berlangsung
+                </h6>
+                <label class="text-dark">Periode penandatangan PKS sedang berlangsung.
+                </label>
+              </div>
+            </div>
+          </div>
+          <div v-if="status && statusDone" class="notice d-flex bg-light-success rounded border-secondary border w-100 flex-shrink-0 p-2" >
+            <span class="svg-icon svg-icon-2tx svg-icon-success me-4  ">
+              <inline-svg
+                :src="getAssetPath('media/icons/duotune/general/gen003.svg')"
+              />
+            </span>
+            <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
+              <div class="mb-3 mb-md-0 fw-semobold text-wrap">
+                <h6 class="text-dark fw-bold">
+                  Halo <span class="text-decoration-underline">{{ dataUser.nama_perusahaan }}</span>, tahap penandatanganan PKS telah berakhir.
+                </h6>
+                <label class="text-dark ">Perjanjian Kerjasama (PKS) : <a href=""> berita acara.pdf </a> </label>
+                <label class="text-dark ">, terima Kasih.</label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div v-else-if="rejectedStatus">
+        <div class="overflow-auto">
+          <div  class="notice d-flex bg-light-danger rounded border-secondary border w-100 flex-shrink-0 p-2" >
+            <span class="svg-icon svg-icon-2tx svg-icon-danger me-4  ">
+              <inline-svg
+                :src="getAssetPath('media/icons/duotune/general/gen007.svg')"
+              />
+            </span>
+            <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
+              <div class="mb-3 mb-md-0 fw-semobold text-wrap">
+                <h6 class="text-dark fw-bold">
+                  Mohon maaf, saat ini anda belum dapat bergabung didalam paket.
+                </h6>
+                <label class="text-dark "> Anda berhenti pada tahap {{ current_timeline?.name }}.
+                </label>
+                <label>
+                  Silahkan download file berita acara : <a href='#' class='badge badge-light-primary' download>berita_acara.pdf</a>. Terima kasih.</label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+  <!--end::Timeline item-->
+
+  <!-- Pop Up cek Dokumen -->
+    <el-dialog v-model="popUpDialogCekDokumen" title="Dokumen Penyampaian" class="fw-bolder" top="7vh" width="80%" :close-on-click-modal=false >
+      <div class="p-5 border-top border-bottom border-secondary">
+        <div v-for="(item, i) in formLabel" class="d-flex flex-column flex-lg-row">
+          <div class="my-5 w-100 w-lg-500px">
+            <span class="fw-bolder" > {{ item }} </span>
+          </div>
+          <div class="my-5">
+            <span class="fw-bolder" > : </span>
+          </div>
+          <div class="my-5">
+            <a href="#" download> &nbsp; Document_{{ i }}.pdf </a>
+          </div>
+        </div>
+      </div>
+
+        <!-- <pre>{{ formLabel }} </pre> -->
+      <template #footer>
+        <div class="dialog-footer d-flex flex-lg-row" style="justify-content:right">
+          <el-button @click="popUpDialogCekDokumen = false" >Close</el-button>
+        </div>
+      </template>
+    </el-dialog>
+  <!-- end Popup -->
+</template>
+
+<script lang="ts">
+import { getAssetPath } from "@/core/helpers/assets";
+import { defineComponent, ref, onMounted, watch } from "vue";
+import { ErrorMessage, Field, Form as VForm } from "vee-validate";
+import { parserColumnValue } from "@/core/helpers/parser";
+import uploadFileMini from "@/views/mitra/paket-reklame/content/uploadFileMini.vue";
+import * as Yup from "yup";
+import Swal from "sweetalert2";
+import { ElNotification } from "element-plus";
+import { useRouter, useRoute } from 'vue-router';
+
+import ApiService from "@/core/services/ApiService";
+
+export default defineComponent({
+  name: "status Item",
+  components: {
+    uploadFileMini,
+    Field,
+    VForm,
+    ErrorMessage
+  },
+  props: {
+        objectValue: String,
+        current_timeline: { type: Object || {}, required: false },
+        batas_bawah_number: { type: Number, required: false },
+        batas_bawah: { type: String, required: false },
+        id: { type: String || null, required: false },
+        formDataUser: { type: Object || {}, required: false },
+        timeline_config:{ type: Object || {}, required: false },
+    },
+    emit: ['statusItem'],
+  setup(props, { emit }) {
+    const popUpDialogCekDokumen = ref(false)
+    let timelines_process = ref<any>()
+    const router = useRouter();
+    const id = ref<any>(props.id)
+    const refFormJaminan = ref<any>()
+    const refFormPelunasan = ref<any>()
+    const status = ref<any>()
+    const statusDone = ref<any>()
+    const nominalPenawaran = ref<any>()
+    const nilaiBatasBawah = ref<any>(0)
+    const nilaiBatasBawah_number = ref<any>(0)
+    const penyampaianDokumenStatus = ref(false)
+    const MulaiPaket = ref(false)
+    const verifikasiStatus = ref(false)
+    const verifDokKualifStatus = ref(false)
+    const pengumumanVerifikasiStatus = ref(false)
+    const AanWijzingStatus = ref(false)
+    const peninjauanKondisiStatus = ref(false)
+    const jaminanPenawaranStatus = ref(false)
+    const verifPembayaranJaminanStatus = ref(false)
+    const pengumumanPenawaranStatus = ref(false)
+    const pengembalianUangJaminanPenawaranStatus = ref(false)
+    const penawaranStatus = ref(false)
+    const verifPenawaranStatus = ref(false)
+    const pengumumanPemenangStatus = ref(false)
+    const pengembalianUangJaminanStatus = ref(false)
+    const pelunasanStatus = ref(false)
+    const verifPelunasanStatus = ref(false)
+    
+    const PKSStatus = ref(false)
+    const acceptedStatus = ref(false)
+    const rejectedStatus = ref(false)
+    const dataUser = ref<any>(props.formDataUser)
+    const timeline_configs = ref<any>(props.timeline_config)
+    const showBAPenawaran = ref(false)
+    const disablePenawaran = ref(false)
+    
+    const formLabel = ref<any>()
+
+    const checkDataPenawaran = Yup.object().shape({
+      nominalPenaran: Yup.string().nullable().required('Nominal Penawaran Harap di isi'),
+    });
+
+    const formatCurrency = (value) => {
+      if (!value) return '';
+      const numericValue = parseFloat(value.replace(/[^\d]/g, ''));
+      return numericValue.toLocaleString('id-ID', {
+        style: 'currency',
+        currency: 'IDR',
+        minimumFractionDigits: 0
+      });
+    };
+
+    const checkdataJaminan = Yup.object().shape({
+      tanggal_bayar: Yup.string().required('Tanggal bayar harap di isi'),
+      fileBuktiJaminan: Yup.mixed().required('Silahkan upload bukti bayar'),
+      fileSTS: Yup.mixed().required('Silahkan upload STS Jaminan'),
+    });
+
+    const submitPenawaran = () => {
+      if(nominalPenawaran.value){
+      const numericString = nominalPenawaran.value.replace(/[^\d]/g, '');
+      const numericNominalPenawaran = parseInt(numericString, 10)
+        Swal.fire({
+          title: 'Perhatian',
+          text: `Apakah anda yakin dengan penawaran yang anda ajukan sebesar ${nominalPenawaran.value} ?` ,
+          icon: 'warning',
+          showCancelButton: true,
+          confirmButtonText: 'Ya, saya yakin!',
+          cancelButtonText: 'Tidak, saya tidak yakin'
+        }).then((result) => {
+          if (result.isConfirmed) {
+            Swal.fire(
+              'Submitted!',
+              `Nominal yang anda ajukan ${nominalPenawaran.value.toLocaleString('id-ID')} telah disubmit`,
+              'success'
+            );
+            showBAPenawaran.value = true
+            disablePenawaran.value = true
+            // Perform the confirmed action here, such as form submission
+          } else if (result.dismiss === Swal.DismissReason.cancel) {
+            Swal.fire(
+              'Batal',
+              'Nominal yang anda ajukan dibatalkan.',
+              'error'
+            );
+          }
+        });
+      }
+      else{
+        Swal.fire({
+          title: "Perhatian!",
+          html: `
+              <span class="fs-4"> Silahkan masukan  <b>nominal penawaran</b></span>
+            `,
+          icon: "warning",
+        });
+      }
+    }
+    
+    const submitJaminan = () => {
+      checkdataJaminan.validate(formUploadJaminan.value).then((result) => {
+        if (result) {
+          Swal.fire({
+              title: 'Perhatian',
+              text: `Apakah anda yakin dengan data yang anda ajukan ?` ,
+              icon: 'warning',
+              showCancelButton: true,
+              confirmButtonText: 'Ya, saya yakin!',
+              cancelButtonText: 'Tidak, saya tidak yakin'
+          }).then((result) => {
+            if (result.isConfirmed) {
+              let files = {
+                dataBuktiJaminan:formUploadJaminan.value.fileBuktiJaminan,
+                dataSTS:formUploadJaminan.value.fileSTS,
+              }
+
+              Swal.fire(
+                'Sukses',
+                'Data yang anda ajukan telah disimpan.',
+                'success'
+              );
+              // ApiService.postFormData("referensi/test-file/upload", formUploadJaminan.value, files)
+              //     .then((response) => {
+              //         formUploadJaminan.value = response.data.data;
+              //         router.push({
+              //             path: `paket-reklame/show/${response.data.data.id}/`,
+              //         })
+              //         ElNotification({ title: 'Success', message: response.data.message, type: 'success', duration: 1500, })
+              //     }).catch((err) => {
+              //       console.log(err)
+              //         ElNotification({ title: 'Error', message: err.response.data.message, type: 'error', duration: 2500, })
+              // });
+            }
+            else{
+              Swal.fire(
+                'Batal',
+                'Data yang anda ajukan dibatalkan.',
+                'error'
+              );
+            }
+          })
+        } 
+        else {
+          ElNotification({ title: 'Error', message: 'Gagal, Silahkan check kembali kelengkapan dokumen upload atau tanggal bayar', type: 'error', duration: 2500, })
+        }
+      }).catch((err) => {
+          // console.log(err)
+        ElNotification({ title: 'Error', message: err, type: 'error', duration: 2500, })
+      });
+    }
+    
+    const parseCurrency = (value) => {
+      if (!value) return '';
+      return value.replace(/[^\d]/g, '');
+    };
+    
+    const getInitiateJaminan = () => ({
+      id : props.id,
+      uploadBuktiJaminan : null,
+      tanggal_bayar : '',
+      uploadSTS:null,
+      fileBuktiJaminan:null,
+      fileSTS:null,
+    });
+    const formUploadJaminan = ref(getInitiateJaminan())
+    
+    const setUploadBuktiJaminan = (data) =>{
+      // console.log(data)
+      // formUploadJaminan.value.uploadBuktiJaminan = data
+      formUploadJaminan.value.fileBuktiJaminan = data
+    }
+    
+    const setUploadSTS = (data) =>{
+      formUploadJaminan.value.fileSTS = data
+      // console.log(formUploadJaminan.value.fileSTS)
+    }
+    const getInitPelunasan = () => ({
+      id : props.id,
+      uploadBuktiPelunasan : null,
+      tanggal_bayar : '',
+      uploadSTS:null,
+      fileBuktiPelunasan:null,
+      fileSTS:null,
+    });
+    const formUploadPelunasan = ref(getInitPelunasan())
+    
+    const checkDataPelunasan = Yup.object().shape({
+      tanggal_bayar: Yup.string().required('Tanggal bayar harap di isi'),
+      fileBuktiPelunasan: Yup.mixed().required('Silahkan upload bukti bayar'),
+      fileSTS: Yup.mixed().required('Silahkan upload STS Jaminan'),
+    });
+
+    const setUploadBuktiPelunasan = (data) =>{
+      // console.log(data)
+      formUploadPelunasan.value.fileBuktiPelunasan = data
+    }
+    
+    const setUploadSTSPelunasan = (data) =>{
+      formUploadPelunasan.value.fileSTS = data
+    }
+    const submitPelunasan = () => {
+      checkDataPelunasan.validate(formUploadPelunasan.value).then((result) => {
+        if (result) {
+          Swal.fire({
+              title: 'Perhatian',
+              text: `Apakah anda yakin dengan data yang anda ajukan ?` ,
+              icon: 'warning',
+              showCancelButton: true,
+              confirmButtonText: 'Ya, saya yakin!',
+              cancelButtonText: 'Tidak, saya tidak yakin'
+          }).then((result) => {
+            if (result.isConfirmed) {
+              let files = {
+                dataBuktiJaminan:formUploadPelunasan.value.fileBuktiPelunasan,
+                dataSTS:formUploadPelunasan.value.fileSTS,
+              }
+
+              Swal.fire(
+                'Sukses',
+                'Data yang anda ajukan telah disimpan.',
+                'success'
+              );
+              // ApiService.postFormData("referensi/test-file/upload", formUploadPelunasan.value, files)
+              //     .then((response) => {
+              //         formUploadPelunasan.value = response.data.data;
+              //         router.push({
+              //             path: `paket-reklame/show/${response.data.data.id}/`,
+              //         })
+              //         ElNotification({ title: 'Success', message: response.data.message, type: 'success', duration: 1500, })
+              //     }).catch((err) => {
+              //       console.log(err)
+              //         ElNotification({ title: 'Error', message: err.response.data.message, type: 'error', duration: 2500, })
+              // });
+            }
+            else{
+              Swal.fire(
+                'Batal',
+                'Data yang anda ajukan dibatalkan.',
+                'error'
+              );
+            }
+          })
+        } 
+        else {
+          ElNotification({ title: 'Error', message: 'Gagal, Silahkan check kembali kelengkapan dokumen upload atau tanggal bayar', type: 'error', duration: 2500, })
+        }
+      }).catch((err) => {
+          // console.log(err)
+        ElNotification({ title: 'Error', message: err, type: 'error', duration: 2500, })
+      });
+    }
+
+    onMounted(() => {
+      })
+
+    watch(
+        () => props.current_timeline,
+        (nD, oD) => {
+          // id.value = props.idPaket
+          nilaiBatasBawah.value = parserColumnValue('numberNoFractionCurrency', props.batas_bawah)
+          let numberbatasbawah = props.batas_bawah_number ? props.batas_bawah_number * 20 / 100 : 0
+          nilaiBatasBawah_number.value =parserColumnValue('numberNoFractionCurrency', numberbatasbawah) 
+          let data = props.current_timeline ? props.current_timeline : {}
+          if(data){
+            status.value = false
+            statusDone.value = false
+            timelines_process.value = data
+            let today = new Date()
+            let start_date = data ? new Date(data.start_date) : null
+            if (start_date && start_date > today) {
+                status.value = false;
+            } else {
+                status.value = true;
+            }
+            if(data.status === 'Done'){
+              statusDone.value = true
+            }
+            if(data.status === 'Fail'){
+              rejectedStatus.value = true
+              penyampaianDokumenStatus.value = false
+              verifDokKualifStatus.value = false
+              pengumumanVerifikasiStatus.value = false
+              AanWijzingStatus.value = false
+              peninjauanKondisiStatus.value = false
+              jaminanPenawaranStatus.value = false
+              pengumumanPenawaranStatus.value = false
+              penawaranStatus.value = false
+              verifPenawaranStatus.value = false
+              pengumumanPemenangStatus.value = false
+              pengembalianUangJaminanStatus.value =false
+              pelunasanStatus.value = false
+              verifPelunasanStatus.value = false
+              PKSStatus.value = false
+            }
+            if(data.code === 'submit-dok-kualif' && data.status !== 'Fail'){
+              penyampaianDokumenStatus.value = true
+              pengumumanVerifikasiStatus.value = false
+              verifDokKualifStatus.value = false
+              AanWijzingStatus.value = false
+              peninjauanKondisiStatus.value = false
+              jaminanPenawaranStatus.value = false
+              verifPembayaranJaminanStatus.value = false
+              pengumumanPenawaranStatus.value = false
+              penawaranStatus.value = false
+              verifPenawaranStatus.value = false
+              pengumumanPemenangStatus.value = false
+              pengembalianUangJaminanStatus.value =false
+              pelunasanStatus.value = false
+              verifPelunasanStatus.value = false
+              PKSStatus.value = false
+              acceptedStatus.value = false
+              rejectedStatus.value = false
+            }
+            else if(data.code === 'verif-dok-kualif' && data.status !== 'Fail' ){
+              penyampaianDokumenStatus.value = false
+              verifDokKualifStatus.value = true
+              pengumumanVerifikasiStatus.value = false
+              AanWijzingStatus.value = false
+              peninjauanKondisiStatus.value = false
+              jaminanPenawaranStatus.value = false
+              verifPembayaranJaminanStatus.value = false
+              pengumumanPenawaranStatus.value = false
+              penawaranStatus.value = false
+              verifPenawaranStatus.value = false
+              pengumumanPemenangStatus.value = false
+              pengembalianUangJaminanStatus.value =false
+              pelunasanStatus.value = false
+              verifPelunasanStatus.value = false
+              PKSStatus.value = false
+              acceptedStatus.value = false
+              rejectedStatus.value = false
+            }
+            else if(data.code === 'pengumuman-hasil-kualif' && data.status !== 'Fail' ){
+              penyampaianDokumenStatus.value = false
+              verifDokKualifStatus.value = false
+              pengumumanVerifikasiStatus.value = true
+              AanWijzingStatus.value = false
+              peninjauanKondisiStatus.value = false
+              jaminanPenawaranStatus.value = false
+              verifPembayaranJaminanStatus.value = false
+              pengumumanPenawaranStatus.value = false
+              penawaranStatus.value = false
+              verifPenawaranStatus.value = false
+              pengumumanPemenangStatus.value = false
+              pengembalianUangJaminanStatus.value =false
+              pelunasanStatus.value = false
+              verifPelunasanStatus.value = false
+              PKSStatus.value = false
+              acceptedStatus.value = false
+              rejectedStatus.value = false
+            }
+            else if(data.code === 'aanwijzing' && data.status !== 'Fail' ){
+              penyampaianDokumenStatus.value = false
+              pengumumanVerifikasiStatus.value = false
+              verifDokKualifStatus.value = false
+              AanWijzingStatus.value = true
+              peninjauanKondisiStatus.value = false
+              jaminanPenawaranStatus.value = false
+              verifPembayaranJaminanStatus.value = false
+              pengumumanPenawaranStatus.value = false
+              penawaranStatus.value = false
+              verifPenawaranStatus.value = false
+              pengumumanPemenangStatus.value = false
+              pengembalianUangJaminanStatus.value =false
+              pelunasanStatus.value = false
+              verifPelunasanStatus.value = false
+              PKSStatus.value = false
+              acceptedStatus.value = false
+              rejectedStatus.value = false
+            }
+            else if(data.code === 'tinjau-kondisi-existing' && data.status !== 'Fail' ){
+              penyampaianDokumenStatus.value = false
+              verifDokKualifStatus.value = false
+              pengumumanVerifikasiStatus.value = false
+              AanWijzingStatus.value = false
+              peninjauanKondisiStatus.value = true
+              jaminanPenawaranStatus.value = false
+              verifPembayaranJaminanStatus.value = false
+              pengumumanPenawaranStatus.value = false
+              penawaranStatus.value = false
+              verifPenawaranStatus.value = false
+              pengumumanPemenangStatus.value = false
+              pengembalianUangJaminanStatus.value =false
+              pelunasanStatus.value = false
+              verifPelunasanStatus.value = false
+              PKSStatus.value = false
+              acceptedStatus.value = false
+              rejectedStatus.value = false
+            }
+            else if(data.code === 'pembayaran-jaminan' && data.status !== 'Fail' ){
+              penyampaianDokumenStatus.value = false
+              verifDokKualifStatus.value = false
+              pengumumanVerifikasiStatus.value = false
+              AanWijzingStatus.value = false
+              peninjauanKondisiStatus.value = false
+              jaminanPenawaranStatus.value = true
+              verifPembayaranJaminanStatus.value = false
+              pengumumanPenawaranStatus.value = false
+              penawaranStatus.value = false
+              verifPenawaranStatus.value = false
+              pengumumanPemenangStatus.value = false
+              pengembalianUangJaminanStatus.value =false
+              pelunasanStatus.value = false
+              verifPelunasanStatus.value = false
+              PKSStatus.value = false
+              acceptedStatus.value = false
+              rejectedStatus.value = false
+            }
+            else if(data.code === 'verif-pembayaran-jaminan' && data.status !== 'Fail' ){
+              penyampaianDokumenStatus.value = false
+              verifDokKualifStatus.value = false
+              pengumumanVerifikasiStatus.value = false
+              AanWijzingStatus.value = false
+              peninjauanKondisiStatus.value = false
+              jaminanPenawaranStatus.value = false
+              verifPembayaranJaminanStatus.value = true
+              pengumumanPenawaranStatus.value = false
+              penawaranStatus.value = false
+              verifPenawaranStatus.value = false
+              pengumumanPemenangStatus.value = false
+              pengembalianUangJaminanStatus.value =false
+              pelunasanStatus.value = false
+              verifPelunasanStatus.value = false
+              PKSStatus.value = false
+              acceptedStatus.value = false
+              rejectedStatus.value = false
+            }
+            else if(data.code === 'pengumuman-mitra-tahap-penawaran' && data.status !== 'Fail' ){
+              penyampaianDokumenStatus.value = false
+              verifDokKualifStatus.value = false
+              pengumumanVerifikasiStatus.value = false
+              AanWijzingStatus.value = false
+              peninjauanKondisiStatus.value = false
+              jaminanPenawaranStatus.value = false
+              verifPembayaranJaminanStatus.value = false
+              pengumumanPenawaranStatus.value = true
+              penawaranStatus.value = false
+              verifPenawaranStatus.value = false
+              pengumumanPemenangStatus.value = false
+              pengembalianUangJaminanStatus.value =false
+              pelunasanStatus.value = false
+              verifPelunasanStatus.value = false
+              PKSStatus.value = false
+              acceptedStatus.value = false
+              rejectedStatus.value = false
+            }
+            else if(data.code === 'pengembalian-uang-jaminan-penawaran' && data.status !== 'Fail' ){
+              penyampaianDokumenStatus.value = false
+              verifDokKualifStatus.value = false
+              pengumumanVerifikasiStatus.value = false
+              AanWijzingStatus.value = false
+              peninjauanKondisiStatus.value = false
+              jaminanPenawaranStatus.value = false
+              verifPembayaranJaminanStatus.value = false
+              pengumumanPenawaranStatus.value = false
+              pengembalianUangJaminanPenawaranStatus.value = true
+              penawaranStatus.value = false
+              verifPenawaranStatus.value = false
+              pengumumanPemenangStatus.value = false
+              pengembalianUangJaminanStatus.value =false
+              pelunasanStatus.value = false
+              verifPelunasanStatus.value = false
+              PKSStatus.value = false
+              acceptedStatus.value = false
+              rejectedStatus.value = false
+            }
+            else if(data.code === 'submit-dokumen-penawaran' && data.status !== 'Fail' ){
+              penyampaianDokumenStatus.value = false
+              verifDokKualifStatus.value = false
+              pengumumanVerifikasiStatus.value = false
+              AanWijzingStatus.value = false
+              peninjauanKondisiStatus.value = false
+              jaminanPenawaranStatus.value = false
+              verifPembayaranJaminanStatus.value = false
+              pengumumanPenawaranStatus.value = false
+              penawaranStatus.value = true
+              verifPenawaranStatus.value = false
+              pengumumanPemenangStatus.value = false
+              pengembalianUangJaminanStatus.value =false
+              pelunasanStatus.value = false
+              verifPelunasanStatus.value = false
+              PKSStatus.value = false
+              acceptedStatus.value = false
+              rejectedStatus.value = false
+            }
+            else if(data.code === 'open-dokumen-penawaran' && data.status !== 'Fail' ){
+              penyampaianDokumenStatus.value = false
+              verifDokKualifStatus.value = false
+              pengumumanVerifikasiStatus.value = false
+              AanWijzingStatus.value = false
+              peninjauanKondisiStatus.value = false
+              jaminanPenawaranStatus.value = false
+              verifPembayaranJaminanStatus.value = false
+              pengumumanPenawaranStatus.value = false
+              penawaranStatus.value = false
+              verifPenawaranStatus.value = true
+              pengumumanPemenangStatus.value = false
+              pengembalianUangJaminanStatus.value =false
+              pelunasanStatus.value = false
+              verifPelunasanStatus.value = false
+              PKSStatus.value = false
+              acceptedStatus.value = false
+              rejectedStatus.value = false
+            }
+            else if(data.code === 'penetapan-mitra-pemenang' && data.status !== 'Fail' ){
+              penyampaianDokumenStatus.value = false
+              verifDokKualifStatus.value = false
+              pengumumanVerifikasiStatus.value = false
+              AanWijzingStatus.value = false
+              peninjauanKondisiStatus.value = false
+              jaminanPenawaranStatus.value = false
+              verifPembayaranJaminanStatus.value = false
+              pengumumanPenawaranStatus.value = false
+              penawaranStatus.value = false
+              verifPenawaranStatus.value = false
+              pengumumanPemenangStatus.value = true
+              pengembalianUangJaminanStatus.value =false
+              pelunasanStatus.value = false
+              PKSStatus.value = false
+              acceptedStatus.value = false
+              rejectedStatus.value = false
+            }
+            else if(data.code === 'pengembalian-uang-jaminan' && data.status !== 'Fail' ){
+              penyampaianDokumenStatus.value = false
+              verifDokKualifStatus.value = false
+              pengumumanVerifikasiStatus.value = false
+              AanWijzingStatus.value = false
+              peninjauanKondisiStatus.value = false
+              jaminanPenawaranStatus.value = false
+              verifPembayaranJaminanStatus.value = false
+              pengumumanPenawaranStatus.value = false
+              penawaranStatus.value = false
+              verifPenawaranStatus.value = false
+              pengumumanPemenangStatus.value = false
+              pengembalianUangJaminanStatus.value =true
+              pelunasanStatus.value = false
+              PKSStatus.value = false
+              acceptedStatus.value = false
+              rejectedStatus.value = false
+            }
+            else if(data.code === 'pelunasan' && data.status !== 'Fail'){
+              penyampaianDokumenStatus.value = false
+              verifDokKualifStatus.value = false
+              pengumumanVerifikasiStatus.value = false
+              AanWijzingStatus.value = false
+              peninjauanKondisiStatus.value = false
+              jaminanPenawaranStatus.value = false
+              verifPembayaranJaminanStatus.value = false
+              pengumumanPenawaranStatus.value = false
+              penawaranStatus.value = false
+              verifPenawaranStatus.value = false
+              pengumumanPemenangStatus.value = false
+              pengembalianUangJaminanStatus.value =false
+              pelunasanStatus.value = true
+              verifPelunasanStatus.value = false
+              PKSStatus.value = false
+              acceptedStatus.value = false
+              rejectedStatus.value = false
+            }
+            else if(data.code === 'verif-pelunasan' && data.status !== 'Fail'){
+              penyampaianDokumenStatus.value = false
+              verifDokKualifStatus.value = false
+              pengumumanVerifikasiStatus.value = false
+              AanWijzingStatus.value = false
+              peninjauanKondisiStatus.value = false
+              jaminanPenawaranStatus.value = false
+              verifPembayaranJaminanStatus.value = false
+              pengumumanPenawaranStatus.value = false
+              penawaranStatus.value = false
+              verifPenawaranStatus.value = false
+              pengumumanPemenangStatus.value = false
+              pengembalianUangJaminanStatus.value =false
+              pelunasanStatus.value = false
+              verifPelunasanStatus.value = true
+              PKSStatus.value = false
+              acceptedStatus.value = false
+              rejectedStatus.value = false
+            }
+            else if(data.code === 'penandatanganan-pks' && data.status !== 'Fail' ){
+              penyampaianDokumenStatus.value = false
+              verifDokKualifStatus.value = false
+              pengumumanVerifikasiStatus.value = false
+              AanWijzingStatus.value = false
+              peninjauanKondisiStatus.value = false
+              jaminanPenawaranStatus.value = false
+              verifPembayaranJaminanStatus.value = false
+              pengumumanPenawaranStatus.value = false
+              penawaranStatus.value = false
+              verifPenawaranStatus.value = false
+              pengumumanPemenangStatus.value = false
+              pengembalianUangJaminanStatus.value =false
+              pelunasanStatus.value = false
+              verifPelunasanStatus.value = false
+              PKSStatus.value = true
+              acceptedStatus.value = false
+              rejectedStatus.value = false
+            }
+          }
+          if(dataUser.value.jenis_penyelenggara === 'biro-reklame'){
+            formLabel.value = {
+              label1: '1. Form Pernyataan Administrasi',
+              label2: '2. Akta Pendirian',
+              label3: '3. Nomor Induk Berusaha (NIB)',
+              label4: '4. Nomor Pokok Wajib Pajak (NPWP)',
+              label5: '5. Izin Pelaku Teknis Bangunan (IPTB) - Minimal gol. B',
+              label6: '6. Surat Izin Usaha Jasa Konstruksi (SIUJK)',
+              label7: '7. Nomor Pokok Wajib Pajak Reklame Daerah (NPWPD)',
+              label8: '8. Rekening Atas Nama Perusahaan',
+              label9: '9. Surat Pernyataan Peserta',
+            }
+          }
+          else if (dataUser.value.jenis_penyelenggara === 'pemilik-reklame' && dataUser.value.jenis_entitas === 'corporate'){
+            formLabel.value = {
+              label1: '1. Form Pernyataan Administrasi',
+              label2: '2. Akta Pendirian',
+              label3: '3. Nomor Induk Berusaha (NIB)',
+              label4: '4. Nomor Pokok Wajib Pajak (NPWP)',
+              label5: '5. Identitas diri Direksi (KTP/SIM/PASPOR) / yang dikuasakan',
+              label6: '6. Surat kuasa jika dikuasakan',
+              label7: '7. Surat Pernyataan Peserta',
+            }
+          }
+          else if (dataUser.value.jenis_penyelenggara === 'pemilik-reklame' && dataUser.value.jenis_entitas === 'personal'){
+            formLabel.value = {
+              label1: '1. Form Pernyataan Administrasi',
+              label2: '2. KTP/SIM/PASPOR atau yang dikuasakan',
+              label3: '3. Surat kuasa pengurusan - jika dikuasakan',
+              label4: '4. Izin Pelaku Teknis Bangunan (IPTB) - Minimal gol. B',
+              label5: '5. Surat Izin Usaha Jasa Konstruksi (SIUJK)',
+              label6: '6. Surat Pernyataan Peserta',
+            }
+          }
+        },
+        { deep: true } // Enable deep watch
+    );
+
+    return {
+      getAssetPath,
+      status,
+      statusDone,
+      timelines_process,
+      penyampaianDokumenStatus ,
+      MulaiPaket ,
+      verifikasiStatus ,
+      verifDokKualifStatus ,
+      pengumumanVerifikasiStatus ,
+      AanWijzingStatus ,
+      peninjauanKondisiStatus ,
+      jaminanPenawaranStatus ,
+      pengumumanPenawaranStatus ,
+      pengembalianUangJaminanPenawaranStatus,
+      penawaranStatus ,
+      verifPenawaranStatus,
+      pengumumanPemenangStatus ,
+      pengembalianUangJaminanStatus,
+      nominalPenawaran ,
+      pelunasanStatus ,
+      verifPelunasanStatus,
+      PKSStatus ,
+      acceptedStatus ,
+      rejectedStatus ,
+      nilaiBatasBawah,
+      nilaiBatasBawah_number,
+      formUploadJaminan,
+      checkdataJaminan,
+      refFormJaminan,
+      refFormPelunasan,
+      dataUser,
+      verifPembayaranJaminanStatus,
+      timeline_configs,
+      showBAPenawaran,
+      disablePenawaran,
+      formLabel ,
+      popUpDialogCekDokumen,
+      submitPenawaran,
+      getInitiateJaminan,
+      parserColumnValue,
+      formatCurrency,
+      parseCurrency,
+      setUploadBuktiJaminan,
+      setUploadSTS,
+      submitJaminan,
+      submitPelunasan,
+      checkDataPelunasan,
+      formUploadPelunasan,
+      setUploadBuktiPelunasan,
+      setUploadSTSPelunasan,
+    };
+  },
+});
+</script>
+<style scoped>
+
+.el-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dt,
+.dd {
+  display: flex;
+  align-items: center;
+}
+
+@media (max-width: 576px) {
+  .dt {
+    justify-content: flex-start;
+    text-align: left;
+  }
+  
+  .dd {
+    justify-content: flex-start;
+    text-align: left;
+  }
+}
+</style>

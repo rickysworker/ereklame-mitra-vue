@@ -287,7 +287,16 @@ export default defineComponent({
           infoDataNpwp1.value = await checkNpwp(value);
           props.formData.email_perusahaan = infoDataNpwp1.value.data.email;
           props.formData.telepon_perusahaan = infoDataNpwp1.value.data.telp;
-        loadingNpwp1.value = false;
+          props.formData.nama_perusahaan = infoDataNpwp1.value.data.nama
+          props.formData.alamat_perusahaan = {
+            jalan : infoDataNpwp1.value.data.alamat,
+            kelurahan : infoDataNpwp1.value.data.kelurahan,
+            kecamatan : infoDataNpwp1.value.data.kecamatan,
+            kabkot : infoDataNpwp1.value.data.kabkot,
+            provinsi : infoDataNpwp1.value.data.provinsi
+          }
+          // console.log(infoDataNpwp1)
+          loadingNpwp1.value = false;
         }
         else{
         infoDataNpwp1.value = {
@@ -313,6 +322,14 @@ export default defineComponent({
           infoDataNpwp2.value = await checkNpwp(value);
           props.formData.email_pimpinan_perusahaan = infoDataNpwp2.value.data.email;
           props.formData.telepon_pimpinan_perusahaan = infoDataNpwp2.value.data.telp;
+          props.formData.nama_pimpinan_perusahaan = infoDataNpwp2.value.data.nama
+          props.formData.alamat_pimpinan_perusahaan = {
+            jalan : infoDataNpwp2.value.data.alamat,
+            kelurahan : infoDataNpwp2.value.data.kelurahan,
+            kecamatan : infoDataNpwp2.value.data.kecamatan,
+            kabkot : infoDataNpwp2.value.data.kabkot,
+            provinsi : infoDataNpwp2.value.data.provinsi
+          }
           loadingNpwp2.value = false;
         }
         else{
@@ -339,6 +356,14 @@ export default defineComponent({
           infoDataNpwp3.value = await checkNpwp(value);
           props.formData.email_pj_perusahaan = infoDataNpwp3.value.data.email;
           props.formData.telepon_pj_perusahaan = infoDataNpwp3.value.data.telp;
+          props.formData.nama_pj_perusahaan = infoDataNpwp3.value.data.nama
+          props.formData.alamat_pj_perusahaan = {
+            jalan : infoDataNpwp3.value.data.alamat,
+            kelurahan : infoDataNpwp3.value.data.kelurahan,
+            kecamatan : infoDataNpwp3.value.data.kecamatan,
+            kabkot : infoDataNpwp3.value.data.kabkot,
+            provinsi : infoDataNpwp3.value.data.provinsi
+          }
           loadingNpwp3.value = false;
         }
         else{
@@ -390,7 +415,7 @@ export default defineComponent({
         setTimeout(() => {
           // 907351191036000
           ApiService.post('/referensi/get-npwp', { npwp: npwp }).then((resp) => {
-            console.log(resp)
+            // console.log(resp.data)
             let resApi = {};
               if (resp.status === 200) {
                 if(resp.data.success === false){
