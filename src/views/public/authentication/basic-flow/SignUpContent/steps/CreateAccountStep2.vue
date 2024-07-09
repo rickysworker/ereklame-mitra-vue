@@ -364,7 +364,6 @@ export default defineComponent({
             kabkot : infoDataNpwp3.value.data.kabkot,
             provinsi : infoDataNpwp3.value.data.provinsi
           }
-          // sas
           loadingNpwp3.value = false;
         }
         else{
