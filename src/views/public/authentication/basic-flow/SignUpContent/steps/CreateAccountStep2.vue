@@ -352,7 +352,7 @@ export default defineComponent({
       if (value) {
         displayInfoNpwp3.value = true;
         loadingNpwp3.value = true;
-        if( value.length >= 15 && value.length <= 16 ){
+        if( value.length >= 15 && value.length <= 16 ){ 
           infoDataNpwp3.value = await checkNpwp(value);
           props.formData.email_pj_perusahaan = infoDataNpwp3.value.data.email;
           props.formData.telepon_pj_perusahaan = infoDataNpwp3.value.data.telp;
@@ -364,6 +364,7 @@ export default defineComponent({
             kabkot : infoDataNpwp3.value.data.kabkot,
             provinsi : infoDataNpwp3.value.data.provinsi
           }
+          // sas
           loadingNpwp3.value = false;
         }
         else{
