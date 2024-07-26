@@ -1,6 +1,6 @@
 <template>
   <div class="text-center mt-10">
-    <h2 class="fw-bolder text-primary"> Kenapa harus eReklame ? </h2>
+    <h2 class="fw-bolder text-primary"> Beriklan di Aset Pemprov DKI Jakarta </h2>
   </div>
   <div class="row mt-10 animated"><br>
       <div class="col-12 col-md-3 mb-5" style="height: 20vh">
@@ -10,7 +10,7 @@
               <i class="bi bi-hand-thumbs-up fs-5x text-primary mt-10"></i>
             </div>
             <div class="text-center mt-3">
-              <span class="text-hover-primary">eReklame memberikan informasi terkait paket lelang secara lengkap dan terperinci.</span>
+              <span class="text-hover-primary">Berada di Lokasi Strategis</span>
             </div>
           </div>
         </div>
@@ -22,7 +22,7 @@
               <i class="bi bi-info-circle fs-5x text-primary mt-10"></i>
             </div>
             <div class="text-center mt-3">
-              <span class="text-hover-primary">Paket lelang auto-update untuk mitra dapat berpartisipasi mengikut lelang reklame.</span>
+              <span class="text-hover-primary">Mendukung perbaikan layanan publik di Pemprov DKI Jakarta.</span>
             </div>
           </div>
         </div>
@@ -34,7 +34,7 @@
               <i class="bi bi-star-half fs-5x text-primary mt-10"></i>
             </div>
             <div class="text-center mt-3">
-              <span class="text-hover-primary">Informasi proses pemilihan mitra secara disajikan terbuka dan transparan.</span>
+              <span class="text-hover-primary">Memberikan kontribusi untuk pembangunan dan perbaikan infrastruktur di Pemprov DKI Jakarta.</span>
             </div>
           </div>
         </div>
@@ -46,7 +46,7 @@
               <i class="bi bi-stack fs-5x text-primary mt-10"></i>
             </div>
             <div class="text-center mt-3">
-              <span class="text-hover-primary">Mengikuti lelang reklame dapat dilakukan dengan mudah tanpa perlu datang ke lokasi.</span>
+              <span class="text-hover-primary">Informasi proses pemilihan mitra disajikan secara terbuka dan transparan.</span>
             </div>
           </div>
         </div>

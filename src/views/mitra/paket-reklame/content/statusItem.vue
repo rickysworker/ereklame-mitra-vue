@@ -11,10 +11,10 @@
             <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
               <div class="mb-3 mb-md-0 fw-semobold text-wrap">
                 <h6 class="text-dark fw-bold">
-                  Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>, paket ini belum dapat di ikuti.
+                  Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>, 
                 </h6>
                 <label class="text-dark ">
-                  Silangkan menunggu hingga pemilihan paket yang dilakukan pada tanggal 
+                  Paket ini belum dapat di ikuti, silakan menunggu hingga pemilihan paket yang dilakukan pada tanggal 
                   <span class="text-info fw-bold pe-7 text-decoration-underline">{{ timelines_process.start_date }}  - {{ timelines_process.end_date }} </span>
                 </label>
               </div>
@@ -29,9 +29,9 @@
             <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
               <div class="mb-3 mb-md-0 fw-semobold text-wrap">
                 <h6 class="text-dark fw-bold">
-                  Halo <span class="text-decoration-underline">{{ dataUser.nama_perusahaan }}</span>, pemilihan paket sudah dapat dilakukan.
+                  Halo <span class="text-decoration-underline">{{ dataUser.nama_perusahaan }}</span>,
                 </h6>
-                <label class="text-dark">Silahkan ikuti paket dan unggah dokumen persyaratan administrasi.
+                <label class="text-dark">Pemilihan paket sudah dapat dilakukan, silakan ikuti paket dan unggah dokumen persyaratan administrasi.
                 </label>
               </div>
             </div>
@@ -45,9 +45,9 @@
             <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
               <div class="mb-3 mb-md-0 fw-semobold text-wrap">
                 <h6 class="text-dark fw-bold">
-                  Halo <span class="text-decoration-underline">{{ dataUser.nama_perusahaan }}</span>, paket ini telah berhasil di ikuti.
+                  Halo <span class="text-decoration-underline">{{ dataUser.nama_perusahaan }}</span>,
                 </h6>
-                <label class="text-dark ">Mohon menunggu verifikasi pada periode selanjutnya.
+                <label class="text-dark "> Paket ini telah berhasil di ikuti, mohon menunggu verifikasi pada periode selanjutnya.
                 </label>
               </div>
               <el-button class='bg-primary my-1' color="#1B84FF" :loading="false" @click="popUpDialogCekDokumen = true" size="small" style="float: right;">
@@ -67,9 +67,9 @@
             <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
               <div class="mb-3 mb-md-0 fw-semobold text-wrap">
                 <h6 class="text-dark fw-bold">
-                  Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>, silahkan menunggu proses verifikasi dokumen.
+                  Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>,
                 </h6>
-                <label class="text-dark  ">Verifikasi dokumen akan berlangsung pada periode : 
+                <label class="text-dark  ">Silakan menunggu proses verifikasi dokumen yang akan berlangsung pada periode : 
                   <span class="text-info  pe-7 text-decoration-underline">{{ timelines_process.start_date }}  - {{ timelines_process.end_date }} </span>
                 </label>
               </div>
@@ -84,9 +84,9 @@
             <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
               <div class="mb-3 mb-md-0 fw-semobold text-wrap">
                 <h6 class="text-dark fw-bold fc-red">
-                 Halo <span class="text-decoration-underline "> {{dataUser.nama_perusahaan}} </span>, dokumen persyaratan adminitrasi anda sedang kami verifikasi.
+                 Halo <span class="text-decoration-underline "> {{dataUser.nama_perusahaan}} </span>,
                 </h6>
-                <label class="text-dark text-primary">Silahkan menunggu hingga proses verifikasi dokumen berakhir.
+                <label class="text-dark text-primary">Silahkan menunggu hingga proses verifikasi dokumen selesai.
                 </label>
               </div>
 
@@ -101,9 +101,9 @@
             <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
               <div class="mb-3 mb-md-0 fw-semobold text-wrap ">
                 <h6 class="text-dark fw-bold">
-                  Halo <span class="text-decoration-underline">{{ dataUser.nama_perusahaan }}</span>, tahap verifikasi dokumen kualifikasi telah berakhir.
+                  Halo <span class="text-decoration-underline">{{ dataUser.nama_perusahaan }}</span>,
                 </h6>
-                <label class="text-dark ">Mohon menunggu tahap pengumuman verifikasi.
+                <label class="text-dark "> Tahap verifikasi dokumen kualifikasi telah selesai, Mohon menunggu tahap pengumuman verifikasi.
                 </label>
               </div>
             </div>
@@ -120,9 +120,9 @@
             <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
               <div class="mb-3 mb-md-0 fw-semobold text-wrap">
                 <h6 class="text-dark fw-bold">
-                  Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>, mohon menunggu periode pengumuman hasil verifikasi.
+                  Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>,
                 </h6>
-                <label class="text-dark  ">Verifikasi akan diumumkan pada tanggal : 
+                <label class="text-dark  ">Mohon menunggu periode pengumuman hasil verifikasi akan diumumkan pada tanggal : 
                   <span class="text-info  pe-7 text-decoration-underline">{{ timelines_process.start_date }}  - {{ timelines_process.end_date }} </span>
                 </label>
               </div>
@@ -137,9 +137,9 @@
             <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
               <div class="mb-3 mb-md-0 fw-semobold text-wrap">
                 <h6 class="text-dark fw-bold">
-                  Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>, tahap pengumuman hasil verifikasi sedang berlangsung.
+                  Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>,
                 </h6>
-                <label class="text-dark ">Silahkan menunggu hingga proses verifikasi berakhir.
+                <label class="text-dark "> Tahap pengumuman hasil verifikasi sedang berlangsung, Silahkan menunggu hingga proses selesai.
                 </label>
               </div>
             </div>
@@ -153,11 +153,12 @@
             <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
               <div class="mb-3 mb-md-0 fw-semobold text-wrap">
                 <h6 class="text-dark fw-bold">
-                  Selamat <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>, dokumen anda telah di setujui dari hasil verifikasi.
+                  Selamat <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>,
                 </h6>
+                <p> Dokumen anda telah di setujui dari hasil verifikasi. Aanwijzing akan dilakukan secara online menggunakan zoom meeting dengan keterangan sebagai berikut:</p>
+                    <p></p>
                 <div class="card mb-3">
                   <div class="card-body py-3 px-4 border rounded border-dashed border-primary">
-                    <p>Aanwijzing akan dilakukan secara online menggunakan zoom meeting dengan keterangan sebagai berikut:</p>
                     <div class="row mb-2">
                       <dd class="col-3 col-md-3">Hari / Tanggal</dd>
                       <dd class="col-1"><span style="float:right">:</span></dd>
@@ -173,11 +174,10 @@
                       <dd class="col-1"><span style="float:right">:</span></dd>
                       <dd class="col-8 col-md-8"><a class='flex flex-md-warp' href="https://zoom.us/hdjafha2asodihf208y32hhv9q34=3498hg">Link Zoom</a></dd>
                     </div>
-                    <p>Diharapkan kepada bapak/ibu calon mitra untuk mengikuti kegiatan ini</p>
                   </div>
                 </div>
                 <label>
-                  Silahkan download file berita acara : <a href='#' class='badge badge-light-primary' download>berita_acara.pdf</a> pengumuman hasil verifikasi dokumen persyaratan administrasi dan mohon menunggu tahap pengumuman verifikasi.</label>
+                  <p>Diharapkan kepada bapak/ibu calon mitra untuk mengikuti kegiatan ini dan mohon menunggu tahap pengumuman verifikasi.</p></label>
               </div>
             </div>
           </div>
@@ -194,11 +194,11 @@
             <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
               <div class="mb-3 mb-md-0 fw-semobold text-wrap">
                 <h6 class="text-dark fw-bold">
-                  Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>, mohon menunggu tahap Aanwijzing.
+                  Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>,
                 </h6>
+                <p>Aanwijzing akan dilakukan secara online menggunakan zoom meeting dengan keterangan sebagai berikut :</p>
                 <div class="card mb-3">
                   <div class="card-body py-3 px-4 border rounded border-dashed border-primary">
-                    <p>Aanwijzing akan dilakukan secara online menggunakan zoom meeting dengan keterangan sebagai berikut:</p>
                     <div class="row mb-2">
                       <dd class="col-3 col-md-3">Hari / Tanggal</dd>
                       <dd class="col-1"><span style="float:right">:</span></dd>
@@ -214,10 +214,10 @@
                       <dd class="col-1"><span style="float:right">:</span></dd>
                       <dd class="col-8 col-md-8"><a class='flex flex-md-warp' href="https://zoom.us/hdjafha2asodihf208y32hhv9q34=3498hg">Link Zoom</a></dd>
                     </div>
-                    <p>Diharapkan kepada bapak/ibu calon mitra untuk mengikuti kegiatan ini</p>
                   </div>
                 </div>
-                <label class="text-dark  ">Aanwijzing akan berlangsung pada tanggal : 
+                <label class="text-dark  ">Diharapkan kepada bapak/ibu calon mitra untuk mengikuti kegiatan ini dan 
+                    periode Aanwijzing akan berlangsung pada tanggal : 
                   <span class="text-info  pe-7 text-decoration-underline">{{ timelines_process.start_date }}  - {{ timelines_process.end_date }} </span>
                 </label>
               </div>
@@ -231,10 +231,10 @@
             </span>
             <div class="d-flex flex-column flex-md-row flex-wrap flex-md-nowrap align-items-start">
               <div class="mb-3 mb-md-0 fw-semibold text-wrap w-100">
-                <h5 class="text-dark fw-bold mb-3 mt-3">Informasi Aanwijzing</h5>
+                <h5 class="text-dark fw-bold mb-3 mt-3">Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>,</h5>
+                <p>Kami sampaikan bahwa Aanwijzing akan dilakukan secara online menggunakan zoom meeting pada:</p>
                 <div class="card mb-3">
                   <div class="card-body py-3 px-4 border rounded border-dashed border-primary">
-                    <p>Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>, kami sampaikan bahwa Aanwijzing akan dilakukan secara online menggunakan zoom meeting pada:</p>
                     <div class="row mb-2">
                       <dd class="col-3 col-md-3">Hari / Tanggal</dd>
                       <dd class="col-1"><span style="float:right">:</span></dd>
@@ -250,9 +250,9 @@
                       <dd class="col-1"><span style="float:right">:</span></dd>
                       <dd class="col-8 col-md-8"><a class='flex flex-md-warp' href="https://zoom.us/hdjafha2asodihf208y32hhv9q34=3498hg">Link Zoom</a></dd>
                     </div>
-                    <p>Diharapkan kepada bapak/ibu calon mitra untuk mengikuti kegiatan ini</p>
                   </div>
                 </div>
+                <p>Diharapkan kepada bapak/ibu calon mitra untuk mengikuti kegiatan ini.</p>
               </div>
             </div>
           </div>
@@ -265,11 +265,11 @@
             <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
               <div class="mb-3 mb-md-0 fw-semobold text-wrap">
                 <h6 class="text-dark fw-bold">
-                  Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>, Aanwijzing telah dilaksanakan.
+                  Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>,
                 </h6>
+                <p>Aanwijzing telah dilaksanakan dan kami sampaikan bahwa Peninjauan Kondisi Eksisting akan dilakukan pada:</p>
                 <div class="card mb-3">
                   <div class="card-body py-3 px-4 border rounded border-dashed border-primary">
-                    <p>Kami sampaikan bahwa Peninjauan Kondisi Eksisting akan dilakukan pada:</p>
                     <div class="row mb-2">
                       <dd class="col-3 col-md-3">Hari / Tanggal</dd>
                       <dd class="col-1"><span style="float:right">:</span></dd>
@@ -285,11 +285,11 @@
                       <dd class="col-1"><span style="float:right">:</span></dd>
                       <dd class="col-8 col-md-8">Kantor JAMC</dd>
                     </div>
-                    <p>Diharapkan kepada bapak/ibu calon mitra untuk mengikuti kegiatan ini.</p>
-                    <p>Berikut rundown acara untuk peninjauan kondisi existing : <a class="badge badge-light-primary" href="#">rundown acara.pdf</a></p>
                   </div>
                 </div>
-                <label class="text-dark">Silahkan download BA Aanwijzing : <a href="">berita acara.pdf</a></label>
+                <p>Diharapkan kepada bapak/ibu calon mitra untuk mengikuti kegiatan ini.</p>
+                <p>Berikut rundown acara untuk peninjauan kondisi existing : <a class="badge badge-light-primary" href="#">rundown acara.pdf</a></p>
+                <label class="text-dark">Silahkan download BA Aanwijzing : <a href=""  class="badge badge-light-primary">berita_acara.pdf</a></label>
               </div>
             </div>
           </div>
@@ -305,12 +305,12 @@
             </span>
             <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
               <div class="mb-3 mb-md-0 fw-semobold text-wrap">
-                <h6 class="text-dark fw-bold mb-3 mt-3">
-                  Informasi Peninjauan Kondisi Existing
+                <h6 class="text-dark fw-bold">
+                  Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>,
                 </h6>
+                <p>Peninjauan kondisi existing objek reklame akan dilakukan dengan informasi sebagai berikut:</p>
                 <div class="card mb-3">
                   <div class="card-body py-3 px-4 border rounded border-dashed border-primary">
-                    <p>Peninjauan Kondisi Existing Objek Reklame akan dilakukan dengan informasi sebagai berikut:</p>
                     <div class="row mb-2">
                       <dd class="col-3 col-md-3">Hari / Tanggal</dd>
                       <dd class="col-1"><span style="float:right">:</span></dd>
@@ -326,10 +326,10 @@
                       <dd class="col-1"><span style="float:right">:</span></dd>
                       <dd class="col-8 col-md-8">Kantor JAMC</dd>
                     </div>
-                    <p>Bagi bapak/ibu calon mitra yang ingin mengikuti kegiatan ini, diharapkan hadir sesuai dengan waktu dan lokasi yang telah ditentukan. </p>
-                    <p>Berikut rundown acara untuk peninjauan kondisi existing : <a class="badge badge-light-primary" href="#">rundown acara.pdf</a></p>
                   </div>
                 </div>
+                <p>Bagi bapak/ibu calon mitra yang ingin mengikuti kegiatan ini, diharapkan hadir sesuai dengan waktu dan lokasi yang telah ditentukan. </p>
+                <p>Berikut rundown acara untuk peninjauan kondisi existing : <a class="badge badge-light-primary" href="#">rundown acara.pdf</a></p>
               </div>
             </div>
           </div>
@@ -342,11 +342,11 @@
             <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
               <div class="mb-3 mb-md-0 fw-semobold text-wrap">
                 <h6 class="text-dark fw-bold">
-                  Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>, mohon menunggu tahap Peninjauan Kondisi.
+                  Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>,
                 </h6>
+                <p>Kami sampaikan bahwa peninjauan kondisi eksisting akan dilakukan pada:</p>
                 <div class="card mb-3">
                   <div class="card-body py-3 px-4 border rounded border-dashed border-primary">
-                    <p>Kami sampaikan bahwa Peninjauan Kondisi Eksisting akan dilakukan pada:</p>
                     <div class="row mb-2">
                       <dd class="col-3 col-md-3">Hari / Tanggal</dd>
                       <dd class="col-1"><span style="float:right">:</span></dd>
@@ -362,10 +362,10 @@
                       <dd class="col-1"><span style="float:right">:</span></dd>
                       <dd class="col-8 col-md-8">Kantor JAMC</dd>
                     </div>
-                    <p>Diharapkan kepada bapak/ibu calon mitra untuk mengikuti kegiatan ini</p>
-                    <p>Berikut rundown acara untuk peninjauan kondisi existing : <a class="badge badge-light-primary" href="#">rundown acara.pdf</a></p>
                   </div>
                 </div>
+                <p>Diharapkan kepada bapak/ibu calon mitra untuk mengikuti kegiatan ini</p>
+                <p>Berikut rundown acara untuk peninjauan kondisi existing : <a class="badge badge-light-primary" href="#">rundown acara.pdf</a></p>
                 <label class="text-dark ">Peninjauan kondisi akan berlangsung pada tanggal : 
                   <span class="text-info  pe-7 text-decoration-underline">{{ timelines_process.start_date }}  - {{ timelines_process.end_date }} </span>
                 </label>
@@ -381,9 +381,9 @@
             <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
               <div class="mb-3 mb-md-0 fw-semobold text-wrap">
                 <h6 class="text-dark fw-bold">
-                  Tahap Peninjauan Kondisi Existing telah berakhir.
+                  Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>,
                 </h6>
-                <label class="text-dark ">Silahkan download Berita Acara : <a href="">berita acara.pdf</a>, mohon menunggu tahap selanjutnya.</label>
+                <label class="text-dark ">Peninjauan kondisi eksisting telah selesai dan silakan download Berita Acara Peninjauan Kondisi Eksisting: <a href="" class="badge badge-light-primary" >berita_acara.pdf</a>, mohon menunggu tahap selanjutnya.</label>
               </div>
             </div>
           </div>
@@ -400,9 +400,9 @@
             <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
               <div class="mb-3 mb-md-0 fw-semobold text-wrap">
                 <h6 class="text-dark fw-bold">
-                  Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>, silahkan menunggu tahap jaminan penawaran.
+                  Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>,
                 </h6>
-                <label class="text-dark ">Jaminan penawaran akan di lakukan pada periode : 
+                <label class="text-dark ">Tahap pembayaran uang jaminan akan di lakukan pada periode : 
                   <span class="text-info  pe-7 text-decoration-underline">{{ timelines_process.start_date }}  - {{ timelines_process.end_date }} </span>
                 </label>
               </div>
@@ -417,8 +417,9 @@
             <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
               <div class="mb-3 mb-md-0 fw-semobold text-wrap">
                 <h6 class="text-dark fw-bold mb-3 mt-3">
-                  Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>, tahap jaminan penawaran sedang berlangsung.
+                  Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>,
                 </h6>
+                <p> Tahap pembayaran uang jaminan sedang berlangsung silakan isi form dibawah ini.</p>
                 <div class="card mb-3">
                   <div class="card-body py-3 px-5 border rounded border-dashed border-primary">
                     <VForm ref="refFormJaminan" :model="formUploadJaminan" :validation-schema="checkdataJaminan">
@@ -528,7 +529,7 @@
                     </pre> -->
                   </div>
                 </div>
-                <label class="text-dark ">Silahkan upload bukti pembayaran uang jaminan sesuai dengan Surat Tanda Setoran (STS) pada periode
+                <label class="text-dark ">Silakan upload bukti pembayaran uang jaminan sesuai dengan Surat Tanda Setoran (STS) pada periode
                   <span class="text-info text-decoration-underline">{{ timelines_process.start_date }}  - {{ timelines_process.end_date }}</span>.
                 </label>
               </div>
@@ -540,12 +541,12 @@
                 :src="getAssetPath('media/icons/duotune/general/gen003.svg')"
               />
             </span>
-            <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
+            <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap gap-5">
               <div class="mb-3 mb-md-0 fw-semobold text-wrap">
                 <h6 class="text-dark fw-bold">
-                  Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>, tahap Pembayaran Jaminan telah berakhir.
+                  Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>, 
                 </h6>
-                <label class="text-dark">Mohon menunggu tahap selanjutnya.</label>
+                <label class="text-dark">Tahap pembayaran uang jaminan telah selesai dan mohon menunggu tahap selanjutnya.</label>
               </div>
               <el-button class='bg-primary my-1' color="#1B84FF" :loading="false" size="small" style="float: right;">
                 <span class="fw-bolder me-2">Lihat Dokumen</span><i class="bi bi-file-eye-fill fs-4 text-white"></i>
@@ -564,11 +565,11 @@
             <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
               <div class="mb-3 mb-md-0 fw-semobold text-wrap">
                 <h6 class="text-dark fw-bold">
-                  Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>, silahkan menunggu proses verifikasi pembayaran jaminan.
+                  Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>,
                 </h6>
-                <label class="text-dark ">Tahap akan berlangsung pada periode : 
+                <p>Silakan menunggu proses verifikasi pembayaran jaminan yang akan berlangsung pada periode : 
                   <span class="text-info pe-7 text-decoration-underline">{{ timelines_process.start_date }}  - {{ timelines_process.end_date }} </span>
-                </label>
+                </p>
               </div>
             </div>
           </div>
@@ -581,10 +582,10 @@
             <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
               <div class="mb-3 mb-md-0 fw-semobold text-wrap">
                 <h6 class="text-dark fw-bold">
-                 Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>,tahap verifikasi pembayaran jaminan anda sedang dilakukan.
+                 Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>,
                 </h6>
-                <label class="text-dark">Silahkan menunggu hingga proses verifikasi berakhir.
-                </label>
+                <p p>Tahap verifikasi pembayaran uang jaminan anda sedang dilakukan, silakan menunggu hingga proses verifikasi selesai.
+                </p>
               </div>
 
             </div>
@@ -598,10 +599,10 @@
             <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
               <div class="mb-3 mb-md-0 fw-semobold text-wrap">
                 <h6 class="text-dark fw-bold">
-                  Halo <span class="text-decoration-underline">{{ dataUser.nama_perusahaan }}</span>, tahap verifikasi pembayaran jaminan telah berakhir.
+                  Halo <span class="text-decoration-underline">{{ dataUser.nama_perusahaan }}</span>,
                 </h6>
-                <label class="text-dark">Mohon menunggu pengumuman hasil verifikasi pembayaran jaminan.
-                </label>
+                <p > Tahap verifikasi pembayaran uang jaminan telah selesai dan mohon menunggu pengumuman hasil verifikasi pembayaran jaminan.
+                </p>
               </div>
             </div>
           </div>
@@ -618,10 +619,10 @@
             <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
               <div class="mb-3 mb-md-0 fw-semobold text-wrap">
                 <h6 class="text-dark fw-bold">
-                 Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>, pengumuman mitra yang dapat mengikuti tahapan penawaran akan berlangsung.
+                 Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>,
                 </h6>
-                <label class="text-dark">Silahkan menunggu hingga periode pengumuman berlangsung.
-                </label>
+                <p >Mohon Menunggu Tahap Pengumuman Mitra yang dapat mengikuti tahap penawaran yang akan berlangsung, silahkan menunggu hingga periode pengumuman selesai.
+                </p>
               </div>
             </div>
           </div>
@@ -634,11 +635,11 @@
             <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
               <div class="mb-3 mb-md-0 fw-semobold text-wrap">
                 <h6 class="text-dark fw-bold">
-                Pengumuman mitra tahap penawaran sedang berlangsung.
+                 Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>,
                 </h6>
-                <label class="text-dark">Mohon menunggu pengumuman mitra tahap penawaran karena sedang dilakukan penyeleksian mitra sampai periode :
-                  <span class="text-info text-decoration-underline">{{ timelines_process.start_date }} - {{ timelines_process.end_date }} </span>.
-                </label>
+                <p >Mohon menunggu pengumuman mitra tahap penawaran yang sedang berlangsung karena dan dilakukan penyeleksian mitra sampai periode :
+                <span class="text-info text-decoration-underline">{{ timelines_process.start_date }} - {{ timelines_process.end_date }} </span>.
+                </p>
               </div>
             </div>
           </div>
@@ -651,9 +652,10 @@
             <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
               <div class="mb-3 mb-md-0 fw-semobold text-wrap">
                 <h6 class="text-dark fw-bold">
-                  Pengumuman Mitra Tahap Penawaran telah berakhir.
+                 Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>,
                 </h6>
-                <label class="text-dark ">Berita Acara : <a href="">berita acara.pdf</a>, mohon menunggu tahap selanjutnya.</label>
+                <p>
+                  Anda dinyatakan lolos dan dapat mengikuti tahap Penawaran, mohon menunggu tahap selanjutnya.</p>
               </div>
             </div>
           </div>
@@ -669,11 +671,11 @@
             <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
               <div class="mb-3 mb-md-0 fw-semobold text-wrap">
                 <h6 class="text-dark fw-bold">
-                  Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>, tahap pengembalian uang jaminan penawaran segera berlangsung.
+                  Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>,
                 </h6>
-                <label class="text-dark ">Mohon untuk menunggu tahap pengembalian uang jaminan penawaran yang akan berlangsung pada periode : 
+                <p >Tahap pengembalian uang jaminan penawaran segera berlangsung, mohon untuk menunggu tahap pengembalian uang jaminan penawaran yang akan berlangsung pada periode : 
                   <span class="text-info fw-bold pe-7 text-decoration-underline">{{ timelines_process.start_date }}  - {{ timelines_process.end_date }} </span>
-                </label>
+                </p>
               </div>
             </div>
           </div>
@@ -686,9 +688,9 @@
             <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
               <div class="mb-3 mb-md-0 fw-semobold text-wrap">
                 <h6 class="text-dark fw-bold">
-                 Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>, tahap pengembalian uang jaminan penawaran sedang berlansung.
+                 Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>,
                 </h6>
-                <label class="text-dark my-3">Silahkan cek data anda dibawah ini.
+                <label class="text-dark my-3">Tahap pengembalian uang jaminan penawaran sedang berlansung.Silakan cek data anda dibawah ini.
                 </label>
                 <div class="card mb-3">
                   <div class="card-body py-3 px-5 border rounded border-dashed border-muted">
@@ -721,8 +723,8 @@
                     </div> -->
                   </div>
                 </div>
-                <label class="text-dark ">Mohon menunggu atau menghubungi Admin bila bukti bayar belum dapat di download sampai periode berakhir.
-                </label>
+                <p>Mohon menunggu atau menghubungi Admin bila bukti bayar belum dapat di download sampai periode selesai.
+                </p>
               </div>
 
             </div>
@@ -736,8 +738,9 @@
             <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
               <div class="mb-3 mb-md-0 fw-semobold text-wrap">
                 <h6 class="text-dark fw-bold">
-                  Halo <span class="text-decoration-underline">{{ dataUser.nama_perusahaan }}</span>, tahap pengembalian uang jaminan penawaran telah berakhir.
+                  Halo <span class="text-decoration-underline">{{ dataUser.nama_perusahaan }}</span>,
                 </h6>
+                <p>Tahap pengembalian uang jaminan penawaran telah selesai.</p>
                 <div class="card mb-3">
                   <div class="card-body py-3 px-5 border rounded border-dashed border-muted">
                     <div class="row col-12 col-lg-12">
@@ -769,8 +772,8 @@
                     </div>
                   </div>
                 </div>
-                <label class="text-dark">Terima kasih telah mengikuti paket ini, sampai jumpa di paket lainya.
-                </label>
+                <p >Terima kasih telah mengikuti paket ini, sampai jumpa di paket lainya.
+                </p>
               </div>
             </div>
           </div>
@@ -787,11 +790,11 @@
             <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
               <div class="mb-3 mb-md-0 fw-semobold text-wrap">
                 <h6 class="text-dark fw-bold">
-                  Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>, tahap penyampaian dokumen penawaran segera berlangsung.
+                  Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>,
                 </h6>
-                <label class="text-dark "> Silahkan menunggu tahap penyampaian dokumen penawaran yang akan dilakukan pada periode : 
+                <p> Tahap penyampaian dokumen penawaran segera berlangsung, silakan menunggu tahap penyampaian dokumen penawaran yang akan dilakukan pada periode : 
                   <span class="text-info fw-bold pe-7 text-decoration-underline">{{ timelines_process.start_date }}  - {{ timelines_process.end_date }} </span>
-                </label>
+                </p>
               </div>
             </div>
           </div>
@@ -803,13 +806,13 @@
             </span>
             <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
               <div class="mb-3 mb-md-0 fw-semobold text-wrap">
-                <h6 class="text-dark fw-bold mb-5">
-                  Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>, tahap penawaran sedang berlangsung.
+                <h6 class="text-dark fw-bold ">
+                  Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>,
                 </h6>
+                <p>Tahap Dokumen Penawaran sedang berlangsung, silakan memasukan nominal penawaran yang akan anda tawarkan.</p>
                 <div class="card mb-3">
                   <div class="card-body py-3 px-5 border rounded border-dashed border-primary w-100">
-                  <label class="text-dark mb-5">Silahkan Memasukan Nominal Penawaran yang akan anda tawarkan.</label>
-                  <div class="d-flex flex-column w-100 flex-lg-row ">
+                  <div class="d-flex flex-column w-100 flex-lg-row gap-5">
                     <label class="text-dark">Nominal Penawaran : &nbsp;</label>
                     <div class="mb-5">
                       <el-input v-model="nominalPenawaran" size='small' :validate-event="false" placeholder="Rp . 0," clearable :formatter="formatCurrency" :parser="parseCurrency" @keyup.enter="submitPenawaran" :disabled="disablePenawaran"/>
@@ -838,10 +841,10 @@
             <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
               <div class="mb-3 mb-md-0 fw-semobold text-wrap">
                 <h6 class="text-dark fw-bold">
-                  Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>, tahap penawaran telah berakhir.
+                  Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>, 
                 </h6>
-                <label class="text-dark">Silahkan download penawaran yang anda ajukan : </label>
-                  <a href="#"> Dokumen penawaran.pdf </a>. 
+                <label class="text-dark">Tahap penawaran telah selesai, silahkan download penawaran yang anda ajukan : </label>
+                <a href="#" class="badge badge-light-primary"> Dokumen_penawaran.pdf </a>. 
                 <label class="">Mohon menunggu tahap selanjutnya. </label>
               </div>
             </div>
@@ -858,9 +861,9 @@
             <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
               <div class="mb-3 mb-md-0 fw-semobold text-wrap">
                 <h6 class="text-dark fw-bold">
-                  Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>, silahkan menunggu proses verifikasi penawaran anda.
+                  Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>, 
                 </h6>
-                <label class="text-dark ">Tahap akan berlangsung pada periode : 
+                <label class="text-dark ">Silahkan menunggu proses verifikasi dokumen penawaran yang akan berlangsung pada periode : 
                   <span class="text-info pe-7 text-decoration-underline">{{ timelines_process.start_date }}  - {{ timelines_process.end_date }} </span>
                 </label>
               </div>
@@ -875,9 +878,9 @@
             <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
               <div class="mb-3 mb-md-0 fw-semobold text-wrap">
                 <h6 class="text-dark fw-bold">
-                 Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>,tahap verifikasi penawaran anda sedang dilakukan.
+                 Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>,
                 </h6>
-                <label class="text-dark">Silahkan menunggu hingga proses verifikasi berakhir.
+                <label class="text-dark">Tahap verifikasi dokumen penawaran anda sedang dilakukan, silakan menunggu hingga proses verifikasi selesai.
                 </label>
               </div>
 
@@ -892,9 +895,9 @@
             <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
               <div class="mb-3 mb-md-0 fw-semobold text-wrap">
                 <h6 class="text-dark fw-bold">
-                  Halo <span class="text-decoration-underline">{{ dataUser.nama_perusahaan }}</span>, tahap verifikasi penawaran anda telah berakhir.
+                  Halo <span class="text-decoration-underline">{{ dataUser.nama_perusahaan }}</span>, 
                 </h6>
-                <label class="text-dark">Mohon menunggu pengumuman hasil verifikasi penawaran.
+                <label class="text-dark">Tahap verifikasi dokumen penawaran anda telah selesai, mohon menunggu pengumuman tahap selanjutnya.
                 </label>
               </div>
             </div>
@@ -912,7 +915,7 @@
             <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
               <div class="mb-3 mb-md-0 fw-semobold text-wrap">
                 <h6 class="text-dark fw-bold">
-                  Halo <span class="text-decoration-underline">{{ dataUser.nama_perusahaan }}</span>, tahap pengumuman pemenang penawaran sedang berlangsung.
+                  Halo <span class="text-decoration-underline">{{ dataUser.nama_perusahaan }}</span>, 
                 </h6>
                 <label class="text-dark ">Mohon menunggu pengumuman pemenang penawaran yang dilakukan pada periode :
                   <span class="text-info pe-7 text-decoration-underline">{{ timelines_process.start_date }}  - {{ timelines_process.end_date }} </span>
@@ -930,7 +933,7 @@
             <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
               <div class="mb-3 mb-md-0 fw-semobold text-wrap">
                 <h6 class="text-dark fw-bold">
-                  Halo <span class="text-decoration-underline">{{ dataUser.nama_perusahaan }}</span>, silahkan menunggu pengumuman pemenang penawaran.
+                  Halo <span class="text-decoration-underline">{{ dataUser.nama_perusahaan }}</span>,
                 </h6>
                 <label class="text-dark ">Pengumuman pemenang penawaran akan di informasikan pada periode : 
                   <span class="text-info  pe-7 text-decoration-underline">{{ timelines_process.start_date }}  - {{ timelines_process.end_date }} </span>
@@ -947,10 +950,10 @@
             <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
               <div class="mb-3 mb-md-0 fw-semobold text-wrap">
                 <h6 class="text-dark fw-bold">
-                  Halo <span class="text-decoration-underline">{{ dataUser.nama_perusahaan }}</span>, Selamat! Anda adalah pemenang pemilihan mitra pada paket ini!
+                  Halo <span class="text-decoration-underline">{{ dataUser.nama_perusahaan }}</span>,
                 </h6>
-                <label class="text-dark ">Berita Acara : <a href="">berita acara.pdf</a></label><br>
-                <label class="text-dark ">SK Kepala BPAD : <a href="">SK Kepala BPAD.pdf</a></label><br>
+                <label class="text-dark ">Selamat, Anda lolos dan berhak mengikuti tahap penawaran.</label><br>
+                <label class="text-dark ">SK Kepala BPAD : <a href="" class="badge badge-light-primary">SK_PENETAPAN.pdf</a></label>, 
                 <label class="text-dark mt-2">Mohon menunggu tahap selanjutnya.</label>
               </div>
             </div>
@@ -967,7 +970,7 @@
             <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
               <div class="mb-3 mb-md-0 fw-semobold text-wrap">
                 <h6 class="text-dark fw-bold">
-                  Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>, tahap pengembalian uang jaminan segera berlangsung.
+                  Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>, 
                 </h6>
                 <label class="text-dark ">Mohon untuk menunggu tahap pengembalian uang jaminan yang akan berlangsung pada periode : 
                   <span class="text-info fw-bold pe-7 text-decoration-underline">{{ timelines_process.start_date }}  - {{ timelines_process.end_date }} </span>
@@ -984,7 +987,7 @@
             <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
               <div class="mb-3 mb-md-0 fw-semobold text-wrap">
                 <h6 class="text-dark fw-bold">
-                 Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>, tahap pengembalian uang jaminan sedang berlansung.
+                 Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>,
                 </h6>
                 <label class="text-dark my-3">Silahkan cek data anda dibawah ini.
                 </label>
@@ -1019,7 +1022,7 @@
                     </div> -->
                   </div>
                 </div>
-                <label class="text-dark ">Mohon menunggu atau menghubungi Admin bila bukti bayar belum dapat di download sampai periode berakhir.
+                <label class="text-dark ">Mohon menunggu atau menghubungi Admin bila bukti bayar belum dapat di download sampai periode selesai.
                 </label>
               </div>
 
@@ -1034,7 +1037,7 @@
             <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
               <div class="mb-3 mb-md-0 fw-semobold text-wrap">
                 <h6 class="text-dark fw-bold">
-                  Halo <span class="text-decoration-underline">{{ dataUser.nama_perusahaan }}</span>, tahap pengembalian uang jaminan telah berakhir.
+                  Halo <span class="text-decoration-underline">{{ dataUser.nama_perusahaan }}</span>, 
                 </h6>
                 <div class="card mb-3">
                   <div class="card-body py-3 px-5 border rounded border-dashed border-muted">
@@ -1042,6 +1045,7 @@
                       <div class="col-6 col-lg-6">
                           <label class=" text-dark">Nominal Batas Bawah </label>
                       </div>
+                      <p>Tahap pengembalian uang jaminan telah selesai.</p>
                       <div class="col-1 col-lg-1"><span style="float:right">:</span></div>
                       <div class="col-5 col-lg-5">
                         <span class=" text-info text-decoration-underline"> {{nilaiBatasBawah}} </span>
@@ -1085,7 +1089,7 @@
             <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
               <div class="mb-3 mb-md-0 fw-semobold text-wrap">
                 <h6 class="text-dark fw-bold">
-                  Halo <span class="text-decoration-underline">{{ dataUser.nama_perusahaan }}</span>, silahkan menunggu tahap pelunasan.
+                  Halo <span class="text-decoration-underline">{{ dataUser.nama_perusahaan }}</span>, 
                 </h6>
                 <label class="text-dark">Tahap pelunasan akan di lakukan pada periode : 
                   <span class="text-info pe-7 text-decoration-underline">{{ timelines_process.start_date }}  - {{ timelines_process.end_date }} </span>
@@ -1102,8 +1106,9 @@
             <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
               <div class="mb-3 mb-md-0 fw-semobold text-wrap">
                 <h6 class="text-dark fw-bold">
-                  Halo <span class="text-decoration-underline">{{ dataUser.nama_perusahaan }}</span>, tahap pelunasan sedang berlangsung.
+                  Halo <span class="text-decoration-underline">{{ dataUser.nama_perusahaan }}</span>, 
                 </h6>
+                <p>Tahap pembayaran uang pelunasan sedang berlangsung.</p>
                 <div class="card mb-3">
                   <div class="card-body py-3 px-5 border rounded border-dashed border-primary">
                     <div class="row col-12 col-lg-12">
@@ -1230,12 +1235,12 @@
                 :src="getAssetPath('media/icons/duotune/general/gen003.svg')"
               />
             </span>
-            <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
+            <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap gap-5">
               <div class="mb-3 mb-md-0 fw-semobold text-wrap">
                 <h6 class="text-dark fw-bold">
-                  Halo <span class="text-decoration-underline">{{ dataUser.nama_perusahaan }}</span>, tahap pelunasan telah berakhir.
+                  Halo <span class="text-decoration-underline">{{ dataUser.nama_perusahaan }}</span>, 
                 </h6>
-                <label class="text-dark ">Mohon menunggu tahap selanjutnya.</label>
+                <label class="text-dark ">tahap pembayaran uang pelunasan telah selesai, mohon menunggu tahap selanjutnya.</label>
               </div>
               <el-button class='bg-primary my-1' color="#1B84FF" :loading="false" size="small" style="float: right;">
                 <span class="fw-bolder me-2">Lihat Dokumen</span><i class="bi bi-file-eye-fill fs-4 text-white"></i>
@@ -1254,7 +1259,7 @@
             <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
               <div class="mb-3 mb-md-0 fw-semobold text-wrap">
                 <h6 class="text-dark fw-bold">
-                  Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>, silahkan menunggu proses verifikasi pelunasan anda.
+                  Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>, 
                 </h6>
                 <label class="text-dark ">Tahap akan berlangsung pada periode : 
                   <span class="text-info pe-7 text-decoration-underline">{{ timelines_process.start_date }}  - {{ timelines_process.end_date }} </span>
@@ -1271,9 +1276,9 @@
             <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
               <div class="mb-3 mb-md-0 fw-semobold text-wrap">
                 <h6 class="text-dark fw-bold">
-                 Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>,tahap verifikasi pelunasan anda sedang dilakukan.
+                 Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>,
                 </h6>
-                <label class="text-dark">Silahkan menunggu hingga proses verifikasi berakhir.
+                <label class="text-dark">Silahkan menunggu hingga proses verifikasi selesai.
                 </label>
               </div>
 
@@ -1288,9 +1293,9 @@
             <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
               <div class="mb-3 mb-md-0 fw-semobold text-wrap">
                 <h6 class="text-dark fw-bold">
-                  Halo <span class="text-decoration-underline">{{ dataUser.nama_perusahaan }}</span>, tahap verifikasi pelunasan anda telah berakhir.
+                  Halo <span class="text-decoration-underline">{{ dataUser.nama_perusahaan }}</span>, 
                 </h6>
-                <label class="text-dark">Mohon menunggu tahap penandatanganan PKS.
+                <label class="text-dark">Tahap verifikasi pembayaran uang pelunasan anda telah selesai, mohon menunggu tahap penandatanganan PKS.
                 </label>
               </div>
             </div>
@@ -1308,7 +1313,7 @@
             <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
               <div class="mb-3 mb-md-0 fw-semobold text-wrap">
                 <h6 class="text-dark fw-bold">
-                   Halo <span class="text-decoration-underline">{{ dataUser.nama_perusahaan }}</span>, mohon menunggu tahap penandatangan PKS.
+                   Halo <span class="text-decoration-underline">{{ dataUser.nama_perusahaan }}</span>,
                 </h6>
                 <label class="text-dark ">Penandatanganan PKS akan dilaksanakan pada periode : 
                   <span class="text-info  pe-7 text-decoration-underline">{{ timelines_process.start_date }}  - {{ timelines_process.end_date }} </span>
@@ -1325,7 +1330,7 @@
             <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
               <div class="mb-3 mb-md-0 fw-semobold text-wrap">
                 <h6 class="text-dark fw-bold">
-                  Halo <span class="text-decoration-underline">{{ dataUser.nama_perusahaan }}</span>, tahap Pendandatangan PKS sedang berlangsung
+                  Halo <span class="text-decoration-underline">{{ dataUser.nama_perusahaan }}</span>,
                 </h6>
                 <label class="text-dark">Periode penandatangan PKS sedang berlangsung.
                 </label>
@@ -1341,10 +1346,9 @@
             <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
               <div class="mb-3 mb-md-0 fw-semobold text-wrap">
                 <h6 class="text-dark fw-bold">
-                  Halo <span class="text-decoration-underline">{{ dataUser.nama_perusahaan }}</span>, tahap penandatanganan PKS telah berakhir.
+                  Halo <span class="text-decoration-underline">{{ dataUser.nama_perusahaan }}</span>,
                 </h6>
-                <label class="text-dark ">Perjanjian Kerjasama (PKS) : <a href=""> berita acara.pdf </a> </label>
-                <label class="text-dark ">, terima Kasih.</label>
+                <p> Tahap penandatanganan PKS telah selesai, Perjanjian Kerjasama (PKS) : <a href="" class="badge badge-light-primary"> berita_acara.pdf</a>, terima Kasih.</p>
               </div>
             </div>
           </div>

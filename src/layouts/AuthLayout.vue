@@ -23,7 +23,9 @@
 
         <!--begin::Title-->
         <h1 class="d-none d-lg-block text-white fs-2qx fw-bolder text-center mb-7">
-          eReklame
+          <img alt="Logo"
+            :src="getAssetPath('media/landing/JAMC_White.png')"
+            class="h-20px h-lg-100px app-sidebar-logo-default" />
         </h1>
         <!--end::Title-->
 

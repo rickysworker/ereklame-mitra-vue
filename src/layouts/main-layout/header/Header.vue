@@ -6,10 +6,10 @@
       <div class="d-none d-lg-flex align-items-center flex-grow-1 flex-lg-grow-0 me-lg-15" id="hdr">
         <div>
           <img v-if="themeMode === 'light' && layout === 'light-header'" alt="Logo"
-            :src="getAssetPath('media/landing/JAMCLogo.png')"
-            class="h-20px h-lg-50px app-sidebar-logo-default" />
+            :src="getAssetPath('media/landing/LOGS-02.png')"
+            class="h-20px h-lg-100px app-sidebar-logo-default" />
           <img v-else alt="Logo"
-            :src="getAssetPath('media/landing/JAMCLogo-dark.png')"
+            :src="getAssetPath('media/landing/JAMC_White.png')"
             class="h-20px h-lg-50px app-sidebar-logo-default" />
         </div>
       </div>

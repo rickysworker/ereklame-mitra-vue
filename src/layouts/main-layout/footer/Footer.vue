@@ -9,29 +9,16 @@
               <div class="d-flex flex-row align-items-top gap-2 mb-4">
                 <i class="bi bi-geo-alt-fill fs-2 mt-1"></i>
                 <div class="text-white">
-                  Gedung Dinas Teknis
-                  Jl. Abdul Muis No. 66 (Lt. 4)
+                  Jl. Prof. DR. Satrio No.7, Karet Kuningan, Kecamatan Setiabudi,
+                  <br />                  
+                  Kota Jakarta Selatan, Daerah Khusus Ibukota Jakarta
                   <br />
-                  Tanah Abang - Jakarta Pusat
-                  <br />
-                  Kodepos 10160
-                </div>
-              </div>
-              <div class="text-white d-flex flex-row align-items-top gap-2 mb-4">
-                <i class="bi bi-telephone-fill fs-2"></i>
-                <div>
-                  (021) 3865745 - (021) 3865745
+                  Kodepos 12940
                 </div>
               </div>
               <div class="text-white d-flex flex-row align-items-top gap-2 mb-4 flex-wrap">
                 <i class="bi bi-envelope-at-fill fs-2 mt-1"></i>
                 <div>
-                  <div>
-                    bpad@jakarta.go.id
-                  </div>
-                  <div>
-                    dki.manajemenaset@gmail.com
-                  </div>
                   <div>
                     humas.jamc@jakarta.go.id
                   </div>
@@ -43,26 +30,23 @@
             <div class="d-flex justify-content-center">
               <div class="d-flex fw-semibold flex-column me-20">
                 <h4 class="fw-bold text-white mb-6">Selengkapnya</h4>
-                <a href="https://keenthemes.com/faqs" class="text-white opacity-50 text-hover-primary fs-5 mb-6">FAQ</a>
                 <a href="https://preview.keenthemes.com/html/metronic/docs"
-                  class="text-white opacity-50 text-hover-primary fs-5 mb-6">Dokumentasi</a>
-                <a href="https://devs.keenthemes.com/" class="text-white opacity-50 text-hover-primary fs-5 mb-6">Support
-                  Forum</a>
-                <a href="https://keenthemes.com/blog" class="text-white opacity-50 text-hover-primary fs-5">Blog</a>
+                  class="text-white opacity-50 text-hover-primary fs-5 mb-6">Tentang eReklame</a>
+                <a href="https://keenthemes.com/faqs" class="text-white opacity-50 text-hover-primary fs-5 mb-6">FAQ</a>
               </div>
               <div class="d-flex fw-semibold flex-column ms-lg-20">
                 <h4 class="fw-bold text-white mb-6">Terhubung dengan Kami</h4>
-                <a href="https://www.facebook.com/keenthemes" class="mb-6">
-                  <img :src="getAssetPath('media/svg/brand-logos/facebook-4.svg')" class="h-20px me-2" alt="" />
-                  <span class="text-white opacity-50 text-hover-primary fs-5 mb-6">Facebook</span>
+                <a href="https://youtube.com/JAMC" class="mb-6">
+                  <img :src="getAssetPath('media/svg/brand-logos/youtube-play.svg')" class="h-20px me-2" alt="" />
+                  <span class="text-white opacity-50 text-hover-primary fs-5 mb-6">JAMC Youtube </span>
                 </a>
-                <a href="https://twitter.com/keenthemes" class="mb-6">
-                  <img :src="getAssetPath('media/svg/brand-logos/twitter.svg')" class="h-20px me-2" alt="" />
-                  <span class="text-white opacity-50 text-hover-primary fs-5 mb-6">Twitter</span>
-                </a>
-                <a href="https://www.instagram.com/keenthemes" class="mb-6">
+                <a href="https://www.instagram.com/jamc_bpaddki/" class="mb-6">
                   <img :src="getAssetPath('media/svg/brand-logos/instagram-2-1.svg')" class="h-20px me-2" alt="" />
-                  <span class="text-white opacity-50 text-hover-primary fs-5 mb-6">Instagram</span>
+                  <span class="text-white opacity-50 text-hover-primary fs-5 mb-6">@jamc_bpaddki</span>
+                </a>
+                <a href="https://wa.link/azmoyl" class="mb-6" target="_blank">
+                  <img :src="getAssetPath('media/svg/brand-logos/whatsapp.svg')" class="h-20px me-2" alt="" />
+                  <span class="text-white opacity-50 text-hover-primary fs-5 mb-6">081210005946</span>
                 </a>
               </div>
             </div>

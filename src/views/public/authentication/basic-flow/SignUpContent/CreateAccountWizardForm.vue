@@ -28,8 +28,8 @@
     <!-- Pop up -->
     <div v-if="isOpen" class="popup-overlay">
       <div class="popup-content">
-        <div class="card-header text-center mb-5">
-          <h2> KETENTUAN ONLINE REGISTRASI VENDOR EREKLAME</h2>
+        <div class="card-header text-center">
+          <h2 > SYARAT & KETENTUAN</h2>
           <p style="border-bottom: inset"></p>
         </div><br>
         <!-- Close button -->
@@ -37,39 +37,31 @@
         
         <!-- Popup content -->
         <div class="popup-scroll">
-          <h2 style="border-bottom: double">I. KETENTUAN UMUM</h2>
+
+          <p style="border-bottom: inset">Dengan mengakses dan menggunakan website <a href="http://localhost:8081/ereklame-mitra/development/ereklame-mitra/st/#/">eReklame.go.id</a>, Pengguna secara tidak langsung telah setuju untuk mematuhi ketentuan layanan berikut. Untuk mempelajari lebih lanjut, silahkan baca syarat dan ketentuan berikut ini.</p><br>
+          <h2 style="border-bottom: double">I. UMUM</h2>
           
-          <p class="m-3">1. Sistem Online Procurement adalah perangkat lunak aplikasi yang bertujuan memfasilitasi Vendor agar dapat melakukan transaksi pengadaan barang dan jasa melalui media internet.</p>
-          <p class="m-3">2. Vendor wajib tunduk pada persyaratan yang tertera dalam ketentuan ini serta kebijakan lain yang ditetapkan oleh PT. Anggada Duta Wisesa sebagai pengelola situs https://vendor.pengadaan.com perusahaan yang melakukan proses pengadaan melalui Pengadaan.com.</p>
-          <p class="m-3">3. Transaksi melalui Sistem Online Procurement hanya boleh dilakukan/diikuti oleh vendor yang sudah terdaftar dan teraktivasi untuk bisa mengikuti transaksi secara elektronik.</p><br>
+          <p class="m-3">Selamat datang di layanan yang dioperasikan oleh Unit Pengelola Jakarta Asset Management Centre BPAD DKI Jakarta. Pengguna diberikan akses ke situs website untuk dapat menggunakan layanan yang ditawarkan. Akses penggunaan layanan diatur oleh ketentuan layanan. Persyaratan layanan berlaku baik pengguna yang mendaftarkan akun dengan layanan e-Reklame atau pengguna yang tidak terdaftar. Pengguna setuju bahwa dengan mendaftar, mengakses, dan menggunakan layanan e-Reklame, anda telah menandatangani perjanjian secara hukum terkait penggunaan anda. Pengguna mengakui telah membaca, memahami, dan setuju untuk terikat dengan ketentuan layanan ini.</p><br>
 
 
-          <h2 style="border-bottom: double">II. PERSYARATAN KEANGGOTAAN E-PROCUREMENT <a href="https://pengadaan.com">Pengadaan.com</a></h2>
+          <h2 style="border-bottom: double">II. REGISTRASI </h2>
           
-          <p class="m-3">1. Vendor harus berbentuk badan usaha atau perseorangan dan dianggap mampu melakukan perbuatan hukum.</p>
-          <p class="m-3">2. Untuk mendapatkan akun dalam Sistem Online Procurement, calon Vendor terlebih dahulu harus melakukan registrasi online dengan data yang benar dan akurat, sesuai dengan keadaan yang sebenarnya.</p>
-          <p class="m-3">3. Calon Vendor dapat melakukan transaksi melalui Sistem Online Procurement, apabila telah menerima konfirmasi aktivasi keanggotaannya dari Sistem Online Procurement.</p>
-          <p class="m-3">4. Satu badan usaha hanya bisa memiliki satu akun yang sesuai dengan email serta NPWP dari badan usaha tersebut.</p>
-          <p class="m-3">5. Vendor wajib memperbaharui data perusahaannya jika tidak sesuai lagi dengan keadaan yang sebenarnya atau jika tidak sesuai dengan ketentuan ini.</p>
-          <p class="m-3">6. Akun dalam Sistem Online Procurement akan berakhir apabila:
-            <p class="m-3"> a. Vendor mengundurkan diri dengan cara mengirimkan email atau surat kepada PT. Anggada Duta Wisesa sebagai pengelola situshttps://vendor.pengadaan.com dan mendapatkan email atau surat konfirmasi atas pengunduran dirinya.
-            </p>
-            <p class="m-3">b. Melanggar ketentuan yang telah ditetapkan oleh PT. Anggada Duta Wisesa sebagai pengelola situs https://vendor.pengadaan.com dan mendapatkan email atau surat konfirmasi atas pengunduran dirinya.
-            </p>
-            <p class="m-3">c. PT. Anggada Duta Wisesa sebagai pengelola situshttps://vendor.pengadaan.com berhak menutup akun dan mengirimkan email atau surat konfirmasi atas penutupan akun.</p>
-          </p>
-          <p class="m-3">7. Vendor setuju bahwa transaksi melalui Sistem Online Procurement tidak boleh menyalahi peraturan perundangan maupun etika bisnis yang berlaku di Indonesia.</p>
-          <p class="m-3">8. Vendor tunduk pada semua peraturan yang berlaku di Indonesia yang berhubungan dengan, tetapi tidak terbatas pada, penggunaan jaringan yang terhubung pada jasa dan transmisi data teknis, baik di wilayah Indonesia maupun ke luar dari wilayah Indonesia melalui Sistem Online Procurement yang sesuai Undang-Undang Republik Indonesia Nomor 11, Tahun 2008, Tentang Informasi dan Transaksi Elektronik (UU ITE).</p>
-          <p class="m-3">9. Vendor menyadari bahwa usaha apapun untuk dapat menembus sistem komputer dengan tujuan memanipulasi Sistem Online Procurement merupakan tindakan melanggar hukum.</p>
-          <p class="m-3">10. PT. Anggada Duta Wisesa sebagai pengelola situs https://vendor.pengadaan.comberhak memutuskan perjanjian dengan Vendor secara sepihak apabila Vendor dianggap tidak dapat menaati ketentuan yang ada.</p><br>
+          <p class="m-3">Pengguna setuju dalam menggunakan situs e-Reklame Pengguna harus terdaftar sebagai anggota dengan memberikan informasi yang sebenar-benarnya. Pengguna harus berumur minimal 18 tahun dan mengerti tanggung jawab dalam penggunaan fasilitas website e-Reklame. Dengan melakukan pendaftaran maka Pengguna setuju dengan ketentuan yang telah diatur di dalamnya.</p><br>
 
-          <h2 style="border-bottom: double">III. TANGGUNG JAWAB PENYEDIA BARANG DAN JASA</h2>
-          <p class="m-3">1. Vendor bertanggung jawab atas penjagaan kerahasiaan password‐nya dan bertanggung jawab atas transaksi dan kegiatan lain yang menggunakan akun miliknya.</p>
-          <p class="m-3">2. Vendor setuju untuk segera memberitahukan kepada PT. Anggada Duta Wisesa sebagai pengelola situs https://vendor.pengadaan.com apabila mengetahui adanya penyalahgunaan akun miliknya oleh pihak lain yang tidak berhak dan/atau jika ada gangguan keamanan atas akun miliknya itu.</p><br>
+          <h2 style="border-bottom: double">III. AKUN</h2>
+          <p class="m-3">Pengguna bertanggung jawab dalam menjaga kerahasiaan akun Pengguna, kata sandi dan penggunaan akun baik dengan persetujuan maupun tanpa persetujuan Pengguna. Pengguna menyetujui persyaratan layanan atas nama penggunaan akun Pengguna, dan bertanggung jawab atas semua aktivitas yang terjadi di bawah akun Pengguna. Apabila terjadi penyalahgunaan akun, Pengguna wajib segera melaporkan kepada Unit Pengelola Jakarta Asset Management Centre BPAD DKI Jakarta.</p><br>
 
-          <h2 style="border-bottom: double">IV. PERUBAHAN KETENTUAN</h2>
-          <p class="m-3">1. PT. Anggada Duta Wisesa sebagai pengelola situs 
-            <a href="https://vendor.pengadaan.com "> https://vendor.pengadaan.com </a> dapat memperbaiki, menambah, atau mengurangi ketentuan ini setiap saat, dengan atau tanpa pemberitahuan sebelumnya. Setiap Vendor terikat dan tunduk kepada ketentuan yang telah diperbaiki/ditambah/dikurangi.</p>
+          <h2 style="border-bottom: double">IV. LAYANAN</h2>
+          <p class="m-3">Pengguna difasilitasi untuk dapat melakukan penyelenggaraan reklame di atas aset milik Pemprov DKI Jakarta, maka Pengguna bertanggung jawab atas setiap transaksi dan kerja sama yang dilakukan. Pengguna bertanggung jawab untuk setiap pesan, ulasan, teks, foto, video, grafik, kode, atau konten lainnya dengan mengirimkan, mempublikasikan tampilan atau link untuk di situs atau dikirim ke pengguna lain e-Reklame. Pengguna setuju untuk tidak memasang, mengirimkan atau melink ke konten atau material yang melanggar, termasuk tanpa batasan hak cipta, merek dagang, rahasia dagang, paten, publisitas, privasi atau hak atas kekayaan intelektual pihak ketiga, peraturan pemerintah, atau yang melanggar Undang-undang atau hukum setempat. Pengguna juga setuju untuk tidak memasang, mengirimkan atau melink ke konten yang memfitnah, cabul, pornografi, tidak senonoh, melecehkan, mengancam, kasar, inflamasi, atau penipuan atau yang menyesatkan. Tanpa mengabaikan ketentuan di atas, Pengguna akan selalu mematuhi ketentuan yang telah diatur.</p><br>
+
+          <h2 style="border-bottom: double">V. MODIFIKASI LAYANAN</h2>
+          <p class="m-3">e-Reklame dapat mengubah salah satu ketentuan dari Ketentuan Layanan ini dengan memposting ketentuan yang diubah, serta menghentikan layanan dan menghapus data Pengguna secara sementara atau permanen tanpa pemberitahuan terlebih dahulu, dan e-Reklame tidak mempunyai kewajiban apapun kepada Pengguna terhadap perlakuan tersebut.</p><br>
+
+          <h2 style="border-bottom: double">VI. HAK CIPTA DAN LISENSI</h2>
+          <p class="m-3">Semua hak cipta dan bahan copyright di situs ini termasuk video, desain, teks, hasil pencarian, grafik, gambar, file suara dan file lainnya, dan pemilihan serta pengaturan dan penyusunan informasi mutlak milik Unit Pengelola Jakarta Asset Management Centre BPAD DKI Jakarta atau pemberi lisensinya, dan dilindungi oleh undang-undang hak cipta internasional. Pengguna diberikan kebebasan/lisensi terbatas untuk mengakses situs ini, menggunakan Layanan dan mencetak bahan untuk penggunaan pribadi, non-komersial, dan informasi saja. Kami berhak, tanpa pemberitahuan dan kebijakan kami, untuk mengakhiri lisensi Pengguna dan atau memblokir atau mencegah akses penggunaan situs.</p><br>
+
+          <h2 style="border-bottom: double">VII. HUKUM</h2>
+          <p class="m-3">Pengguna menyetujui ketentuan dan konflik yang timbul karena mengakses atau menggunakan layanan situs web e-Reklame, akan diatur oleh hukum yang berlaku. Dengan menggunakan dan mendaftarkan diri pada situs web e-Reklame, Pengguna setuju dan terikat dengan hukum yang berlaku pada website e-Reklame. Pelanggaran dalam menggunakan situs ini yang dapat mengakibatkan kerusakan dan/atau pelanggaran kriminal, maka kami akan melanjutkan kasusnya sesuai dengan aturan undang-undang yang berlaku di Negara Republik Indonesia.</p><br>
         </div>
         <div class="row mb-0" style="border-top:inset">
           <div class="d-flex align-items-center form-label mb-3 mt-5">
@@ -90,7 +82,7 @@
         <div style="float:right">
           <el-button v-if="currentStepIndex === totalSteps - 1 && isOpenSubmit == true" color="#1B84FF" :loading="loadingRegister" size="large"
             data-kt-stepper-action="submit" @click="closePopup">
-            Selesai
+            Lanjutkan
             <i class="bi bi-check-lg fs-3 ms-2 me-0 text-white"></i>
           </el-button>
         </div>
@@ -151,17 +143,17 @@ export default defineComponent({
       telepon_perusahaan: null,
       nama_perusahaan:null,
       alamat_perusahaan:null,
-      npwp_pimpinan_perusahaan: null,
-      email_pimpinan_perusahaan: null,
-      telepon_pimpinan_perusahaan: null,
-      nama_pimpinan_perusahaan:null,
-      alamat_pimpinan_perusahaan:null,
-      npwp_pj_perusahaan: null,
-      email_pj_perusahaan: null,
-      telepon_pj_perusahaan: null,
-      jabatan_pj_perusahaan: null,
-      nama_pj_perusahaan:null,
-      alamat_pj_perusahaan:null,
+      npwp_pimpinan: null,
+      email_pimpinan: null,
+      telepon_pimpinan: null,
+      nama_pimpinan:null,
+      alamat_pimpinan:null,
+      npwp_pj: null,
+      email_pj: null,
+      telepon_pj: null,
+      jabatan_pj: null,
+      nama_pj:null,
+      alamat_pj:null,
       password: null,
       password_confirmation: null,
       term_agreement: null,
@@ -179,21 +171,25 @@ export default defineComponent({
       }),
       Yup.object().shape({
         email_perusahaan: Yup.string().email().required("Email Perusahaan Harus Diisi").label("Email Perusahaan"),
-        npwp_perusahaan: Yup.string().required("NPWP Perusahaan Harus Diisi"),
+        npwp_perusahaan: Yup.string().required("NPWP Perusahaan Harus Diisi").notOneOf([Yup.ref('npwp_pimpinan'),Yup.ref('npwp_pj')], 'NPWP Tidak Boleh sama'),
         telepon_perusahaan: Yup.string().required("Telepon Perusahaan Harus Diisi"),
 
-        npwp_pimpinan_perusahaan: Yup.string().required("NPWP Pimpinan Perusahaan Harus Diisi"),
-        email_pimpinan_perusahaan: Yup.string().email().required("Email Pimpinan Perusahaan Harus Diisi").label("Email Pimpinan Perusahaan"),
-        telepon_pimpinan_perusahaan: Yup.string().required("Telepon Pimpinan Perusahaan Harus Diisi"),
+        npwp_pimpinan: Yup.string().required("NPWP Pimpinan Perusahaan Harus Diisi").notOneOf([Yup.ref('npwp_perusahaan'),Yup.ref('npwp_pj')], 'NPWP Tidak Boleh sama'),
+        email_pimpinan: Yup.string().email().required("Email Pimpinan Perusahaan Harus Diisi").label("Email Pimpinan Perusahaan"),
+        telepon_pimpinan: Yup.string().required("Telepon Pimpinan Perusahaan Harus Diisi"),
 
-        npwp_pj_perusahaan: Yup.string().required("NPWP Penanggung Jawab Perusahaan Harus Diisi"),
-        email_pj_perusahaan: Yup.string().email().required("Email Penanggung Jawab Perusahaan Harus Diisi").label("Email Penanggung Jawab Perusahaan"),
-        telepon_pj_perusahaan: Yup.string().required("Telepon Penanggung Jawab Perusahaan Harus Diisi"),
-        jabatan_pj_perusahaan : Yup.string().required("Jabatan Penanggung Jawab Perusahaan Harus Diisi"),
+        npwp_pj: Yup.string().required("NPWP Penanggung Jawab Perusahaan Harus Diisi").notOneOf([Yup.ref('npwp_perusahaan'),Yup.ref('npwp_pimpinan')], 'NPWP Tidak Boleh sama'),
+        email_pj: Yup.string().email().required("Email Penanggung Jawab Perusahaan Harus Diisi").label("Email Penanggung Jawab Perusahaan"),
+        telepon_pj: Yup.string().required("Telepon Penanggung Jawab Perusahaan Harus Diisi"),
+        jabatan_pj : Yup.string().required("Jabatan Penanggung Jawab Perusahaan Harus Diisi"),
       }),
       Yup.object().shape({
         // email_credential: Yup.string().email().required("Email Credential Harus Diisi").label("Email Credential"),
-        password: Yup.string().required('Password Harus Diisi'),
+        password: Yup.string().required('Password Harus Diisi').min(8,'Password minimal 8 karakter atau lebih')
+        .matches(/[A-Z]/, 'Password harus mengandung setidaknya 1 (satu) huruf besar')
+        .matches(/[a-z]/, 'Password harus mengandung setidaknya 1 (satu) huruf kecil')
+        .matches(/[0-9]/, 'Password harus mengandung setidaknya 1 (satu) numerik')
+        .matches(/[@$!%*?&#]/, 'Password harus mengandung setidaknya 1 (satu) karakter special (@$!%*?&#)'),
         password_confirmation: Yup.string().oneOf([Yup.ref('password')], 'Password harus sama').required("Password harus sama"),
         // term_agreement: Yup.boolean().oneOf([true], 'Term & Agreement Harus Diisi').required('Term & Agreement Harus Diisi'),
       }),
@@ -242,14 +238,14 @@ export default defineComponent({
               }
               // stepcollapse1.value.classList.toggle('show');
             }
-            else if(result.errors.npwp_pimpinan_perusahaan || result.errors.email_pimpinan_perusahaan || result.errors.telepon_pimpinan_perusahaan ){
+            else if(result.errors.npwp_pimpinan || result.errors.email_pimpinan || result.errors.telepon_pimpinan ){
               const targetDiv = document.getElementById('form_npwp_body_2');
               if(targetDiv){
                 targetDiv.className = 'show'
               }
               // stepcollapse1.value.classList.toggle('show');
             }
-            else if(result.errors.npwp_pj_perusahaan || result.errors.email_pj_perusahaan || result.errors.telepon_pj_perusahaan || result.errors.jabatan_pj_perusahaan ){
+            else if(result.errors.npwp_pj || result.errors.email_pj || result.errors.telepon_pj || result.errors.jabatan_pj ){
               const targetDiv = document.getElementById('form_npwp_body_3');
               if(targetDiv){
                 targetDiv.className = 'show'
@@ -291,12 +287,14 @@ export default defineComponent({
           cancelButtonText: 'Tidak, saya tidak yakin'
         }).then((result) => {
           if (result.isConfirmed) {
+            console.log(formData.value)
             return new Promise((resolve, reject) => {
-              setTimeout(() => {
                 // 907351191036000
-                console.log(formData.value)
-                ApiService.post('/referensi/get-npwp', { data: formData.value }).then((resp) => {
-                  console.log(resp.data)
+                // 860948454517000 ALDY HERNAWAN
+                // 940874100045000 NUGRAHA RAMADHAN PUTRA
+              setTimeout(() => {
+                ApiService.post('/auth/mitra/register', { data: formData.value }).then((resp) => {
+                  console.log('resp',resp)
                   loadingRegister.value = true;
                   let resApi = {};
                   if (resp.status === 200) {
@@ -318,27 +316,38 @@ export default defineComponent({
                         status : resp.data.success,
                         message: 'Data berhasil simpan'
                       };
-
                       Swal.fire(
                         'Submitted!',
                         `Data anda telah berhasil disimpan`,
                         'success'
                       );
+                      router.push({
+                        name: 'sign-in',
+                      });
                     }
-                  } else {
+                  } 
+                  else {
                     resApi = {
                       data: {},
                       status : resp.data.success,
                       message: 'Data tidak dapat di simpan'
                     }
-                    Swal.fire(
-                      'Batal',
-                      'Silahkan periksa kembali data anda.',
-                      'error'
-                    );
+                    ElNotification({ title: 'Error', message: resp.data.massage, type: 'error', duration: 1500, })
                   }
                   resolve(resApi); // Resolve the promise after 2000ms
-                })
+                }).catch((error) => {
+                  // Handle the error here
+                  console.log('Error:', error);
+                  reject(error);
+                  Swal.fire({
+                    title: "<strong><u>Error Message</u></strong>",
+                    icon: "error",
+                    html: `
+                     <label>`+ error.response.data.message+`</label>
+                     <a>`+ error.response.data.message+`</a>
+                    `,
+                   });
+                });
               }, 500);
             });
             // Perform the confirmed action here, such as form submission

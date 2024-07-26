@@ -1,69 +1,62 @@
 <template>
-  <div class="card ">
-    <div class="card-body card-rounded bgi-no-repeat bgi-position-x-end bgi-size-cover" :style=" { 'background-color':'#c1e1ec', 'background-image': 'url('+  getAssetPath(`media/svg/misc/taieri.svg`) + ')', 'background-size': 'auto 100%'}">
-      <div class="my-5 d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
-            <div class="fs-2x fw-bold" style="font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;">
-              135 Paket Reklame Tersedia
-            </div>
-            <div class=" d-flex flex-md-row gap-2 " >
-                <el-button color="#1B84FF" size="large" @click="showFilter">
-                  <i class="bi bi-funnel-fill fs-5 text-white"></i>
-                </el-button>
-                <Field v-model="dataSearch.sort" name="sort" class="col-7" v-slot="{ value, field, errorMessage }">
-                  <el-tooltip class="box-item" effect="light" content="Urutakan Berdasarkan" placement="top">
-                      <el-select :model-value="value" v-bind="field" placeholder="Select" size="large" style="width: 240px;background-color: white; font-weight: bold;" class="rounded">
-                        <el-option v-for="item in optSortTime" :key="item.value" :label="item.label" :value="item.value" />
-                      </el-select>
-                  </el-tooltip>
-                </Field>
-            </div>
+ <div class="d-flex gap-2 overflow-auto animated">
+      <div class="d-flex align-items-center position-relative w-100">
+          <span class="svg-icon svg-icon-1 position-absolute ms-6">
+              <i class="bi bi-search fs-2"></i>
+          </span>
+          <input type="text"
+              class="form-control form-control-lg form-control-solid min-w-100px w-100 ps-15"
+              placeholder="Ketikan kata kunci pencarian, kemudian tekan 'enter' ..." />
       </div>
-        
-      <div class="separator mb-2" style="border: groove;"></div>
+      <div>
+        <el-tooltip content="Filter Pencarian" placement="top">
+            <div class="btn btn-icon btn-light-info btn-lg" @click="showFilter">
+                <i class="bi bi-funnel fs-3"></i>
+            </div>
+        </el-tooltip>
+      </div>
       
-      <div v-if='showFilterConst' class="my-5 d-flex flex-column flex-md-row justify-content-between align-items-center gap-4 animated" id="divFilter">
-        <div class="card col-12">
-          <div class="card-body">
-            <div class="row">
-              <dt class="col-6">
-                <label class="col-5">Nama Paket</label>
-                <Field v-model="dataSearch.nama_paket" name="nama_paket" class="col-7" v-slot="{ value, field, errorMessage }">
-                  <el-input  :model-value="value" v-bind="field" class="col-7" placeholder="Isikan Nama Paket" clearable  />
-                </Field>
-              </dt>
-              <dt class="col-6">
-                <label class="col-5">Deskripsi</label>
-                <Field v-model="dataSearch.deskripsi" name="deskripsi" class="col-7" v-slot="{ value, field, errorMessage }">
-                  <el-input  :model-value="value" v-bind="field" class="col-7" placeholder="Isikan Deskripsi" clearable  />
-                </Field>
-              </dt>
-              <dt class="col-6 mt-5 slider-demo-block">
-                <label class="col-5">Nilai Batas Bawah</label>
-                <Field v-model="dataSearch.nilai_batas_bawah" name="batas_bawah" class="col-7" v-slot="{ value, field, errorMessage }">
-                  <el-input :model-value="value" v-bind="field" validate-event="false" placeholder="Isikan Batas Bawah" clearable size="large" :formatter="(value) => parserColumnValue('numberNoFractionCurrency', `${value}`.replace(/\$\s?|\D/g, ''))"
-                          :parser="(value) => parserColumnValue('numberNoFractionCurrency', value.replace(/\$\s?|\D/g, ''))"/>
-                </Field>
-              </dt>
-              <dt class="col-6 mt-5 slider-demo-block">
-                <label class="col-5">Nilai Batas Atas</label>
-                <Field v-model="dataSearch.nilai_batas_atas" name="batas_atas" class="col-7" v-slot="{ value, field, errorMessage }">
-                  <el-input :model-value="value" v-bind="field" validate-event="false" placeholder="Isikan Batas Atas" clearable
-                          size="large" :formatter="(value) => parserColumnValue('numberNoFractionCurrency', `${value}`.replace(/\$\s?|\D/g, ''))"
-                          :parser="(value) => parserColumnValue('numberNoFractionCurrency', value.replace(/\$\s?|\D/g, ''))" />
-                </Field>
-              </dt>
-            </div>
-            <div class="col-12 mt-5">
-            <el-button color="#1B84FF" size="large" style="float: right;">
-              <i class="bi bi-search fs-5 text-white"></i> &nbsp; Search
-            </el-button>
-            </div>
-          </div>
+      <!-- <Field v-model="dataSearch.sort" name="sort" class="col-7" v-slot="{ value, field, errorMessage }">
+          <el-tooltip class="box-item " effect="light" content="Urutakan Berdasarkan" placement="top">
+              <el-select :model-value="value" v-bind="field" placeholder="Select" size="large" style="width: 240px;font-weight: bold;" class="rounded">
+                <el-option v-for="item in optSortTime" :key="item.value" :label="item.label" :value="item.value" />
+              </el-select>
+          </el-tooltip>
+      </Field> -->
+  </div>
+
+  <div v-if='showFilterConst' class="my-5 d-flex flex-column flex-md-row justify-content-between align-items-center gap-4 animated" id="divFilter">
+    <div class="card col-12" style="background-color: #f6f8fa;">
+      <div class="card-body">
+        <div class="row">
+          <dt class="col-12">
+            <label class="col-2">Nama Paket</label>
+            <Field v-model="dataSearch.nama_paket" name="nama_paket" class="col-8" v-slot="{ value, field, errorMessage }">
+              <el-input  :model-value="value" v-bind="field" class="col-10" placeholder="Isikan Nama Paket" clearable  />
+            </Field>
+          </dt>
+          <dt class="col-12 mt-5 slider-demo-block">
+            <label class="col-2">Nilai Batas</label>
+            <Field v-model="dataSearch.nilai_batas_bawah" name="batas_bawah" class="col-3" v-slot="{ value, field, errorMessage }">
+              <el-input :model-value="value" v-bind="field" validate-event="false" placeholder="Rp. (Batas Bawah)" clearable size="large" :formatter="(value) => parserColumnValue('numberNoFractionCurrency', `${value}`.replace(/\$\s?|\D/g, ''))"
+                      :parser="(value) => parserColumnValue('numberNoFractionCurrency', value.replace(/\$\s?|\D/g, ''))"/>
+            </Field>
+            <div class="col-1 text-center">-</div>
+            <Field v-model="dataSearch.nilai_batas_atas" name="batas_atas" class="col-3" v-slot="{ value, field, errorMessage }">
+              <el-input :model-value="value" v-bind="field" validate-event="false" placeholder="Rp. (Batas Bawah)" clearable
+                      size="large" :formatter="(value) => parserColumnValue('numberNoFractionCurrency', `${value}`.replace(/\$\s?|\D/g, ''))"
+                      :parser="(value) => parserColumnValue('numberNoFractionCurrency', value.replace(/\$\s?|\D/g, ''))" />
+            </Field>
+          </dt>
+        </div>
+        <div class="col-12 mt-5">
+        <el-button color="#1B84FF" size="large" style="float: right;">
+          <i class="bi bi-search fs-5 text-white"></i> &nbsp; Search
+        </el-button>
         </div>
       </div>
     </div>
   </div>
-
   <div v-loading="false" class="pt-5 row g-5 mt-2 animated ">
     <template v-for="(item, index) in dataList.data" :key="item">
       <div class="col-12 col-md-4">

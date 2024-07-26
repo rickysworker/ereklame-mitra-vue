@@ -34,7 +34,7 @@
     <div v-else class="app-navbar-item ms-1 ms-lg-3" id="kt_header_user_menu_toggle">
       <div class="cursor-pointer symbol symbol-30px symbol-md-40px" data-kt-menu-trigger="click"
         data-kt-menu-attach="parent" data-kt-menu-placement="bottom-end">
-        <img :src="getAssetPath('media/avatars/300-1.jpg')" alt="user" />
+        <img :src="getAssetPath('media/avatars/blank.png')" alt="user" />
       </div>
       <KTUserMenu />
     </div>

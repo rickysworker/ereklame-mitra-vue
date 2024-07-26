@@ -29,7 +29,7 @@
       </span>
     </div>
     <div v-if="status && statusDone">
-      <span class="badge badge-light-success fs-7 p-2 ">Verifikasi Dokumen Berakhir
+      <span class="badge badge-light-success fs-7 p-2 ">Verifikasi Dokumen Selesai
       &nbsp;<i class="bi bi-patch-check-fill fs-8 text-success"></i>
       </span>
     </div>
@@ -46,7 +46,7 @@
       </span>
     </div>
     <div v-if="status  && statusDone">
-      <span class="badge badge-light-success fs-7 p-2 ">Pengumuman Verifikasi Berakhir
+      <span class="badge badge-light-success fs-7 p-2 ">Pengumuman Verifikasi Selesai
       &nbsp;<i class="bi bi-envelope fs-8 text-success"></i>
       </span>
     </div>
@@ -64,7 +64,7 @@
       </span>
     </div>
     <div v-if="status  && statusDone">
-      <span class="badge badge-light-success fs-7 p-2 ">Aanwijzing Berakhir
+      <span class="badge badge-light-success fs-7 p-2 ">Aanwijzing Selesai
       &nbsp;<i class="bi bi-envelope fs-8 text-success"></i>
       </span>
     </div>
@@ -81,178 +81,178 @@
       </span>
     </div>
     <div v-if="status  && statusDone">
-      <span class="badge badge-light-success fs-7 p-2 ">Peninjauan Kondisi Berakhir
+      <span class="badge badge-light-success fs-7 p-2 ">Peninjauan Kondisi Selesai
       &nbsp;<i class="bi bi-envelope fs-8 text-success"></i>
       </span>
     </div>
   </div>
   <div v-else-if="jaminanPenawaranStatus">
     <div v-if="(!status && !statusDone ) || (!status && statusDone )">
-      <span class="badge badge-light-info fs-7 p-2 ">Menunggu Jaminan
+      <span class="badge badge-light-info fs-7 p-2 ">Menunggu Tahap Pembayaran Uang Jaminan
       &nbsp;<i class="bi bi-hourglass-split fs-8 text-info"></i>
       </span>
     </div>
     <div v-if="status  && !statusDone">
-      <span class="badge badge-light-primary fs-7 p-2 ">Jaminan Berlangsung
+      <span class="badge badge-light-primary fs-7 p-2 ">Tahap Pembayaran Uang Jaminan Berlangsung
       &nbsp;<i class="bi bi-hourglass-split fs-8 text-primary"></i>
       </span>
     </div>
     <div v-if="status  && statusDone">
-      <span class="badge badge-light-success fs-7 p-2 ">Jaminan Berakhir
+      <span class="badge badge-light-success fs-7 p-2 ">Tahap Pembayaran Uang Jaminan Selesai
       &nbsp;<i class="bi bi-envelope fs-8 text-success"></i>
       </span>
     </div>
   </div>
   <div v-if="verifPembayaranJaminanStatus">
     <div v-if="(!status && !statusDone ) || (!status && statusDone )">
-      <span class="badge badge-light-info fs-7 p-2 ">Menunggu Verifikasi Jaminan
+      <span class="badge badge-light-info fs-7 p-2 ">Menunggu Tahap Verifikasi Uang Jaminan
       &nbsp;<i class="bi bi-hourglass-split fs-8 text-info"></i>
       </span>
     </div>
     <div v-if="status && !statusDone">
-      <span class="badge badge-light-primary fs-7 p-2 ">Verifikasi Jaminan berlangsung
+      <span class="badge badge-light-primary fs-7 p-2 ">Tahap Verifikasi Uang Jaminan berlangsung
       &nbsp;<i class="bi bi-hourglass-split fs-8 text-primary"></i>
       </span>
     </div>
     <div v-if="status && statusDone">
-      <span class="badge badge-light-success fs-7 p-2 ">Verifikasi Jaminan Berakhir
+      <span class="badge badge-light-success fs-7 p-2 ">Tahap Verifikasi Uang Jaminan Selesai
       &nbsp;<i class="bi bi-patch-check-fill fs-8 text-success"></i>
       </span>
     </div>
   </div>
   <div v-else-if="pengumumanPenawaranStatus">
     <div v-if="(!status && !statusDone ) || (!status && statusDone )">
-        <span class="badge badge-light-info fs-7 p-2 ">Menunggu Pengumuman 
+        <span class="badge badge-light-info fs-7 p-2 ">Menunggu Tahap Pengumuman Penawaran
           &nbsp;<i class="bi bi-hourglass-split fs-8 text-info"></i>
         </span>
     </div>
     <div v-if="status  && !statusDone">
-      <span class="badge badge-light-primary fs-7 p-2 ">Pengumuman Penawaran Berlangsung
+      <span class="badge badge-light-primary fs-7 p-2 ">Tahap Pengumuman Penawaran Berlangsung
       &nbsp;<i class="bi bi-info-circle-split fs-8 text-primary"></i>
       </span>
     </div>
     <div v-if="status  && statusDone">
-      <span class="badge badge-light-success fs-7 p-2 ">Pengumuman Penawaran Berakhir
+      <span class="badge badge-light-success fs-7 p-2 ">Tahap Pengumuman Penawaran Selesai
       &nbsp;<i class="bi bi-envelope fs-8 text-success"></i>
       </span>
     </div>
   </div>
   <div v-else-if="pengembalianUangJaminanPenawaranStatus">
     <div v-if="(!status && !statusDone ) || (!status && statusDone )">
-        <span class="badge badge-light-info fs-7 p-2 ">Menunggu Pengembalian Jaminan
+        <span class="badge badge-light-info fs-7 p-2 ">Menunggu Tahap Pengembalian Uang Jaminan
           &nbsp;<i class="bi bi-hourglass-split fs-8 text-info"></i>
         </span>
     </div>
     <div v-if="status  && !statusDone">
-      <span class="badge badge-light-primary fs-7 p-2 "> Pengembalian Jaminan Berlangsung
+      <span class="badge badge-light-primary fs-7 p-2 "> Tahap Pengembalian Uang Jaminan Berlangsung
       &nbsp;<i class="bi bi-info-circle-split fs-8 text-primary"></i>
       </span>
     </div>
     <div v-if="status  && statusDone">
-      <span class="badge badge-light-success fs-7 p-2 "> Pengembalian Jaminan Berakhir
+      <span class="badge badge-light-success fs-7 p-2 "> Tahap Pengembalian Uang Jaminan Selesai
       &nbsp;<i class="bi bi-envelope fs-8 text-success"></i>
       </span>
     </div>
   </div>
   <div v-else-if="penawaranStatus">   
     <div v-if="(!status && !statusDone ) || (!status && statusDone )">
-        <span class="badge badge-light-info fs-7 p-2 ">Menunggu Penawaran
+        <span class="badge badge-light-info fs-7 p-2 ">Menunggu Tahap Dokumen Penawaran
           &nbsp;<i class="bi bi-hourglass-split fs-8 text-info"></i>
         </span>
     </div>
     <div v-if="status  && !statusDone">
-        <span class="badge badge-light-primary fs-7 p-2 ">Penawaran Berlangsung
+        <span class="badge badge-light-primary fs-7 p-2 ">Tahap Dokumen Penawaran Berlangsung
           &nbsp;<i class="bi bi-send-fill fs-8 text-primary"></i>
         </span>
     </div>
     <div v-if="status  && statusDone">
-      <span class="badge badge-light-success fs-7 p-2 ">Penawaran Berakhir
+      <span class="badge badge-light-success fs-7 p-2 ">Tahap Dokumen Penawaran Selesai
       &nbsp;<i class="bi bi-envelope fs-8 text-success"></i>
       </span>
     </div>
   </div>
   <div v-if="verifPenawaranStatus">
     <div v-if="(!status && !statusDone ) || (!status && statusDone )">
-      <span class="badge badge-light-info fs-7 p-2 ">Menunggu Verifikasi Penawaran
+      <span class="badge badge-light-info fs-7 p-2 ">Menunggu Tahap Verifikasi Dokumen Penawaran
       &nbsp;<i class="bi bi-hourglass-split fs-8 text-info"></i>
       </span>
     </div>
     <div v-if="status && !statusDone">
-      <span class="badge badge-light-primary fs-7 p-2 ">Verifikasi Penawaran berlangsung
+      <span class="badge badge-light-primary fs-7 p-2 ">Tahap Verifikasi Dokumen Penawaran berlangsung
       &nbsp;<i class="bi bi-hourglass-split fs-8 text-primary"></i>
       </span>
     </div>
     <div v-if="status && statusDone">
-      <span class="badge badge-light-success fs-7 p-2 ">Verifikasi Penawaran Berakhir
+      <span class="badge badge-light-success fs-7 p-2 ">Tahap Verifikasi Dokumen Penawaran Selesai
       &nbsp;<i class="bi bi-patch-check-fill fs-8 text-success"></i>
       </span>
     </div>
   </div>
   <div v-else-if="pengumumanPemenangStatus">
     <div v-if="(!status && !statusDone ) || (!status && statusDone )"> 
-      <span class="badge badge-light-info fs-7 p-2 ">Menunggu Pengumuman Pemenang
+      <span class="badge badge-light-info fs-7 p-2 ">Menunggu Pengumuman & Penetapan Pemenang
         &nbsp;<i class="bi bi-hourglass-split fs-8 text-info"></i>
       </span>
     </div>
     <div v-if="status  && !statusDone">
-        <span class="badge badge-light-primary fs-7 p-2 ">Pengumuman Pemenang Berlangsung
+        <span class="badge badge-light-primary fs-7 p-2 ">Pengumuman & Penetapan Pemenang Berlangsung
           &nbsp;<i class="bi bi-send-fill fs-8 text-primary"></i>
         </span>
     </div>
     <div v-if="status  && statusDone">
-      <span class="badge badge-light-success fs-7 p-2 ">Pengumuman Pemenang Berakhir
+      <span class="badge badge-light-success fs-7 p-2 ">Pengumuman & Penetapan Pemenang Selesai
       &nbsp;<i class="bi bi-envelope fs-8 text-success"></i>
       </span>
     </div>
   </div>
   <div v-else-if="pengembalianUangJaminanStatus" >
     <div v-if="(!status && !statusDone ) || (!status && statusDone )">
-        <span class="badge badge-light-info fs-7 p-2 ">Menunggu Pengembalian Jaminan
-          &nbsp;<i class="bi bi-hourglass-split fs-8 text-info"></i>
-        </span>
+      <span class="badge badge-light-info fs-7 p-2 ">Menunggu Tahap Pengembalian Uang Jaminan
+        &nbsp;<i class="bi bi-hourglass-split fs-8 text-info"></i>
+      </span>
     </div>
     <div v-if="status  && !statusDone">
-      <span class="badge badge-light-primary fs-7 p-2 "> Pengembalian Jaminan Berlangsung
+      <span class="badge badge-light-primary fs-7 p-2 "> Tahap Pengembalian Uang Jaminan Berlangsung
       &nbsp;<i class="bi bi-info-circle-split fs-8 text-primary"></i>
       </span>
     </div>
     <div v-if="status  && statusDone">
-      <span class="badge badge-light-success fs-7 p-2 "> Pengembalian Jaminan Berakhir
+      <span class="badge badge-light-success fs-7 p-2 "> Tahap Pengembalian Uang Jaminan Selesai
       &nbsp;<i class="bi bi-envelope fs-8 text-success"></i>
       </span>
     </div>
   </div>
   <div v-else-if="pelunasanStatus">
     <div v-if="(!status && !statusDone ) || (!status && statusDone )"> 
-      <span class="badge badge-light-info fs-7 p-2 ">Menunggu Tahap Pelunasan
+      <span class="badge badge-light-info fs-7 p-2 ">Menunggu Tahap Pembayaran Uang Pelunasan
         &nbsp;<i class="bi bi-hourglass-split fs-8 text-info"></i>
       </span>
     </div>
     <div v-if="status  && !statusDone">
       
-      <span class="badge badge-light-primary fs-7 p-2 ">Tahap Pelunasan Berlangsung
+      <span class="badge badge-light-primary fs-7 p-2 ">Tahap Pembayaran Uang Pelunasan Berlangsung
       &nbsp;<i class="bi bi-hourglass-split fs-8 text-primary"></i>
       </span>
     </div>
     <div v-if="status  && statusDone">
-      <span class="badge badge-light-success fs-7 p-2 ">Pelunasan Telah Berakhir
+      <span class="badge badge-light-success fs-7 p-2 ">Tahap Pembayaran Uang Pelunasan Telah Selesai
       &nbsp;<i class="bi bi-envelope fs-8 text-success"></i>
       </span>
     </div>
   </div>
   <div v-if="verifPelunasanStatus">
     <div v-if="(!status && !statusDone ) || (!status && statusDone )">
-      <span class="badge badge-light-info fs-7 p-2 ">Menunggu Verifikasi Pelunasan
+      <span class="badge badge-light-info fs-7 p-2 ">Menunggu Tahap Verifikasi Uang Pelunasan
       &nbsp;<i class="bi bi-hourglass-split fs-8 text-info"></i>
       </span>
     </div>
     <div v-if="status && !statusDone">
-      <span class="badge badge-light-primary fs-7 p-2 ">Verifikasi Pelunasan berlangsung
+      <span class="badge badge-light-primary fs-7 p-2 ">Tahap Verifikasi Uang Pelunasan berlangsung
       &nbsp;<i class="bi bi-hourglass-split fs-8 text-primary"></i>
       </span>
     </div>
     <div v-if="status && statusDone">
-      <span class="badge badge-light-success fs-7 p-2 ">Verifikasi Pelunasan Berakhir
+      <span class="badge badge-light-success fs-7 p-2 ">Tahap Verifikasi Uang Pelunasan Selesai
       &nbsp;<i class="bi bi-patch-check-fill fs-8 text-success"></i>
       </span>
     </div>
@@ -269,7 +269,7 @@
       </span>
     </div>
     <div v-if="status  && statusDone">
-      <span class="badge badge-light-success fs-7 p-2 ">Penandatanganan PKS Berakhir
+      <span class="badge badge-light-success fs-7 p-2 ">Penandatanganan PKS Selesai
       &nbsp;<i class="bi bi-envelope fs-8 text-success"></i>
       </span>
     </div>
@@ -282,7 +282,7 @@
   
 
   <!-- Modal Penyampaian Dokumen -->
-  <el-dialog v-model="dialogFormUpload" title="Form Penyampaian Dokumen" class="fw-bolder" top="7vh" width="80%" :close-on-click-modal=false>
+  <el-dialog v-model="dialogFormUpload" title="Formulir Persyaratan Dokumen" class="fw-bolder" top="7vh" width="80%" :close-on-click-modal=false>
       <div class="mb-2">
         <span >Download Formulir : </span>
       </div>
@@ -304,7 +304,7 @@
       <el-form ref="refFormBiro" :model="formUploadBiro"  v-if="formDataUser.jenis_penyelenggara === 'biro-reklame'" :validation-schema="checkdataBiro">
         <div class="p-5">
           <!-- Biro -->
-          <Field v-model="formUploadBiro.uploadPernyataanAdministrasi" name="uploadPernyataanAdministrasi" v-slot="{ value, field, errorMessage }">
+          <Field v-model="formUploadBiro.uploadPesyaratanAdministrasi" name="uploadPesyaratanAdministrasi" v-slot="{ value, field, errorMessage }">
                 <UploadSingleFile v-bind="field" :model-value="value" :object="value" :label="labelBiro.label1"
                     :file-acceptable="'application/pdf'" @uploadSingleFile="setFormUploadPernyataan" >
                 </UploadSingleFile>
@@ -363,7 +363,7 @@
       <el-form v-if="formDataUser.jenis_penyelenggara === 'pemilik-reklame' && formDataUser.jenis_entitas === 'personal'">
         <div class="p-5">
           <!-- 'pemilik-reklame - personal' -->
-          <Field v-model="formUploadPersonal.uploadPernyataanAdministrasi" name="uploadPernyataanAdministrasi" v-slot="{ value, field, errorMessage }">
+          <Field v-model="formUploadPersonal.uploadPesyaratanAdministrasi" name="uploadPesyaratanAdministrasi" v-slot="{ value, field, errorMessage }">
                 <UploadSingleFile v-bind="field" :model-value="value" :object="value" :label="labelPersonal.label1"
                     :file-acceptable="'application/pdf'" @uploadSingleFile="setFormUploadPernyataan" >
                 </UploadSingleFile>
@@ -404,7 +404,7 @@
       <el-form :model="formUploadCorporate"  v-if="formDataUser.jenis_penyelenggara === 'pemilik-reklame' && formDataUser.jenis_entitas === 'corporate'">
         <div class="p-5">
           <!-- 'pemilik-reklame - corporate' -->
-          <Field v-model="formUploadCorporate.uploadPernyataanAdministrasi" name="uploadPernyataanAdministrasi" v-slot="{ value, field, errorMessage }">
+          <Field v-model="formUploadCorporate.uploadPesyaratanAdministrasi" name="uploadPesyaratanAdministrasi" v-slot="{ value, field, errorMessage }">
                 <UploadSingleFile v-bind="field" :model-value="value" :object="value" :label="labelCorporate.label1"
                     :file-acceptable="'application/pdf'" @uploadSingleFile="setFormUploadPernyataan" >
                 </UploadSingleFile>
@@ -519,7 +519,7 @@ export default defineComponent({
       formNomorPokokWajibPajak: Yup.string().nullable().required('Form NPWP Harap di isi'),
       formNomorIndukBerusaha: Yup.string().nullable().required('Form NIB Harap di isi'),
       formAktaPendirian: Yup.string().nullable().required('Form Akta Pendirian Harap di isi'),
-      formPernyataanAdminsistrasi: Yup.string().nullable().required('Form Pernyataan Administrasi tidak boleh kosong'),
+      formPersyaratanAdminstrasi: Yup.string().nullable().required('Form Persyaratan Administrasi tidak boleh kosong'),
     });
 
     const checkdataPersonal = Yup.object().shape({
@@ -528,7 +528,7 @@ export default defineComponent({
       formIzinPelakuTeknisBangunan: Yup.string().nullable().required('Form IPTB Harap di isi'),
       formSuratKuasa: Yup.string().nullable().required('Form Surat Kuasa Harap di isi'),
       formKTP: Yup.string().nullable().required('Form KTP / SIM / Paspor Harap di isi'),
-      formPernyataanAdminsistrasi: Yup.string().nullable().required("Form Pernyataan Administrasi tidak boleh kosong"),
+      formPersyaratanAdminstrasi: Yup.string().nullable().required("Form Persyaratan Administrasi tidak boleh kosong"),
     });
 
     const checkdataCorporate = Yup.object().shape({
@@ -539,11 +539,11 @@ export default defineComponent({
       formSuratKuasa: Yup.string().nullable().required('Form Surat Kuasa Harap di isi'),
       formKTP: Yup.string().nullable().required('Form KTP / SIM / Paspor Harap di isi'),
       formAktaPendirian: Yup.string().nullable().required('Form Akta Pendirian Harap di isi'),
-      formPernyataanAdminsistrasi: Yup.string().nullable().required('Form Pernyataan Administrasi tidak boleh kosong'),
+      formPersyaratanAdminstrasi: Yup.string().nullable().required('Form Persyaratan Administrasi tidak boleh kosong'),
     });
 
     const labelBiro = ref<any>({
-      label1: '1. Form Pernyataan Administrasi',
+      label1: '1. Form Persyaratan Administrasi',
       label2: '2. Akta Pendirian',
       label3: '3. Nomor Induk Berusaha (NIB)',
       label4: '4. Nomor Pokok Wajib Pajak (NPWP)',
@@ -554,7 +554,7 @@ export default defineComponent({
       label9: '9. Surat Pernyataan Peserta',
     })
     const getIntiateBiro = () => ({
-      uploadPernyataanAdministrasi: {},
+      uploadPesyaratanAdministrasi: {},
       uploadAktaPendirian: {},
       uploadNomorIndukBerusaha: {},
       uploadNomorPokokWajibPajak: {},
@@ -563,7 +563,7 @@ export default defineComponent({
       uploadNomorPokokWajibPajakReklameDaerah: {},
       uploadRekeningAtasNamaPerusahaan: {},
       uploadPernyataanPeserta:{},
-      formPernyataanAdminsistrasi:'',
+      formPersyaratanAdminstrasi:'',
       formAktaPendirian:'',
       formNomorIndukBerusaha: '',
       formNomorPokokWajibPajak: '',
@@ -576,7 +576,7 @@ export default defineComponent({
     const formUploadBiro = ref(getIntiateBiro())
 
     const labelPersonal = ref<any>({
-      label1: '1. Form Pernyataan Administrasi',
+      label1: '1. Form Persyaratan Administrasi',
       label2: '2. KTP/SIM/PASPOR atau yang dikuasakan',
       label3: '3. Surat kuasa pengurusan - jika dikuasakan',
       label4: '4. Izin Pelaku Teknis Bangunan (IPTB) - Minimal gol. B',
@@ -585,13 +585,13 @@ export default defineComponent({
     })
 
     const getIntiatePersonal = () => ({
-      uploadPernyataanAdministrasi: {},
+      uploadPesyaratanAdministrasi: {},
       uploadKTP: {},
       uploadSuratKuasa: {},
       uploadIzinPelakuTeknisBangunan: {},
       uploadSuratIzinUsahaKonstruksi: {},
       uploadPernyataanPeserta:{},
-      formPernyataanAdminsistrasi:'',
+      formPersyaratanAdminstrasi:'',
       formKTP: '',
       formSuratKuasa: '',
       formIzinPelakuTeknisBangunan: '',
@@ -612,13 +612,13 @@ export default defineComponent({
 
     const setFormUploadPernyataan = (data) => {
       if(formDataUser.value.jenis_penyelenggara === 'biro-reklame'){
-        formUploadBiro.value.formPernyataanAdminsistrasi = data
+        formUploadBiro.value.formPersyaratanAdminstrasi = data
       }
       else if(formDataUser.value.jenis_penyelenggara === 'pemilik-reklame' && formDataUser.value.jenis_entitas === 'personal'){
-        formUploadPersonal.value.formPernyataanAdminsistrasi = data
+        formUploadPersonal.value.formPersyaratanAdminstrasi = data
       }
       else if(formDataUser.value.jenis_penyelenggara === 'pemilik-reklame' && formDataUser.value.jenis_entitas === 'corporate'){
-        formUploadCorporate.value.formPernyataanAdminsistrasi = data
+        formUploadCorporate.value.formPersyaratanAdminstrasi = data
       }
     };
     const setUploadaktaPendirian = (data) => {
@@ -698,7 +698,7 @@ export default defineComponent({
     };
 
     const labelCorporate = ref<any>({
-      label1: '1. Form Pernyataan Administrasi',
+      label1: '1. Form Persyaratan Administrasi',
       label2: '2. Akta Pendirian',
       label3: '3. Nomor Induk Berusaha (NIB)',
       label4: '4. Nomor Pokok Wajib Pajak (NPWP)',
@@ -708,14 +708,14 @@ export default defineComponent({
     })
 
     const getIntiateCorporate = () => ({
-      uploadPernyataanAdministrasi: {},
+      uploadPesyaratanAdministrasi: {},
       uploadAktaPendirian: {},
       uploadNomorIndukBerusaha: {},
       uploadNomorPokokWajibPajak: {},
       uploadKTP: {},
       uploadSuratKuasa: {},
       uploadPernyataanPeserta:{},
-      formPernyataanAdminsistrasi:'',
+      formPersyaratanAdminstrasi:'',
       formAktaPendirian: '',
       formNomorIndukBerusaha: '',
       formNomorPokokWajibPajak: '',
@@ -737,7 +737,7 @@ export default defineComponent({
           // console.log(result)
           if (result) {
             const files = {
-                formPernyataanAdminsistrasi:formUploadBiro.value.formPernyataanAdminsistrasi,
+                formPersyaratanAdminstrasi:formUploadBiro.value.formPersyaratanAdminstrasi,
                 formAktaPendirian:formUploadBiro.value.formAktaPendirian,
                 formNomorIndukBerusaha: formUploadBiro.value.formNomorIndukBerusaha,
                 formNomorPokokWajibPajak: formUploadBiro.value.formNomorPokokWajibPajak,
@@ -777,7 +777,7 @@ export default defineComponent({
           // console.log(result)
           if (result) {
             const files = {
-                formPernyataanAdminsistrasi:formUploadPersonal.value.formPernyataanAdminsistrasi,
+                formPersyaratanAdminstrasi:formUploadPersonal.value.formPersyaratanAdminstrasi,
                 formKTP: formUploadPersonal.value.formKTP,
                 formSuratKuasa: formUploadPersonal.value.formSuratKuasa,
                 formIzinPelakuTeknisBangunan: formUploadPersonal.value.formIzinPelakuTeknisBangunan,
@@ -812,7 +812,7 @@ export default defineComponent({
           // console.log(result)
           if (result) {
             const files = {
-                formPernyataanAdminsistrasi:formUploadCorporate.value.formPernyataanAdminsistrasi,
+                formPersyaratanAdminstrasi:formUploadCorporate.value.formPersyaratanAdminstrasi,
                 formAktaPendirian: formUploadCorporate.value.formAktaPendirian,
                 formNomorIndukBerusaha: formUploadCorporate.value.formNomorIndukBerusaha,
                 formNomorPokokWajibPajak: formUploadCorporate.value.formNomorPokokWajibPajak,

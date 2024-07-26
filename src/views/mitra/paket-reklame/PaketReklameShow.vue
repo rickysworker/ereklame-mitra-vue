@@ -145,7 +145,7 @@
             <div class="fw-bolder fs-6 fs-md-3 text-success " style="place-content: center;">Sebaran Objek Reklame</div>
           </div>
           <div class="card-body">
-            <GoogleMap api-key="AIzaSyDUU8IPDFerF_UYu_7Dk1M6G31DObHvTM4" style="width: 100%; height: 500px" :center="center"
+            <GoogleMap api-key="AIzaSyARtCME4w3a-tCO65Ic-4HPY2lEy-LBVnY" style="width: 100%; height: 500px" :center="center"
               :zoom="20">
               <MarkerCluster>
                 <Marker v-for="(item, i) in tableData" :key="i" :options="{ position: item.maps }">
@@ -359,17 +359,17 @@ export default defineComponent({
       telepon_perusahaan: null,
       nama_perusahaan:'PT. KOMARA',
       alamat_perusahaan:null,
-      npwp_pimpinan_perusahaan: null,
-      email_pimpinan_perusahaan: null,
-      telepon_pimpinan_perusahaan: null,
-      nama_pimpinan_perusahaan:null,
-      alamat_pimpinan_perusahaan:null,
-      npwp_pj_perusahaan: null,
-      email_pj_perusahaan: null,
-      telepon_pj_perusahaan: null,
-      jabatan_pj_perusahaan: null,
-      nama_pj_perusahaan:null,
-      alamat_pj_perusahaan:null,
+      npwp_pimpinan: null,
+      email_pimpinan: null,
+      telepon_pimpinan: null,
+      nama_pimpinan:null,
+      alamat_pimpinan:null,
+      npwp_pj: null,
+      email_pj: null,
+      telepon_pj: null,
+      jabatan_pj: null,
+      nama_pj:null,
+      alamat_pj:null,
       password: null,
       password_confirmation: null,
       term_agreement: null,

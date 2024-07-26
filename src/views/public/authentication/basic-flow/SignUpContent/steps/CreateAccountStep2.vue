@@ -106,13 +106,13 @@
                   <i class="fas fa-exclamation-circle ms-2 fs-7" v-tooltip
                     title="Silahkan isi NPWP Pimpinan Perusahaan"></i>
                 </div>
-                <Field v-model="formData.npwp_pimpinan_perusahaan" name="npwp_pimpinan_perusahaan"
+                <Field v-model="formData.npwp_pimpinan" name="npwp_pimpinan"
                   v-slot="{ value, field, errorMessage }">
                   <el-input :model-value="value" v-bind="field" :validate-event="false" placeholder="Isikan NPWP" clearable
                     size="large" :formatter="(value) => `${value}`.replace(/\$\s?|\D/g, '')"
                     :parser="(value) => value.replace(/\$\s?|\D/g, '')" @change="onChangeNpwp2" />
                 </Field>
-                <ErrorMessage name="npwp_pimpinan_perusahaan" class="fv-plugins-message-container invalid-feedback">
+                <ErrorMessage name="npwp_pimpinan" class="fv-plugins-message-container invalid-feedback">
                 </ErrorMessage>
               </div>
               <template v-if="displayInfoNpwp2">
@@ -138,25 +138,25 @@
                   <div class="d-flex align-items-center form-label mb-3 required">
                     Email
                   </div>
-                  <Field v-model="formData.email_pimpinan_perusahaan" name="email_pimpinan_perusahaan"
+                  <Field v-model="formData.email_pimpinan" name="email_pimpinan"
                     v-slot="{ value, field, errorMessage }">
                     <el-input :model-value="value" v-bind="field" :validate-event="false" placeholder="Isikan Email"
                       clearable size="large" />
                   </Field>
-                  <ErrorMessage name="email_pimpinan_perusahaan" class="fv-plugins-message-container invalid-feedback">
+                  <ErrorMessage name="email_pimpinan" class="fv-plugins-message-container invalid-feedback">
                   </ErrorMessage>
                 </div>
                 <div class="col-12 col-md-6">
                   <div class="d-flex align-items-center form-label mb-3 required">
                     Telepon
                   </div>
-                  <Field v-model="formData.telepon_pimpinan_perusahaan" name="telepon_pimpinan_perusahaan"
+                  <Field v-model="formData.telepon_pimpinan" name="telepon_pimpinan"
                     v-slot="{ value, field, errorMessage }">
                     <el-input :model-value="value" v-bind="field" :validate-event="false" placeholder="Isikan Telepon"
                       clearable size="large" :formatter="(value) => `${value}`.replace(/\$\s?|\D/g, '')"
                       :parser="(value) => value.replace(/\$\s?|\D/g, '')" />
                   </Field>
-                  <ErrorMessage name="telepon_pimpinan_perusahaan" class="fv-plugins-message-container invalid-feedback">
+                  <ErrorMessage name="telepon_pimpinan" class="fv-plugins-message-container invalid-feedback">
                   </ErrorMessage>
                 </div>
               </div>
@@ -183,13 +183,13 @@
                   <i class="fas fa-exclamation-circle ms-2 fs-7" v-tooltip
                     title="Silahkan isi NPWP Penanggung Jawab Perusahaan"></i>
                 </div>
-                <Field v-model="formData.npwp_pj_perusahaan" name="npwp_pj_perusahaan"
+                <Field v-model="formData.npwp_pj" name="npwp_pj"
                   v-slot="{ value, field, errorMessage }">
                   <el-input :model-value="value" v-bind="field" :validate-event="false" placeholder="Isikan NPWP" clearable
                     size="large" :formatter="(value) => `${value}`.replace(/\$\s?|\D/g, '')"
                     :parser="(value) => value.replace(/\$\s?|\D/g, '')" @change="onChangeNpwp3" />
                 </Field>
-                <ErrorMessage name="npwp_pj_perusahaan" class="fv-plugins-message-container invalid-feedback">
+                <ErrorMessage name="npwp_pj" class="fv-plugins-message-container invalid-feedback">
                 </ErrorMessage>
               </div>
               <template v-if="displayInfoNpwp3">
@@ -215,36 +215,36 @@
                   <div class="d-flex align-items-center form-label mb-3 required">
                     Email
                   </div>
-                  <Field v-model="formData.email_pj_perusahaan" name="email_pj_perusahaan"
+                  <Field v-model="formData.email_pj" name="email_pj"
                     v-slot="{ value, field, errorMessage }">
                     <el-input :model-value="value" v-bind="field" :validate-event="false" placeholder="Isikan Email"
                       clearable size="large" />
                   </Field>
-                  <ErrorMessage name="email_pj_perusahaan" class="fv-plugins-message-container invalid-feedback">
+                  <ErrorMessage name="email_pj" class="fv-plugins-message-container invalid-feedback">
                   </ErrorMessage>
                 </div>
                 <div class="col-12 col-md-6">
                   <div class="d-flex align-items-center form-label mb-3 required">
                     Telepon
                   </div>
-                  <Field v-model="formData.telepon_pj_perusahaan" name="telepon_pj_perusahaan"
+                  <Field v-model="formData.telepon_pj" name="telepon_pj"
                     v-slot="{ value, field, errorMessage }">
                     <el-input :model-value="value" v-bind="field" :validate-event="false" placeholder="Isikan Telepon"
                       clearable size="large" :formatter="(value) => `${value}`.replace(/\$\s?|\D/g, '')"
                       :parser="(value) => value.replace(/\$\s?|\D/g, '')" />
                   </Field>
-                  <ErrorMessage name="telepon_pj_perusahaan" class="fv-plugins-message-container invalid-feedback">
+                  <ErrorMessage name="telepon_pj" class="fv-plugins-message-container invalid-feedback">
                   </ErrorMessage>
                 </div>
                 <div class="col-12 col-md-6 mt-3">
                   <div class="d-flex align-items-center form-label mb-3 required">
                     Jabatan
                   </div>
-                  <Field v-model="formData.jabatan_pj_perusahaan" name="jabatan_pj_perusahaan"
+                  <Field v-model="formData.jabatan_pj" name="jabatan_pj"
                     v-slot="{ value, field, errorMessage }">
                     <el-input :model-value="value" v-bind="field" :validate-event="false" placeholder="Isikan Jabatan " clearable size="large" />
                   </Field>
-                  <ErrorMessage name="jabatan_pj_perusahaan" class="fv-plugins-message-container invalid-feedback">
+                  <ErrorMessage name="jabatan_pj" class="fv-plugins-message-container invalid-feedback">
                   </ErrorMessage>
                 </div>
               </div>
@@ -320,10 +320,10 @@ export default defineComponent({
         loadingNpwp2.value = true;
         if( value.length >= 15 && value.length <= 16 ){
           infoDataNpwp2.value = await checkNpwp(value);
-          props.formData.email_pimpinan_perusahaan = infoDataNpwp2.value.data.email;
-          props.formData.telepon_pimpinan_perusahaan = infoDataNpwp2.value.data.telp;
-          props.formData.nama_pimpinan_perusahaan = infoDataNpwp2.value.data.nama
-          props.formData.alamat_pimpinan_perusahaan = {
+          props.formData.email_pimpinan = infoDataNpwp2.value.data.email;
+          props.formData.telepon_pimpinan = infoDataNpwp2.value.data.telp;
+          props.formData.nama_pimpinan = infoDataNpwp2.value.data.nama
+          props.formData.alamat_pimpinan = {
             jalan : infoDataNpwp2.value.data.alamat,
             kelurahan : infoDataNpwp2.value.data.kelurahan,
             kecamatan : infoDataNpwp2.value.data.kecamatan,
@@ -354,10 +354,10 @@ export default defineComponent({
         loadingNpwp3.value = true;
         if( value.length >= 15 && value.length <= 16 ){ 
           infoDataNpwp3.value = await checkNpwp(value);
-          props.formData.email_pj_perusahaan = infoDataNpwp3.value.data.email;
-          props.formData.telepon_pj_perusahaan = infoDataNpwp3.value.data.telp;
-          props.formData.nama_pj_perusahaan = infoDataNpwp3.value.data.nama
-          props.formData.alamat_pj_perusahaan = {
+          props.formData.email_pj = infoDataNpwp3.value.data.email;
+          props.formData.telepon_pj = infoDataNpwp3.value.data.telp;
+          props.formData.nama_pj = infoDataNpwp3.value.data.nama
+          props.formData.alamat_pj = {
             jalan : infoDataNpwp3.value.data.alamat,
             kelurahan : infoDataNpwp3.value.data.kelurahan,
             kecamatan : infoDataNpwp3.value.data.kecamatan,

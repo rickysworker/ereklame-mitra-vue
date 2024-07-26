@@ -181,14 +181,14 @@ export default defineComponent({
             {
                 id: "pembayaran-jaminan",
                 bIcon: "bi-easel2",
-                title: "Pembayaran Jaminan",
+                title: "Pembayaran Uang Jaminan",
                 desc: "Mitra melakukan pembayaran uang jaminan sebesar 20% dari nilai batas bawah",
                 jumlah: 3,
             },
             {
                 id: "verif-pembayaran-jaminan",
                 bIcon: "bi-easel2",
-                title: "Verifikasi Pembayaran Jaminan",
+                title: "Verifikasi Pembayaran Uang Jaminan",
                 desc: "JAMC melakukan verifikasi jaminan setiap mitra",
                 jumlah: 3,
             },
@@ -217,7 +217,7 @@ export default defineComponent({
             {
                 id: "open-dokumen-penawaran",
                 bIcon: "bi-easel2",
-                title: "Verifikasi Penawaran Mitra",
+                title: "Verifikasi Dokumen Penawaran",
                 desc: "JAMC melakukan verifikasi dokumen penawaran harga sewa titik reklame",
                 jumlah: 3,
             },
@@ -232,14 +232,14 @@ export default defineComponent({
             {
                 id: "pengembalian-uang-jaminan",
                 bIcon: "bi-easel2",
-                title: "Pengembalian Dana Jaminan",
+                title: "Pengembalian Uang Jaminan",
                 desc: "JAMC melakukan pengembalian uang jaminan kepada peserta yang dinyatakan tidak sesuai berdasarkan hasil verifikasi.",
                 jumlah: 3,
             },
             {
                 id: "pelunasan",
                 bIcon: "bi-easel2",
-                title: "Pelunasan",
+                title: "Pembayaran Uang Pelunasan",
                 desc: "Mitra melakukan pembayaran uang pelunasan uang sewa titik reklame dan melakukan upload Bukti Bayar",
                 jumlah: 3,
             },
@@ -247,7 +247,7 @@ export default defineComponent({
             {
                 id: "verif-pelunasan",
                 bIcon: "bi-easel2",
-                title: "Verifikasi Pelunasan",
+                title: "Verifikasi Uang Pelunasan",
                 desc: "Lorem ipsum dolor sit amet consectetur adipiscing elit velit varius rhoncus",
                 jumlah: 3,
             },

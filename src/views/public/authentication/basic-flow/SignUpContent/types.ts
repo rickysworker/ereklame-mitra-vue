@@ -10,18 +10,18 @@ interface IStep2 {
   nama_perusahaan: string | null;
   alamat_perusahaan: Object | null;
   
-  npwp_pimpinan_perusahaan: string | null;
-  email_pimpinan_perusahaan: string | null;
-  telepon_pimpinan_perusahaan: string | null;
-  nama_pimpinan_perusahaan: string | null;
-  alamat_pimpinan_perusahaan: Object | null;
+  npwp_pimpinan: string | null;
+  email_pimpinan: string | null;
+  telepon_pimpinan: string | null;
+  nama_pimpinan: string | null;
+  alamat_pimpinan: Object | null;
   
-  npwp_pj_perusahaan: string | null;
-  email_pj_perusahaan: string | null;
-  telepon_pj_perusahaan: string | null;
-  jabatan_pj_perusahaan: string | null;
-  nama_pj_perusahaan: string | null;
-  alamat_pj_perusahaan: Object | null;
+  npwp_pj: string | null;
+  email_pj: string | null;
+  telepon_pj: string | null;
+  jabatan_pj: string | null;
+  nama_pj: string | null;
+  alamat_pj: Object | null;
 }
 
 interface IStep3 {

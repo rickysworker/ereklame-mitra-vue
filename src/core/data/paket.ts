@@ -205,7 +205,7 @@ const dataTemplate = [
         {
           "urutan": 15,
           "code": "verif-pembayaran-jaminan",
-          "name": "Verifikasi Pelunasan",
+          "name": "Verifikasi Uang Pelunasan",
           'status': '',
           "is_display_mitra": true,
           "fase": "jamc",
@@ -427,7 +427,7 @@ const dataTemplate = [
     {
       "urutan": 15,
       "code": "verif-pembayaran-jaminan",
-      "name": "Verifikasi Pelunasan",
+      "name": "Verifikasi Uang Pelunasan",
       'status': '',
       "is_display_mitra": true,
       "fase": "jamc",
@@ -649,7 +649,7 @@ const dataTemplate = [
           {
             "urutan": 15,
             "code": "verif-pembayaran-jaminan",
-            "name": "Verifikasi Pelunasan",
+            "name": "Verifikasi Uang Pelunasan",
             'status': '',
             "is_display_mitra": true,
             "fase": "jamc",
@@ -871,7 +871,7 @@ const dataTemplate = [
       {
         "urutan": 15,
         "code": "verif-pembayaran-jaminan",
-        "name": "Verifikasi Pelunasan",
+        "name": "Verifikasi Uang Pelunasan",
         'status': '',
         "is_display_mitra": true,
         "fase": "jamc",
@@ -1093,7 +1093,7 @@ const dataTemplate = [
       {
         "urutan": 15,
         "code": "verif-pembayaran-jaminan",
-        "name": "Verifikasi Pelunasan",
+        "name": "Verifikasi Uang Pelunasan",
         'status': '',
         "is_display_mitra": true,
         "fase": "jamc",
@@ -1315,7 +1315,7 @@ const dataTemplate = [
       {
         "urutan": 15,
         "code": "verif-pembayaran-jaminan",
-        "name": "Verifikasi Pelunasan",
+        "name": "Verifikasi Uang Pelunasan",
         'status': '',
         "is_display_mitra": true,
         "fase": "jamc",
@@ -1537,7 +1537,7 @@ const dataTemplate = [
       {
         "urutan": 15,
         "code": "verif-pembayaran-jaminan",
-        "name": "Verifikasi Pelunasan",
+        "name": "Verifikasi Uang Pelunasan",
         'status': '',
         "is_display_mitra": true,
         "fase": "jamc",
@@ -1759,7 +1759,7 @@ const dataTemplate = [
       {
         "urutan": 15,
         "code": "verif-pembayaran-jaminan",
-        "name": "Verifikasi Pelunasan",
+        "name": "Verifikasi Uang Pelunasan",
         'status': '',
         "is_display_mitra": true,
         "fase": "jamc",
@@ -1981,7 +1981,7 @@ const dataTemplate = [
     {
       "urutan": 15,
       "code": "verif-pembayaran-jaminan",
-      "name": "Verifikasi Pelunasan",
+      "name": "Verifikasi Uang Pelunasan",
       'status': '',
       "is_display_mitra": true,
       "fase": "jamc",
@@ -2203,7 +2203,7 @@ const dataTemplate = [
       {
         "urutan": 15,
         "code": "verif-pembayaran-jaminan",
-        "name": "Verifikasi Pelunasan",
+        "name": "Verifikasi Uang Pelunasan",
         'status': '',
         "is_display_mitra": true,
         "fase": "jamc",
@@ -2425,7 +2425,7 @@ const dataTemplate = [
       {
         "urutan": 15,
         "code": "verif-pembayaran-jaminan",
-        "name": "Verifikasi Pelunasan",
+        "name": "Verifikasi Uang Pelunasan",
         'status': '',
         "is_display_mitra": true,
         "fase": "jamc",
@@ -2647,7 +2647,7 @@ const dataTemplate = [
       {
         "urutan": 15,
         "code": "verif-pembayaran-jaminan",
-        "name": "Verifikasi Pelunasan",
+        "name": "Verifikasi Uang Pelunasan",
         'status': '',
         "is_display_mitra": true,
         "fase": "jamc",
@@ -2869,7 +2869,7 @@ const dataTemplate = [
       {
         "urutan": 15,
         "code": "verif-pembayaran-jaminan",
-        "name": "Verifikasi Pelunasan",
+        "name": "Verifikasi Uang Pelunasan",
         'status': '',
         "is_display_mitra": true,
         "fase": "jamc",
@@ -3091,7 +3091,7 @@ const dataTemplate = [
       {
         "urutan": 15,
         "code": "verif-pembayaran-jaminan",
-        "name": "Verifikasi Pelunasan",
+        "name": "Verifikasi Uang Pelunasan",
         'status': '',
         "is_display_mitra": true,
         "fase": "jamc",
@@ -3313,7 +3313,7 @@ const dataTemplate = [
       {
         "urutan": 15,
         "code": "verif-pembayaran-jaminan",
-        "name": "Verifikasi Pelunasan",
+        "name": "Verifikasi Uang Pelunasan",
         'status': '',
         "is_display_mitra": true,
         "fase": "jamc",
@@ -3535,7 +3535,7 @@ const dataTemplate = [
       {
         "urutan": 15,
         "code": "verif-pembayaran-jaminan",
-        "name": "Verifikasi Pelunasan",
+        "name": "Verifikasi Uang Pelunasan",
         'status': '',
         "is_display_mitra": true,
         "fase": "jamc",
@@ -3757,7 +3757,7 @@ const dataTemplate = [
       {
         "urutan": 15,
         "code": "verif-pembayaran-jaminan",
-        "name": "Verifikasi Pelunasan",
+        "name": "Verifikasi Uang Pelunasan",
         'status': '',
         "is_display_mitra": true,
         "fase": "jamc",
@@ -3979,7 +3979,7 @@ const dataTemplate = [
       {
         "urutan": 15,
         "code": "verif-pembayaran-jaminan",
-        "name": "Verifikasi Pelunasan",
+        "name": "Verifikasi Uang Pelunasan",
         'status': '',
         "is_display_mitra": true,
         "fase": "jamc",
@@ -4201,7 +4201,7 @@ const dataTemplate = [
       {
         "urutan": 15,
         "code": "verif-pembayaran-jaminan",
-        "name": "Verifikasi Pelunasan",
+        "name": "Verifikasi Uang Pelunasan",
         'status': '',
         "is_display_mitra": true,
         "fase": "jamc",
@@ -4423,7 +4423,7 @@ const dataTemplate = [
       {
         "urutan": 15,
         "code": "verif-pembayaran-jaminan",
-        "name": "Verifikasi Pelunasan",
+        "name": "Verifikasi Uang Pelunasan",
         'status': '',
         "is_display_mitra": true,
         "fase": "jamc",
@@ -4645,7 +4645,7 @@ const dataTemplate = [
       {
         "urutan": 15,
         "code": "verif-pembayaran-jaminan",
-        "name": "Verifikasi Pelunasan",
+        "name": "Verifikasi Uang Pelunasan",
         'status': '',
         "is_display_mitra": true,
         "fase": "jamc",
@@ -4867,7 +4867,7 @@ const dataTemplate = [
       {
         "urutan": 15,
         "code": "verif-pembayaran-jaminan",
-        "name": "Verifikasi Pelunasan",
+        "name": "Verifikasi Uang Pelunasan",
         'status': '',
         "is_display_mitra": true,
         "fase": "jamc",
@@ -5089,7 +5089,7 @@ const dataTemplate = [
       {
         "urutan": 15,
         "code": "verif-pelunasan",
-        "name": "Verifikasi Pelunasan",
+        "name": "Verifikasi Uang Pelunasan",
         'status': '',
         "is_display_mitra": true,
         "fase": "jamc",
@@ -5311,7 +5311,7 @@ const dataTemplate = [
       {
         "urutan": 15,
         "code": "verif-pelunasan",
-        "name": "Verifikasi Pelunasan",
+        "name": "Verifikasi Uang Pelunasan",
         'status': '',
         "is_display_mitra": true,
         "fase": "jamc",
@@ -5533,7 +5533,7 @@ const dataTemplate = [
       {
         "urutan": 15,
         "code": "verif-pelunasan",
-        "name": "Verifikasi Pelunasan",
+        "name": "Verifikasi Uang Pelunasan",
         'status': '',
         "is_display_mitra": true,
         "fase": "jamc",
@@ -5755,7 +5755,7 @@ const dataTemplate = [
       {
         "urutan": 15,
         "code": "verif-pelunasan",
-        "name": "Verifikasi Pelunasan",
+        "name": "Verifikasi Uang Pelunasan",
         'status': '',
         "is_display_mitra": true,
         "fase": "jamc",
@@ -5977,7 +5977,7 @@ const dataTemplate = [
       {
         "urutan": 15,
         "code": "verif-pelunasan",
-        "name": "Verifikasi Pelunasan",
+        "name": "Verifikasi Uang Pelunasan",
         'status': '',
         "is_display_mitra": true,
         "fase": "jamc",
@@ -6199,7 +6199,7 @@ const dataTemplate = [
       {
         "urutan": 15,
         "code": "verif-pelunasan",
-        "name": "Verifikasi Pelunasan",
+        "name": "Verifikasi Uang Pelunasan",
         'status': '',
         "is_display_mitra": true,
         "fase": "jamc",
@@ -6421,7 +6421,7 @@ const dataTemplate = [
       {
         "urutan": 15,
         "code": "verif-pelunasan",
-        "name": "Verifikasi Pelunasan",
+        "name": "Verifikasi Uang Pelunasan",
         'status': '',
         "is_display_mitra": false,
         "fase": "jamc",
@@ -6643,7 +6643,7 @@ const dataTemplate = [
       {
         "urutan": 15,
         "code": "verif-pelunasan",
-        "name": "Verifikasi Pelunasan",
+        "name": "Verifikasi Uang Pelunasan",
         'status': '',
         "is_display_mitra": false,
         "fase": "jamc",
@@ -6865,7 +6865,7 @@ const dataTemplate = [
       {
         "urutan": 15,
         "code": "verif-pelunasan",
-        "name": "Verifikasi Pelunasan",
+        "name": "Verifikasi Uang Pelunasan",
         'status': '',
         "is_display_mitra": false,
         "fase": "jamc",
@@ -7087,7 +7087,7 @@ const dataTemplate = [
       {
         "urutan": 15,
         "code": "verif-pelunasan",
-        "name": "Verifikasi Pelunasan",
+        "name": "Verifikasi Uang Pelunasan",
         'status': '',
         "is_display_mitra": false,
         "fase": "jamc",
@@ -7309,7 +7309,7 @@ const dataTemplate = [
       {
         "urutan": 15,
         "code": "verif-pelunasan",
-        "name": "Verifikasi Pelunasan",
+        "name": "Verifikasi Uang Pelunasan",
         'status': '',
         "is_display_mitra": true,
         "fase": "jamc",
@@ -7531,7 +7531,7 @@ const dataTemplate = [
       {
         "urutan": 15,
         "code": "verif-pelunasan",
-        "name": "Verifikasi Pelunasan",
+        "name": "Verifikasi Uang Pelunasan",
         'status': '',
         "is_display_mitra": true,
         "fase": "jamc",
@@ -7753,7 +7753,7 @@ const dataTemplate = [
       {
         "urutan": 15,
         "code": "verif-pelunasan",
-        "name": "Verifikasi Pelunasan",
+        "name": "Verifikasi Uang Pelunasan",
         'status': '',
         "is_display_mitra": true,
         "fase": "jamc",
@@ -7975,7 +7975,7 @@ const dataTemplate = [
       {
         "urutan": 15,
         "code": "verif-pelunasan",
-        "name": "Verifikasi Pelunasan",
+        "name": "Verifikasi Uang Pelunasan",
         'status': '',
         "is_display_mitra": true,
         "fase": "jamc",
@@ -8197,7 +8197,7 @@ const dataTemplate = [
       {
         "urutan": 15,
         "code": "verif-pelunasan",
-        "name": "Verifikasi Pelunasan",
+        "name": "Verifikasi Uang Pelunasan",
         'status': '',
         "is_display_mitra": true,
         "fase": "jamc",
@@ -8419,7 +8419,7 @@ const dataTemplate = [
       {
         "urutan": 15,
         "code": "verif-pelunasan",
-        "name": "Verifikasi Pelunasan",
+        "name": "Verifikasi Uang Pelunasan",
         'status': '',
         "is_display_mitra": true,
         "fase": "jamc",
@@ -8641,7 +8641,7 @@ const dataTemplate = [
       {
         "urutan": 15,
         "code": "verif-pelunasan",
-        "name": "Verifikasi Pelunasan",
+        "name": "Verifikasi Uang Pelunasan",
         'status': '',
         "is_display_mitra": true,
         "fase": "jamc",
@@ -8863,7 +8863,7 @@ const dataTemplate = [
       {
         "urutan": 15,
         "code": "verif-pelunasan",
-        "name": "Verifikasi Pelunasan",
+        "name": "Verifikasi Uang Pelunasan",
         'status': '',
         "is_display_mitra": true,
         "fase": "jamc",
@@ -9085,7 +9085,7 @@ const dataTemplate = [
       {
         "urutan": 15,
         "code": "verif-pelunasan",
-        "name": "Verifikasi Pelunasan",
+        "name": "Verifikasi Uang Pelunasan",
         'status': '',
         "is_display_mitra": true,
         "fase": "jamc",
@@ -9307,7 +9307,7 @@ const dataTemplate = [
       {
         "urutan": 15,
         "code": "verif-pelunasan",
-        "name": "Verifikasi Pelunasan",
+        "name": "Verifikasi Uang Pelunasan",
         'status': '',
         "is_display_mitra": false,
         "fase": "jamc",
@@ -9529,7 +9529,7 @@ const dataTemplate = [
       {
         "urutan": 15,
         "code": "verif-pelunasan",
-        "name": "Verifikasi Pelunasan",
+        "name": "Verifikasi Uang Pelunasan",
         'status': '',
         "is_display_mitra": false,
         "fase": "jamc",
@@ -9751,7 +9751,7 @@ const dataTemplate = [
       {
         "urutan": 15,
         "code": "verif-pelunasan",
-        "name": "Verifikasi Pelunasan",
+        "name": "Verifikasi Uang Pelunasan",
         'status': '',
         "is_display_mitra": false,
         "fase": "jamc",
@@ -9973,7 +9973,7 @@ const dataTemplate = [
       {
         "urutan": 15,
         "code": "verif-pelunasan",
-        "name": "Verifikasi Pelunasan",
+        "name": "Verifikasi Uang Pelunasan",
         'status': '',
         "is_display_mitra": false,
         "fase": "jamc",
@@ -10195,7 +10195,7 @@ const dataTemplate = [
       {
         "urutan": 15,
         "code": "verif-pelunasan",
-        "name": "Verifikasi Pelunasan",
+        "name": "Verifikasi Uang Pelunasan",
         'status': '',
         "is_display_mitra": true,
         "fase": "jamc",
@@ -10417,7 +10417,7 @@ const dataTemplate = [
       {
         "urutan": 15,
         "code": "verif-pelunasan",
-        "name": "Verifikasi Pelunasan",
+        "name": "Verifikasi Uang Pelunasan",
         'status': '',
         "is_display_mitra": true,
         "fase": "jamc",
@@ -10639,7 +10639,7 @@ const dataTemplate = [
       {
         "urutan": 15,
         "code": "verif-pelunasan",
-        "name": "Verifikasi Pelunasan",
+        "name": "Verifikasi Uang Pelunasan",
         'status': '',
         "is_display_mitra": true,
         "fase": "jamc",
@@ -10662,7 +10662,7 @@ const dataTemplate = [
       }
     ]
   },
-  // 48 Verifikasi Pelunasan
+  // 48 Verifikasi Uang Pelunasan
   {
     uuid: '48',
     nama_paket: 'Reklame Jalan Kebon Nangka',
@@ -10861,7 +10861,7 @@ const dataTemplate = [
       {
         "urutan": 15,
         "code": "verif-pelunasan",
-        "name": "Verifikasi Pelunasan",
+        "name": "Verifikasi Uang Pelunasan",
         'status': 'Open',
         "is_display_mitra": true,
         "fase": "jamc",
@@ -11083,7 +11083,7 @@ const dataTemplate = [
       {
         "urutan": 15,
         "code": "verif-pelunasan",
-        "name": "Verifikasi Pelunasan",
+        "name": "Verifikasi Uang Pelunasan",
         'status': 'Open',
         "is_display_mitra": true,
         "fase": "jamc",
@@ -11305,7 +11305,7 @@ const dataTemplate = [
       {
         "urutan": 15,
         "code": "verif-pelunasan",
-        "name": "Verifikasi Pelunasan",
+        "name": "Verifikasi Uang Pelunasan",
         'status': 'Done',
         "is_display_mitra": true,
         "fase": "jamc",
@@ -11527,7 +11527,7 @@ const dataTemplate = [
       {
         "urutan": 15,
         "code": "verif-pelunasan",
-        "name": "Verifikasi Pelunasan",
+        "name": "Verifikasi Uang Pelunasan",
         'status': 'Done',
         "is_display_mitra": true,
         "fase": "jamc",
@@ -11749,7 +11749,7 @@ const dataTemplate = [
       {
         "urutan": 15,
         "code": "verif-pelunasan",
-        "name": "Verifikasi Pelunasan",
+        "name": "Verifikasi Uang Pelunasan",
         'status': 'Done',
         "is_display_mitra": true,
         "fase": "jamc",
@@ -11971,7 +11971,7 @@ const dataTemplate = [
       {
         "urutan": 15,
         "code": "verif-pelunasan",
-        "name": "Verifikasi Pelunasan",
+        "name": "Verifikasi Uang Pelunasan",
         'status': 'Done',
         "is_display_mitra": true,
         "fase": "jamc",
