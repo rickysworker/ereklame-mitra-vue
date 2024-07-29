@@ -350,30 +350,34 @@ export default defineComponent({
         hideSticky.value = true
       }
     }
+    
+    const formDataUser =  localStorage.getItem("data_user") !== 'undefined'
+      ? JSON.parse((localStorage.getItem("data_user") as string))
+      : {};
 
-    const formDataUser = ref<ICreateAccount>({
-      jenis_penyelenggara: 'pemilik-reklame',
-      jenis_entitas: 'corporate',
-      npwp_perusahaan: null,
-      email_perusahaan: null,
-      telepon_perusahaan: null,
-      nama_perusahaan:'PT. KOMARA',
-      alamat_perusahaan:null,
-      npwp_pimpinan: null,
-      email_pimpinan: null,
-      telepon_pimpinan: null,
-      nama_pimpinan:null,
-      alamat_pimpinan:null,
-      npwp_pj: null,
-      email_pj: null,
-      telepon_pj: null,
-      jabatan_pj: null,
-      nama_pj:null,
-      alamat_pj:null,
-      password: null,
-      password_confirmation: null,
-      term_agreement: null,
-    });
+    // const formDataUser = ref<ICreateAccount>({
+    //   jenis_penyelenggara: 'pemilik-reklame',
+    //   jenis_entitas: 'corporate',
+    //   npwp_perusahaan: null,
+    //   email_perusahaan: null,
+    //   telepon_perusahaan: null,
+    //   nama_perusahaan:'PT. KOMARA',
+    //   alamat_perusahaan:null,
+    //   npwp_pimpinan: null,
+    //   email_pimpinan: null,
+    //   telepon_pimpinan: null,
+    //   nama_pimpinan:null,
+    //   alamat_pimpinan:null,
+    //   npwp_pj: null,
+    //   email_pj: null,
+    //   telepon_pj: null,
+    //   jabatan_pj: null,
+    //   nama_pj:null,
+    //   alamat_pj:null,
+    //   password: null,
+    //   password_confirmation: null,
+    //   term_agreement: null,
+    // });
 
     /* Maps */
     const center = tableData[0].maps;
@@ -442,7 +446,7 @@ export default defineComponent({
   top: 70px;
   left: 0;
   right: 0;
-  z-index: 1000;
+  z-index: 99;
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
 }
 .demo-tabs > .el-tabs__content {

@@ -10,6 +10,7 @@ export interface User {
   email: string;
   password: string;
   api_token: string;
+  data: string;
 }
 
 export const useAuthStore = defineStore("auth", () => {
@@ -21,7 +22,9 @@ export const useAuthStore = defineStore("auth", () => {
     isAuthenticated.value = true;
     user.value = authUser;
     errors.value = {};
+    // console.log(user.value.api_token)
     JwtService.saveToken(user.value.api_token);
+    JwtService.SaveDataUSer(user.value.data);
   }
 
   function setError(error: any) {
@@ -72,9 +75,10 @@ export const useAuthStore = defineStore("auth", () => {
   function verifyAuth() {
     if (JwtService.getToken()) {
       ApiService.setHeader();
-      ApiService.post("verify_token", { api_token: JwtService.getToken() })
+      ApiService.post("auth/mitra/verify-token", { api_token: JwtService.getToken() })
         .then(({ data }) => {
-          setAuth(data);
+          JwtService.saveToken(data.data.api_token);
+          JwtService.SaveDataUSer(data.data);
         })
         .catch(({ response }) => {
           setError(response.data.errors);

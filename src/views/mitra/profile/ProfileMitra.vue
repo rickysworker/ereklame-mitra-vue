@@ -13,7 +13,7 @@
               <div class="d-flex flex-column">
                 <!--begin::Name-->
                 <div class="d-flex align-items-center mb-5">
-                  <a href="#" class="text-gray-800 text-hover-primary fs-2 fw-bold me-1" >PT HARDCODE TESTING</a>
+                  <a href="#" class="text-gray-800 text-hover-primary fs-2 fw-bold me-1" >{{userdata.nama_perusahaan}}</a>
                   <a href="#">
                     <span class="svg-icon svg-icon-1 svg-icon-primary">
                       <inline-svg :src="getAssetPath('media/icons/duotune/general/gen026.svg')"/>
@@ -28,7 +28,7 @@
                     <span class="svg-icon svg-icon-4 me-1">
                       <inline-svg :src="getAssetPath('/media/icons/duotune/communication/com006.svg')"/>
                     </span>
-                    Pemilik Reklame - Orang Pribadi
+                    {{userdata.jenis_penyelenggara}} - {{userdata.jenis_entitas}}
                   </a>
                 </div>
                 <div class="d-flex flex-wrap fw-semobold fs-6 mb-4 pe-2">
@@ -36,7 +36,11 @@
                     <span class="svg-icon svg-icon-4 me-1">
                       <inline-svg :src="getAssetPath('media/icons/duotune/general/gen018.svg')"/>
                     </span>
-                    Jl. Lapangan bola no 01, Kebon Jeruk, Jakarta Barat
+                    {{userdata.alamat_perusahaan.jalan_perusahaan}}, 
+                    {{userdata.alamat_perusahaan.kelurahan_perusahaan}},
+                    {{userdata.alamat_perusahaan.kecamatan_perusahaan}},
+                    {{userdata.alamat_perusahaan.kota_perusahaan}},
+                    {{userdata.alamat_perusahaan.provinsi_perusahaan}}
                   </a>
                 </div>
                 <div class="d-flex flex-wrap fw-semobold fs-6 mb-4 pe-2">
@@ -44,13 +48,13 @@
                     <span class="svg-icon svg-icon-4 me-1">
                       <inline-svg :src="getAssetPath('/media/icons/duotune/communication/com011.svg')"/>
                     </span>
-                    hardcode-testing@pribadi.com
+                    {{userdata.email_perusahaan}}
                   </a>
                   <a href="#" class="d-flex align-items-center text-gray-400 text-hover-primary mb-2">
                     <span class="svg-icon svg-icon-4 me-1">
                       <inline-svg :src="getAssetPath('/media/icons/duotune/electronics/elc002.svg')"/>
                     </span>
-                    0812812519911
+                    {{userdata.telepon_perusahaan}}
                   </a>
                 </div>
                 <!--end::Info-->
@@ -227,7 +231,12 @@
             <!--begin::Nav item-->
             <li class="nav-item">
               <router-link to="/profile-mitra/myReklame" class="nav-link text-active-primary me-6" active-class="active" >
-                My Reklame
+                Reklame Saya
+              </router-link>
+            </li>
+            <li class="nav-item">
+              <router-link to="/profile-mitra/myDokumen" class="nav-link text-active-primary me-6" active-class="active" >
+                Dokumen Saya
               </router-link>
             </li>
             <!--end::Nav item-->
@@ -251,8 +260,14 @@ export default defineComponent({
     Dropdown5,
   },
   setup() {
+    
+    const userdata =  localStorage.getItem("data_user")
+      ? JSON.parse((localStorage.getItem("data_user") as string))
+      : "";
+
     return {
       getAssetPath,
+      userdata
     };
   },
 });

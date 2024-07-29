@@ -109,7 +109,16 @@ const routes: Array<RouteRecordRaw> = [
             component: () =>
               import("@/views/mitra/profile/MyReklame.vue"),
             meta: {
-              pageTitle: "My Reklame",
+              pageTitle: "Reklame Saya",
+            },
+          },
+          {
+            path: "myDokumen",
+            name: "profile-myDokumen",
+            component: () =>
+              import("@/views/mitra/profile/MyDokumen.vue"),
+            meta: {
+              pageTitle: "Dokumen Saya",
             },
           },
         ]
@@ -582,17 +591,17 @@ router.beforeEach((to, from, next) => {
   configStore.resetLayoutConfig();
 
   // verify auth token before each page change
-  // authStore.verifyAuth();
+  authStore.verifyAuth();
 
   // before page access check if page requires authentication
   if (to.meta.middleware == "auth") {
-    // if (authStore.isAuthenticated) {
-    //   next();
-    // } else {
-    //   // next();
-    //   next({ name: "sign-in" });
-    // }
-    next()
+    if (authStore.isAuthenticated) {
+      next();
+    } else {
+      // next();
+      next({ name: "sign-in" });
+    }
+    // next()
   } else {
     next();
   }

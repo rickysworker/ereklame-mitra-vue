@@ -20,7 +20,7 @@
             <span class="badge badge-light-success fw-bold fs-8 px-2 py-1 ms-2">Pro</span>
           </div>
           <a href="#" class="fw-semobold text-muted text-hover-primary fs-7"
-            >PT Komara</a
+            >{{userdata.nama_perusahaan}}</a
           >
         </div>
         <!--end::Username-->
@@ -275,7 +275,10 @@ export default defineComponent({
     const router = useRouter();
     const i18n = useI18n();
     const store = useAuthStore();
-
+    // console.log(localStorage.getItem("data_user"))
+    const userdata =  localStorage.getItem("data_user") !== 'undefined'
+      ? JSON.parse((localStorage.getItem("data_user") as string))
+      : {};
     i18n.locale.value = localStorage.getItem("lang")
       ? (localStorage.getItem("lang") as string)
       : "en";
@@ -327,6 +330,7 @@ export default defineComponent({
       currentLanguage,
       currentLangugeLocale,
       countries,
+      userdata,
       getAssetPath,
     };
   },

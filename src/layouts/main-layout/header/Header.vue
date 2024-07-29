@@ -14,23 +14,23 @@
         </div>
       </div>
       <!--begin::sidebar mobile toggle-->
-      <div class="d-flex align-items-center d-lg-none ms-n2 me-2" title="Show sidebar menu">
+      <!-- <div class="d-flex align-items-center d-lg-none ms-n2 me-2" title="Show sidebar menu">
         <div class="btn btn-icon btn-active-color-primary w-35px h-35px" id="kt_app_sidebar_mobile_toggle">
           <span class="svg-icon svg-icon-1">
             <inline-svg :src="getAssetPath('media/icons/duotune/abstract/abs015.svg')" />
           </span>
         </div>
-      </div>
+      </div> -->
       <!--end::sidebar mobile toggle-->
       <!--begin::Mobile logo-->
       <div class="d-flex align-items-center flex-grow-1 flex-lg-grow-0">
         <div class="d-lg-none">
           <img v-if="themeMode === 'light' && layout === 'light-header'" alt="Logo"
-            :src="getAssetPath('media/landing/JAMCLogo.png')"
-            class="h-20px h-lg-50px app-sidebar-logo-default" />
+            :src="getAssetPath('media/landing/LOGS-02.png')"
+            class="h-70px h-lg-100px app-sidebar-logo-default" />
           <img v-else alt="Logo"
-            :src="getAssetPath('media/landing/JAMCLogo-dark.png')"
-            class="h-20px h-lg-50px app-sidebar-logo-default" />
+            :src="getAssetPath('media/landing/JAMC_White.png')"
+            class="h-40px h-lg-100px app-sidebar-logo-default" />
         </div>
       </div>
       <!--end::Mobile logo-->

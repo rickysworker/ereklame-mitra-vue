@@ -84,13 +84,12 @@ export default defineComponent({
     const loadingOnSubmit = ref<Boolean>(false);
     const formData = ref<any>({
       npwp: '1234567812345678',
-      email: 'admin@demo.com',
-      password: 'demo',
+      password: 'Admin@2024',
     });
 
     const formDataVal = ref<any>({
       npwp: '1234567812345678',
-      password: 'demo',
+      password: 'Admin@2024',
       email_verified: false
     });
 
@@ -102,22 +101,19 @@ export default defineComponent({
     const onSubmitLogin = () => {
       refVFormData.value.validate().then(result => {
         if (result.valid) {
-          loadingOnSubmit.value = true;
+        loadingOnSubmit.value = true;
           store.logout();
-            // store.setAuth(formData.value);
-          router.push({ name: "homepage" });
-          loadingOnSubmit.value = false;
-          // console.log(formData.value)
-          // ApiService.post("login", formData.value).then((response) => {
-          //   store.setAuth(response.data);
-          //   router.push({ name: "homepage" });
-          //   loadingOnSubmit.value = false;
-          // }).catch((err) => {
-          //   console.log(err)
-          //   loadingOnSubmit.value = false;
-          //   console.log(Response)
-          //   ElNotification({ title: 'Error', message: err.response.data.message, type: 'error', duration: 2500, })
-          // });
+          console.log(formData.value)
+          ApiService.post("auth/mitra/login", formData.value).then((response) => {
+            store.setAuth(response.data.data);
+            router.push({ name: "homepage" });
+            loadingOnSubmit.value = false;
+          }).catch((err) => {
+            console.log(err)
+            loadingOnSubmit.value = false;
+            console.log(Response)
+            ElNotification({ title: 'Error', message: err.response.data.message, type: 'error', duration: 2500, })
+          });
         }
       });
     };

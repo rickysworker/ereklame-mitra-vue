@@ -86,7 +86,7 @@
                 <h6 class="text-dark fw-bold fc-red">
                  Halo <span class="text-decoration-underline "> {{dataUser.nama_perusahaan}} </span>,
                 </h6>
-                <label class="text-dark text-primary">Silahkan menunggu hingga proses verifikasi dokumen selesai.
+                <label class="text-dark text-primary">Silakan menunggu hingga proses verifikasi dokumen selesai.
                 </label>
               </div>
 
@@ -139,7 +139,7 @@
                 <h6 class="text-dark fw-bold">
                   Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>,
                 </h6>
-                <label class="text-dark "> Tahap pengumuman hasil verifikasi sedang berlangsung, Silahkan menunggu hingga proses selesai.
+                <label class="text-dark "> Tahap pengumuman hasil verifikasi sedang berlangsung, Silakan menunggu hingga proses selesai.
                 </label>
               </div>
             </div>
@@ -289,7 +289,7 @@
                 </div>
                 <p>Diharapkan kepada bapak/ibu calon mitra untuk mengikuti kegiatan ini.</p>
                 <p>Berikut rundown acara untuk peninjauan kondisi existing : <a class="badge badge-light-primary" href="#">rundown acara.pdf</a></p>
-                <label class="text-dark">Silahkan download BA Aanwijzing : <a href=""  class="badge badge-light-primary">berita_acara.pdf</a></label>
+                <label class="text-dark">Silakan download BA Aanwijzing : <a href=""  class="badge badge-light-primary">berita_acara.pdf</a></label>
               </div>
             </div>
           </div>
@@ -548,7 +548,7 @@
                 </h6>
                 <label class="text-dark">Tahap pembayaran uang jaminan telah selesai dan mohon menunggu tahap selanjutnya.</label>
               </div>
-              <el-button class='bg-primary my-1' color="#1B84FF" :loading="false" size="small" style="float: right;">
+              <el-button class='bg-primary my-1' color="#1B84FF" :loading="false" @click="popUpDialogPembayaranJaminan = true" size="small" style="float: right;">
                 <span class="fw-bolder me-2">Lihat Dokumen</span><i class="bi bi-file-eye-fill fs-4 text-white"></i>
               </el-button>
             </div>
@@ -621,7 +621,7 @@
                 <h6 class="text-dark fw-bold">
                  Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>,
                 </h6>
-                <p >Mohon Menunggu Tahap Pengumuman Mitra yang dapat mengikuti tahap penawaran yang akan berlangsung, silahkan menunggu hingga periode pengumuman selesai.
+                <p >Mohon Menunggu Tahap Pengumuman Mitra yang dapat mengikuti tahap penawaran yang akan berlangsung, silakan menunggu hingga periode pengumuman selesai.
                 </p>
               </div>
             </div>
@@ -843,7 +843,7 @@
                 <h6 class="text-dark fw-bold">
                   Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>, 
                 </h6>
-                <label class="text-dark">Tahap penawaran telah selesai, silahkan download penawaran yang anda ajukan : </label>
+                <label class="text-dark">Tahap penawaran telah selesai, silakan download penawaran yang anda ajukan : </label>
                 <a href="#" class="badge badge-light-primary"> Dokumen_penawaran.pdf </a>. 
                 <label class="">Mohon menunggu tahap selanjutnya. </label>
               </div>
@@ -863,7 +863,7 @@
                 <h6 class="text-dark fw-bold">
                   Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>, 
                 </h6>
-                <label class="text-dark ">Silahkan menunggu proses verifikasi dokumen penawaran yang akan berlangsung pada periode : 
+                <label class="text-dark ">Silakan menunggu proses verifikasi dokumen penawaran yang akan berlangsung pada periode : 
                   <span class="text-info pe-7 text-decoration-underline">{{ timelines_process.start_date }}  - {{ timelines_process.end_date }} </span>
                 </label>
               </div>
@@ -880,7 +880,7 @@
                 <h6 class="text-dark fw-bold">
                  Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>,
                 </h6>
-                <label class="text-dark">Tahap verifikasi dokumen penawaran anda sedang dilakukan, silakan menunggu hingga proses verifikasi selesai.
+                <label class="text-dark">Tahap verifikasi dokumen penawaran anda sedang dilakukan terhadap nominal penawaran harga sewa titik reklame yang telah diinput.
                 </label>
               </div>
 
@@ -952,7 +952,8 @@
                 <h6 class="text-dark fw-bold">
                   Halo <span class="text-decoration-underline">{{ dataUser.nama_perusahaan }}</span>,
                 </h6>
-                <label class="text-dark ">Selamat, Anda lolos dan berhak mengikuti tahap penawaran.</label><br>
+                <label class="text-dark ">Selamat, Anda dinyatakan sebagai Pemenang Pemilihan Mitra Sewa Titik Reklame
+Pengumuman Pemenang Pemilihan Mitra Sewa Titik Reklame sudah dapat diunduh.</label><br>
                 <label class="text-dark ">SK Kepala BPAD : <a href="" class="badge badge-light-primary">SK_PENETAPAN.pdf</a></label>, 
                 <label class="text-dark mt-2">Mohon menunggu tahap selanjutnya.</label>
               </div>
@@ -989,7 +990,7 @@
                 <h6 class="text-dark fw-bold">
                  Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>,
                 </h6>
-                <label class="text-dark my-3">Silahkan cek data anda dibawah ini.
+                <label class="text-dark my-3">Silakan cek data anda dibawah ini.
                 </label>
                 <div class="card mb-3">
                   <div class="card-body py-3 px-5 border rounded border-dashed border-muted">
@@ -1108,7 +1109,7 @@
                 <h6 class="text-dark fw-bold">
                   Halo <span class="text-decoration-underline">{{ dataUser.nama_perusahaan }}</span>, 
                 </h6>
-                <p>Tahap pembayaran uang pelunasan sedang berlangsung.</p>
+                <p>Tahap pembayaran uang pelunasan sedang berlangsung, silakan upload bukti pembayaran pelunasan sewa titik reklame sesuai dengan Surat Tanda Setoran (STS).</p>
                 <div class="card mb-3">
                   <div class="card-body py-3 px-5 border rounded border-dashed border-primary">
                     <div class="row col-12 col-lg-12">
@@ -1223,7 +1224,7 @@
                       </el-button>
                   </div>
                 </div>
-                <label class="text-dark ">Silahkan upload bukti pembayaran pelunasan sesuai dengan Surat Tanda Setoran (STS) pada periode
+                <label class="text-dark ">Silakan upload bukti pembayaran pelunasan sesuai dengan Surat Tanda Setoran (STS) pada periode
                   <span class="text-info text-decoration-underline">{{ timelines_process.start_date }}  - {{ timelines_process.end_date }}</span>.
                 </label>
               </div>
@@ -1240,9 +1241,9 @@
                 <h6 class="text-dark fw-bold">
                   Halo <span class="text-decoration-underline">{{ dataUser.nama_perusahaan }}</span>, 
                 </h6>
-                <label class="text-dark ">tahap pembayaran uang pelunasan telah selesai, mohon menunggu tahap selanjutnya.</label>
+                <label class="text-dark ">Tahap pembayaran uang pelunasan telah selesai, mohon menunggu tahap selanjutnya.</label>
               </div>
-              <el-button class='bg-primary my-1' color="#1B84FF" :loading="false" size="small" style="float: right;">
+              <el-button class='bg-primary my-1' color="#1B84FF" :loading="false" @click="popUpDialogPembayaranPelunasan = true" size="small" style="float: right;">
                 <span class="fw-bolder me-2">Lihat Dokumen</span><i class="bi bi-file-eye-fill fs-4 text-white"></i>
               </el-button>
             </div>
@@ -1278,7 +1279,7 @@
                 <h6 class="text-dark fw-bold">
                  Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>,
                 </h6>
-                <label class="text-dark">Silahkan menunggu hingga proses verifikasi selesai.
+                <label class="text-dark">Silakan menunggu hingga proses verifikasi selesai.
                 </label>
               </div>
 
@@ -1332,8 +1333,28 @@
                 <h6 class="text-dark fw-bold">
                   Halo <span class="text-decoration-underline">{{ dataUser.nama_perusahaan }}</span>,
                 </h6>
-                <label class="text-dark">Periode penandatangan PKS sedang berlangsung.
-                </label>
+                <p >Periode penandatangan PKS sedang berlangsung, silakan mengikuti jadwal yang telah di atur dibawah ini:
+                </p>
+                <div class="card mb-3">
+                  <div class="card-body py-3 px-4 border rounded border-dashed border-primary">
+                    <div class="row mb-2">
+                      <dd class="col-3 col-md-3">Hari / Tanggal</dd>
+                      <dd class="col-1"><span style="float:right">:</span></dd>
+                      <dd class="col-8 col-md-8">Selasa, 04 Juni 2024</dd>
+                    </div>
+                    <div class="row mb-2">
+                      <dd class="col-3 col-md-3">Waktu</dd>
+                      <dd class="col-1"><span style="float:right">:</span></dd>
+                      <dd class="col-8 col-md-8">09.00 WIB</dd>
+                    </div>
+                    <div class="row mb-2">
+                      <dd class="col-3 col-md-3">Lokasi</dd>
+                      <dd class="col-1"><span style="float:right">:</span></dd>
+                      <dd class="col-8 col-md-8">Kantor JAMC</dd>
+                    </div>
+                  </div>
+                </div>
+                <p>Bagi bapak/ibu calon mitra yang ingin mengikuti kegiatan ini, diharapkan hadir sesuai dengan waktu dan lokasi yang telah ditentukan. </p>
               </div>
             </div>
           </div>
@@ -1348,7 +1369,7 @@
                 <h6 class="text-dark fw-bold">
                   Halo <span class="text-decoration-underline">{{ dataUser.nama_perusahaan }}</span>,
                 </h6>
-                <p> Tahap penandatanganan PKS telah selesai, Perjanjian Kerjasama (PKS) : <a href="" class="badge badge-light-primary"> berita_acara.pdf</a>, terima Kasih.</p>
+                <p> Tahap penandatanganan PKS telah selesai, Perjanjian Kerjasama (PKS) : <a href="" class="badge badge-light-primary"> SK_PENETAPAN.pdf</a>, terima Kasih.</p>
               </div>
             </div>
           </div>
@@ -1370,7 +1391,7 @@
                 <label class="text-dark "> Anda berhenti pada tahap {{ current_timeline?.name }}.
                 </label>
                 <label>
-                  Silahkan download file berita acara : <a href='#' class='badge badge-light-primary' download>berita_acara.pdf</a>. Terima kasih.</label>
+                  Silakan download file berita acara : <a href='#' class='badge badge-light-primary' download>berita_acara.pdf</a>. Terima kasih.</label>
               </div>
             </div>
           </div>
@@ -1398,6 +1419,147 @@
       <template #footer>
         <div class="dialog-footer d-flex flex-lg-row" style="justify-content:right">
           <el-button @click="popUpDialogCekDokumen = false" >Close</el-button>
+        </div>
+      </template>
+    </el-dialog>
+  <!-- end Popup -->
+
+  <!-- Pop Up cek Data Pembayaran Jaminan -->
+  <el-dialog v-model="popUpDialogPembayaranJaminan" title="Data Pembayaran Uang Jaminan" class="fw-bolder" top="5vh" width="50%" :close-on-click-modal=false >
+      <div class="p-5 border-top border-bottom border-secondary">
+        <div class="card">
+          <div class="card-body py-3 px-5 border rounded border-dashed border-primary">
+            <div class="row col-12 col-lg-12">
+              <div class="col-6 col-lg-6">
+                  <label class=" text-dark">Nominal Batas Bawah </label>
+              </div>
+              <div class="col-1 col-lg-1"><span style="float:right">:</span></div>
+              <div class="col-5 col-lg-5">
+                <span class=" text-info text-decoration-underline"> {{nilaiBatasBawah}} </span>
+              </div>
+            </div>
+            <div class="row col-12 col-lg-12 mt-2">
+              <div class="col-6 col-lg-6">
+                  <label class=" text-dark">Nominal Jaminan (20%) &nbsp;</label>
+              </div>
+              <div class="col-1 col-lg-1"><span style="float:right">:</span></div>
+              <div class="col-5 col-lg-5">
+                <span class=" text-info text-decoration-underline"> {{nilaiBatasBawah_number}} </span>
+                <!-- <el-input :model-value="value" v-bind="field" :validate-event="false" placeholder="Isikan Email" clearable size="large" disabled/> -->
+              </div>
+            </div>
+            <div class="separator my-2 border-secondary"></div>
+            <div class="row col-12 col-lg-12 mb-2">
+              <div class="col-6 col-lg-6">
+                <label class=" text-dark">Upload STS Jaminan</label>
+              </div>
+              <div class="col-1 col-lg-1"><span style="float:right">:</span></div>
+              <div class="col-5 col-lg-5">
+                <a href='' class="fs-7" download>STS_Upload_Jaminan.pdf</a>
+              </div>
+            </div>
+            <div class="row col-12 col-lg-12 mb-2">
+              <div class="col-6 col-lg-6">
+                <label class=" text-dark">Upload Bukti Bayar </label> 
+              </div>
+              <div class="col-1 col-lg-1"><span style="float:right">:</span></div>
+              <div class="col-5 col-lg-5">
+                <a href='' class="fs-7" download>Bukti_Bayar.pdf</a>
+              </div>
+            </div>
+            <div class="row col-12 col-lg-12">
+              <div class="col-6 col-lg-6">
+                  <label class=" text-dark">Tanggal Bayar</label>
+              </div>
+              <div class="col-1 col-lg-1"><span style="float:right">:</span></div>
+              <div class="col-5 col-lg-5">
+                <span class="fs-7">2022-07-26</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+        <!-- <pre>{{ formLabel }} </pre> -->
+      <template #footer>
+        <div class="dialog-footer d-flex flex-lg-row" style="justify-content:right">
+          <el-button @click="popUpDialogPembayaranJaminan = false" >Close</el-button>
+        </div>
+      </template>
+    </el-dialog>
+  <!-- end Popup -->
+
+  
+  <!-- Pop Up cek Data Pembayaran Uang Pelunasan -->
+  <el-dialog v-model="popUpDialogPembayaranPelunasan" title="Data Pembayaran Uang Pelunasan" class="fw-bolder" top="5vh" width="50%" :close-on-click-modal=false >
+      <div class="p-5 border-top border-bottom border-secondary">
+        <div class="card">
+          <div class="card-body py-3 px-5 border rounded border-dashed border-primary">
+            <div class="row col-12 col-lg-12">
+              <div class="col-6 col-lg-6">
+                  <label class=" text-dark">Nominal Batas Bawah </label>
+              </div>
+              <div class="col-1 col-lg-1"><span style="float:right">:</span></div>
+              <div class="col-5 col-lg-5">
+                <span class=" text-info text-decoration-underline"> {{nilaiBatasBawah}} </span>
+              </div>
+            </div>
+            <div class="row col-12 col-lg-12 mt-2">
+              <div class="col-6 col-lg-6">
+                  <label class=" text-dark">Nominal Jaminan (20%) &nbsp;</label>
+              </div>
+              <div class="col-1 col-lg-1"><span style="float:right">:</span></div>
+              <div class="col-5 col-lg-5">
+                <span class=" text-info text-decoration-underline"> {{nilaiBatasBawah_number}} </span>
+                <!-- <el-input :model-value="value" v-bind="field" :validate-event="false" placeholder="Isikan Email" clearable size="large" disabled/> -->
+              </div>
+            </div>
+            <div class="row col-12 col-lg-12 mt-2">
+              <div class="col-6 col-lg-6">
+                  <label class=" text-dark">Sisa Pembayaran &nbsp;</label>
+              </div>
+              <div class="col-1 col-lg-1"><span style="float:right">:</span></div>
+              <div class="col-5 col-lg-5">
+                <span class=" text-info text-decoration-underline"> Rp. 1.200.000 </span>
+                <!-- <el-input :model-value="value" v-bind="field" :validate-event="false" placeholder="Isikan Email" clearable size="large" disabled/> -->
+              </div>
+            </div>
+            <div class="separator my-2 border-secondary"></div>
+            <div class="row col-12 col-lg-12 mb-2">
+              <div class="col-6 col-lg-6">
+                <label class=" text-dark">Upload STS Jaminan</label>
+              </div>
+              <div class="col-1 col-lg-1"><span style="float:right">:</span></div>
+              <div class="col-5 col-lg-5">
+                <a href='' class="fs-7" download>STS_Upload_Jaminan.pdf</a>
+              </div>
+            </div>
+            <div class="row col-12 col-lg-12 mb-2">
+              <div class="col-6 col-lg-6">
+                <label class=" text-dark">Upload Bukti Bayar </label> 
+              </div>
+              <div class="col-1 col-lg-1"><span style="float:right">:</span></div>
+              <div class="col-5 col-lg-5">
+                <a href='' class="fs-7" download>Bukti_Bayar.pdf</a>
+              </div>
+            </div>
+            <div class="row col-12 col-lg-12">
+              <div class="col-6 col-lg-6">
+                  <label class=" text-dark">Tanggal Bayar</label>
+              </div>
+              <div class="col-1 col-lg-1"><span style="float:right">:</span></div>
+              <div class="col-5 col-lg-5">
+                <span class="fs-7">2022-07-29</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+        <!-- <pre>{{ formLabel }} </pre> -->
+      <template #footer>
+        <div class="dialog-footer d-flex flex-lg-row" style="justify-content:right">
+          <el-button @click="popUpDialogPembayaranPelunasan = false" >Close</el-button>
         </div>
       </template>
     </el-dialog>
@@ -1437,6 +1599,9 @@ export default defineComponent({
     emit: ['statusItem'],
   setup(props, { emit }) {
     const popUpDialogCekDokumen = ref(false)
+    const popUpDialogPembayaranJaminan = ref(false)
+    const popUpDialogPembayaranPelunasan = ref(false)
+    
     let timelines_process = ref<any>()
     const router = useRouter();
     const id = ref<any>(props.id)
@@ -1491,8 +1656,8 @@ export default defineComponent({
 
     const checkdataJaminan = Yup.object().shape({
       tanggal_bayar: Yup.string().required('Tanggal bayar harap di isi'),
-      fileBuktiJaminan: Yup.mixed().required('Silahkan upload bukti bayar'),
-      fileSTS: Yup.mixed().required('Silahkan upload STS Jaminan'),
+      fileBuktiJaminan: Yup.mixed().required('Silakan upload bukti bayar'),
+      fileSTS: Yup.mixed().required('Silakan upload STS Jaminan'),
     });
 
     const submitPenawaran = () => {
@@ -1529,7 +1694,7 @@ export default defineComponent({
         Swal.fire({
           title: "Perhatian!",
           html: `
-              <span class="fs-4"> Silahkan masukan  <b>nominal penawaran</b></span>
+              <span class="fs-4"> Silakan masukan  <b>nominal penawaran</b></span>
             `,
           icon: "warning",
         });
@@ -1580,7 +1745,7 @@ export default defineComponent({
           })
         } 
         else {
-          ElNotification({ title: 'Error', message: 'Gagal, Silahkan check kembali kelengkapan dokumen upload atau tanggal bayar', type: 'error', duration: 2500, })
+          ElNotification({ title: 'Error', message: 'Gagal, Silakan check kembali kelengkapan dokumen upload atau tanggal bayar', type: 'error', duration: 2500, })
         }
       }).catch((err) => {
           // console.log(err)
@@ -1625,8 +1790,8 @@ export default defineComponent({
     
     const checkDataPelunasan = Yup.object().shape({
       tanggal_bayar: Yup.string().required('Tanggal bayar harap di isi'),
-      fileBuktiPelunasan: Yup.mixed().required('Silahkan upload bukti bayar'),
-      fileSTS: Yup.mixed().required('Silahkan upload STS Jaminan'),
+      fileBuktiPelunasan: Yup.mixed().required('Silakan upload bukti bayar'),
+      fileSTS: Yup.mixed().required('Silakan upload STS Jaminan'),
     });
 
     const setUploadBuktiPelunasan = (data) =>{
@@ -1681,7 +1846,7 @@ export default defineComponent({
           })
         } 
         else {
-          ElNotification({ title: 'Error', message: 'Gagal, Silahkan check kembali kelengkapan dokumen upload atau tanggal bayar', type: 'error', duration: 2500, })
+          ElNotification({ title: 'Error', message: 'Gagal, Silakan check kembali kelengkapan dokumen upload atau tanggal bayar', type: 'error', duration: 2500, })
         }
       }).catch((err) => {
           // console.log(err)
@@ -2075,6 +2240,8 @@ export default defineComponent({
 
     return {
       getAssetPath,
+      popUpDialogPembayaranJaminan,
+      popUpDialogPembayaranPelunasan,
       status,
       statusDone,
       timelines_process,

@@ -5,7 +5,7 @@
       <div class="card-header cursor-pointer">
         <!--begin::Card title-->
         <div class="card-title m-0">
-          <h3 class="fw-bold m-0">Reklame List</h3>
+          <h3 class="fw-bold m-0">List Reklame</h3>
         </div>
         <!--end::Card title-->
         <!--begin::Search-->

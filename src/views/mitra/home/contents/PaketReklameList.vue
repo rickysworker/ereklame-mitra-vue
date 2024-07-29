@@ -43,7 +43,7 @@
                 </Field>
                 <div class="col-1 text-center">-</div>
                 <Field v-model="dataSearch.nilai_batas_atas" name="batas_atas" class="col-3" v-slot="{ value, field, errorMessage }">
-                  <el-input :model-value="value" v-bind="field" validate-event="false" placeholder="Rp. (Batas Bawah)" clearable
+                  <el-input :model-value="value" v-bind="field" validate-event="false" placeholder="Rp. (Batas Atas)" clearable
                           size="large" :formatter="(value) => parserColumnValue('numberNoFractionCurrency', `${value}`.replace(/\$\s?|\D/g, ''))"
                           :parser="(value) => parserColumnValue('numberNoFractionCurrency', value.replace(/\$\s?|\D/g, ''))" />
                 </Field>

@@ -26,7 +26,7 @@
     </div>
 
     <!-- Pop up -->
-    <div v-if="isOpen" class="popup-overlay">
+    <div v-if="isOpen" class="popup-overlay" width="50%" >
       <div class="popup-content">
         <div class="card-header text-center">
           <h2 > SYARAT & KETENTUAN</h2>
@@ -38,7 +38,7 @@
         <!-- Popup content -->
         <div class="popup-scroll">
 
-          <p style="border-bottom: inset">Dengan mengakses dan menggunakan website <a href="http://localhost:8081/ereklame-mitra/development/ereklame-mitra/st/#/">eReklame.go.id</a>, Pengguna secara tidak langsung telah setuju untuk mematuhi ketentuan layanan berikut. Untuk mempelajari lebih lanjut, silahkan baca syarat dan ketentuan berikut ini.</p><br>
+          <p style="border-bottom: inset">Dengan mengakses dan menggunakan website <a href="http://localhost:8081/ereklame-mitra/development/ereklame-mitra/st/#/">eReklame.go.id</a>, Pengguna secara tidak langsung telah setuju untuk mematuhi ketentuan layanan berikut. Untuk mempelajari lebih lanjut, silakan baca syarat dan ketentuan berikut ini.</p><br>
           <h2 style="border-bottom: double">I. UMUM</h2>
           
           <p class="m-3">Selamat datang di layanan yang dioperasikan oleh Unit Pengelola Jakarta Asset Management Centre BPAD DKI Jakarta. Pengguna diberikan akses ke situs website untuk dapat menggunakan layanan yang ditawarkan. Akses penggunaan layanan diatur oleh ketentuan layanan. Persyaratan layanan berlaku baik pengguna yang mendaftarkan akun dengan layanan e-Reklame atau pengguna yang tidak terdaftar. Pengguna setuju bahwa dengan mendaftar, mengakses, dan menggunakan layanan e-Reklame, anda telah menandatangani perjanjian secara hukum terkait penggunaan anda. Pengguna mengakui telah membaca, memahami, dan setuju untuk terikat dengan ketentuan layanan ini.</p><br>
@@ -252,7 +252,7 @@ export default defineComponent({
               }
               // stepcollapse1.value.classList.toggle('show');
             }
-            ElNotification({ title: 'Error', message: 'Silahkan dilengkapi kembali form input anda', type: 'error', duration: 1500, })
+            ElNotification({ title: 'Error', message: 'Silakan dilengkapi kembali form input anda', type: 'error', duration: 1500, })
           }
         }
       })
@@ -306,7 +306,7 @@ export default defineComponent({
                       }
                       Swal.fire(
                         'Batal',
-                        'Silahkan periksa kembali data anda.',
+                        'Silakan periksa kembali data anda.',
                         'error'
                       );
                     }
@@ -354,7 +354,7 @@ export default defineComponent({
           } else if (result.dismiss === Swal.DismissReason.cancel) {
             Swal.fire(
               'Batal',
-              'Silahkan periksa kembali data anda.',
+              'Silakan periksa kembali data anda.',
               'error'
             );
           }
@@ -422,6 +422,9 @@ export default defineComponent({
   background-color: white;
   padding: 20px;
   border-radius: 5px;
+  width: 70%; /* Adjust size as needed */
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  text-align: center;
 }
 .popup-scroll {
   max-height: 60vh; /* Set max height for scrolling */
