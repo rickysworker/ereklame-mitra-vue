@@ -90,8 +90,7 @@ export default defineComponent({
         let data = props.item ? props.item : {}
         if(data?.timeline){
             for(let x of data?.timeline){
-                if(x.code === 'submit-dok-kualif'){
-                    // console.log('test',x.start_date )
+                if(x.code === 'penyampaian-dok-persyaratan'){
                     starts.value = x.start_date
                     ends.value = x.end_date
                 }
@@ -105,7 +104,7 @@ export default defineComponent({
       let data = props.item ? props.item : {}
         if(data?.timeline){
             for(let x of data?.timeline){
-                if(x.code === 'submit-dok-kualif'){
+                if(x.code === 'penyampaian-dok-persyaratan'){
                     // console.log('test',x.start_date )
                     starts.value = x.start_date
                     ends.value = x.end_date

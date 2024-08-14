@@ -13,8 +13,7 @@
         <Field name="npwp" v-model="formData.npwp" v-slot="{ value, field, errorMessage }">
           <!-- <el-input :model-value="value" v-bind="field" :validate-event="false" placeholder="Isikan NPWP" clearable  @change="handleNPWP"
             size="large" /> -->
-            <el-input :model-value="value" v-bind="field" :validate-event="false" placeholder="Isikan NPWP" clearable
-                  size="large" :formatter="(value) => `${value}`.replace(/\$\s?|\D/g, '')" @change="handleNPWP"
+            <el-input :model-value="value" v-bind="field" :validate-event="false" placeholder="Isikan NPWP" size="large" :formatter="(value) => `${value}`.replace(/\$\s?|\D/g, '')" 
                   :parser="(value) => value.replace(/\$\s?|\D/g, '')" />
         </Field>
         <!-- <Field class="form-control form-control-solid" type="email" placeholder="" name="email" autocomplete="off" /> -->
@@ -24,35 +23,42 @@
           </div>
         </div>
       </div>
-      <div class="mt-2 mb-10"  v-if="npwp_check">
+      <div class="mt-2 mb-10 animated"  v-if="npwp_exist">
         <label class="form-label fw-bold text-gray-900 fs-6">Pilih Email</label>
         <div class="mt-2 border border-3" >
-            <div class="p-2">
+            <div class="p-2" >
               <Field v-model="formData.email" class="form-check-input" type="radio"
-                                    :value="formDataEmail.email1" name="email" id="option1" />&nbsp;
+                                    :value="formDataEmail.email1" name="email1" id="option1" />&nbsp;
               <label for="option1">{{ formDataEmail.email1 }}</label>
             </div>
             <div class="p-2">
-          <Field v-model="formData.email" class="form-check-input" type="radio"
-                                    :value="formDataEmail.email2" name="email" id="option2" />&nbsp;
-              <label for="option2">{{ formDataEmail.email2 }}</label>
+              <Field v-model="formData.email" class="form-check-input" type="radio"
+                                        :value="formDataEmail.email2" name="email2" id="option2" />&nbsp;
+                  <label for="option2">{{ formDataEmail.email2 }}</label>
             </div>
             <div class="p-2">
-          <Field v-model="formData.email" class="form-check-input" type="radio"
-                                    :value="formDataEmail.email3" name="email" id="option3" />&nbsp;
-              <label for="option3">{{ formDataEmail.email3 }}</label>
+              <Field v-model="formData.email" class="form-check-input" type="radio"
+                                        :value="formDataEmail.email3" name="email3" id="option3" />&nbsp;
+                  <label for="option3">{{ formDataEmail.email3 }}</label>
             </div>
-            <!-- {{ formData }} -->
         </div>
         <ErrorMessage name="email" class="fv-plugins-message-container invalid-feedback"></ErrorMessage>
       </div>
       <div class="d-flex flex-wrap justify-content-center gap-4">
         <router-link to="/sign-in" class="btn btn-lg btn-light-primary fw-bold">Cancel</router-link>
-        <button  type="submit" ref="submitButton" id="kt_password_reset_submit" 
+        <button v-if="npwp_exist" type="submit" ref="submitButton" id="kt_password_reset_submit" 
           class="btn btn-lg btn-primary fw-bold me-4">
-          <span class="indicator-label"> Submit </span>
+          <span class="indicator-label"> Kirim </span>
           <span class="indicator-progress">
-            Please wait...
+            Mohon Tunggu...
+            <span class="spinner-border spinner-border-sm align-middle ms-2"></span>
+          </span>
+        </button>
+        <button v-else type="button" ref="submitButtonCheck" id="btn_check_npwp" 
+          class="btn btn-lg btn-primary fw-bold me-4" @click="handleNPWP">
+          <span class="indicator-label"> Selanjutnya </span>
+          <span class="indicator-progress">
+            Mohon Tunggu...
             <span class="spinner-border spinner-border-sm align-middle ms-2"></span>
           </span>
         </button>
@@ -68,6 +74,7 @@ import { useAuthStore } from "@/stores/auth";
 import * as Yup from "yup";
 import Swal from "sweetalert2/dist/sweetalert2.js";
 import { ElNotification } from "element-plus";
+import ApiService from "@/core/services/ApiService";
 
 export default defineComponent({
   name: "password-reset",
@@ -79,12 +86,15 @@ export default defineComponent({
   setup() {
     const store = useAuthStore();
     const npwp_check = ref<Boolean>(false);
+    const dataUser = ref<any>();
     const refForm = ref<HTMLElement | any>();
+    const npwp_exist = ref<Boolean>(false)
     const submitButton = ref<HTMLButtonElement | null>(null);
+    const submitButtonCheck = ref<HTMLButtonElement | null>(null);
     //Create form validation object
     const forgotPassword = Yup.object().shape({
       npwp: Yup.string().required('NPWP harap diisi').nullable(),
-      email: Yup.string().required('Email harap dipilih')
+      // email: Yup.string().required('Email harap dipilih')
     });
 
     const formData = ref<any>({
@@ -93,14 +103,13 @@ export default defineComponent({
     })
     const formDataEmail = ref<any>({
       npwp: '1234567812345678',
-      email1: 'admin1@demo.com',
-      email2: 'admin2@demo.com',
-      email3: 'admin3@demo.com',
-      password: 'demo',
+      email1: '',
+      email2: '',
+      email3: '',
     });
     //Form submit function
     const onSubmitForgotPassword = async (values: any) => {
-
+        // console.log(formData.value)
       refForm.value.validate().then(async(result) => {
         if (result.valid) {
 
@@ -110,33 +119,9 @@ export default defineComponent({
           submitButton.value!.disabled = true;
           // Activate loading indicator
           submitButton.value?.setAttribute("data-kt-indicator", "on");
-
-          let check = await store.forgotPassword(values);
-          console.log(check)
-          const error = Object.values(store.errors);
-          if (!error) {
-            Swal.fire({
-              text: "You have successfully logged in!",
-              icon: "success",
-              buttonsStyling: false,
-              confirmButtonText: "Ok, got it!",
-              heightAuto: false,
-              customClass: {
-                confirmButton: "btn fw-semibold btn-light-primary",
-              },
-            });
-          } else {
-            Swal.fire({
-              text: error[0] as string,
-              icon: "error",
-              buttonsStyling: false,
-              confirmButtonText: "Try again!",
-              heightAuto: false,
-              customClass: {
-                confirmButton: "btn fw-semibold btn-light-danger",
-              },
-            });
-          }
+          console.log(formData.value)
+          let check = await store.forgotPassword(formData.value);
+          // console.log(check)
 
           submitButton.value?.removeAttribute("data-kt-indicator");
           // eslint-disable-next-line
@@ -149,23 +134,95 @@ export default defineComponent({
     };
 
     const handleNPWP = async (values: any) => {
-      if(values == '1'){
-        npwp_check.value = true
-      }
-      else{
-        npwp_check.value = false
-      }
+      refForm.value.validate().then(async(result) => {
+        if(result.valid){
+          
+          submitButtonCheck.value!.disabled = true;
+          // Activate loading indicator
+          submitButtonCheck.value?.setAttribute("data-kt-indicator", "on");
+
+          dataUser.value = await checkNpwp(formData.value.npwp);
+          
+          if(dataUser.value.data){
+            npwp_exist.value = true
+            formDataEmail.value.email1 = dataUser.value.data.email
+            formDataEmail.value.email2 = dataUser.value.data.nama
+            formDataEmail.value.email3 = dataUser.value.data.npwp
+            submitButtonCheck.value?.removeAttribute("data-kt-indicator");
+            // eslint-disable-next-line
+            submitButtonCheck.value!.disabled = false;
+          }
+          else{
+            submitButtonCheck.value?.removeAttribute("data-kt-indicator");
+            // eslint-disable-next-line
+            submitButtonCheck.value!.disabled = false;
+            npwp_exist.value = false
+          }
+        }
+        else{
+          npwp_exist.value = false
+        }
+      })
     }
+
+    const checkNpwp = (npwp: any) => {
+      // console.log(npwp)
+      return new Promise((resolve, reject) => {
+        setTimeout(() => {
+          // 907351191036000
+          ApiService.post('/referensi/get-npwp', { npwp: npwp }).then((resp) => {
+            // console.log(resp.data)
+            let resApi = {};
+              if (resp.status === 200) {
+                if(resp.data.success === false){
+                  resApi = {
+                    data: {},
+                    message: 'Data NPWP Tidak Ditemukan'
+                  }
+                }
+                else{
+                  resApi = {
+                    data: resp.data.data,
+                    message: 'Data NPWP Ditemukan'
+                  };
+                }
+              } else {
+                resApi = {
+                  data: {},
+                  message: 'Data NPWP Tidak Ditemukan'
+                }
+              }
+            resolve(resApi); 
+          }).catch((err) => {
+            submitButtonCheck.value?.removeAttribute("data-kt-indicator");
+            submitButtonCheck.value!.disabled = false;
+            console.log(err.response.data.message)
+            Swal.fire({
+              text: err.response.data.message as string,
+              icon: "error",
+              buttonsStyling: false,
+              confirmButtonText: "Tutup",
+              heightAuto: false,
+              customClass: {
+                confirmButton: "btn fw-semibold btn-light-danger",
+              },
+            });
+          })
+        }, 500);
+      });
+    };
 
     return {
       onSubmitForgotPassword,
+      npwp_exist,
       forgotPassword,
       submitButton,
       npwp_check,
       handleNPWP,
       formDataEmail,
       formData,
-      refForm
+      refForm,
+      submitButtonCheck,
     };
   },
 });

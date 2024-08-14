@@ -1896,7 +1896,7 @@ export default defineComponent({
               verifPelunasanStatus.value = false
               PKSStatus.value = false
             }
-            if(data.code === 'submit-dok-kualif' && data.status !== 'Fail'){
+            if(data.code === 'penyampaian-dok-persyaratan' && data.status !== 'Fail'){
               penyampaianDokumenStatus.value = true
               pengumumanVerifikasiStatus.value = false
               verifDokKualifStatus.value = false
@@ -1915,7 +1915,7 @@ export default defineComponent({
               acceptedStatus.value = false
               rejectedStatus.value = false
             }
-            else if(data.code === 'verif-dok-kualif' && data.status !== 'Fail' ){
+            else if(data.code === 'verif-dok-persyaratan' && data.status !== 'Fail' ){
               penyampaianDokumenStatus.value = false
               verifDokKualifStatus.value = true
               pengumumanVerifikasiStatus.value = false
@@ -1934,7 +1934,7 @@ export default defineComponent({
               acceptedStatus.value = false
               rejectedStatus.value = false
             }
-            else if(data.code === 'pengumuman-hasil-kualif' && data.status !== 'Fail' ){
+            else if(data.code === 'pengumuman-dok-persyaratan' && data.status !== 'Fail' ){
               penyampaianDokumenStatus.value = false
               verifDokKualifStatus.value = false
               pengumumanVerifikasiStatus.value = true
@@ -2048,7 +2048,7 @@ export default defineComponent({
               acceptedStatus.value = false
               rejectedStatus.value = false
             }
-            else if(data.code === 'pengembalian-uang-jaminan-penawaran' && data.status !== 'Fail' ){
+            else if(data.code === 'pengembalian-jaminan' && data.status !== 'Fail' ){
               penyampaianDokumenStatus.value = false
               verifDokKualifStatus.value = false
               pengumumanVerifikasiStatus.value = false
@@ -2124,7 +2124,7 @@ export default defineComponent({
               acceptedStatus.value = false
               rejectedStatus.value = false
             }
-            else if(data.code === 'pengembalian-uang-jaminan' && data.status !== 'Fail' ){
+            else if(data.code === 'pengembalian-jaminan-penawaran' && data.status !== 'Fail' ){
               penyampaianDokumenStatus.value = false
               verifDokKualifStatus.value = false
               pengumumanVerifikasiStatus.value = false
@@ -2161,7 +2161,7 @@ export default defineComponent({
               acceptedStatus.value = false
               rejectedStatus.value = false
             }
-            else if(data.code === 'verif-pelunasan' && data.status !== 'Fail'){
+            else if(data.code === 'verif-pembayaran-pelunasan' && data.status !== 'Fail'){
               penyampaianDokumenStatus.value = false
               verifDokKualifStatus.value = false
               pengumumanVerifikasiStatus.value = false

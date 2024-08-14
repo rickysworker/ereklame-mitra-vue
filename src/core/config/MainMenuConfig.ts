@@ -27,7 +27,7 @@ const MainMenuConfig: Array<MenuItem> = [
       },
       {
         heading: "Timeline Saya",
-        route: "/my-reklame?cfgMenu=verif-dok-kualif",
+        route: "/my-reklame?cfgMenu=verif-dok-persyaratan",
         svgIcon: getAssetPath("media/icons/duotune/general/gen022.svg"),
         fontIcon: "bi-app-indicator",
       },

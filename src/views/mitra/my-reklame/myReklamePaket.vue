@@ -1,20 +1,21 @@
 <template>
     <div class="animated mb-5">
-        <div class="d-flex flex-column flex-xl-row gap-2">
+        <div v-if="loadMenuConfig" class="d-flex flex-column flex-xl-row gap-2">
             <div class="flex-column flex-lg-row-auto w-100 w-xl-350px">
                 <div class="card border border-gray-300">
                     <div class="card-body p-0">
-                        <div class="mx-2 my-4 pt-2 position-relative z-index-1">
+                        <div  class="mx-2 my-4 pt-2 position-relative z-index-1">
                             <template v-for="(menu, i) in configMenu" :key="i">
                                 <div class="d-flex mb-2 p-2 align-items-top cursor-pointer bg-hover-light-primary"
                                     :class="[classMenu(menu), { 'border-bottom': (configMenu.length == i + 1) ? false : true }]"
                                     @click="switchConfigMenu(menu)">
+                                    <!-- <pre>{{configMenus}}</pre> -->
                                     <div class="symbol symbol-40px me-6">
                                         <span class="symbol-label bg-light-primary">
-                                            <el-badge :value="menu.jumlah" :max="99" type="danger"
-                                                :hidden="(menu.jumlah == 0)">
+                                            <el-badge value="3" :max="99" type="danger"
+                                                >
                                                 <span class="svg-icon svg-icon-2x">
-                                                    <i class="bi fs-2 text-dark" :class="menu.bIcon"></i>
+                                                    <i class="bi fs-2 text-dark bi-easel2" ></i>
                                                 </span>
                                             </el-badge>
                                         </span>
@@ -22,10 +23,10 @@
                                     <div class="d-flex flex-column">
                                         <div class="d-flex align-items-top">
                                             <div>
-                                                <span class="fs-5">{{ menu.title }}</span>
+                                                <span class="fs-5">{{ menu.nama }}</span>
                                             </div>
                                         </div>
-                                        <span class="fs-8 text-muted">{{ menu.desc }}</span>
+                                        <span class="fs-8 text-muted text-truncated">{{ menu.deskripsi_timeline.slice(0,100) }}.. <a class="text-hover" :title="menu.deskripsi_timeline ">(show)</a></span>
                                     </div>
                                 </div>
                             </template>
@@ -35,12 +36,12 @@
                 </div>
                 
             </div>
-            <div class="d-flex flex-column flex-xl-row-fluid ">
-                <template v-if="activeConfigPage.id ">
+            <div  class="d-flex flex-column flex-xl-row-fluid ">
+                <template v-if="activeConfigPage.kode ">
                     <div class="animated card border border-gray-300 min-h-500px">
                         <div class="card-header p-5">
                             <div class="card-title fw-bold">
-                                {{ activeConfigPage.title }}
+                                {{ activeConfigPage.nama }}
                             </div>
                         </div>
                         <div class="card-body p-5">
@@ -131,6 +132,18 @@
                 </template>
             </div>
         </div>
+
+        <div v-else class="center">
+            <div class="loading-screen gap-2">
+                <h1 class="text-muted">Sedang Memuat</h1>
+                <div class="spinner"></div>
+                <div class="loading-dots">
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                </div>
+            </div>
+        </div>
     </div>
 </template>
 <script lang="ts">
@@ -139,6 +152,9 @@ import { getAssetPath } from "@/core/helpers/assets";
 import { defineComponent, ref, computed, onMounted,watch } from 'vue';
 import { useRoute, useRouter } from "vue-router";
 import { parserColumnValue } from "@/core/helpers/parser";
+import ApiService from "@/core/services/ApiService";
+import Swal from "sweetalert2";
+import { ElNotification } from "element-plus";
 
 
 export default defineComponent({
@@ -149,7 +165,7 @@ export default defineComponent({
         const route = useRoute();
         const router = useRouter();
         const cfgMenus = ref<any>(router.currentRoute.value.query.cfgMenu)
-        const configMenu = [
+        const configMenus = [
             {
                 id: "verif-dok-kualif",
                 bIcon: "bi-easel2",
@@ -259,49 +275,111 @@ export default defineComponent({
                 jumlah: 3,
             },
         ];
-        const activeConfigPage = ref<any>(configMenu[0])
+        const configMenu = ref<any>()
+        const activeConfigPage = ref<any>()
+        const loadMenuConfig = ref<Boolean>(false)
 
         onMounted(() => {
             let datapush = [{}]
             let data = router.currentRoute.value.query.cfgMenu
+            ApiService.post('/config/timeline/dataset', { }).then((resp) => {
+                console.log('timeline',resp.data.data)
+                if (resp.status === 200) {
+                    configMenu.value = resp.data.data
+                    configMenu.value.splice(0,1)
+                    activeConfigPage.value = configMenu.value[0]
+                    loadMenuConfig.value = true
+                    // console.log(loadMenuConfig.value)
+                    if(!data){
+                        for(let item of dataTemplate){
+                            if(item.timeline_process === "verif-dok-persyaratan"){
+                                for(let data of item.timeline){
+                                    if(data.code === "verif-dok-persyaratan"
+                                    // && ( new Date() <= new Date(data.end_date) )
+                                    ){
+                                        datapush.push(item)
+                                    }
+                                }
+                            }
+                        }
+                        switchConfigMenu(configMenu.value[0])
+                    }
+                    else{
+                        for(let item of configMenu.value){
+                            if(item.kode === data){
+                                switchConfigMenu(item)
+                            }
+                        }
+                        for(let item of dataTemplate){
+                            if(item.timeline_process === data){
+                                for(let data2 of item.timeline){
+                                    if(data2.code === data  
+                                    // && ( new Date() <= new Date(data2.end_date) )
+                                    ){
+                                        datapush.push(item)
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    
+                    // console.log(data)
+                    datapush.splice(0,1)
+                    // console.log(datapush)
+                    tableData.value = datapush
+                }
+                else {
+                    ElNotification({ title: 'Error', message: resp.data.massage, type: 'error', duration: 1500, })
+                  }
+            }).catch((error) => {
+                console.log('Error:', error);
+                  Swal.fire({
+                    title: "<strong><u>Error Message</u></strong>",
+                    icon: "error",
+                    html: `
+                     <label>`+ error.response.data.message+`</label>
+                     <a>`+ error.response.data.message+`</a>
+                    `,
+                   });
+            })
             // console.log(router.currentRoute.value)
-            if(!data){
-                for(let item of dataTemplate){
-                    if(item.timeline_process === 'verif-dok-kualif'){
-                        for(let data of item.timeline){
-                            if(data.code === 'verif-dok-kualif'  
-                            // && ( new Date() <= new Date(data.end_date) )
-                            ){
-                                datapush.push(item)
-                            }
-                        }
-                    }
-                }
-                switchConfigMenu(configMenu[0])
-            }
-            else{
-                for(let item of configMenu){
-                    if(item.id === data){
-                        switchConfigMenu(item)
-                    }
-                }
-                for(let item of dataTemplate){
-                    if(item.timeline_process === data){
-                        for(let data2 of item.timeline){
-                            if(data2.code === data  
-                            // && ( new Date() <= new Date(data2.end_date) )
-                            ){
-                                datapush.push(item)
-                            }
-                        }
-                    }
-                }
-            }
+            // if(!data){
+            //     for(let item of dataTemplate){
+            //         if(item.timeline_process === 'verif-dok-kualif'){
+            //             for(let data of item.timeline){
+            //                 if(data.code === 'verif-dok-kualif'  
+            //                 // && ( new Date() <= new Date(data.end_date) )
+            //                 ){
+            //                     datapush.push(item)
+            //                 }
+            //             }
+            //         }
+            //     }
+            //     switchConfigMenu(configMenu[0])
+            // }
+            // else{
+            //     for(let item of configMenu){
+            //         if(item.id === data){
+            //             switchConfigMenu(item)
+            //         }
+            //     }
+            //     for(let item of dataTemplate){
+            //         if(item.timeline_process === data){
+            //             for(let data2 of item.timeline){
+            //                 if(data2.code === data  
+            //                 // && ( new Date() <= new Date(data2.end_date) )
+            //                 ){
+            //                     datapush.push(item)
+            //                 }
+            //             }
+            //         }
+            //     }
+            // }
             
-            // console.log(data)
-            datapush.splice(0,1)
-            // console.log(datapush)
-            tableData.value = datapush
+            // // console.log(data)
+            // datapush.splice(0,1)
+            // // console.log(datapush)
+            // tableData.value = datapush
             
         });
         
@@ -353,13 +431,13 @@ export default defineComponent({
         //     }
         // ]);
         const switchConfigMenu = (menu) => {
-            router.push({ path: `/my-reklame`, query: { cfgMenu: menu.id } });
+            router.push({ path: `/my-reklame`, query: { cfgMenu: menu.kode } });
             activeConfigPage.value = menu;
             let datapush = [{}]
             for(let item of dataTemplate){
-                if(menu.id === item.timeline_process){
+                if(menu.kode === item.timeline_process){
                     for(let data of item.timeline){
-                        if(data.code === menu.id  
+                        if(data.code === menu.kode  
                         // && ( new Date() <= new Date(data.end_date) )
                         ){
                             datapush.push(item)
@@ -420,8 +498,67 @@ export default defineComponent({
             getAssetPath,
             parserColumnValue,
             loadingTable,
-            tableData
+            tableData,
+            configMenus,
+            loadMenuConfig,
         }
     }
 })
 </script>
+
+<style>
+
+        .loading-screen {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-color: #333;
+            margin-top: 120px;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .blink {
+            animation: blink 2s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0;
+            }
+        }
+
+        .loading-dots {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            margin: 0 5px;
+            background-color: #3498db;
+            border-radius: 50%;
+            animation: blink 1.5s infinite;
+        }
+
+        .dot:nth-child(1) {
+            animation-delay: 0.3s;
+        }
+        .dot:nth-child(2) {
+            animation-delay: 0.6s;
+        }
+        .dot:nth-child(3) {
+            animation-delay: 0.12s;
+        }
+
+
+
+</style>

@@ -17,7 +17,7 @@ const dataTemplate = [
       nilai_batas_bawah: 10000000,
       jumlah_objek: 3,
       surat: 'testing.pdf',
-      timeline_process: 'submit-dok-kualif',
+      timeline_process: 'penyampaian-dok-persyaratan',
       "file_pengumuman_paket": {'nama_file':'test1.pdf','url':'#'},// Object
       status: 'process',
       carousel_img: [
@@ -37,7 +37,7 @@ const dataTemplate = [
       timeline:[
         {
           "urutan": 1,
-          "code": "submit-dok-kualif",
+          "code": "penyampaian-dok-persyaratan",
           'name': "Penyampaian Dokumen Persyaratan",
           'status': 'Open',
           "fase": "mitra",
@@ -49,7 +49,7 @@ const dataTemplate = [
         },
         {
           "urutan": 2,
-          "code": "verif-dok-kualif",
+          "code": "verif-dok-persyaratan",
           "name": "Verifikasi Kelengkapan Dokumen Persyaratan",
           'status': '',
           "is_display_mitra": true,
@@ -61,7 +61,7 @@ const dataTemplate = [
         },
         {
           "urutan": 3,
-          "code": "pengumuman-hasil-kualif",
+          "code": "pengumuman-dok-persyaratan",
           "name": "Pengumuman Hasil Verifikasi Dokumen Persyaratan Administrasi",
           'status': '',
           "is_display_mitra": true,
@@ -132,7 +132,7 @@ const dataTemplate = [
         },
         {
           "urutan": 9,
-          "code": "pengembalian-uang-jaminan-penawaran",
+          "code": "pengembalian-jaminan",
           "name": "Pengembalian Uang Jaminan Penawaran",
           'status': '',
           "is_display_mitra": false,
@@ -180,7 +180,7 @@ const dataTemplate = [
         },
         {
           "urutan": 13,
-          "code": "pengembalian-uang-jaminan",
+          "code": "pengembalian-jaminan-penawaran",
           "name": "Pengembalian Uang Jaminan",
           'status': '',
           "is_display_mitra": false,
@@ -240,7 +240,7 @@ const dataTemplate = [
   jumlah_objek: 3,
   surat: 'testing.pdf',
   "file_pengumuman_paket": {'nama_file':'test2.pdf','url':'#'},// Object
-  timeline_process: 'submit-dok-kualif',
+  timeline_process: 'penyampaian-dok-persyaratan',
   status: 'process',
   carousel_img: [
     {
@@ -259,7 +259,7 @@ const dataTemplate = [
   timeline:[
     {
       "urutan": 1,
-      "code": "submit-dok-kualif",
+      "code": "penyampaian-dok-persyaratan",
       'name': "Penyampaian Dokumen Persyaratan",
       'status': 'Open',
       "fase": "mitra",
@@ -271,7 +271,7 @@ const dataTemplate = [
     },
     {
       "urutan": 2,
-      "code": "verif-dok-kualif",
+      "code": "verif-dok-persyaratan",
       "name": "Verifikasi Kelengkapan Dokumen Persyaratan",
       'status': '',
       "is_display_mitra": true,
@@ -283,7 +283,7 @@ const dataTemplate = [
     },
     {
       "urutan": 3,
-      "code": "pengumuman-hasil-kualif",
+      "code": "pengumuman-dok-persyaratan",
       "name": "Pengumuman Hasil Verifikasi Dokumen Persyaratan Administrasi",
       'status': 'Ope ',
       "is_display_mitra": true,
@@ -354,7 +354,7 @@ const dataTemplate = [
     },
     {
       "urutan": 9,
-      "code": "pengembalian-uang-jaminan-penawaran",
+      "code": "pengembalian-jaminan",
       "name": "Pengembalian Uang Jaminan Penawaran",
       'status': '',
       "is_display_mitra": false,
@@ -402,7 +402,7 @@ const dataTemplate = [
     },
     {
       "urutan": 13,
-      "code": "pengembalian-uang-jaminan",
+      "code": "pengembalian-jaminan-penawaran",
       "name": "Pengembalian Uang Jaminan",
       'status': '',
       "is_display_mitra": false,
@@ -461,7 +461,7 @@ const dataTemplate = [
         nilai_batas_bawah: 10000000,
         jumlah_objek: 3,
         surat: 'testing.pdf',
-        timeline_process: 'submit-dok-kualif',
+        timeline_process: 'penyampaian-dok-persyaratan',
         "file_pengumuman_paket": {'nama_file':'test1.pdf','url':'#'},// Object
         status: 'process',
         carousel_img: [
@@ -481,7 +481,7 @@ const dataTemplate = [
         timeline:[
           {
             "urutan": 1,
-            "code": "submit-dok-kualif",
+            "code": "penyampaian-dok-persyaratan",
             'name': "Penyampaian Dokumen Persyaratan",
             'status': 'Open',
             "fase": "mitra",
@@ -493,7 +493,7 @@ const dataTemplate = [
           },
           {
             "urutan": 2,
-            "code": "verif-dok-kualif",
+            "code": "verif-dok-persyaratan",
             "name": "Verifikasi Kelengkapan Dokumen Persyaratan",
             'status': '',
             "is_display_mitra": true,
@@ -505,7 +505,7 @@ const dataTemplate = [
           },
           {
             "urutan": 3,
-            "code": "pengumuman-hasil-kualif",
+            "code": "pengumuman-dok-persyaratan",
             "name": "Pengumuman Hasil Verifikasi Dokumen Persyaratan Administrasi",
             'status': '',
             "is_display_mitra": true,
@@ -576,7 +576,7 @@ const dataTemplate = [
           },
           {
             "urutan": 9,
-            "code": "pengembalian-uang-jaminan-penawaran",
+            "code": "pengembalian-jaminan",
             "name": "Pengembalian Uang Jaminan Penawaran",
             'status': '',
             "is_display_mitra": false,
@@ -624,7 +624,7 @@ const dataTemplate = [
           },
           {
             "urutan": 13,
-            "code": "pengembalian-uang-jaminan",
+            "code": "pengembalian-jaminan-penawaran",
             "name": "Pengembalian Uang Jaminan",
             'status': '',
             "is_display_mitra": false,
@@ -684,7 +684,7 @@ const dataTemplate = [
     jumlah_objek: 3,
     surat: 'testing.pdf',
     "file_pengumuman_paket": {'nama_file':'test2.pdf','url':'#'},// Object
-    timeline_process: 'submit-dok-kualif',
+    timeline_process: 'penyampaian-dok-persyaratan',
     status: 'process',
     carousel_img: [
       {
@@ -703,7 +703,7 @@ const dataTemplate = [
     timeline:[
       {
         "urutan": 1,
-        "code": "submit-dok-kualif",
+        "code": "penyampaian-dok-persyaratan",
         'name': "Penyampaian Dokumen Persyaratan",
         'status': 'Open',
         "fase": "mitra",
@@ -715,7 +715,7 @@ const dataTemplate = [
       },
       {
         "urutan": 2,
-        "code": "verif-dok-kualif",
+        "code": "verif-dok-persyaratan",
         "name": "Verifikasi Kelengkapan Dokumen Persyaratan",
         'status': '',
         "is_display_mitra": true,
@@ -727,7 +727,7 @@ const dataTemplate = [
       },
       {
         "urutan": 3,
-        "code": "pengumuman-hasil-kualif",
+        "code": "pengumuman-dok-persyaratan",
         "name": "Pengumuman Hasil Verifikasi Dokumen Persyaratan Administrasi",
         'status': 'Ope ',
         "is_display_mitra": true,
@@ -798,7 +798,7 @@ const dataTemplate = [
       },
       {
         "urutan": 9,
-        "code": "pengembalian-uang-jaminan-penawaran",
+        "code": "pengembalian-jaminan",
         "name": "Pengembalian Uang Jaminan Penawaran",
         'status': '',
         "is_display_mitra": false,
@@ -846,7 +846,7 @@ const dataTemplate = [
       },
       {
         "urutan": 13,
-        "code": "pengembalian-uang-jaminan",
+        "code": "pengembalian-jaminan-penawaran",
         "name": "Pengembalian Uang Jaminan",
         'status': '',
         "is_display_mitra": false,
@@ -870,7 +870,7 @@ const dataTemplate = [
       },
       {
         "urutan": 15,
-        "code": "verif-pembayaran-jaminan",
+        "code": "verif-pelunasan",
         "name": "Verifikasi Uang Pelunasan",
         'status': '',
         "is_display_mitra": true,
@@ -905,7 +905,7 @@ const dataTemplate = [
     nilai_batas_bawah: 1500000,
     jumlah_objek: 3,
     surat: 'testing.pdf',
-    timeline_process: 'submit-dok-kualif',
+    timeline_process: 'penyampaian-dok-persyaratan',
     "file_pengumuman_paket": {'nama_file':'test3.pdf','url':'#'},// Object
     status: 'process',
     carousel_img: [
@@ -925,7 +925,7 @@ const dataTemplate = [
     timeline:[
       {
         "urutan": 1,
-        "code": "submit-dok-kualif",
+        "code": "penyampaian-dok-persyaratan",
         'name': "Penyampaian Dokumen Persyaratan",
         'status': 'Open',
         "fase": "mitra",
@@ -937,7 +937,7 @@ const dataTemplate = [
       },
       {
         "urutan": 2,
-        "code": "verif-dok-kualif",
+        "code": "verif-dok-persyaratan",
         "name": "Verifikasi Kelengkapan Dokumen Persyaratan",
         'status': '',
         "is_display_mitra": true,
@@ -949,7 +949,7 @@ const dataTemplate = [
       },
       {
         "urutan": 3,
-        "code": "pengumuman-hasil-kualif",
+        "code": "pengumuman-dok-persyaratan",
         "name": "Pengumuman Hasil Verifikasi Dokumen Persyaratan Administrasi",
         'status': '',
         "is_display_mitra": true,
@@ -1020,7 +1020,7 @@ const dataTemplate = [
       },
       {
         "urutan": 9,
-        "code": "pengembalian-uang-jaminan-penawaran",
+        "code": "pengembalian-jaminan",
         "name": "Pengembalian Uang Jaminan Penawaran",
         'status': '',
         "is_display_mitra": false,
@@ -1068,7 +1068,7 @@ const dataTemplate = [
       },
       {
         "urutan": 13,
-        "code": "pengembalian-uang-jaminan",
+        "code": "pengembalian-jaminan-penawaran",
         "name": "Pengembalian Uang Jaminan",
         'status': '',
         "is_display_mitra": false,
@@ -1092,7 +1092,7 @@ const dataTemplate = [
       },
       {
         "urutan": 15,
-        "code": "verif-pembayaran-jaminan",
+        "code": "verif-pelunasan",
         "name": "Verifikasi Uang Pelunasan",
         'status': '',
         "is_display_mitra": true,
@@ -1127,7 +1127,7 @@ const dataTemplate = [
     nilai_batas_bawah: 1500000,
     jumlah_objek: 3,
     surat: 'testing.pdf',
-    timeline_process: 'submit-dok-kualif',
+    timeline_process: 'penyampaian-dok-persyaratan',
     "file_pengumuman_paket": {'nama_file':'test3.pdf','url':'#'},// Object
     status: 'process',
     carousel_img: [
@@ -1147,7 +1147,7 @@ const dataTemplate = [
     timeline:[
       {
         "urutan": 1,
-        "code": "submit-dok-kualif",
+        "code": "penyampaian-dok-persyaratan",
         'name': "Penyampaian Dokumen Persyaratan",
         'status': 'Open',
         "fase": "mitra",
@@ -1159,7 +1159,7 @@ const dataTemplate = [
       },
       {
         "urutan": 2,
-        "code": "verif-dok-kualif",
+        "code": "verif-dok-persyaratan",
         "name": "Verifikasi Kelengkapan Dokumen Persyaratan",
         'status': '',
         "is_display_mitra": true,
@@ -1171,7 +1171,7 @@ const dataTemplate = [
       },
       {
         "urutan": 3,
-        "code": "pengumuman-hasil-kualif",
+        "code": "pengumuman-dok-persyaratan",
         "name": "Pengumuman Hasil Verifikasi Dokumen Persyaratan Administrasi",
         'status': '',
         "is_display_mitra": true,
@@ -1242,7 +1242,7 @@ const dataTemplate = [
       },
       {
         "urutan": 9,
-        "code": "pengembalian-uang-jaminan-penawaran",
+        "code": "pengembalian-jaminan",
         "name": "Pengembalian Uang Jaminan Penawaran",
         'status': '',
         "is_display_mitra": false,
@@ -1290,7 +1290,7 @@ const dataTemplate = [
       },
       {
         "urutan": 13,
-        "code": "pengembalian-uang-jaminan",
+        "code": "pengembalian-jaminan-penawaran",
         "name": "Pengembalian Uang Jaminan",
         'status': '',
         "is_display_mitra": false,
@@ -1314,7 +1314,7 @@ const dataTemplate = [
       },
       {
         "urutan": 15,
-        "code": "verif-pembayaran-jaminan",
+        "code": "verif-pelunasan",
         "name": "Verifikasi Uang Pelunasan",
         'status': '',
         "is_display_mitra": true,
@@ -1349,7 +1349,7 @@ const dataTemplate = [
     nilai_batas_bawah: 1500000,
     jumlah_objek: 3,
     surat: 'testing.pdf',
-    timeline_process: 'submit-dok-kualif',
+    timeline_process: 'penyampaian-dok-persyaratan',
     "file_pengumuman_paket": {'nama_file':'test3.pdf','url':'#'},// Object
     status: 'process',
     carousel_img: [
@@ -1369,7 +1369,7 @@ const dataTemplate = [
     timeline:[
       {
         "urutan": 1,
-        "code": "submit-dok-kualif",
+        "code": "penyampaian-dok-persyaratan",
         'name': "Penyampaian Dokumen Persyaratan",
         'status': 'Done',
         "fase": "mitra",
@@ -1381,7 +1381,7 @@ const dataTemplate = [
       },
       {
         "urutan": 2,
-        "code": "verif-dok-kualif",
+        "code": "verif-dok-persyaratan",
         "name": "Verifikasi Kelengkapan Dokumen Persyaratan",
         'status': '',
         "is_display_mitra": true,
@@ -1393,7 +1393,7 @@ const dataTemplate = [
       },
       {
         "urutan": 3,
-        "code": "pengumuman-hasil-kualif",
+        "code": "pengumuman-dok-persyaratan",
         "name": "Pengumuman Hasil Verifikasi Dokumen Persyaratan Administrasi",
         'status': '',
         "is_display_mitra": true,
@@ -1464,7 +1464,7 @@ const dataTemplate = [
       },
       {
         "urutan": 9,
-        "code": "pengembalian-uang-jaminan-penawaran",
+        "code": "pengembalian-jaminan",
         "name": "Pengembalian Uang Jaminan Penawaran",
         'status': '',
         "is_display_mitra": false,
@@ -1512,7 +1512,7 @@ const dataTemplate = [
       },
       {
         "urutan": 13,
-        "code": "pengembalian-uang-jaminan",
+        "code": "pengembalian-jaminan-penawaran",
         "name": "Pengembalian Uang Jaminan",
         'status': '',
         "is_display_mitra": false,
@@ -1536,7 +1536,7 @@ const dataTemplate = [
       },
       {
         "urutan": 15,
-        "code": "verif-pembayaran-jaminan",
+        "code": "verif-pelunasan",
         "name": "Verifikasi Uang Pelunasan",
         'status': '',
         "is_display_mitra": true,
@@ -1572,7 +1572,7 @@ const dataTemplate = [
     jumlah_objek: 3,
     "file_pengumuman_paket": {'nama_file':'test4.pdf','url':'#'},// Object
     surat: 'testing.pdf',
-    timeline_process: 'verif-dok-kualif',
+    timeline_process: 'verif-dok-persyaratan',
     status: 'process',
     carousel_img: [
       {
@@ -1591,7 +1591,7 @@ const dataTemplate = [
     timeline:[
       {
         "urutan": 1,
-        "code": "submit-dok-kualif",
+        "code": "penyampaian-dok-persyaratan",
         'name': "Penyampaian Dokumen Persyaratan",
         'status': 'Done',
         "fase": "mitra",
@@ -1603,7 +1603,7 @@ const dataTemplate = [
       },
       {
         "urutan": 2,
-        "code": "verif-dok-kualif",
+        "code": "verif-dok-persyaratan",
         "name": "Verifikasi Kelengkapan Dokumen Persyaratan",
         'status': 'Open',
         "is_display_mitra": true,
@@ -1615,7 +1615,7 @@ const dataTemplate = [
       },
       {
         "urutan": 3,
-        "code": "pengumuman-hasil-kualif",
+        "code": "pengumuman-dok-persyaratan",
         "name": "Pengumuman Hasil Verifikasi Dokumen Persyaratan Administrasi",
         'status': '',
         "is_display_mitra": true,
@@ -1686,7 +1686,7 @@ const dataTemplate = [
       },
       {
         "urutan": 9,
-        "code": "pengembalian-uang-jaminan-penawaran",
+        "code": "pengembalian-jaminan",
         "name": "Pengembalian Uang Jaminan Penawaran",
         'status': '',
         "is_display_mitra": false,
@@ -1734,7 +1734,7 @@ const dataTemplate = [
       },
       {
         "urutan": 13,
-        "code": "pengembalian-uang-jaminan",
+        "code": "pengembalian-jaminan-penawaran",
         "name": "Pengembalian Uang Jaminan",
         'status': '',
         "is_display_mitra": false,
@@ -1758,7 +1758,7 @@ const dataTemplate = [
       },
       {
         "urutan": 15,
-        "code": "verif-pembayaran-jaminan",
+        "code": "verif-pelunasan",
         "name": "Verifikasi Uang Pelunasan",
         'status': '',
         "is_display_mitra": true,
@@ -1793,7 +1793,7 @@ const dataTemplate = [
   nilai_batas_bawah: 1500000,
   jumlah_objek: 3,
   surat: 'testing.pdf',
-  timeline_process: 'verif-dok-kualif',
+  timeline_process: 'verif-dok-persyaratan',
   "file_pengumuman_paket": {'nama_file':'test5.pdf','url':'#'},// Object
   status: 'process',
   carousel_img: [
@@ -1813,7 +1813,7 @@ const dataTemplate = [
   timeline:[
     {
       "urutan": 1,
-      "code": "submit-dok-kualif",
+      "code": "penyampaian-dok-persyaratan",
       'name': "Penyampaian Dokumen Persyaratan",
       'status': 'Done',
       "fase": "mitra",
@@ -1825,7 +1825,7 @@ const dataTemplate = [
     },
     {
       "urutan": 2,
-      "code": "verif-dok-kualif",
+      "code": "verif-dok-persyaratan",
       "name": "Verifikasi Kelengkapan Dokumen Persyaratan",
       'status': 'Open',
       "is_display_mitra": true,
@@ -1837,7 +1837,7 @@ const dataTemplate = [
     },
     {
       "urutan": 3,
-      "code": "pengumuman-hasil-kualif",
+      "code": "pengumuman-dok-persyaratan",
       "name": "Pengumuman Hasil Verifikasi Dokumen Persyaratan Administrasi",
       'status': '',
       "is_display_mitra": true,
@@ -1908,7 +1908,7 @@ const dataTemplate = [
     },
     {
       "urutan": 9,
-      "code": "pengembalian-uang-jaminan-penawaran",
+      "code": "pengembalian-jaminan",
       "name": "Pengembalian Uang Jaminan Penawaran",
       'status': '',
       "is_display_mitra": false,
@@ -1956,7 +1956,7 @@ const dataTemplate = [
     },
     {
       "urutan": 13,
-      "code": "pengembalian-uang-jaminan",
+      "code": "pengembalian-jaminan-penawaran",
       "name": "Pengembalian Uang Jaminan",
       'status': '',
       "is_display_mitra": false,
@@ -2015,7 +2015,7 @@ const dataTemplate = [
     nilai_batas_bawah: 1500000,
     jumlah_objek: 3,
     surat: 'testing.pdf',
-    timeline_process: 'verif-dok-kualif',
+    timeline_process: 'verif-dok-persyaratan',
     status: 'process',
     "file_pengumuman_paket": {'nama_file':'test6.pdf','url':'#'},// Object
     carousel_img: [
@@ -2035,7 +2035,7 @@ const dataTemplate = [
     timeline:[
       {
         "urutan": 1,
-        "code": "submit-dok-kualif",
+        "code": "penyampaian-dok-persyaratan",
         'name': "Penyampaian Dokumen Persyaratan",
         'status': 'Done',
         "fase": "mitra",
@@ -2047,7 +2047,7 @@ const dataTemplate = [
       },
       {
         "urutan": 2,
-        "code": "verif-dok-kualif",
+        "code": "verif-dok-persyaratan",
         "name": "Verifikasi Kelengkapan Dokumen Persyaratan",
         'status': 'Done',
         "is_display_mitra": true,
@@ -2059,7 +2059,7 @@ const dataTemplate = [
       },
       {
         "urutan": 3,
-        "code": "pengumuman-hasil-kualif",
+        "code": "pengumuman-dok-persyaratan",
         "name": "Pengumuman Hasil Verifikasi Dokumen Persyaratan Administrasi",
         'status': '',
         "is_display_mitra": true,
@@ -2130,7 +2130,7 @@ const dataTemplate = [
       },
       {
         "urutan": 9,
-        "code": "pengembalian-uang-jaminan-penawaran",
+        "code": "pengembalian-jaminan",
         "name": "Pengembalian Uang Jaminan Penawaran",
         'status': '',
         "is_display_mitra": false,
@@ -2178,7 +2178,7 @@ const dataTemplate = [
       },
       {
         "urutan": 13,
-        "code": "pengembalian-uang-jaminan",
+        "code": "pengembalian-jaminan-penawaran",
         "name": "Pengembalian Uang Jaminan",
         'status': '',
         "is_display_mitra": false,
@@ -2202,7 +2202,7 @@ const dataTemplate = [
       },
       {
         "urutan": 15,
-        "code": "verif-pembayaran-jaminan",
+        "code": "verif-pelunasan",
         "name": "Verifikasi Uang Pelunasan",
         'status': '',
         "is_display_mitra": true,
@@ -2238,7 +2238,7 @@ const dataTemplate = [
     jumlah_objek: 3,
     "file_pengumuman_paket": {'nama_file':'test4.pdf','url':'#'},// Object
     surat: 'testing.pdf',
-    timeline_process: 'pengumuman-hasil-kualif',
+    timeline_process: 'pengumuman-dok-persyaratan',
     status: 'process',
     carousel_img: [
       {
@@ -2257,7 +2257,7 @@ const dataTemplate = [
     timeline:[
       {
         "urutan": 1,
-        "code": "submit-dok-kualif",
+        "code": "penyampaian-dok-persyaratan",
         'name': "Penyampaian Dokumen Persyaratan",
         'status': 'Done',
         "fase": "mitra",
@@ -2269,7 +2269,7 @@ const dataTemplate = [
       },
       {
         "urutan": 2,
-        "code": "verif-dok-kualif",
+        "code": "verif-dok-persyaratan",
         "name": "Verifikasi Kelengkapan Dokumen Persyaratan",
         'status': 'Done',
         "is_display_mitra": true,
@@ -2281,7 +2281,7 @@ const dataTemplate = [
       },
       {
         "urutan": 3,
-        "code": "pengumuman-hasil-kualif",
+        "code": "pengumuman-dok-persyaratan",
         "name": "Pengumuman Hasil Verifikasi Dokumen Persyaratan Administrasi",
         'status': 'Open',
         "is_display_mitra": true,
@@ -2352,7 +2352,7 @@ const dataTemplate = [
       },
       {
         "urutan": 9,
-        "code": "pengembalian-uang-jaminan-penawaran",
+        "code": "pengembalian-jaminan",
         "name": "Pengembalian Uang Jaminan Penawaran",
         'status': '',
         "is_display_mitra": false,
@@ -2400,7 +2400,7 @@ const dataTemplate = [
       },
       {
         "urutan": 13,
-        "code": "pengembalian-uang-jaminan",
+        "code": "pengembalian-jaminan-penawaran",
         "name": "Pengembalian Uang Jaminan",
         'status': '',
         "is_display_mitra": false,
@@ -2424,7 +2424,7 @@ const dataTemplate = [
       },
       {
         "urutan": 15,
-        "code": "verif-pembayaran-jaminan",
+        "code": "verif-pelunasan",
         "name": "Verifikasi Uang Pelunasan",
         'status': '',
         "is_display_mitra": true,
@@ -2460,7 +2460,7 @@ const dataTemplate = [
     jumlah_objek: 3,
     "file_pengumuman_paket": {'nama_file':'test4.pdf','url':'#'},// Object
     surat: 'testing.pdf',
-    timeline_process: 'pengumuman-hasil-kualif',
+    timeline_process: 'pengumuman-dok-persyaratan',
     status: 'process',
     carousel_img: [
       {
@@ -2479,7 +2479,7 @@ const dataTemplate = [
     timeline:[
       {
         "urutan": 1,
-        "code": "submit-dok-kualif",
+        "code": "penyampaian-dok-persyaratan",
         'name': "Penyampaian Dokumen Persyaratan",
         'status': 'Done',
         "fase": "mitra",
@@ -2491,7 +2491,7 @@ const dataTemplate = [
       },
       {
         "urutan": 2,
-        "code": "verif-dok-kualif",
+        "code": "verif-dok-persyaratan",
         "name": "Verifikasi Kelengkapan Dokumen Persyaratan",
         'status': 'Done',
         "is_display_mitra": true,
@@ -2503,7 +2503,7 @@ const dataTemplate = [
       },
       {
         "urutan": 3,
-        "code": "pengumuman-hasil-kualif",
+        "code": "pengumuman-dok-persyaratan",
         "name": "Pengumuman Hasil Verifikasi Dokumen Persyaratan Administrasi",
         'status': 'Open',
         "is_display_mitra": true,
@@ -2574,7 +2574,7 @@ const dataTemplate = [
       },
       {
         "urutan": 9,
-        "code": "pengembalian-uang-jaminan-penawaran",
+        "code": "pengembalian-jaminan",
         "name": "Pengembalian Uang Jaminan Penawaran",
         'status': '',
         "is_display_mitra": false,
@@ -2622,7 +2622,7 @@ const dataTemplate = [
       },
       {
         "urutan": 13,
-        "code": "pengembalian-uang-jaminan",
+        "code": "pengembalian-jaminan-penawaran",
         "name": "Pengembalian Uang Jaminan",
         'status': '',
         "is_display_mitra": false,
@@ -2646,7 +2646,7 @@ const dataTemplate = [
       },
       {
         "urutan": 15,
-        "code": "verif-pembayaran-jaminan",
+        "code": "verif-pelunasan",
         "name": "Verifikasi Uang Pelunasan",
         'status': '',
         "is_display_mitra": true,
@@ -2682,7 +2682,7 @@ const dataTemplate = [
     jumlah_objek: 3,
     "file_pengumuman_paket": {'nama_file':'test4.pdf','url':'#'},// Object
     surat: 'testing.pdf',
-    timeline_process: 'pengumuman-hasil-kualif',
+    timeline_process: 'pengumuman-dok-persyaratan',
     status: 'process',
     carousel_img: [
       {
@@ -2701,7 +2701,7 @@ const dataTemplate = [
     timeline:[
       {
         "urutan": 1,
-        "code": "submit-dok-kualif",
+        "code": "penyampaian-dok-persyaratan",
         'name': "Penyampaian Dokumen Persyaratan",
         'status': 'Done',
         "fase": "mitra",
@@ -2713,7 +2713,7 @@ const dataTemplate = [
       },
       {
         "urutan": 2,
-        "code": "verif-dok-kualif",
+        "code": "verif-dok-persyaratan",
         "name": "Verifikasi Kelengkapan Dokumen Persyaratan",
         'status': 'Done',
         "is_display_mitra": true,
@@ -2725,7 +2725,7 @@ const dataTemplate = [
       },
       {
         "urutan": 3,
-        "code": "pengumuman-hasil-kualif",
+        "code": "pengumuman-dok-persyaratan",
         "name": "Pengumuman Hasil Verifikasi Dokumen Persyaratan Administrasi",
         'status': 'Done',
         "is_display_mitra": true,
@@ -2796,7 +2796,7 @@ const dataTemplate = [
       },
       {
         "urutan": 9,
-        "code": "pengembalian-uang-jaminan-penawaran",
+        "code": "pengembalian-jaminan",
         "name": "Pengembalian Uang Jaminan Penawaran",
         'status': '',
         "is_display_mitra": false,
@@ -2844,7 +2844,7 @@ const dataTemplate = [
       },
       {
         "urutan": 13,
-        "code": "pengembalian-uang-jaminan",
+        "code": "pengembalian-jaminan-penawaran",
         "name": "Pengembalian Uang Jaminan",
         'status': '',
         "is_display_mitra": false,
@@ -2868,7 +2868,7 @@ const dataTemplate = [
       },
       {
         "urutan": 15,
-        "code": "verif-pembayaran-jaminan",
+        "code": "verif-pelunasan",
         "name": "Verifikasi Uang Pelunasan",
         'status': '',
         "is_display_mitra": true,
@@ -2923,7 +2923,7 @@ const dataTemplate = [
     timeline:[
       {
         "urutan": 1,
-        "code": "submit-dok-kualif",
+        "code": "penyampaian-dok-persyaratan",
         'name': "Penyampaian Dokumen Persyaratan",
         'status': 'Done',
         "fase": "mitra",
@@ -2935,7 +2935,7 @@ const dataTemplate = [
       },
       {
         "urutan": 2,
-        "code": "verif-dok-kualif",
+        "code": "verif-dok-persyaratan",
         "name": "Verifikasi Kelengkapan Dokumen Persyaratan",
         'status': 'Done',
         "is_display_mitra": true,
@@ -2947,7 +2947,7 @@ const dataTemplate = [
       },
       {
         "urutan": 3,
-        "code": "pengumuman-hasil-kualif",
+        "code": "pengumuman-dok-persyaratan",
         "name": "Pengumuman Hasil Verifikasi Dokumen Persyaratan Administrasi",
         'status': 'Done',
         "is_display_mitra": true,
@@ -3018,7 +3018,7 @@ const dataTemplate = [
       },
       {
         "urutan": 9,
-        "code": "pengembalian-uang-jaminan-penawaran",
+        "code": "pengembalian-jaminan",
         "name": "Pengembalian Uang Jaminan Penawaran",
         'status': '',
         "is_display_mitra": false,
@@ -3066,7 +3066,7 @@ const dataTemplate = [
       },
       {
         "urutan": 13,
-        "code": "pengembalian-uang-jaminan",
+        "code": "pengembalian-jaminan-penawaran",
         "name": "Pengembalian Uang Jaminan",
         'status': '',
         "is_display_mitra": false,
@@ -3090,7 +3090,7 @@ const dataTemplate = [
       },
       {
         "urutan": 15,
-        "code": "verif-pembayaran-jaminan",
+        "code": "verif-pelunasan",
         "name": "Verifikasi Uang Pelunasan",
         'status': '',
         "is_display_mitra": true,
@@ -3145,7 +3145,7 @@ const dataTemplate = [
     timeline:[
       {
         "urutan": 1,
-        "code": "submit-dok-kualif",
+        "code": "penyampaian-dok-persyaratan",
         'name': "Penyampaian Dokumen Persyaratan",
         'status': 'Done',
         "fase": "mitra",
@@ -3157,7 +3157,7 @@ const dataTemplate = [
       },
       {
         "urutan": 2,
-        "code": "verif-dok-kualif",
+        "code": "verif-dok-persyaratan",
         "name": "Verifikasi Kelengkapan Dokumen Persyaratan",
         'status': 'Done',
         "is_display_mitra": true,
@@ -3169,7 +3169,7 @@ const dataTemplate = [
       },
       {
         "urutan": 3,
-        "code": "pengumuman-hasil-kualif",
+        "code": "pengumuman-dok-persyaratan",
         "name": "Pengumuman Hasil Verifikasi Dokumen Persyaratan Administrasi",
         'status': 'Done',
         "is_display_mitra": true,
@@ -3240,7 +3240,7 @@ const dataTemplate = [
       },
       {
         "urutan": 9,
-        "code": "pengembalian-uang-jaminan-penawaran",
+        "code": "pengembalian-jaminan",
         "name": "Pengembalian Uang Jaminan Penawaran",
         'status': '',
         "is_display_mitra": false,
@@ -3288,7 +3288,7 @@ const dataTemplate = [
       },
       {
         "urutan": 13,
-        "code": "pengembalian-uang-jaminan",
+        "code": "pengembalian-jaminan-penawaran",
         "name": "Pengembalian Uang Jaminan",
         'status': '',
         "is_display_mitra": false,
@@ -3312,7 +3312,7 @@ const dataTemplate = [
       },
       {
         "urutan": 15,
-        "code": "verif-pembayaran-jaminan",
+        "code": "verif-pelunasan",
         "name": "Verifikasi Uang Pelunasan",
         'status': '',
         "is_display_mitra": true,
@@ -3367,7 +3367,7 @@ const dataTemplate = [
     timeline:[
       {
         "urutan": 1,
-        "code": "submit-dok-kualif",
+        "code": "penyampaian-dok-persyaratan",
         'name': "Penyampaian Dokumen Persyaratan",
         'status': 'Done',
         "fase": "mitra",
@@ -3379,7 +3379,7 @@ const dataTemplate = [
       },
       {
         "urutan": 2,
-        "code": "verif-dok-kualif",
+        "code": "verif-dok-persyaratan",
         "name": "Verifikasi Kelengkapan Dokumen Persyaratan",
         'status': 'Done',
         "is_display_mitra": true,
@@ -3391,7 +3391,7 @@ const dataTemplate = [
       },
       {
         "urutan": 3,
-        "code": "pengumuman-hasil-kualif",
+        "code": "pengumuman-dok-persyaratan",
         "name": "Pengumuman Hasil Verifikasi Dokumen Persyaratan Administrasi",
         'status': 'Done',
         "is_display_mitra": true,
@@ -3462,7 +3462,7 @@ const dataTemplate = [
       },
       {
         "urutan": 9,
-        "code": "pengembalian-uang-jaminan-penawaran",
+        "code": "pengembalian-jaminan",
         "name": "Pengembalian Uang Jaminan Penawaran",
         'status': '',
         "is_display_mitra": false,
@@ -3510,7 +3510,7 @@ const dataTemplate = [
       },
       {
         "urutan": 13,
-        "code": "pengembalian-uang-jaminan",
+        "code": "pengembalian-jaminan-penawaran",
         "name": "Pengembalian Uang Jaminan",
         'status': '',
         "is_display_mitra": false,
@@ -3534,7 +3534,7 @@ const dataTemplate = [
       },
       {
         "urutan": 15,
-        "code": "verif-pembayaran-jaminan",
+        "code": "verif-pelunasan",
         "name": "Verifikasi Uang Pelunasan",
         'status': '',
         "is_display_mitra": true,
@@ -3589,7 +3589,7 @@ const dataTemplate = [
     timeline:[
       {
         "urutan": 1,
-        "code": "submit-dok-kualif",
+        "code": "penyampaian-dok-persyaratan",
         'name': "Penyampaian Dokumen Persyaratan",
         'status': 'Done',
         "fase": "mitra",
@@ -3601,7 +3601,7 @@ const dataTemplate = [
       },
       {
         "urutan": 2,
-        "code": "verif-dok-kualif",
+        "code": "verif-dok-persyaratan",
         "name": "Verifikasi Kelengkapan Dokumen Persyaratan",
         'status': 'Done',
         "is_display_mitra": true,
@@ -3613,7 +3613,7 @@ const dataTemplate = [
       },
       {
         "urutan": 3,
-        "code": "pengumuman-hasil-kualif",
+        "code": "pengumuman-dok-persyaratan",
         "name": "Pengumuman Hasil Verifikasi Dokumen Persyaratan Administrasi",
         'status': 'Done',
         "is_display_mitra": true,
@@ -3684,7 +3684,7 @@ const dataTemplate = [
       },
       {
         "urutan": 9,
-        "code": "pengembalian-uang-jaminan-penawaran",
+        "code": "pengembalian-jaminan",
         "name": "Pengembalian Uang Jaminan Penawaran",
         'status': '',
         "is_display_mitra": false,
@@ -3732,7 +3732,7 @@ const dataTemplate = [
       },
       {
         "urutan": 13,
-        "code": "pengembalian-uang-jaminan",
+        "code": "pengembalian-jaminan-penawaran",
         "name": "Pengembalian Uang Jaminan",
         'status': '',
         "is_display_mitra": false,
@@ -3756,7 +3756,7 @@ const dataTemplate = [
       },
       {
         "urutan": 15,
-        "code": "verif-pembayaran-jaminan",
+        "code": "verif-pelunasan",
         "name": "Verifikasi Uang Pelunasan",
         'status': '',
         "is_display_mitra": true,
@@ -3811,7 +3811,7 @@ const dataTemplate = [
     timeline:[
       {
         "urutan": 1,
-        "code": "submit-dok-kualif",
+        "code": "penyampaian-dok-persyaratan",
         'name': "Penyampaian Dokumen Persyaratan",
         'status': 'Done',
         "fase": "mitra",
@@ -3823,7 +3823,7 @@ const dataTemplate = [
       },
       {
         "urutan": 2,
-        "code": "verif-dok-kualif",
+        "code": "verif-dok-persyaratan",
         "name": "Verifikasi Kelengkapan Dokumen Persyaratan",
         'status': 'Done',
         "is_display_mitra": true,
@@ -3835,7 +3835,7 @@ const dataTemplate = [
       },
       {
         "urutan": 3,
-        "code": "pengumuman-hasil-kualif",
+        "code": "pengumuman-dok-persyaratan",
         "name": "Pengumuman Hasil Verifikasi Dokumen Persyaratan Administrasi",
         'status': 'Done',
         "is_display_mitra": true,
@@ -3906,7 +3906,7 @@ const dataTemplate = [
       },
       {
         "urutan": 9,
-        "code": "pengembalian-uang-jaminan-penawaran",
+        "code": "pengembalian-jaminan",
         "name": "Pengembalian Uang Jaminan Penawaran",
         'status': '',
         "is_display_mitra": false,
@@ -3954,7 +3954,7 @@ const dataTemplate = [
       },
       {
         "urutan": 13,
-        "code": "pengembalian-uang-jaminan",
+        "code": "pengembalian-jaminan-penawaran",
         "name": "Pengembalian Uang Jaminan",
         'status': '',
         "is_display_mitra": false,
@@ -3978,7 +3978,7 @@ const dataTemplate = [
       },
       {
         "urutan": 15,
-        "code": "verif-pembayaran-jaminan",
+        "code": "verif-pelunasan",
         "name": "Verifikasi Uang Pelunasan",
         'status': '',
         "is_display_mitra": true,
@@ -4033,7 +4033,7 @@ const dataTemplate = [
     timeline:[
       {
         "urutan": 1,
-        "code": "submit-dok-kualif",
+        "code": "penyampaian-dok-persyaratan",
         'name': "Penyampaian Dokumen Persyaratan",
         'status': 'Done',
         "fase": "mitra",
@@ -4045,7 +4045,7 @@ const dataTemplate = [
       },
       {
         "urutan": 2,
-        "code": "verif-dok-kualif",
+        "code": "verif-dok-persyaratan",
         "name": "Verifikasi Kelengkapan Dokumen Persyaratan",
         'status': 'Done',
         "is_display_mitra": true,
@@ -4057,7 +4057,7 @@ const dataTemplate = [
       },
       {
         "urutan": 3,
-        "code": "pengumuman-hasil-kualif",
+        "code": "pengumuman-dok-persyaratan",
         "name": "Pengumuman Hasil Verifikasi Dokumen Persyaratan Administrasi",
         'status': 'Done',
         "is_display_mitra": true,
@@ -4128,7 +4128,7 @@ const dataTemplate = [
       },
       {
         "urutan": 9,
-        "code": "pengembalian-uang-jaminan-penawaran",
+        "code": "pengembalian-jaminan",
         "name": "Pengembalian Uang Jaminan Penawaran",
         'status': '',
         "is_display_mitra": false,
@@ -4176,7 +4176,7 @@ const dataTemplate = [
       },
       {
         "urutan": 13,
-        "code": "pengembalian-uang-jaminan",
+        "code": "pengembalian-jaminan-penawaran",
         "name": "Pengembalian Uang Jaminan",
         'status': '',
         "is_display_mitra": false,
@@ -4200,7 +4200,7 @@ const dataTemplate = [
       },
       {
         "urutan": 15,
-        "code": "verif-pembayaran-jaminan",
+        "code": "verif-pelunasan",
         "name": "Verifikasi Uang Pelunasan",
         'status': '',
         "is_display_mitra": true,
@@ -4255,7 +4255,7 @@ const dataTemplate = [
     timeline:[
       {
         "urutan": 1,
-        "code": "submit-dok-kualif",
+        "code": "penyampaian-dok-persyaratan",
         'name': "Penyampaian Dokumen Persyaratan",
         'status': 'Done',
         "fase": "mitra",
@@ -4267,7 +4267,7 @@ const dataTemplate = [
       },
       {
         "urutan": 2,
-        "code": "verif-dok-kualif",
+        "code": "verif-dok-persyaratan",
         "name": "Verifikasi Kelengkapan Dokumen Persyaratan",
         'status': 'Done',
         "is_display_mitra": true,
@@ -4279,7 +4279,7 @@ const dataTemplate = [
       },
       {
         "urutan": 3,
-        "code": "pengumuman-hasil-kualif",
+        "code": "pengumuman-dok-persyaratan",
         "name": "Pengumuman Hasil Verifikasi Dokumen Persyaratan Administrasi",
         'status': 'Done',
         "is_display_mitra": true,
@@ -4350,7 +4350,7 @@ const dataTemplate = [
       },
       {
         "urutan": 9,
-        "code": "pengembalian-uang-jaminan-penawaran",
+        "code": "pengembalian-jaminan",
         "name": "Pengembalian Uang Jaminan Penawaran",
         'status': '',
         "is_display_mitra": false,
@@ -4398,7 +4398,7 @@ const dataTemplate = [
       },
       {
         "urutan": 13,
-        "code": "pengembalian-uang-jaminan",
+        "code": "pengembalian-jaminan-penawaran",
         "name": "Pengembalian Uang Jaminan",
         'status': '',
         "is_display_mitra": false,
@@ -4422,7 +4422,7 @@ const dataTemplate = [
       },
       {
         "urutan": 15,
-        "code": "verif-pembayaran-jaminan",
+        "code": "verif-pelunasan",
         "name": "Verifikasi Uang Pelunasan",
         'status': '',
         "is_display_mitra": true,
@@ -4477,7 +4477,7 @@ const dataTemplate = [
     timeline:[
       {
         "urutan": 1,
-        "code": "submit-dok-kualif",
+        "code": "penyampaian-dok-persyaratan",
         'name': "Penyampaian Dokumen Persyaratan",
         'status': 'Done',
         "fase": "mitra",
@@ -4489,7 +4489,7 @@ const dataTemplate = [
       },
       {
         "urutan": 2,
-        "code": "verif-dok-kualif",
+        "code": "verif-dok-persyaratan",
         "name": "Verifikasi Kelengkapan Dokumen Persyaratan",
         'status': 'Done',
         "is_display_mitra": true,
@@ -4501,7 +4501,7 @@ const dataTemplate = [
       },
       {
         "urutan": 3,
-        "code": "pengumuman-hasil-kualif",
+        "code": "pengumuman-dok-persyaratan",
         "name": "Pengumuman Hasil Verifikasi Dokumen Persyaratan Administrasi",
         'status': 'Done',
         "is_display_mitra": true,
@@ -4572,7 +4572,7 @@ const dataTemplate = [
       },
       {
         "urutan": 9,
-        "code": "pengembalian-uang-jaminan-penawaran",
+        "code": "pengembalian-jaminan",
         "name": "Pengembalian Uang Jaminan Penawaran",
         'status': '',
         "is_display_mitra": false,
@@ -4620,7 +4620,7 @@ const dataTemplate = [
       },
       {
         "urutan": 13,
-        "code": "pengembalian-uang-jaminan",
+        "code": "pengembalian-jaminan-penawaran",
         "name": "Pengembalian Uang Jaminan",
         'status': '',
         "is_display_mitra": false,
@@ -4644,7 +4644,7 @@ const dataTemplate = [
       },
       {
         "urutan": 15,
-        "code": "verif-pembayaran-jaminan",
+        "code": "verif-pelunasan",
         "name": "Verifikasi Uang Pelunasan",
         'status': '',
         "is_display_mitra": true,
@@ -4699,7 +4699,7 @@ const dataTemplate = [
     timeline:[
       {
         "urutan": 1,
-        "code": "submit-dok-kualif",
+        "code": "penyampaian-dok-persyaratan",
         'name': "Penyampaian Dokumen Persyaratan",
         'status': 'Done',
         "fase": "mitra",
@@ -4711,7 +4711,7 @@ const dataTemplate = [
       },
       {
         "urutan": 2,
-        "code": "verif-dok-kualif",
+        "code": "verif-dok-persyaratan",
         "name": "Verifikasi Kelengkapan Dokumen Persyaratan",
         'status': 'Done',
         "is_display_mitra": true,
@@ -4723,7 +4723,7 @@ const dataTemplate = [
       },
       {
         "urutan": 3,
-        "code": "pengumuman-hasil-kualif",
+        "code": "pengumuman-dok-persyaratan",
         "name": "Pengumuman Hasil Verifikasi Dokumen Persyaratan Administrasi",
         'status': 'Done',
         "is_display_mitra": true,
@@ -4794,7 +4794,7 @@ const dataTemplate = [
       },
       {
         "urutan": 9,
-        "code": "pengembalian-uang-jaminan-penawaran",
+        "code": "pengembalian-jaminan",
         "name": "Pengembalian Uang Jaminan Penawaran",
         'status': '',
         "is_display_mitra": false,
@@ -4842,7 +4842,7 @@ const dataTemplate = [
       },
       {
         "urutan": 13,
-        "code": "pengembalian-uang-jaminan",
+        "code": "pengembalian-jaminan-penawaran",
         "name": "Pengembalian Uang Jaminan",
         'status': '',
         "is_display_mitra": false,
@@ -4866,7 +4866,7 @@ const dataTemplate = [
       },
       {
         "urutan": 15,
-        "code": "verif-pembayaran-jaminan",
+        "code": "verif-pelunasan",
         "name": "Verifikasi Uang Pelunasan",
         'status': '',
         "is_display_mitra": true,
@@ -4921,7 +4921,7 @@ const dataTemplate = [
     timeline:[
       {
         "urutan": 1,
-        "code": "submit-dok-kualif",
+        "code": "penyampaian-dok-persyaratan",
         'name': "Penyampaian Dokumen Persyaratan",
         'status': 'Done',
         "fase": "mitra",
@@ -4933,7 +4933,7 @@ const dataTemplate = [
       },
       {
         "urutan": 2,
-        "code": "verif-dok-kualif",
+        "code": "verif-dok-persyaratan",
         "name": "Verifikasi Kelengkapan Dokumen Persyaratan",
         'status': 'Done',
         "is_display_mitra": true,
@@ -4945,7 +4945,7 @@ const dataTemplate = [
       },
       {
         "urutan": 3,
-        "code": "pengumuman-hasil-kualif",
+        "code": "pengumuman-dok-persyaratan",
         "name": "Pengumuman Hasil Verifikasi Dokumen Persyaratan Administrasi",
         'status': 'Done',
         "is_display_mitra": true,
@@ -5016,7 +5016,7 @@ const dataTemplate = [
       },
       {
         "urutan": 9,
-        "code": "pengembalian-uang-jaminan-penawaran",
+        "code": "pengembalian-jaminan",
         "name": "Pengembalian Uang Jaminan Penawaran",
         'status': '',
         "is_display_mitra": false,
@@ -5064,7 +5064,7 @@ const dataTemplate = [
       },
       {
         "urutan": 13,
-        "code": "pengembalian-uang-jaminan",
+        "code": "pengembalian-jaminan-penawaran",
         "name": "Pengembalian Uang Jaminan",
         'status': '',
         "is_display_mitra": false,
@@ -5143,7 +5143,7 @@ const dataTemplate = [
     timeline:[
       {
         "urutan": 1,
-        "code": "submit-dok-kualif",
+        "code": "penyampaian-dok-persyaratan",
         'name': "Penyampaian Dokumen Persyaratan",
         'status': 'Done',
         "fase": "mitra",
@@ -5155,7 +5155,7 @@ const dataTemplate = [
       },
       {
         "urutan": 2,
-        "code": "verif-dok-kualif",
+        "code": "verif-dok-persyaratan",
         "name": "Verifikasi Kelengkapan Dokumen Persyaratan",
         'status': 'Done',
         "is_display_mitra": true,
@@ -5167,7 +5167,7 @@ const dataTemplate = [
       },
       {
         "urutan": 3,
-        "code": "pengumuman-hasil-kualif",
+        "code": "pengumuman-dok-persyaratan",
         "name": "Pengumuman Hasil Verifikasi Dokumen Persyaratan Administrasi",
         'status': 'Done',
         "is_display_mitra": true,
@@ -5238,7 +5238,7 @@ const dataTemplate = [
       },
       {
         "urutan": 9,
-        "code": "pengembalian-uang-jaminan-penawaran",
+        "code": "pengembalian-jaminan",
         "name": "Pengembalian Uang Jaminan Penawaran",
         'status': '',
         "is_display_mitra": false,
@@ -5286,7 +5286,7 @@ const dataTemplate = [
       },
       {
         "urutan": 13,
-        "code": "pengembalian-uang-jaminan",
+        "code": "pengembalian-jaminan-penawaran",
         "name": "Pengembalian Uang Jaminan",
         'status': '',
         "is_display_mitra": false,
@@ -5365,7 +5365,7 @@ const dataTemplate = [
     timeline:[
       {
         "urutan": 1,
-        "code": "submit-dok-kualif",
+        "code": "penyampaian-dok-persyaratan",
         'name': "Penyampaian Dokumen Persyaratan",
         'status': 'Done',
         "fase": "mitra",
@@ -5377,7 +5377,7 @@ const dataTemplate = [
       },
       {
         "urutan": 2,
-        "code": "verif-dok-kualif",
+        "code": "verif-dok-persyaratan",
         "name": "Verifikasi Kelengkapan Dokumen Persyaratan",
         'status': 'Done',
         "is_display_mitra": true,
@@ -5389,7 +5389,7 @@ const dataTemplate = [
       },
       {
         "urutan": 3,
-        "code": "pengumuman-hasil-kualif",
+        "code": "pengumuman-dok-persyaratan",
         "name": "Pengumuman Hasil Verifikasi Dokumen Persyaratan Administrasi",
         'status': 'Done',
         "is_display_mitra": true,
@@ -5460,7 +5460,7 @@ const dataTemplate = [
       },
       {
         "urutan": 9,
-        "code": "pengembalian-uang-jaminan-penawaran",
+        "code": "pengembalian-jaminan",
         "name": "Pengembalian Uang Jaminan Penawaran",
         'status': '',
         "is_display_mitra": false,
@@ -5508,7 +5508,7 @@ const dataTemplate = [
       },
       {
         "urutan": 13,
-        "code": "pengembalian-uang-jaminan",
+        "code": "pengembalian-jaminan-penawaran",
         "name": "Pengembalian Uang Jaminan",
         'status': '',
         "is_display_mitra": false,
@@ -5587,7 +5587,7 @@ const dataTemplate = [
     timeline:[
       {
         "urutan": 1,
-        "code": "submit-dok-kualif",
+        "code": "penyampaian-dok-persyaratan",
         'name': "Penyampaian Dokumen Persyaratan",
         'status': 'Done',
         "fase": "mitra",
@@ -5599,7 +5599,7 @@ const dataTemplate = [
       },
       {
         "urutan": 2,
-        "code": "verif-dok-kualif",
+        "code": "verif-dok-persyaratan",
         "name": "Verifikasi Kelengkapan Dokumen Persyaratan",
         'status': 'Done',
         "is_display_mitra": true,
@@ -5611,7 +5611,7 @@ const dataTemplate = [
       },
       {
         "urutan": 3,
-        "code": "pengumuman-hasil-kualif",
+        "code": "pengumuman-dok-persyaratan",
         "name": "Pengumuman Hasil Verifikasi Dokumen Persyaratan Administrasi",
         'status': 'Done',
         "is_display_mitra": true,
@@ -5682,7 +5682,7 @@ const dataTemplate = [
       },
       {
         "urutan": 9,
-        "code": "pengembalian-uang-jaminan-penawaran",
+        "code": "pengembalian-jaminan",
         "name": "Pengembalian Uang Jaminan Penawaran",
         'status': '',
         "is_display_mitra": false,
@@ -5730,7 +5730,7 @@ const dataTemplate = [
       },
       {
         "urutan": 13,
-        "code": "pengembalian-uang-jaminan",
+        "code": "pengembalian-jaminan-penawaran",
         "name": "Pengembalian Uang Jaminan",
         'status': '',
         "is_display_mitra": false,
@@ -5809,7 +5809,7 @@ const dataTemplate = [
     timeline:[
       {
         "urutan": 1,
-        "code": "submit-dok-kualif",
+        "code": "penyampaian-dok-persyaratan",
         'name': "Penyampaian Dokumen Persyaratan",
         'status': 'Done',
         "fase": "mitra",
@@ -5821,7 +5821,7 @@ const dataTemplate = [
       },
       {
         "urutan": 2,
-        "code": "verif-dok-kualif",
+        "code": "verif-dok-persyaratan",
         "name": "Verifikasi Kelengkapan Dokumen Persyaratan",
         'status': 'Done',
         "is_display_mitra": true,
@@ -5833,7 +5833,7 @@ const dataTemplate = [
       },
       {
         "urutan": 3,
-        "code": "pengumuman-hasil-kualif",
+        "code": "pengumuman-dok-persyaratan",
         "name": "Pengumuman Hasil Verifikasi Dokumen Persyaratan Administrasi",
         'status': 'Done',
         "is_display_mitra": true,
@@ -5904,7 +5904,7 @@ const dataTemplate = [
       },
       {
         "urutan": 9,
-        "code": "pengembalian-uang-jaminan-penawaran",
+        "code": "pengembalian-jaminan",
         "name": "Pengembalian Uang Jaminan Penawaran",
         'status': '',
         "is_display_mitra": false,
@@ -5952,7 +5952,7 @@ const dataTemplate = [
       },
       {
         "urutan": 13,
-        "code": "pengembalian-uang-jaminan",
+        "code": "pengembalian-jaminan-penawaran",
         "name": "Pengembalian Uang Jaminan",
         'status': '',
         "is_display_mitra": false,
@@ -6031,7 +6031,7 @@ const dataTemplate = [
     timeline:[
       {
         "urutan": 1,
-        "code": "submit-dok-kualif",
+        "code": "penyampaian-dok-persyaratan",
         'name': "Penyampaian Dokumen Persyaratan",
         'status': 'Done',
         "fase": "mitra",
@@ -6043,7 +6043,7 @@ const dataTemplate = [
       },
       {
         "urutan": 2,
-        "code": "verif-dok-kualif",
+        "code": "verif-dok-persyaratan",
         "name": "Verifikasi Kelengkapan Dokumen Persyaratan",
         'status': 'Done',
         "is_display_mitra": true,
@@ -6055,7 +6055,7 @@ const dataTemplate = [
       },
       {
         "urutan": 3,
-        "code": "pengumuman-hasil-kualif",
+        "code": "pengumuman-dok-persyaratan",
         "name": "Pengumuman Hasil Verifikasi Dokumen Persyaratan Administrasi",
         'status': 'Done',
         "is_display_mitra": true,
@@ -6126,7 +6126,7 @@ const dataTemplate = [
       },
       {
         "urutan": 9,
-        "code": "pengembalian-uang-jaminan-penawaran",
+        "code": "pengembalian-jaminan",
         "name": "Pengembalian Uang Jaminan Penawaran",
         'status': '',
         "is_display_mitra": false,
@@ -6174,7 +6174,7 @@ const dataTemplate = [
       },
       {
         "urutan": 13,
-        "code": "pengembalian-uang-jaminan",
+        "code": "pengembalian-jaminan-penawaran",
         "name": "Pengembalian Uang Jaminan",
         'status': '',
         "is_display_mitra": false,
@@ -6253,7 +6253,7 @@ const dataTemplate = [
     timeline:[
       {
         "urutan": 1,
-        "code": "submit-dok-kualif",
+        "code": "penyampaian-dok-persyaratan",
         'name': "Penyampaian Dokumen Persyaratan",
         'status': 'Done',
         "fase": "mitra",
@@ -6265,7 +6265,7 @@ const dataTemplate = [
       },
       {
         "urutan": 2,
-        "code": "verif-dok-kualif",
+        "code": "verif-dok-persyaratan",
         "name": "Verifikasi Kelengkapan Dokumen Persyaratan",
         'status': 'Done',
         "is_display_mitra": true,
@@ -6277,7 +6277,7 @@ const dataTemplate = [
       },
       {
         "urutan": 3,
-        "code": "pengumuman-hasil-kualif",
+        "code": "pengumuman-dok-persyaratan",
         "name": "Pengumuman Hasil Verifikasi Dokumen Persyaratan Administrasi",
         'status': 'Done',
         "is_display_mitra": true,
@@ -6348,7 +6348,7 @@ const dataTemplate = [
       },
       {
         "urutan": 9,
-        "code": "pengembalian-uang-jaminan-penawaran",
+        "code": "pengembalian-jaminan",
         "name": "Pengembalian Uang Jaminan Penawaran",
         'status': '',
         "is_display_mitra": true,
@@ -6396,7 +6396,7 @@ const dataTemplate = [
       },
       {
         "urutan": 13,
-        "code": "pengembalian-uang-jaminan",
+        "code": "pengembalian-jaminan-penawaran",
         "name": "Pengembalian Uang Jaminan",
         'status': '',
         "is_display_mitra": false,
@@ -6456,7 +6456,7 @@ const dataTemplate = [
     jumlah_objek: 3,
     "file_pengumuman_paket": {'nama_file':'test4.pdf','url':'#'},// Object
     surat: 'testing.pdf',
-    timeline_process: 'pengembalian-uang-jaminan-penawaran',
+    timeline_process: 'pengembalian-jaminan',
     status: 'process',
     carousel_img: [
       {
@@ -6475,7 +6475,7 @@ const dataTemplate = [
     timeline:[
       {
         "urutan": 1,
-        "code": "submit-dok-kualif",
+        "code": "penyampaian-dok-persyaratan",
         'name': "Penyampaian Dokumen Persyaratan",
         'status': 'Done',
         "fase": "mitra",
@@ -6487,7 +6487,7 @@ const dataTemplate = [
       },
       {
         "urutan": 2,
-        "code": "verif-dok-kualif",
+        "code": "verif-dok-persyaratan",
         "name": "Verifikasi Kelengkapan Dokumen Persyaratan",
         'status': 'Done',
         "is_display_mitra": true,
@@ -6499,7 +6499,7 @@ const dataTemplate = [
       },
       {
         "urutan": 3,
-        "code": "pengumuman-hasil-kualif",
+        "code": "pengumuman-dok-persyaratan",
         "name": "Pengumuman Hasil Verifikasi Dokumen Persyaratan Administrasi",
         'status': 'Done',
         "is_display_mitra": true,
@@ -6570,7 +6570,7 @@ const dataTemplate = [
       },
       {
         "urutan": 9,
-        "code": "pengembalian-uang-jaminan-penawaran",
+        "code": "pengembalian-jaminan",
         "name": "Pengembalian Uang Jaminan Penawaran",
         'status': 'Open',
         "is_display_mitra": true,
@@ -6618,7 +6618,7 @@ const dataTemplate = [
       },
       {
         "urutan": 13,
-        "code": "pengembalian-uang-jaminan",
+        "code": "pengembalian-jaminan-penawaran",
         "name": "Pengembalian Uang Jaminan",
         'status': '',
         "is_display_mitra": false,
@@ -6678,7 +6678,7 @@ const dataTemplate = [
     jumlah_objek: 3,
     "file_pengumuman_paket": {'nama_file':'test4.pdf','url':'#'},// Object
     surat: 'testing.pdf',
-    timeline_process: 'pengembalian-uang-jaminan-penawaran',
+    timeline_process: 'pengembalian-jaminan',
     status: 'process',
     carousel_img: [
       {
@@ -6697,7 +6697,7 @@ const dataTemplate = [
     timeline:[
       {
         "urutan": 1,
-        "code": "submit-dok-kualif",
+        "code": "penyampaian-dok-persyaratan",
         'name': "Penyampaian Dokumen Persyaratan",
         'status': 'Done',
         "fase": "mitra",
@@ -6709,7 +6709,7 @@ const dataTemplate = [
       },
       {
         "urutan": 2,
-        "code": "verif-dok-kualif",
+        "code": "verif-dok-persyaratan",
         "name": "Verifikasi Kelengkapan Dokumen Persyaratan",
         'status': 'Done',
         "is_display_mitra": true,
@@ -6721,7 +6721,7 @@ const dataTemplate = [
       },
       {
         "urutan": 3,
-        "code": "pengumuman-hasil-kualif",
+        "code": "pengumuman-dok-persyaratan",
         "name": "Pengumuman Hasil Verifikasi Dokumen Persyaratan Administrasi",
         'status': 'Done',
         "is_display_mitra": true,
@@ -6792,7 +6792,7 @@ const dataTemplate = [
       },
       {
         "urutan": 9,
-        "code": "pengembalian-uang-jaminan-penawaran",
+        "code": "pengembalian-jaminan",
         "name": "Pengembalian Uang Jaminan Penawaran",
         'status': 'Open',
         "is_display_mitra": true,
@@ -6840,7 +6840,7 @@ const dataTemplate = [
       },
       {
         "urutan": 13,
-        "code": "pengembalian-uang-jaminan",
+        "code": "pengembalian-jaminan-penawaran",
         "name": "Pengembalian Uang Jaminan",
         'status': '',
         "is_display_mitra": false,
@@ -6900,7 +6900,7 @@ const dataTemplate = [
     jumlah_objek: 3,
     "file_pengumuman_paket": {'nama_file':'test4.pdf','url':'#'},// Object
     surat: 'testing.pdf',
-    timeline_process: 'pengembalian-uang-jaminan-penawaran',
+    timeline_process: 'pengembalian-jaminan',
     status: 'process',
     carousel_img: [
       {
@@ -6919,7 +6919,7 @@ const dataTemplate = [
     timeline:[
       {
         "urutan": 1,
-        "code": "submit-dok-kualif",
+        "code": "penyampaian-dok-persyaratan",
         'name': "Penyampaian Dokumen Persyaratan",
         'status': 'Done',
         "fase": "mitra",
@@ -6931,7 +6931,7 @@ const dataTemplate = [
       },
       {
         "urutan": 2,
-        "code": "verif-dok-kualif",
+        "code": "verif-dok-persyaratan",
         "name": "Verifikasi Kelengkapan Dokumen Persyaratan",
         'status': 'Done',
         "is_display_mitra": true,
@@ -6943,7 +6943,7 @@ const dataTemplate = [
       },
       {
         "urutan": 3,
-        "code": "pengumuman-hasil-kualif",
+        "code": "pengumuman-dok-persyaratan",
         "name": "Pengumuman Hasil Verifikasi Dokumen Persyaratan Administrasi",
         'status': 'Done',
         "is_display_mitra": true,
@@ -7014,7 +7014,7 @@ const dataTemplate = [
       },
       {
         "urutan": 9,
-        "code": "pengembalian-uang-jaminan-penawaran",
+        "code": "pengembalian-jaminan",
         "name": "Pengembalian Uang Jaminan Penawaran",
         'status': 'Done',
         "is_display_mitra": true,
@@ -7062,7 +7062,7 @@ const dataTemplate = [
       },
       {
         "urutan": 13,
-        "code": "pengembalian-uang-jaminan",
+        "code": "pengembalian-jaminan-penawaran",
         "name": "Pengembalian Uang Jaminan",
         'status': '',
         "is_display_mitra": false,
@@ -7141,7 +7141,7 @@ const dataTemplate = [
     timeline:[
       {
         "urutan": 1,
-        "code": "submit-dok-kualif",
+        "code": "penyampaian-dok-persyaratan",
         'name': "Penyampaian Dokumen Persyaratan",
         'status': 'Done',
         "fase": "mitra",
@@ -7153,7 +7153,7 @@ const dataTemplate = [
       },
       {
         "urutan": 2,
-        "code": "verif-dok-kualif",
+        "code": "verif-dok-persyaratan",
         "name": "Verifikasi Kelengkapan Dokumen Persyaratan",
         'status': 'Done',
         "is_display_mitra": true,
@@ -7165,7 +7165,7 @@ const dataTemplate = [
       },
       {
         "urutan": 3,
-        "code": "pengumuman-hasil-kualif",
+        "code": "pengumuman-dok-persyaratan",
         "name": "Pengumuman Hasil Verifikasi Dokumen Persyaratan Administrasi",
         'status': 'Done',
         "is_display_mitra": true,
@@ -7236,7 +7236,7 @@ const dataTemplate = [
       },
       {
         "urutan": 9,
-        "code": "pengembalian-uang-jaminan-penawaran",
+        "code": "pengembalian-jaminan",
         "name": "Pengembalian Uang Jaminan Penawaran",
         'status': '',
         "is_display_mitra": false,
@@ -7284,7 +7284,7 @@ const dataTemplate = [
       },
       {
         "urutan": 13,
-        "code": "pengembalian-uang-jaminan",
+        "code": "pengembalian-jaminan-penawaran",
         "name": "Pengembalian Uang Jaminan",
         'status': '',
         "is_display_mitra": false,
@@ -7363,7 +7363,7 @@ const dataTemplate = [
     timeline:[
       {
         "urutan": 1,
-        "code": "submit-dok-kualif",
+        "code": "penyampaian-dok-persyaratan",
         'name': "Penyampaian Dokumen Persyaratan",
         'status': 'Done',
         "fase": "mitra",
@@ -7375,7 +7375,7 @@ const dataTemplate = [
       },
       {
         "urutan": 2,
-        "code": "verif-dok-kualif",
+        "code": "verif-dok-persyaratan",
         "name": "Verifikasi Kelengkapan Dokumen Persyaratan",
         'status': 'Done',
         "is_display_mitra": true,
@@ -7387,7 +7387,7 @@ const dataTemplate = [
       },
       {
         "urutan": 3,
-        "code": "pengumuman-hasil-kualif",
+        "code": "pengumuman-dok-persyaratan",
         "name": "Pengumuman Hasil Verifikasi Dokumen Persyaratan Administrasi",
         'status': 'Done',
         "is_display_mitra": true,
@@ -7458,7 +7458,7 @@ const dataTemplate = [
       },
       {
         "urutan": 9,
-        "code": "pengembalian-uang-jaminan-penawaran",
+        "code": "pengembalian-jaminan",
         "name": "Pengembalian Uang Jaminan Penawaran",
         'status': '',
         "is_display_mitra": false,
@@ -7506,7 +7506,7 @@ const dataTemplate = [
       },
       {
         "urutan": 13,
-        "code": "pengembalian-uang-jaminan",
+        "code": "pengembalian-jaminan-penawaran",
         "name": "Pengembalian Uang Jaminan",
         'status': '',
         "is_display_mitra": false,
@@ -7585,7 +7585,7 @@ const dataTemplate = [
     timeline:[
       {
         "urutan": 1,
-        "code": "submit-dok-kualif",
+        "code": "penyampaian-dok-persyaratan",
         'name': "Penyampaian Dokumen Persyaratan",
         'status': 'Done',
         "fase": "mitra",
@@ -7597,7 +7597,7 @@ const dataTemplate = [
       },
       {
         "urutan": 2,
-        "code": "verif-dok-kualif",
+        "code": "verif-dok-persyaratan",
         "name": "Verifikasi Kelengkapan Dokumen Persyaratan",
         'status': 'Done',
         "is_display_mitra": true,
@@ -7609,7 +7609,7 @@ const dataTemplate = [
       },
       {
         "urutan": 3,
-        "code": "pengumuman-hasil-kualif",
+        "code": "pengumuman-dok-persyaratan",
         "name": "Pengumuman Hasil Verifikasi Dokumen Persyaratan Administrasi",
         'status': 'Done',
         "is_display_mitra": true,
@@ -7680,7 +7680,7 @@ const dataTemplate = [
       },
       {
         "urutan": 9,
-        "code": "pengembalian-uang-jaminan-penawaran",
+        "code": "pengembalian-jaminan",
         "name": "Pengembalian Uang Jaminan Penawaran",
         'status': '',
         "is_display_mitra": false,
@@ -7728,7 +7728,7 @@ const dataTemplate = [
       },
       {
         "urutan": 13,
-        "code": "pengembalian-uang-jaminan",
+        "code": "pengembalian-jaminan-penawaran",
         "name": "Pengembalian Uang Jaminan",
         'status': '',
         "is_display_mitra": false,
@@ -7807,7 +7807,7 @@ const dataTemplate = [
     timeline:[
       {
         "urutan": 1,
-        "code": "submit-dok-kualif",
+        "code": "penyampaian-dok-persyaratan",
         'name': "Penyampaian Dokumen Persyaratan",
         'status': 'Done',
         "fase": "mitra",
@@ -7819,7 +7819,7 @@ const dataTemplate = [
       },
       {
         "urutan": 2,
-        "code": "verif-dok-kualif",
+        "code": "verif-dok-persyaratan",
         "name": "Verifikasi Kelengkapan Dokumen Persyaratan",
         'status': 'Done',
         "is_display_mitra": true,
@@ -7831,7 +7831,7 @@ const dataTemplate = [
       },
       {
         "urutan": 3,
-        "code": "pengumuman-hasil-kualif",
+        "code": "pengumuman-dok-persyaratan",
         "name": "Pengumuman Hasil Verifikasi Dokumen Persyaratan Administrasi",
         'status': 'Done',
         "is_display_mitra": true,
@@ -7902,7 +7902,7 @@ const dataTemplate = [
       },
       {
         "urutan": 9,
-        "code": "pengembalian-uang-jaminan-penawaran",
+        "code": "pengembalian-jaminan",
         "name": "Pengembalian Uang Jaminan Penawaran",
         'status': '',
         "is_display_mitra": false,
@@ -7950,7 +7950,7 @@ const dataTemplate = [
       },
       {
         "urutan": 13,
-        "code": "pengembalian-uang-jaminan",
+        "code": "pengembalian-jaminan-penawaran",
         "name": "Pengembalian Uang Jaminan",
         'status': '',
         "is_display_mitra": false,
@@ -8029,7 +8029,7 @@ const dataTemplate = [
     timeline:[
       {
         "urutan": 1,
-        "code": "submit-dok-kualif",
+        "code": "penyampaian-dok-persyaratan",
         'name': "Penyampaian Dokumen Persyaratan",
         'status': 'Done',
         "fase": "mitra",
@@ -8041,7 +8041,7 @@ const dataTemplate = [
       },
       {
         "urutan": 2,
-        "code": "verif-dok-kualif",
+        "code": "verif-dok-persyaratan",
         "name": "Verifikasi Kelengkapan Dokumen Persyaratan",
         'status': 'Done',
         "is_display_mitra": true,
@@ -8053,7 +8053,7 @@ const dataTemplate = [
       },
       {
         "urutan": 3,
-        "code": "pengumuman-hasil-kualif",
+        "code": "pengumuman-dok-persyaratan",
         "name": "Pengumuman Hasil Verifikasi Dokumen Persyaratan Administrasi",
         'status': 'Done',
         "is_display_mitra": true,
@@ -8124,7 +8124,7 @@ const dataTemplate = [
       },
       {
         "urutan": 9,
-        "code": "pengembalian-uang-jaminan-penawaran",
+        "code": "pengembalian-jaminan",
         "name": "Pengembalian Uang Jaminan Penawaran",
         'status': '',
         "is_display_mitra": false,
@@ -8172,7 +8172,7 @@ const dataTemplate = [
       },
       {
         "urutan": 13,
-        "code": "pengembalian-uang-jaminan",
+        "code": "pengembalian-jaminan-penawaran",
         "name": "Pengembalian Uang Jaminan",
         'status': '',
         "is_display_mitra": false,
@@ -8251,7 +8251,7 @@ const dataTemplate = [
     timeline:[
       {
         "urutan": 1,
-        "code": "submit-dok-kualif",
+        "code": "penyampaian-dok-persyaratan",
         'name': "Penyampaian Dokumen Persyaratan",
         'status': 'Done',
         "fase": "mitra",
@@ -8263,7 +8263,7 @@ const dataTemplate = [
       },
       {
         "urutan": 2,
-        "code": "verif-dok-kualif",
+        "code": "verif-dok-persyaratan",
         "name": "Verifikasi Kelengkapan Dokumen Persyaratan",
         'status': 'Done',
         "is_display_mitra": true,
@@ -8275,7 +8275,7 @@ const dataTemplate = [
       },
       {
         "urutan": 3,
-        "code": "pengumuman-hasil-kualif",
+        "code": "pengumuman-dok-persyaratan",
         "name": "Pengumuman Hasil Verifikasi Dokumen Persyaratan Administrasi",
         'status': 'Done',
         "is_display_mitra": true,
@@ -8346,7 +8346,7 @@ const dataTemplate = [
       },
       {
         "urutan": 9,
-        "code": "pengembalian-uang-jaminan-penawaran",
+        "code": "pengembalian-jaminan",
         "name": "Pengembalian Uang Jaminan Penawaran",
         'status': '',
         "is_display_mitra": false,
@@ -8394,7 +8394,7 @@ const dataTemplate = [
       },
       {
         "urutan": 13,
-        "code": "pengembalian-uang-jaminan",
+        "code": "pengembalian-jaminan-penawaran",
         "name": "Pengembalian Uang Jaminan",
         'status': '',
         "is_display_mitra": false,
@@ -8473,7 +8473,7 @@ const dataTemplate = [
     timeline:[
       {
         "urutan": 1,
-        "code": "submit-dok-kualif",
+        "code": "penyampaian-dok-persyaratan",
         'name': "Penyampaian Dokumen Persyaratan",
         'status': 'Done',
         "fase": "mitra",
@@ -8485,7 +8485,7 @@ const dataTemplate = [
       },
       {
         "urutan": 2,
-        "code": "verif-dok-kualif",
+        "code": "verif-dok-persyaratan",
         "name": "Verifikasi Kelengkapan Dokumen Persyaratan",
         'status': 'Done',
         "is_display_mitra": true,
@@ -8497,7 +8497,7 @@ const dataTemplate = [
       },
       {
         "urutan": 3,
-        "code": "pengumuman-hasil-kualif",
+        "code": "pengumuman-dok-persyaratan",
         "name": "Pengumuman Hasil Verifikasi Dokumen Persyaratan Administrasi",
         'status': 'Done',
         "is_display_mitra": true,
@@ -8568,7 +8568,7 @@ const dataTemplate = [
       },
       {
         "urutan": 9,
-        "code": "pengembalian-uang-jaminan-penawaran",
+        "code": "pengembalian-jaminan",
         "name": "Pengembalian Uang Jaminan Penawaran",
         'status': '',
         "is_display_mitra": false,
@@ -8616,7 +8616,7 @@ const dataTemplate = [
       },
       {
         "urutan": 13,
-        "code": "pengembalian-uang-jaminan",
+        "code": "pengembalian-jaminan-penawaran",
         "name": "Pengembalian Uang Jaminan",
         'status': '',
         "is_display_mitra": false,
@@ -8695,7 +8695,7 @@ const dataTemplate = [
     timeline:[
       {
         "urutan": 1,
-        "code": "submit-dok-kualif",
+        "code": "penyampaian-dok-persyaratan",
         'name': "Penyampaian Dokumen Persyaratan",
         'status': 'Done',
         "fase": "mitra",
@@ -8707,7 +8707,7 @@ const dataTemplate = [
       },
       {
         "urutan": 2,
-        "code": "verif-dok-kualif",
+        "code": "verif-dok-persyaratan",
         "name": "Verifikasi Kelengkapan Dokumen Persyaratan",
         'status': 'Done',
         "is_display_mitra": true,
@@ -8719,7 +8719,7 @@ const dataTemplate = [
       },
       {
         "urutan": 3,
-        "code": "pengumuman-hasil-kualif",
+        "code": "pengumuman-dok-persyaratan",
         "name": "Pengumuman Hasil Verifikasi Dokumen Persyaratan Administrasi",
         'status': 'Done',
         "is_display_mitra": true,
@@ -8790,7 +8790,7 @@ const dataTemplate = [
       },
       {
         "urutan": 9,
-        "code": "pengembalian-uang-jaminan-penawaran",
+        "code": "pengembalian-jaminan",
         "name": "Pengembalian Uang Jaminan Penawaran",
         'status': '',
         "is_display_mitra": false,
@@ -8838,7 +8838,7 @@ const dataTemplate = [
       },
       {
         "urutan": 13,
-        "code": "pengembalian-uang-jaminan",
+        "code": "pengembalian-jaminan-penawaran",
         "name": "Pengembalian Uang Jaminan",
         'status': '',
         "is_display_mitra": false,
@@ -8917,7 +8917,7 @@ const dataTemplate = [
     timeline:[
       {
         "urutan": 1,
-        "code": "submit-dok-kualif",
+        "code": "penyampaian-dok-persyaratan",
         'name': "Penyampaian Dokumen Persyaratan",
         'status': 'Done',
         "fase": "mitra",
@@ -8929,7 +8929,7 @@ const dataTemplate = [
       },
       {
         "urutan": 2,
-        "code": "verif-dok-kualif",
+        "code": "verif-dok-persyaratan",
         "name": "Verifikasi Kelengkapan Dokumen Persyaratan",
         'status': 'Done',
         "is_display_mitra": true,
@@ -8941,7 +8941,7 @@ const dataTemplate = [
       },
       {
         "urutan": 3,
-        "code": "pengumuman-hasil-kualif",
+        "code": "pengumuman-dok-persyaratan",
         "name": "Pengumuman Hasil Verifikasi Dokumen Persyaratan Administrasi",
         'status': 'Done',
         "is_display_mitra": true,
@@ -9012,7 +9012,7 @@ const dataTemplate = [
       },
       {
         "urutan": 9,
-        "code": "pengembalian-uang-jaminan-penawaran",
+        "code": "pengembalian-jaminan",
         "name": "Pengembalian Uang Jaminan Penawaran",
         'status': '',
         "is_display_mitra": false,
@@ -9060,7 +9060,7 @@ const dataTemplate = [
       },
       {
         "urutan": 13,
-        "code": "pengembalian-uang-jaminan",
+        "code": "pengembalian-jaminan-penawaran",
         "name": "Pengembalian Uang Jaminan",
         'status': '',
         "is_display_mitra": false,
@@ -9139,7 +9139,7 @@ const dataTemplate = [
     timeline:[
       {
         "urutan": 1,
-        "code": "submit-dok-kualif",
+        "code": "penyampaian-dok-persyaratan",
         'name': "Penyampaian Dokumen Persyaratan",
         'status': 'Done',
         "fase": "mitra",
@@ -9151,7 +9151,7 @@ const dataTemplate = [
       },
       {
         "urutan": 2,
-        "code": "verif-dok-kualif",
+        "code": "verif-dok-persyaratan",
         "name": "Verifikasi Kelengkapan Dokumen Persyaratan",
         'status': 'Done',
         "is_display_mitra": true,
@@ -9163,7 +9163,7 @@ const dataTemplate = [
       },
       {
         "urutan": 3,
-        "code": "pengumuman-hasil-kualif",
+        "code": "pengumuman-dok-persyaratan",
         "name": "Pengumuman Hasil Verifikasi Dokumen Persyaratan Administrasi",
         'status': 'Done',
         "is_display_mitra": true,
@@ -9234,7 +9234,7 @@ const dataTemplate = [
       },
       {
         "urutan": 9,
-        "code": "pengembalian-uang-jaminan-penawaran",
+        "code": "pengembalian-jaminan",
         "name": "Pengembalian Uang Jaminan Penawaran",
         'status': '',
         "is_display_mitra": false,
@@ -9282,7 +9282,7 @@ const dataTemplate = [
       },
       {
         "urutan": 13,
-        "code": "pengembalian-uang-jaminan",
+        "code": "pengembalian-jaminan-penawaran",
         "name": "Pengembalian Uang Jaminan",
         'status': '',
         "is_display_mitra": true,
@@ -9342,7 +9342,7 @@ const dataTemplate = [
     jumlah_objek: 3,
     "file_pengumuman_paket": {'nama_file':'test4.pdf','url':'#'},// Object
     surat: 'testing.pdf',
-    timeline_process: 'pengembalian-uang-jaminan',
+    timeline_process: 'pengembalian-jaminan-penawaran',
     status: 'process',
     carousel_img: [
       {
@@ -9361,7 +9361,7 @@ const dataTemplate = [
     timeline:[
       {
         "urutan": 1,
-        "code": "submit-dok-kualif",
+        "code": "penyampaian-dok-persyaratan",
         'name': "Penyampaian Dokumen Persyaratan",
         'status': 'Done',
         "fase": "mitra",
@@ -9373,7 +9373,7 @@ const dataTemplate = [
       },
       {
         "urutan": 2,
-        "code": "verif-dok-kualif",
+        "code": "verif-dok-persyaratan",
         "name": "Verifikasi Kelengkapan Dokumen Persyaratan",
         'status': 'Done',
         "is_display_mitra": true,
@@ -9385,7 +9385,7 @@ const dataTemplate = [
       },
       {
         "urutan": 3,
-        "code": "pengumuman-hasil-kualif",
+        "code": "pengumuman-dok-persyaratan",
         "name": "Pengumuman Hasil Verifikasi Dokumen Persyaratan Administrasi",
         'status': 'Done',
         "is_display_mitra": true,
@@ -9456,7 +9456,7 @@ const dataTemplate = [
       },
       {
         "urutan": 9,
-        "code": "pengembalian-uang-jaminan-penawaran",
+        "code": "pengembalian-jaminan",
         "name": "Pengembalian Uang Jaminan Penawaran",
         'status': '',
         "is_display_mitra": false,
@@ -9504,7 +9504,7 @@ const dataTemplate = [
       },
       {
         "urutan": 13,
-        "code": "pengembalian-uang-jaminan",
+        "code": "pengembalian-jaminan-penawaran",
         "name": "Pengembalian Uang Jaminan",
         'status': 'Open',
         "is_display_mitra": true,
@@ -9564,7 +9564,7 @@ const dataTemplate = [
     jumlah_objek: 3,
     "file_pengumuman_paket": {'nama_file':'test4.pdf','url':'#'},// Object
     surat: 'testing.pdf',
-    timeline_process: 'pengembalian-uang-jaminan',
+    timeline_process: 'pengembalian-jaminan-penawaran',
     status: 'process',
     carousel_img: [
       {
@@ -9583,7 +9583,7 @@ const dataTemplate = [
     timeline:[
       {
         "urutan": 1,
-        "code": "submit-dok-kualif",
+        "code": "penyampaian-dok-persyaratan",
         'name': "Penyampaian Dokumen Persyaratan",
         'status': 'Done',
         "fase": "mitra",
@@ -9595,7 +9595,7 @@ const dataTemplate = [
       },
       {
         "urutan": 2,
-        "code": "verif-dok-kualif",
+        "code": "verif-dok-persyaratan",
         "name": "Verifikasi Kelengkapan Dokumen Persyaratan",
         'status': 'Done',
         "is_display_mitra": true,
@@ -9607,7 +9607,7 @@ const dataTemplate = [
       },
       {
         "urutan": 3,
-        "code": "pengumuman-hasil-kualif",
+        "code": "pengumuman-dok-persyaratan",
         "name": "Pengumuman Hasil Verifikasi Dokumen Persyaratan Administrasi",
         'status': 'Done',
         "is_display_mitra": true,
@@ -9678,7 +9678,7 @@ const dataTemplate = [
       },
       {
         "urutan": 9,
-        "code": "pengembalian-uang-jaminan-penawaran",
+        "code": "pengembalian-jaminan",
         "name": "Pengembalian Uang Jaminan Penawaran",
         'status': '',
         "is_display_mitra": false,
@@ -9726,7 +9726,7 @@ const dataTemplate = [
       },
       {
         "urutan": 13,
-        "code": "pengembalian-uang-jaminan",
+        "code": "pengembalian-jaminan-penawaran",
         "name": "Pengembalian Uang Jaminan",
         'status': 'Open',
         "is_display_mitra": true,
@@ -9786,7 +9786,7 @@ const dataTemplate = [
     jumlah_objek: 3,
     "file_pengumuman_paket": {'nama_file':'test4.pdf','url':'#'},// Object
     surat: 'testing.pdf',
-    timeline_process: 'pengembalian-uang-jaminan',
+    timeline_process: 'pengembalian-jaminan-penawaran',
     status: 'process',
     carousel_img: [
       {
@@ -9805,7 +9805,7 @@ const dataTemplate = [
     timeline:[
       {
         "urutan": 1,
-        "code": "submit-dok-kualif",
+        "code": "penyampaian-dok-persyaratan",
         'name': "Penyampaian Dokumen Persyaratan",
         'status': 'Done',
         "fase": "mitra",
@@ -9817,7 +9817,7 @@ const dataTemplate = [
       },
       {
         "urutan": 2,
-        "code": "verif-dok-kualif",
+        "code": "verif-dok-persyaratan",
         "name": "Verifikasi Kelengkapan Dokumen Persyaratan",
         'status': 'Done',
         "is_display_mitra": true,
@@ -9829,7 +9829,7 @@ const dataTemplate = [
       },
       {
         "urutan": 3,
-        "code": "pengumuman-hasil-kualif",
+        "code": "pengumuman-dok-persyaratan",
         "name": "Pengumuman Hasil Verifikasi Dokumen Persyaratan Administrasi",
         'status': 'Done',
         "is_display_mitra": true,
@@ -9900,7 +9900,7 @@ const dataTemplate = [
       },
       {
         "urutan": 9,
-        "code": "pengembalian-uang-jaminan-penawaran",
+        "code": "pengembalian-jaminan",
         "name": "Pengembalian Uang Jaminan Penawaran",
         'status': '',
         "is_display_mitra": false,
@@ -9948,7 +9948,7 @@ const dataTemplate = [
       },
       {
         "urutan": 13,
-        "code": "pengembalian-uang-jaminan",
+        "code": "pengembalian-jaminan-penawaran",
         "name": "Pengembalian Uang Jaminan",
         'status': 'Done',
         "is_display_mitra": true,
@@ -10027,7 +10027,7 @@ const dataTemplate = [
     timeline:[
       {
         "urutan": 1,
-        "code": "submit-dok-kualif",
+        "code": "penyampaian-dok-persyaratan",
         'name': "Penyampaian Dokumen Persyaratan",
         'status': 'Done',
         "fase": "mitra",
@@ -10039,7 +10039,7 @@ const dataTemplate = [
       },
       {
         "urutan": 2,
-        "code": "verif-dok-kualif",
+        "code": "verif-dok-persyaratan",
         "name": "Verifikasi Kelengkapan Dokumen Persyaratan",
         'status': 'Done',
         "is_display_mitra": true,
@@ -10051,7 +10051,7 @@ const dataTemplate = [
       },
       {
         "urutan": 3,
-        "code": "pengumuman-hasil-kualif",
+        "code": "pengumuman-dok-persyaratan",
         "name": "Pengumuman Hasil Verifikasi Dokumen Persyaratan Administrasi",
         'status': 'Done',
         "is_display_mitra": true,
@@ -10122,7 +10122,7 @@ const dataTemplate = [
       },
       {
         "urutan": 9,
-        "code": "pengembalian-uang-jaminan-penawaran",
+        "code": "pengembalian-jaminan",
         "name": "Pengembalian Uang Jaminan Penawaran",
         'status': '',
         "is_display_mitra": false,
@@ -10170,7 +10170,7 @@ const dataTemplate = [
       },
       {
         "urutan": 13,
-        "code": "pengembalian-uang-jaminan",
+        "code": "pengembalian-jaminan-penawaran",
         "name": "Pengembalian Uang Jaminan",
         'status': '',
         "is_display_mitra": false,
@@ -10249,7 +10249,7 @@ const dataTemplate = [
     timeline:[
       {
         "urutan": 1,
-        "code": "submit-dok-kualif",
+        "code": "penyampaian-dok-persyaratan",
         'name': "Penyampaian Dokumen Persyaratan",
         'status': 'Done',
         "fase": "mitra",
@@ -10261,7 +10261,7 @@ const dataTemplate = [
       },
       {
         "urutan": 2,
-        "code": "verif-dok-kualif",
+        "code": "verif-dok-persyaratan",
         "name": "Verifikasi Kelengkapan Dokumen Persyaratan",
         'status': 'Done',
         "is_display_mitra": true,
@@ -10273,7 +10273,7 @@ const dataTemplate = [
       },
       {
         "urutan": 3,
-        "code": "pengumuman-hasil-kualif",
+        "code": "pengumuman-dok-persyaratan",
         "name": "Pengumuman Hasil Verifikasi Dokumen Persyaratan Administrasi",
         'status': 'Done',
         "is_display_mitra": true,
@@ -10344,7 +10344,7 @@ const dataTemplate = [
       },
       {
         "urutan": 9,
-        "code": "pengembalian-uang-jaminan-penawaran",
+        "code": "pengembalian-jaminan",
         "name": "Pengembalian Uang Jaminan Penawaran",
         'status': '',
         "is_display_mitra": false,
@@ -10392,7 +10392,7 @@ const dataTemplate = [
       },
       {
         "urutan": 13,
-        "code": "pengembalian-uang-jaminan",
+        "code": "pengembalian-jaminan-penawaran",
         "name": "Pengembalian Uang Jaminan",
         'status': '',
         "is_display_mitra": false,
@@ -10471,7 +10471,7 @@ const dataTemplate = [
     timeline:[
       {
         "urutan": 1,
-        "code": "submit-dok-kualif",
+        "code": "penyampaian-dok-persyaratan",
         'name': "Penyampaian Dokumen Persyaratan",
         'status': 'Done',
         "fase": "mitra",
@@ -10483,7 +10483,7 @@ const dataTemplate = [
       },
       {
         "urutan": 2,
-        "code": "verif-dok-kualif",
+        "code": "verif-dok-persyaratan",
         "name": "Verifikasi Kelengkapan Dokumen Persyaratan",
         'status': 'Done',
         "is_display_mitra": true,
@@ -10495,7 +10495,7 @@ const dataTemplate = [
       },
       {
         "urutan": 3,
-        "code": "pengumuman-hasil-kualif",
+        "code": "pengumuman-dok-persyaratan",
         "name": "Pengumuman Hasil Verifikasi Dokumen Persyaratan Administrasi",
         'status': 'Done',
         "is_display_mitra": true,
@@ -10566,7 +10566,7 @@ const dataTemplate = [
       },
       {
         "urutan": 9,
-        "code": "pengembalian-uang-jaminan-penawaran",
+        "code": "pengembalian-jaminan",
         "name": "Pengembalian Uang Jaminan Penawaran",
         'status': '',
         "is_display_mitra": false,
@@ -10614,7 +10614,7 @@ const dataTemplate = [
       },
       {
         "urutan": 13,
-        "code": "pengembalian-uang-jaminan",
+        "code": "pengembalian-jaminan-penawaran",
         "name": "Pengembalian Uang Jaminan",
         'status': '',
         "is_display_mitra": false,
@@ -10693,7 +10693,7 @@ const dataTemplate = [
     timeline:[
       {
         "urutan": 1,
-        "code": "submit-dok-kualif",
+        "code": "penyampaian-dok-persyaratan",
         'name': "Penyampaian Dokumen Persyaratan",
         'status': 'Done',
         "fase": "mitra",
@@ -10705,7 +10705,7 @@ const dataTemplate = [
       },
       {
         "urutan": 2,
-        "code": "verif-dok-kualif",
+        "code": "verif-dok-persyaratan",
         "name": "Verifikasi Kelengkapan Dokumen Persyaratan",
         'status': 'Done',
         "is_display_mitra": true,
@@ -10717,7 +10717,7 @@ const dataTemplate = [
       },
       {
         "urutan": 3,
-        "code": "pengumuman-hasil-kualif",
+        "code": "pengumuman-dok-persyaratan",
         "name": "Pengumuman Hasil Verifikasi Dokumen Persyaratan Administrasi",
         'status': 'Done',
         "is_display_mitra": true,
@@ -10788,7 +10788,7 @@ const dataTemplate = [
       },
       {
         "urutan": 9,
-        "code": "pengembalian-uang-jaminan-penawaran",
+        "code": "pengembalian-jaminan",
         "name": "Pengembalian Uang Jaminan Penawaran",
         'status': '',
         "is_display_mitra": false,
@@ -10836,7 +10836,7 @@ const dataTemplate = [
       },
       {
         "urutan": 13,
-        "code": "pengembalian-uang-jaminan",
+        "code": "pengembalian-jaminan-penawaran",
         "name": "Pengembalian Uang Jaminan",
         'status': '',
         "is_display_mitra": false,
@@ -10915,7 +10915,7 @@ const dataTemplate = [
     timeline:[
       {
         "urutan": 1,
-        "code": "submit-dok-kualif",
+        "code": "penyampaian-dok-persyaratan",
         'name': "Penyampaian Dokumen Persyaratan",
         'status': 'Done',
         "fase": "mitra",
@@ -10927,7 +10927,7 @@ const dataTemplate = [
       },
       {
         "urutan": 2,
-        "code": "verif-dok-kualif",
+        "code": "verif-dok-persyaratan",
         "name": "Verifikasi Kelengkapan Dokumen Persyaratan",
         'status': 'Done',
         "is_display_mitra": true,
@@ -10939,7 +10939,7 @@ const dataTemplate = [
       },
       {
         "urutan": 3,
-        "code": "pengumuman-hasil-kualif",
+        "code": "pengumuman-dok-persyaratan",
         "name": "Pengumuman Hasil Verifikasi Dokumen Persyaratan Administrasi",
         'status': 'Done',
         "is_display_mitra": true,
@@ -11010,7 +11010,7 @@ const dataTemplate = [
       },
       {
         "urutan": 9,
-        "code": "pengembalian-uang-jaminan-penawaran",
+        "code": "pengembalian-jaminan",
         "name": "Pengembalian Uang Jaminan Penawaran",
         'status': '',
         "is_display_mitra": false,
@@ -11058,7 +11058,7 @@ const dataTemplate = [
       },
       {
         "urutan": 13,
-        "code": "pengembalian-uang-jaminan",
+        "code": "pengembalian-jaminan-penawaran",
         "name": "Pengembalian Uang Jaminan",
         'status': '',
         "is_display_mitra": false,
@@ -11137,7 +11137,7 @@ const dataTemplate = [
     timeline:[
       {
         "urutan": 1,
-        "code": "submit-dok-kualif",
+        "code": "penyampaian-dok-persyaratan",
         'name': "Penyampaian Dokumen Persyaratan",
         'status': 'Done',
         "fase": "mitra",
@@ -11149,7 +11149,7 @@ const dataTemplate = [
       },
       {
         "urutan": 2,
-        "code": "verif-dok-kualif",
+        "code": "verif-dok-persyaratan",
         "name": "Verifikasi Kelengkapan Dokumen Persyaratan",
         'status': 'Done',
         "is_display_mitra": true,
@@ -11161,7 +11161,7 @@ const dataTemplate = [
       },
       {
         "urutan": 3,
-        "code": "pengumuman-hasil-kualif",
+        "code": "pengumuman-dok-persyaratan",
         "name": "Pengumuman Hasil Verifikasi Dokumen Persyaratan Administrasi",
         'status': 'Done',
         "is_display_mitra": true,
@@ -11232,7 +11232,7 @@ const dataTemplate = [
       },
       {
         "urutan": 9,
-        "code": "pengembalian-uang-jaminan-penawaran",
+        "code": "pengembalian-jaminan",
         "name": "Pengembalian Uang Jaminan Penawaran",
         'status': '',
         "is_display_mitra": false,
@@ -11280,7 +11280,7 @@ const dataTemplate = [
       },
       {
         "urutan": 13,
-        "code": "pengembalian-uang-jaminan",
+        "code": "pengembalian-jaminan-penawaran",
         "name": "Pengembalian Uang Jaminan",
         'status': '',
         "is_display_mitra": false,
@@ -11359,7 +11359,7 @@ const dataTemplate = [
     timeline:[
       {
         "urutan": 1,
-        "code": "submit-dok-kualif",
+        "code": "penyampaian-dok-persyaratan",
         'name': "Penyampaian Dokumen Persyaratan",
         'status': 'Done',
         "fase": "mitra",
@@ -11371,7 +11371,7 @@ const dataTemplate = [
       },
       {
         "urutan": 2,
-        "code": "verif-dok-kualif",
+        "code": "verif-dok-persyaratan",
         "name": "Verifikasi Kelengkapan Dokumen Persyaratan",
         'status': 'Done',
         "is_display_mitra": true,
@@ -11383,7 +11383,7 @@ const dataTemplate = [
       },
       {
         "urutan": 3,
-        "code": "pengumuman-hasil-kualif",
+        "code": "pengumuman-dok-persyaratan",
         "name": "Pengumuman Hasil Verifikasi Dokumen Persyaratan Administrasi",
         'status': 'Done',
         "is_display_mitra": true,
@@ -11454,7 +11454,7 @@ const dataTemplate = [
       },
       {
         "urutan": 9,
-        "code": "pengembalian-uang-jaminan-penawaran",
+        "code": "pengembalian-jaminan",
         "name": "Pengembalian Uang Jaminan Penawaran",
         'status': 'Open',
         "is_display_mitra": false,
@@ -11502,7 +11502,7 @@ const dataTemplate = [
       },
       {
         "urutan": 13,
-        "code": "pengembalian-uang-jaminan",
+        "code": "pengembalian-jaminan-penawaran",
         "name": "Pengembalian Uang Jaminan",
         'status': 'Open',
         "is_display_mitra": false,
@@ -11581,7 +11581,7 @@ const dataTemplate = [
     timeline:[
       {
         "urutan": 1,
-        "code": "submit-dok-kualif",
+        "code": "penyampaian-dok-persyaratan",
         'name': "Penyampaian Dokumen Persyaratan",
         'status': 'Done',
         "fase": "mitra",
@@ -11593,7 +11593,7 @@ const dataTemplate = [
       },
       {
         "urutan": 2,
-        "code": "verif-dok-kualif",
+        "code": "verif-dok-persyaratan",
         "name": "Verifikasi Kelengkapan Dokumen Persyaratan",
         'status': 'Done',
         "is_display_mitra": true,
@@ -11605,7 +11605,7 @@ const dataTemplate = [
       },
       {
         "urutan": 3,
-        "code": "pengumuman-hasil-kualif",
+        "code": "pengumuman-dok-persyaratan",
         "name": "Pengumuman Hasil Verifikasi Dokumen Persyaratan Administrasi",
         'status': 'Done',
         "is_display_mitra": true,
@@ -11676,7 +11676,7 @@ const dataTemplate = [
       },
       {
         "urutan": 9,
-        "code": "pengembalian-uang-jaminan-penawaran",
+        "code": "pengembalian-jaminan",
         "name": "Pengembalian Uang Jaminan Penawaran",
         'status': '',
         "is_display_mitra": false,
@@ -11724,7 +11724,7 @@ const dataTemplate = [
       },
       {
         "urutan": 13,
-        "code": "pengembalian-uang-jaminan",
+        "code": "pengembalian-jaminan-penawaran",
         "name": "Pengembalian Uang Jaminan",
         'status': '',
         "is_display_mitra": false,
@@ -11803,7 +11803,7 @@ const dataTemplate = [
     timeline:[
       {
         "urutan": 1,
-        "code": "submit-dok-kualif",
+        "code": "penyampaian-dok-persyaratan",
         'name': "Penyampaian Dokumen Persyaratan",
         'status': 'Done',
         "fase": "mitra",
@@ -11815,7 +11815,7 @@ const dataTemplate = [
       },
       {
         "urutan": 2,
-        "code": "verif-dok-kualif",
+        "code": "verif-dok-persyaratan",
         "name": "Verifikasi Kelengkapan Dokumen Persyaratan",
         'status': 'Done',
         "is_display_mitra": true,
@@ -11827,7 +11827,7 @@ const dataTemplate = [
       },
       {
         "urutan": 3,
-        "code": "pengumuman-hasil-kualif",
+        "code": "pengumuman-dok-persyaratan",
         "name": "Pengumuman Hasil Verifikasi Dokumen Persyaratan Administrasi",
         'status': 'Done',
         "is_display_mitra": true,
@@ -11898,7 +11898,7 @@ const dataTemplate = [
       },
       {
         "urutan": 9,
-        "code": "pengembalian-uang-jaminan-penawaran",
+        "code": "pengembalian-jaminan",
         "name": "Pengembalian Uang Jaminan Penawaran",
         'status': '',
         "is_display_mitra": false,
@@ -11946,7 +11946,7 @@ const dataTemplate = [
       },
       {
         "urutan": 13,
-        "code": "pengembalian-uang-jaminan",
+        "code": "pengembalian-jaminan-penawaran",
         "name": "Pengembalian Uang Jaminan",
         'status': '',
         "is_display_mitra": false,

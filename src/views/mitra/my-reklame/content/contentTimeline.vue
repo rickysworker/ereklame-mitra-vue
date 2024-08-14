@@ -29,7 +29,7 @@
               item.title
             }}</a>
 
-            <span class="text-muted fw-semobold">{{ item.description }}</span>
+            <span class="text-muted fw-semobold text-truncated" >{{ item.description }}</span>
           </div>
           <!--end::Text-->
         </div>

@@ -108,6 +108,7 @@ export default defineComponent({
     };
   
   onMounted(() => {
+    console.log(statusdata.value)
         if(statusdata.value){
           let tanggal_awal = dateStartdata.value ? new Date(dateStartdata.value) : null
           let today = new Date()
@@ -178,6 +179,15 @@ export default defineComponent({
       },
       { deep: true } // Enable deep watch
   );
+
+  const convertTime = (date) => {
+      const year = new Date(date).getFullYear();
+      const month = ('0' + (new Date(date).getMonth() + 1)).slice(-2); 
+      const day = ('0' + new Date(date).getDate()).slice(-2);
+
+      const formattedDate = `${year}-${month}-${day}`;
+      return formattedDate
+    }
 
     return {
       getAssetPath,

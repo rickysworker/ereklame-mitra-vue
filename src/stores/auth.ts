@@ -2,6 +2,7 @@ import { ref } from "vue";
 import { defineStore } from "pinia";
 import ApiService from "@/core/services/ApiService";
 import JwtService from "@/core/services/JwtService";
+import Swal from "sweetalert2";
 
 export interface User {
   name: string;
@@ -62,12 +63,33 @@ export const useAuthStore = defineStore("auth", () => {
       });
   }
 
-  function forgotPassword(email: string) {
-    return ApiService.post("forgot_password", email)
+  function forgotPassword(authUser: User) {
+    user.value = authUser;
+    return ApiService.post("forgot_password", user.value)
       .then(() => {
         setError({});
+        Swal.fire({
+          text: "Anda berhasil mengirim email ke " + user.value.email,
+          icon: "success",
+          buttonsStyling: false,
+          confirmButtonText: "Ok, got it!",
+          heightAuto: false,
+          customClass: {
+            confirmButton: "btn fw-semibold btn-light-primary",
+          },
+        });
       })
       .catch(({ response }) => {
+        Swal.fire({
+          text: 'Koneksi Error',
+          icon: "error",
+          buttonsStyling: false,
+          confirmButtonText: "Coba Lagi!",
+          heightAuto: false,
+          customClass: {
+            confirmButton: "btn fw-semibold btn-light-danger",
+          },
+        });
         setError(response.data.errors);
       });
   }

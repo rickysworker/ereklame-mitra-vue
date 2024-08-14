@@ -1,6 +1,6 @@
 <template>
     <!--begin::details View-->
-    <div class="card mb-5 mb-xl-10" id="kt_profile_details_view">
+    <div class="card mb-5 mb-xl-10 fade-in" id="kt_profile_details_view">
       <!--begin::Card header-->
       <div class="card-header cursor-pointer">
         <!--begin::Card title-->
@@ -290,4 +290,17 @@
     },
   });
   </script>
+  <style>
+
+  .fade-in {
+      opacity: 0; /* Mulai dengan transparan */
+      animation: fadeIn 2s forwards; /* Durasi animasi 2 detik */
+  }
+
+  @keyframes fadeIn {
+      to {
+          opacity: 1; 
+      }
+  }
+  </style>
   
