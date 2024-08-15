@@ -219,7 +219,7 @@
       <!-- End Time Line -->
     </div>
     <div v-loading="loading" class="card">
-      <paketRekomendReklame>
+      <paketRekomendReklame :id="idPaket" >
 
       </paketRekomendReklame>
     </div>
@@ -480,32 +480,6 @@ export default defineComponent({
       ? JSON.parse((localStorage.getItem("data_user") as string))
       : {};
 
-    // const formDataUser = ref<ICreateAccount>({
-    //   jenis_penyelenggara: 'pemilik-reklame',
-    //   jenis_entitas: 'corporate',
-    //   npwp_perusahaan: null,
-    //   email_perusahaan: null,
-    //   telepon_perusahaan: null,
-    //   nama_perusahaan:'PT. KOMARA',
-    //   alamat_perusahaan:null,
-    //   npwp_pimpinan: null,
-    //   email_pimpinan: null,
-    //   telepon_pimpinan: null,
-    //   nama_pimpinan:null,
-    //   alamat_pimpinan:null,
-    //   npwp_pj: null,
-    //   email_pj: null,
-    //   telepon_pj: null,
-    //   jabatan_pj: null,
-    //   nama_pj:null,
-    //   alamat_pj:null,
-    //   password: null,
-    //   password_confirmation: null,
-    //   term_agreement: null,
-    // });
-
-    /* Maps */
-    const center = tableData[0].maps;
     
     const setDataTLonclick = (data) => {
       // console.log(data.value)
@@ -563,7 +537,33 @@ export default defineComponent({
         }
     }
 
+    const dataRecomendChange = async(data) => {
+      console.log(data)
+      // console.log(timelines_process.value)
+      scroll_target.value.scrollIntoView({behavior:'smooth'})
 
+      loading.value = true
+      loadingObject.value = true
+      const load = await loadDataList()
+      const loadObject = await loadDataObject()
+      if(load){
+        console.log(load)
+        dataShown.value = load
+        loading.value = false
+        nilaiBatasBawah_number.value = parseFloat(dataShown.value.nilai_batas_bawah)
+        nilaiBatasBawah.value = parserColumnValue('numberNoFractionCurrency', dataShown.value.nilai_batas_bawah)
+        let item = dataShown.value?.current_timeline[0]
+        timelines_process.value = item
+        window.addEventListener('scroll', handleScroll)
+      }
+      if(loadObject){
+        dataObject.value = loadObject
+        console.log(dataObject.value)
+        loadingObject.value = false
+      }
+      // console.log(timelines_process.value)
+    };
+    
     return {
       getAssetPath,
       parserColumnValue,
@@ -572,7 +572,6 @@ export default defineComponent({
       dataShown,
       tableData,
       hideSticky,
-      center,
       nilaiBatasBawah,
       nilaiBatasBawah_number,
       setDataTLonclick,
@@ -612,6 +611,7 @@ export default defineComponent({
       pageSize4,
       background,
       totalPagination,
+      dataRecomendChange
     };
   },
 });

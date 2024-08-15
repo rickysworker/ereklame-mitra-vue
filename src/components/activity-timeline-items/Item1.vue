@@ -113,7 +113,7 @@ export default defineComponent({
           let tanggal_awal = dateStartdata.value ? new Date(dateStartdata.value) : null
           let today = new Date()
           labelHoverTL.value = ''
-          if (tanggal_awal && tanggal_awal > today) {
+          if (tanggal_awal && tanggal_awal > today ) {
             statusProcess.value = false
             colorStatus.value = 'bg-secondary'
           } 
@@ -140,12 +140,17 @@ export default defineComponent({
             }
             if(datasets.value.code === current_tl.value.code){
               labelActive.value = 'bg-light-warning p-3 fw-bolder'
+              statusFinish.value = false
+              colorStatus.value = 'bg-primary'
+              // labelActive.value = 'fw-bolder'
+              labelHoverTL.value = 'text-hover-primary'
+              statusProcess.value = true
             }
             else{
               labelActive.value = ''
             }
               // console.log(statusdata.value)
-              statusProcess.value = true
+              // statusProcess.value = true
             }
 
         }
