@@ -527,6 +527,15 @@ const routes: Array<RouteRecordRaw> = [
         },
       },
       {
+        path: "/password-confirm/:id",
+        name: "password-confirm",
+        component: () =>
+          import("@/views/public/authentication/basic-flow/PasswordConfirm.vue"),
+        meta: {
+          pageTitle: "Password Confirm",
+        },
+      },
+      {
         path: "/verifikasi-email",
         name: "verifikasi-email",
         component: () =>

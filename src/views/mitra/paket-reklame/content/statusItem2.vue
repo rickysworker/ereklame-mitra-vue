@@ -618,52 +618,53 @@ export default defineComponent({
     const setUploadaktaPendirian = (data) => {
       const file = {label: 'no_akta_pendirian',file:data}
       console.log(file)
-        // sendTempFile(file)
+        sendTempFile(file)
     };
     const setUploadNIB = (data) => {
       const file = {label: 'no_induk_usaha',file:data}
       console.log(file)
-        // sendTempFile(file)
+        sendTempFile(file)
     };
     const setUploadNPWP= (data) => {
       const file = {label: 'no_npwp',file:data}
       console.log(file)
-      // sendTempFile(file)
+      sendTempFile(file)
     };
     const setUploadIPTB= (data) => {
       const file = {label: 'IPTB',file:data}
       console.log(file)
-        // sendTempFile(file)
+        sendTempFile(file)
     };
     const setUploadSIUJK = (data) => {
       const file = {label: 'SIUJK',file:data}
       console.log(file)
-      // sendTempFile(file)
+      sendTempFile(file)
     };
     const setUploadNPWPD = (data) => {
       const file = {label: 'NPWPD',file:data}
       console.log(file)
-      // sendTempFile(file)
+      sendTempFile(file)
     };
     const setUploadRekeningPerusahaan = (data) => {
       const file = {label: 'rekening_usaha',file:data}
       console.log(file)
-      // sendTempFile(file)
+      sendTempFile(file)
     };
     const setUploadPernyataanPeserta = (data) => {
       const file = {label: 'pernyataan_peserta',file:data}
       console.log(file)
-      // sendTempFile(file)
+      sendTempFile(file)
     };
 
     const setUploadKTP = (data) => {
       const file = {label: 'ktp',file:data}
       console.log(file)
-      // sendTempFile(file)
+      sendTempFile(file)
     };
     const setUploadSuratKuasa = (data) => {
       const file = {label: 'surat_kuasa',file:data}
       console.log(file)
+      sendTempFile(file)
     };
 
     const labelCorporate = ref<any>({

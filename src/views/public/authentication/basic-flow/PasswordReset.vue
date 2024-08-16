@@ -141,13 +141,14 @@ export default defineComponent({
           // Activate loading indicator
           submitButtonCheck.value?.setAttribute("data-kt-indicator", "on");
 
-          dataUser.value = await checkNpwp(formData.value.npwp);
-          
-          if(dataUser.value.data){
+          let itemUser 
+          itemUser = await checkNpwp(formData.value.npwp);
+          if( itemUser){ 
+            console.log(itemUser)
             npwp_exist.value = true
-            formDataEmail.value.email1 = dataUser.value.data.email
-            formDataEmail.value.email2 = dataUser.value.data.nama
-            formDataEmail.value.email3 = dataUser.value.data.npwp
+            formDataEmail.value.email1 = itemUser.email_perusahaan
+            formDataEmail.value.email2 = itemUser.email_pimpinan
+            formDataEmail.value.email3 = itemUser.email_pj
             submitButtonCheck.value?.removeAttribute("data-kt-indicator");
             // eslint-disable-next-line
             submitButtonCheck.value!.disabled = false;
@@ -170,7 +171,7 @@ export default defineComponent({
       return new Promise((resolve, reject) => {
         setTimeout(() => {
           // 907351191036000
-          ApiService.post('/referensi/get-npwp', { npwp: npwp }).then((resp) => {
+          ApiService.post('/mitra/get-email', { npwp: npwp }).then((resp) => {
             // console.log(resp.data)
             let resApi = {};
               if (resp.status === 200) {
@@ -192,13 +193,13 @@ export default defineComponent({
                   message: 'Data NPWP Tidak Ditemukan'
                 }
               }
-            resolve(resApi); 
+            resolve(resp.data.data); 
           }).catch((err) => {
             submitButtonCheck.value?.removeAttribute("data-kt-indicator");
             submitButtonCheck.value!.disabled = false;
             console.log(err.response.data.message)
             Swal.fire({
-              text: err.response.data.message as string,
+              text: 'Data tidak di temukan',
               icon: "error",
               buttonsStyling: false,
               confirmButtonText: "Tutup",
