@@ -65,7 +65,7 @@ export const useAuthStore = defineStore("auth", () => {
 
   function forgotPassword(authUser: User) {
     user.value = authUser;
-    return ApiService.post("forgot_password", user.value)
+    return ApiService.post("auth/mitra/forgot_password", user.value)
       .then(() => {
         setError({});
         Swal.fire({
