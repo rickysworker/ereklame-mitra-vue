@@ -243,7 +243,6 @@ export default defineComponent({
       if(load){
         dataList.value = load
         loading.value = false
-        console.log(dataList.value)
       }
       
   })
@@ -252,7 +251,7 @@ export default defineComponent({
       return new Promise((resolve, reject) => {
         setTimeout(() => {
           ApiService.post('/paket/list',  sendData.value ).then((resp) => {
-            console.log(resp.data)
+            // console.log(resp.data)
             let resApi = {};
               if (resp.status === 200) {
                 if(resp.data.success === false){

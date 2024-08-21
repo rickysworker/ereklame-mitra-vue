@@ -10,7 +10,7 @@
             </div>
         </div>
         <div class="flex-column flex-lg-row-auto w-100 w-lg-400px">
-            <el-upload class="elplus-file-uploader d-flex flex-row flex-wrap " :http-request="handleUpload" :show-file-list="false"
+            <el-upload v-loading="loadingUpload" class="elplus-file-uploader d-flex flex-row flex-wrap " :http-request="handleUpload" :show-file-list="false"
                 :accept="fileAcceptable">
                 <img v-if="imgTumbnailUrl" :src="imgTumbnailUrl" @error="setAltImg" class="elthumbail"/>
                 <el-icon v-else class="elplus-uploader-icon">
@@ -46,6 +46,7 @@ export default defineComponent({
     props: {
         objectValue: String,
         object: { type: Object || null, required: false },
+        labelValue: { type: String || null, required: false },
         maxUploadSize: { type: Number, required: false },
         fileAcceptable: {
             type: String,
@@ -59,7 +60,7 @@ export default defineComponent({
         // console.log(props.object)
         const fileName = ref();
         const ext = ref<any>();
-        const maxUpload = ref<any>(5000000);
+        const maxUpload = ref<any>(1024000);
         const label = ref(props.label)
         const k = 1024;
         const sizes = ['Bytes', 'KB', 'MB', 'GB', 'TB', 'PB', 'EB', 'ZB', 'YB']
@@ -69,18 +70,27 @@ export default defineComponent({
         const isSuccess = ref(true);
         const imgTumbnailUrl = ref<any>();
         const uploadPercentage = ref(0);
+        const loadingUpload = ref(false)
         
         onMounted(() => {
             // console.log(ext)
             if (ext.value === 'application/pdf') {
                 imgTumbnailUrl.value = getAssetPath('media/svg/files/pdf.svg');
             }
+            ApiService.post("mitra/penyampaian-dokumen/upload",  {label:props.labelValue})
+            .then((response) => {
+                console.log(response.data)
+            }).catch((err) => {
+                
+                console.log(err)
+            })
         })
 
         watch(
             () => props.object,
             (nD, oD) => {
                 if(props.object){
+                    // console.log(props.labelValue)
                     fileName.value = nD?.name!
                     if(fileName.value){
                     }
@@ -94,41 +104,68 @@ export default defineComponent({
         );
 
         const handleUpload: UploadProps['onSuccess'] = (uploadFile) => {
-            doingUpload.value = true;
+            // doingUpload.value = true;
             uploadPercentage.value = 0;
             const reader = new FileReader()
+            loadingUpload.value = true
+            isSuccess.value = false
 
-            // console.log(props.object)
-            if (uploadFile.file.size > maxUpload.value) {
-                isSuccess.value = false;
-                ElNotification({ title: 'Error', message: "File yang di upload melebihi ketentuan", type: 'error', duration: 2500, })
-                return false;
-            }
-            
-            // uploadFile.file,uploadFile
-            isSuccess.value = true
-            uploadPercentage.value = Math.round((100 * 1) / 1)
+            // console.log(uploadFile.file.size , maxUpload.value)
+            if (uploadFile.file.size < maxUpload.value) {
+                const dataUpload = {label: props.labelValue,file:uploadFile.file}
+                const dataID = {}
+                ApiService.postFormData("mitra/penyampaian-dokumen/upload",  dataID, dataUpload)
+                    .then((response) => {
+                        doingUpload.value = true;
+                        if(response.data?.status_code === 200){
+                            ElNotification({ title: 'Success', message: 'File berhasil disimpan', type: 'success', duration: 1500, })
+                            
+                            // uploadFile.file,uploadFile
+                            // emit("update:model-value", uploadFile.file);
 
-            let ext = uploadFile.type;
+                            if (uploadFile.file.type === 'application/pdf') {
+                                imgTumbnailUrl.value = getAssetPath("media/svg/files/pdf.svg");
+                            }
+                            else{
+                                reader.onload = function(e){
+                                    imgTumbnailUrl.value = e.target?.result
+                                }
+                                reader.readAsDataURL(uploadFile.file)
+                            }
+                            isSuccess.value = true
 
-            // console.log(uploadFile.file)
-            // console.log(uploadFile.file.name)
-            emit("uploadSingleFile", uploadFile.file);
-            // emit("update:model-value", uploadFile.file);
+                            fileName.value = uploadFile.file.name;
+                            loadingUpload.value = false
 
-            if (uploadFile.file.type === 'application/pdf') {
-                imgTumbnailUrl.value = getAssetPath("media/svg/files/pdf.svg");
+                        }
+                        else{
+                            imgTumbnailUrl.value=''
+                            isSuccess.value = false
+                            ElNotification({ title: 'Fail', message: 'File tidak berhasil di upload', type: 'error', duration: 2500, })
+                            loadingUpload.value = false
+                        }
+                    }).catch((err) => {
+
+                        doingUpload.value = true;
+                        isSuccess.value = false
+                        ElNotification({ title: 'Error Time Out', message: 'File tidak berhasil di upload', type: 'error', duration: 2500, })
+                        loadingUpload.value = false
+
+                        imgTumbnailUrl.value=''
+                });
             }
             else{
+                doingUpload.value = true;
+                isSuccess.value = false
+                ElNotification({ title: 'Fail', message: 'File melebihi ukuran upload', type: 'error', duration: 2500, })
+                loadingUpload.value = false
 
-                reader.onload = function(e){
-                    imgTumbnailUrl.value = e.target?.result
-                }
-                reader.readAsDataURL(uploadFile.file)
+                imgTumbnailUrl.value=''
             }
-            // console.log(imgTumbnailUrl.value)
 
-            fileName.value = uploadFile.file.name;
+            
+
+            
         }
 
         const setAltImg = (event) => {
@@ -145,6 +182,7 @@ export default defineComponent({
             setAltImg,
             getAssetPath,
             handleUpload,
+            loadingUpload
         };
     },
 });
@@ -178,5 +216,8 @@ export default defineComponent({
     width: 50px;
     height: 50px;
     text-align: center;
+}
+.el-progress-bar__outer {
+    background-color: green;
 }
 </style>

@@ -35,7 +35,7 @@
                     size="large" :formatter="(value) => `${value}`.replace(/\$\s?|\D/g, '')"
                     :parser="(value) => value.replace(/\$\s?|\D/g, '')" @change="onChangeNpwp1" />
                 </Field>
-                <ErrorMessage name="npwp_perusahaan" class="fv-plugins-message-container invalid-feedback"></ErrorMessage>
+                <ErrorMessage name="npwp_perusahaan" class="fv-plugins-message-container invalid-feedback "></ErrorMessage>
               </div>
               <template v-if="displayInfoNpwp1">
                 <div ref="info-npwp-1" v-loading="loadingNpwp1" class="row mb-5 px-3">
@@ -260,6 +260,7 @@
 import { defineComponent, ref } from "vue";
 import { ErrorMessage, Field, Form as VForm } from "vee-validate";
 import ApiService from "@/core/services/ApiService";
+import Swal from "sweetalert2";
 export default defineComponent({
   name: "create-account-step-2",
   components: {
@@ -285,25 +286,36 @@ export default defineComponent({
         loadingNpwp1.value = true;
         if( value.length >= 15 && value.length <= 16 ){
           infoDataNpwp1.value = await checkNpwp(value);
-          props.formData.email_perusahaan = infoDataNpwp1.value.data.email;
-          props.formData.telepon_perusahaan = infoDataNpwp1.value.data.telp;
-          props.formData.nama_perusahaan = infoDataNpwp1.value.data.nama
-          props.formData.alamat_perusahaan = {
-            jalan : infoDataNpwp1.value.data.alamat,
-            kelurahan : infoDataNpwp1.value.data.kelurahan,
-            kecamatan : infoDataNpwp1.value.data.kecamatan,
-            kabkot : infoDataNpwp1.value.data.kabkot,
-            provinsi : infoDataNpwp1.value.data.provinsi
+          if(infoDataNpwp1.value != 400){
+            props.formData.email_perusahaan = infoDataNpwp1.value?.data?.email;
+            props.formData.telepon_perusahaan = infoDataNpwp1.value?.data?.telp;
+            props.formData.nama_perusahaan = infoDataNpwp1.value?.data?.nama
+            props.formData.alamat_perusahaan = {
+              jalan : infoDataNpwp1.value?.data?.alamat,
+              kelurahan : infoDataNpwp1.value?.data?.kelurahan,
+              kecamatan : infoDataNpwp1.value?.data?.kecamatan,
+              kabkot : infoDataNpwp1.value?.data?.kabkot,
+              provinsi : infoDataNpwp1.value?.data?.provinsi
+            }
+          }
+          else{
+            infoDataNpwp1.value = {
+                data: {},
+                message: 'Data NPWP tidak di temukan'
+            }
+            // props.formData.npwp_perusahaan = 'not-found'
+            displayInfoNpwp1.value = false;
           }
           // console.log(infoDataNpwp1)
           loadingNpwp1.value = false;
         }
         else{
-        infoDataNpwp1.value = {
-              data: {},
-              message: 'Data NPWP harus 15 atau 16 digit'
-            }
-        loadingNpwp1.value = false;
+          displayInfoNpwp1.value = false;
+          infoDataNpwp1.value = {
+                data: {},
+                message: 'Data NPWP harus 15 atau 16 digit'
+              }
+          loadingNpwp1.value = false;
         }
       } else {
         displayInfoNpwp1.value = false;
@@ -320,23 +332,36 @@ export default defineComponent({
         loadingNpwp2.value = true;
         if( value.length >= 15 && value.length <= 16 ){
           infoDataNpwp2.value = await checkNpwp(value);
-          props.formData.email_pimpinan = infoDataNpwp2.value.data.email;
-          props.formData.telepon_pimpinan = infoDataNpwp2.value.data.telp;
-          props.formData.nama_pimpinan = infoDataNpwp2.value.data.nama
-          props.formData.alamat_pimpinan = {
-            jalan : infoDataNpwp2.value.data.alamat,
-            kelurahan : infoDataNpwp2.value.data.kelurahan,
-            kecamatan : infoDataNpwp2.value.data.kecamatan,
-            kabkot : infoDataNpwp2.value.data.kabkot,
-            provinsi : infoDataNpwp2.value.data.provinsi
+
+          if(infoDataNpwp2.value != 400){
+            props.formData.email_pimpinan = infoDataNpwp2.value.data.email;
+            props.formData.telepon_pimpinan = infoDataNpwp2.value.data.telp;
+            props.formData.nama_pimpinan = infoDataNpwp2.value.data.nama
+            props.formData.alamat_pimpinan = {
+              jalan : infoDataNpwp2.value.data.alamat,
+              kelurahan : infoDataNpwp2.value.data.kelurahan,
+              kecamatan : infoDataNpwp2.value.data.kecamatan,
+              kabkot : infoDataNpwp2.value.data.kabkot,
+              provinsi : infoDataNpwp2.value.data.provinsi
+            }
+          }
+          else{
+            infoDataNpwp2.value = {
+              data: {},
+              message: 'Data NPWP tidak di temukan'
+            }
+            // props.formData.npwp_pimpinan = 'not-found-pimpinan'
+            displayInfoNpwp2.value = false;
           }
           loadingNpwp2.value = false;
         }
         else{
+          
           infoDataNpwp2.value = {
               data: {},
               message: 'Data NPWP harus 15 atau 16 digit'
           }
+          displayInfoNpwp2.value = false;
           loadingNpwp2.value = false;
         }
       } else {
@@ -354,15 +379,25 @@ export default defineComponent({
         loadingNpwp3.value = true;
         if( value.length >= 15 && value.length <= 16 ){ 
           infoDataNpwp3.value = await checkNpwp(value);
-          props.formData.email_pj = infoDataNpwp3.value.data.email;
-          props.formData.telepon_pj = infoDataNpwp3.value.data.telp;
-          props.formData.nama_pj = infoDataNpwp3.value.data.nama
-          props.formData.alamat_pj = {
-            jalan : infoDataNpwp3.value.data.alamat,
-            kelurahan : infoDataNpwp3.value.data.kelurahan,
-            kecamatan : infoDataNpwp3.value.data.kecamatan,
-            kabkot : infoDataNpwp3.value.data.kabkot,
-            provinsi : infoDataNpwp3.value.data.provinsi
+          if( infoDataNpwp3.value != 400){
+            props.formData.email_pj = infoDataNpwp3.value.data?.email;
+            props.formData.telepon_pj = infoDataNpwp3.value.data?.telp;
+            props.formData.nama_pj = infoDataNpwp3.value.data?.nama
+            props.formData.alamat_pj = {
+              jalan : infoDataNpwp3.value.data?.alamat,
+              kelurahan : infoDataNpwp3.value.data?.kelurahan,
+              kecamatan : infoDataNpwp3.value.data?.kecamatan,
+              kabkot : infoDataNpwp3.value.data?.kabkot,
+              provinsi : infoDataNpwp3.value.data?.provinsi
+            }
+          }
+          else{
+            infoDataNpwp3.value = {
+              data: {},
+              message: 'Data NPWP tidak di temukan'
+            }
+            // props.formData.npwp_pj = 'not-found-pj'
+            displayInfoNpwp3.value = false
           }
           loadingNpwp3.value = false;
         }
@@ -373,6 +408,7 @@ export default defineComponent({
               message: 'Data NPWP harus 15 atau 16 digit'
           }
           loadingNpwp3.value = false;
+          displayInfoNpwp3.value = false
         }
       } else {
         displayInfoNpwp3.value = false;
@@ -438,7 +474,16 @@ export default defineComponent({
                 }
               }
             resolve(resApi); // Resolve the promise after 2000ms
-          })
+          }).catch((error) => {
+                  resolve(400);
+                  // Swal.fire({
+                  //   title: "<strong><u>Error Message</u></strong>",
+                  //   icon: "error",
+                  //   html: `
+                  //    <label>`+ error.response.data.message+`</label>
+                  //   `,
+                  //  });
+                });
         }, 500);
       });
     };

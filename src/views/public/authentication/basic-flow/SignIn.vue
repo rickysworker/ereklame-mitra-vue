@@ -103,7 +103,7 @@ export default defineComponent({
         if (result.valid) {
         loadingOnSubmit.value = true;
           store.logout();
-          console.log(formData.value)
+          // console.log(formData.value)
           ApiService.post("auth/mitra/login", formData.value).then((response) => {
             store.setAuth(response.data.data);
             router.push({ name: "homepage" });

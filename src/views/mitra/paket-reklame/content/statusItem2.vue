@@ -305,56 +305,54 @@
         <div class="p-5">
           <!-- Biro -->
           <Field v-model="formUploadBiro.uploadPesyaratanAdministrasi" name="uploadPesyaratanAdministrasi" v-slot="{ value, field, errorMessage }">
-                <UploadSingleFile v-bind="field" :model-value="value" :object="value" :label="labelBiro.label1"
-                    :file-acceptable="'application/pdf'" @uploadSingleFile="setFormUploadPersyaratan" >
+                <UploadSingleFile v-bind="field" :model-value="value" :object="value" :label="labelBiro.label1" labelValue="persyaratan_administrasi" :file-acceptable="'application/pdf'"  >
                 </UploadSingleFile>
           </Field>
           <div class="separator border-secondary my-2"></div>
           <Field v-model="formUploadBiro.uploadAktaPendirian" name="uploadAktaPendirian" v-slot="{ value, field, errorMessage }">
                 <UploadSingleFile v-bind="field" :model-value="value" :object="value" :label="labelBiro.label2"
-                    :file-acceptable="'application/pdf,image/jpg, image/jpeg, image/png,'" @uploadSingleFile="setUploadaktaPendirian" >
+                    :file-acceptable="'application/pdf,image/jpg, image/jpeg, image/png,'" labelValue="no_akta_pendirian"  >
                 </UploadSingleFile>
           </Field>
           <div class="separator border-secondary my-2"></div>
           <Field v-model="formUploadBiro.uploadNomorIndukBerusaha" name="uploadNomorIndukBerusaha" v-slot="{ value, field, errorMessage }">
                 <UploadSingleFile v-bind="field" :model-value="value" :object="value" :label="labelBiro.label3"
-                :file-acceptable="'application/pdf,image/jpg, image/jpeg, image/png,'"  @uploadSingleFile="setUploadNIB" >
+                :file-acceptable="'application/pdf,image/jpg, image/jpeg, image/png,'" labelValue="no_induk_usaha"   >
                 </UploadSingleFile>
           </Field>
           <div class="separator border-secondary my-2"></div>
           <Field v-model="formUploadBiro.uploadNomorPokokWajibPajak" name="uploadNomorPokokWajibPajak" v-slot="{ value, field, errorMessage }">
                 <UploadSingleFile v-bind="field" :model-value="value" :object="value" :label="labelBiro.label4"
-                    :file-acceptable="'application/pdf,image/jpg, image/jpeg, image/png,'"  @uploadSingleFile="setUploadNPWP" >
+                    :file-acceptable="'application/pdf,image/jpg, image/jpeg, image/png,'"  labelValue="no_npwp"   >
                 </UploadSingleFile>
           </Field>
           <div class="separator border-secondary my-2"></div>
           <Field v-model="formUploadBiro.uploadIzinPelakuTeknisBangunan" name="uploadIzinPelakuTeknisBangunan" v-slot="{ value, field, errorMessage }">
                 <UploadSingleFile v-bind="field" :model-value="value" :object="value" :label="labelBiro.label5"
-                    :file-acceptable="'application/pdf,image/jpg, image/jpeg, image/png,'"  @uploadSingleFile="setUploadIPTB" >
+                    :file-acceptable="'application/pdf,image/jpg, image/jpeg, image/png,'" labelValue="IPTB"   >
                 </UploadSingleFile>
           </Field>
           <div class="separator border-secondary my-2"></div>
           <Field v-model="formUploadBiro.uploadSuratIzinUsahaKonstruksi" name="uploadSuratIzinUsahaKonstruksi" v-slot="{ value, field, errorMessage }">
                 <UploadSingleFile v-bind="field" :model-value="value" :object="value" :label="labelBiro.label6"
-                    :file-acceptable="'application/pdf,image/jpg, image/jpeg, image/png,'"  @uploadSingleFile="setUploadSIUJK" >
+                    :file-acceptable="'application/pdf,image/jpg, image/jpeg, image/png,'"  labelValue="SIUJK"  >
                 </UploadSingleFile>
           </Field>
           <div class="separator border-secondary my-2"></div>
           <Field v-model="formUploadBiro.uploadNomorPokokWajibPajakReklameDaerah" name="uploadNomorPokokWajibPajakReklameDaerah" v-slot="{ value, field, errorMessage }">
                 <UploadSingleFile v-bind="field" :model-value="value" :object="value" :label="labelBiro.label7"
-                    :file-acceptable="'application/pdf,image/jpg, image/jpeg, image/png,'" @uploadSingleFile="setUploadNPWPD" >
+                    :file-acceptable="'application/pdf,image/jpg, image/jpeg, image/png,'" labelValue="NPWPD"   >
                 </UploadSingleFile>
           </Field>
           <div class="separator border-secondary my-2"></div>
           <Field v-model="formUploadBiro.uploadRekeningAtasNamaPerusahaan" name="uploadRekeningAtasNamaPerusahaan" v-slot="{ value, field, errorMessage }">
                 <UploadSingleFile v-bind="field" :model-value="value" :object="value" :label="labelBiro.label8"
-                    :file-acceptable="'application/pdf,image/jpg, image/jpeg, image/png,'"  @uploadSingleFile="setUploadRekeningPerusahaan" >
+                    :file-acceptable="'application/pdf,image/jpg, image/jpeg, image/png,'"   labelValue="rekening_usaha"   >
                 </UploadSingleFile>
           </Field>
           <div class="separator border-secondary my-2"></div>
           <Field v-model="formUploadBiro.uploadPernyataanPeserta" name="uploadPernyataanPeserta" v-slot="{ value, field, errorMessage }">
-                <UploadSingleFile v-bind="field" :model-value="value" :object="value" :label="labelBiro.label9"
-                    :file-acceptable="'application/pdf'" @uploadSingleFile="setUploadPernyataanPeserta" >
+                <UploadSingleFile v-bind="field" :model-value="value" :object="value" :label="labelBiro.label9" labelValue="pernyataan_peserta" :file-acceptable="'application/pdf'"  >
                 </UploadSingleFile>
           </Field>
         </div>
@@ -364,38 +362,37 @@
         <div class="p-5">
           <!-- 'pemilik-reklame - personal' -->
           <Field v-model="formUploadPersonal.uploadPesyaratanAdministrasi" name="uploadPesyaratanAdministrasi" v-slot="{ value, field, errorMessage }">
-                <UploadSingleFile v-bind="field" :model-value="value" :object="value" :label="labelPersonal.label1"
-                    :file-acceptable="'application/pdf'" @uploadSingleFile="setFormUploadPersyaratan" >
+                <UploadSingleFile v-bind="field" :model-value="value" :object="value" :label="labelPersonal.label1"  labelValue="persyaratan_administrasi"  :file-acceptable="'application/pdf'"  >
                 </UploadSingleFile>
           </Field>
           <div class="separator border-secondary my-2"></div>
           <Field v-model="formUploadPersonal.uploadKTP" name="uploadKTP" v-slot="{ value, field, errorMessage }">
                 <UploadSingleFile v-bind="field" :model-value="value" :object="value" :label="labelPersonal.label2"
-                    :file-acceptable="'application/pdf,image/jpg, image/jpeg, image/png,'" @uploadSingleFile="setUploadKTP" >
+                    :file-acceptable="'application/pdf,image/jpg, image/jpeg, image/png,'" labelValue="ktp"  >
                 </UploadSingleFile>
           </Field>
           <div class="separator border-secondary my-2"></div>
           <Field v-model="formUploadPersonal.uploadSuratKuasa" name="uploadSuratKuasa" v-slot="{ value, field, errorMessage }">
                 <UploadSingleFile v-bind="field" :model-value="value" :object="value" :label="labelPersonal.label3"
-                :file-acceptable="'application/pdf,image/jpg, image/jpeg, image/png,'"  @uploadSingleFile="setUploadSuratKuasa" >
+                :file-acceptable="'application/pdf,image/jpg, image/jpeg, image/png,'"  labelValue="surat_kuasa"  >
                 </UploadSingleFile>
           </Field>
           <div class="separator border-secondary my-2"></div>
           <Field v-model="formUploadPersonal.uploadIzinPelakuTeknisBangunan" name="uploadIzinPelakuTeknisBangunan" v-slot="{ value, field, errorMessage }">
                 <UploadSingleFile v-bind="field" :model-value="value" :object="value" :label="labelPersonal.label4"
-                    :file-acceptable="'application/pdf,image/jpg, image/jpeg, image/png,'"  @uploadSingleFile="setUploadIPTB" >
+                    :file-acceptable="'application/pdf,image/jpg, image/jpeg, image/png,'"   labelValue="IPTB"   >
                 </UploadSingleFile>
           </Field>
           <div class="separator border-secondary my-2"></div>
           <Field v-model="formUploadPersonal.uploadSuratIzinUsahaKonstruksi" name="uploadSuratIzinUsahaKonstruksi" v-slot="{ value, field, errorMessage }">
                 <UploadSingleFile v-bind="field" :model-value="value" :object="value" :label="labelPersonal.label5"
-                    :file-acceptable="'application/pdf,image/jpg, image/jpeg, image/png,'"  @uploadSingleFile="setUploadSIUJK" >
+                    :file-acceptable="'application/pdf,image/jpg, image/jpeg, image/png,'"  labelValue="SIUJK"  >
                 </UploadSingleFile>
           </Field>
           <div class="separator border-secondary my-2"></div>
           <Field v-model="formUploadPersonal.uploadPernyataanPeserta" name="uploadPernyataanPeserta" v-slot="{ value, field, errorMessage }">
                 <UploadSingleFile v-bind="field" :model-value="value" :object="value" :label="labelPersonal.label6"
-                    :file-acceptable="'application/pdf'" @uploadSingleFile="setUploadPernyataanPeserta" >
+                    :file-acceptable="'application/pdf'" labelValue="pernyataan_peserta"  >
                 </UploadSingleFile>
           </Field>
         </div>
@@ -405,44 +402,43 @@
         <div class="p-5">
           <!-- 'pemilik-reklame - corporate' -->
           <Field v-model="formUploadCorporate.uploadPesyaratanAdministrasi" name="uploadPesyaratanAdministrasi" v-slot="{ value, field, errorMessage }">
-                <UploadSingleFile v-bind="field" :model-value="value" :object="value" :label="labelCorporate.label1"
-                    :file-acceptable="'application/pdf'" @uploadSingleFile="setFormUploadPersyaratan" >
+                <UploadSingleFile v-bind="field" :model-value="value" :object="value" :label="labelCorporate.label1" labelValue="persyaratan_administrasi" :file-acceptable="'application/pdf'"  >
                 </UploadSingleFile>
           </Field>
           <div class="separator border-secondary my-2"></div>
           <Field v-model="formUploadCorporate.uploadAktaPendirian" name="uploadAktaPendirian" v-slot="{ value, field, errorMessage }">
                 <UploadSingleFile v-bind="field" :model-value="value" :object="value" :label="labelCorporate.label2"
-                    :file-acceptable="'application/pdf,image/jpg, image/jpeg, image/png,'" @uploadSingleFile="setUploadaktaPendirian" >
+                    :file-acceptable="'application/pdf,image/jpg, image/jpeg, image/png,'" labelValue="no_akta_pendirian"  >
                 </UploadSingleFile>
           </Field>
           <div class="separator border-secondary my-2"></div>
           <Field v-model="formUploadCorporate.uploadNomorIndukBerusaha" name="uploadNomorIndukBerusaha" v-slot="{ value, field, errorMessage }">
                 <UploadSingleFile v-bind="field" :model-value="value" :object="value" :label="labelCorporate.label3"
-                :file-acceptable="'application/pdf,image/jpg, image/jpeg, image/png,'"  @uploadSingleFile="setUploadNIB" >
+                :file-acceptable="'application/pdf,image/jpg, image/jpeg, image/png,'" labelValue="no_induk_usaha"  >
                 </UploadSingleFile>
           </Field>
           <div class="separator border-secondary my-2"></div>
           <Field v-model="formUploadCorporate.uploadNomorPokokWajibPajak" name="uploadNomorPokokWajibPajak" v-slot="{ value, field, errorMessage }">
                 <UploadSingleFile v-bind="field" :model-value="value" :object="value" :label="labelCorporate.label4"
-                    :file-acceptable="'application/pdf,image/jpg, image/jpeg, image/png,'"  @uploadSingleFile="setUploadNPWP" >
+                    :file-acceptable="'application/pdf,image/jpg, image/jpeg, image/png,'"  labelValue="no_npwp"   >
                 </UploadSingleFile>
           </Field>
           <div class="separator border-secondary my-2"></div>
           <Field v-model="formUploadCorporate.uploadKTP" name="uploadKTP" v-slot="{ value, field, errorMessage }">
                 <UploadSingleFile v-bind="field" :model-value="value" :object="value" :label="labelCorporate.label5"
-                    :file-acceptable="'application/pdf,image/jpg, image/jpeg, image/png,'"  @uploadSingleFile="setUploadKTP" >
+                    :file-acceptable="'application/pdf,image/jpg, image/jpeg, image/png,'"  labelValue="ktp"  >
                 </UploadSingleFile>
           </Field>
           <div class="separator border-secondary my-2"></div>
           <Field v-model="formUploadCorporate.uploadSuratKuasa" name="uploadSuratKuasa" v-slot="{ value, field, errorMessage }">
                 <UploadSingleFile v-bind="field" :model-value="value" :object="value" :label="labelCorporate.label6"
-                    :file-acceptable="'application/pdf,image/jpg, image/jpeg, image/png,'"  @uploadSingleFile="setUploadSuratKuasa" >
+                    :file-acceptable="'application/pdf,image/jpg, image/jpeg, image/png,'"  labelValue="surat_kuasa"  >
                 </UploadSingleFile>
           </Field>
           <div class="separator border-secondary my-2"></div>
           <Field v-model="formUploadCorporate.uploadPernyataanPeserta" name="uploadPernyataanPeserta" v-slot="{ value, field, errorMessage }">
                 <UploadSingleFile v-bind="field" :model-value="value" :object="value" :label="labelCorporate.label7"
-                    :file-acceptable="'application/pdf'" @uploadSingleFile="setUploadPernyataanPeserta" >
+                    :file-acceptable="'application/pdf'" labelValue="pernyataan_peserta"  >
                 </UploadSingleFile>
           </Field>
         </div>
@@ -509,7 +505,7 @@ export default defineComponent({
     const PKSStatus = ref(false)
     const acceptedStatus = ref(false)
     const rejectedStatus = ref(false)
-  
+    const dataNotSuccess = ref(false)
     const checkdataBiro = Yup.object().shape({
       formPernyataanPeserta: Yup.string().nullable().required('Form Pernyataan Peserta Harap di isi'),
       formRekeningAtasNamaPerusahaan: Yup.string().nullable().required('Form Rekening Harap di isi'),
@@ -610,63 +606,6 @@ export default defineComponent({
     }
 
 
-    const setFormUploadPersyaratan = async(data) => {
-      const file = {label: 'persyaratan_administrasi',file:data}
-      console.log(file)
-        sendTempFile(file)
-    };
-    const setUploadaktaPendirian = (data) => {
-      const file = {label: 'no_akta_pendirian',file:data}
-      console.log(file)
-        sendTempFile(file)
-    };
-    const setUploadNIB = (data) => {
-      const file = {label: 'no_induk_usaha',file:data}
-      console.log(file)
-        sendTempFile(file)
-    };
-    const setUploadNPWP= (data) => {
-      const file = {label: 'no_npwp',file:data}
-      console.log(file)
-      sendTempFile(file)
-    };
-    const setUploadIPTB= (data) => {
-      const file = {label: 'IPTB',file:data}
-      console.log(file)
-        sendTempFile(file)
-    };
-    const setUploadSIUJK = (data) => {
-      const file = {label: 'SIUJK',file:data}
-      console.log(file)
-      sendTempFile(file)
-    };
-    const setUploadNPWPD = (data) => {
-      const file = {label: 'NPWPD',file:data}
-      console.log(file)
-      sendTempFile(file)
-    };
-    const setUploadRekeningPerusahaan = (data) => {
-      const file = {label: 'rekening_usaha',file:data}
-      console.log(file)
-      sendTempFile(file)
-    };
-    const setUploadPernyataanPeserta = (data) => {
-      const file = {label: 'pernyataan_peserta',file:data}
-      console.log(file)
-      sendTempFile(file)
-    };
-
-    const setUploadKTP = (data) => {
-      const file = {label: 'ktp',file:data}
-      console.log(file)
-      sendTempFile(file)
-    };
-    const setUploadSuratKuasa = (data) => {
-      const file = {label: 'surat_kuasa',file:data}
-      console.log(file)
-      sendTempFile(file)
-    };
-
     const labelCorporate = ref<any>({
       label1: '1. Form Persyaratan Administrasi',
       label2: '2. Akta Pendirian',
@@ -718,7 +657,7 @@ export default defineComponent({
                 formPernyataanPeserta:formUploadBiro.value.formPernyataanPeserta,
             }
             const dataID = ref<any>({id:props.id,jenis_penyelenggara:formDataUser.value.jenis_penyelenggara})
-            ApiService.postFormData("referensi/test-file/upload", dataID.value, files)
+            ApiService.postFormData("api/mitra/penyampaian-dokumen/confirm", dataID.value, files)
                 .then((response) => {
                   dataID.value = response.data.data;
                     router.push({
@@ -815,16 +754,6 @@ export default defineComponent({
       }
     };
 
-    const sendTempFile = (dataUpload) => {
-      const dataID = {paket_id:props.id}
-      ApiService.postFormData("mitra/upload",  dataID, dataUpload)
-          .then((response) => {
-            console.log(response)
-              ElNotification({ title: 'Success', message: response.data.message, type: 'success', duration: 1500, })
-          }).catch((err) => {
-              ElNotification({ title: 'Error', message: err.response.data.message, type: 'error', duration: 2500, })
-      });
-    }
   onMounted(() => {
     })
 
@@ -1208,19 +1137,6 @@ export default defineComponent({
       checkdataBiro,
       checkdataPersonal,
       checkdataCorporate,
-
-      setFormUploadPersyaratan,
-      setUploadaktaPendirian,
-      setUploadNIB,
-      setUploadNPWP,
-      setUploadPernyataanPeserta,
-      setUploadIPTB,
-      setUploadSIUJK,
-      setUploadNPWPD,
-      setUploadRekeningPerusahaan,
-
-      setUploadKTP,
-      setUploadSuratKuasa,
       
       resetformUploadBiro,
       resetformUploadPersonal,

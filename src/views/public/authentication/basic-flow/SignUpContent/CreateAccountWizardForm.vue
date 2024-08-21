@@ -171,14 +171,95 @@ export default defineComponent({
       }),
       Yup.object().shape({
         email_perusahaan: Yup.string().email().required("Email Perusahaan Harus Diisi").label("Email Perusahaan"),
-        npwp_perusahaan: Yup.string().required("NPWP Perusahaan Harus Diisi").notOneOf([Yup.ref('npwp_pimpinan'),Yup.ref('npwp_pj')], 'NPWP Tidak Boleh sama'),
+        npwp_perusahaan: Yup.string().required("NPWP Perusahaan Harus Diisi").notOneOf([Yup.ref('npwp_pimpinan'),Yup.ref('npwp_pj')], 'NPWP Tidak Boleh sama')
+        .test('exists', 'Data tidak ditemukan', async value => {
+            // console.log(value)
+          if (!value) return false; // Skip validation if value is empty or null
+
+          try {
+            
+            const response = await ApiService.post('/referensi/get-npwp', { npwp: value }).then((resp) => {
+              if (resp.status === 200) {
+                if(resp.data.success === false){
+
+                  return false
+                }
+                else{
+                  return true
+                }
+              } else {
+                return false
+              }
+            
+            // resolve(resApi); // Resolve the promise after 2000ms
+            }).catch((error) => {
+                  return false
+            });
+            // console.log(response)
+            return response
+            // Assume the API returns { exists: true } or { exists: false }
+          } catch (error) {
+            console.error('API call error:', error);
+            return false; // Validation fails if there is an error
+          }
+        }),
         telepon_perusahaan: Yup.string().required("Telepon Perusahaan Harus Diisi"),
 
-        npwp_pimpinan: Yup.string().required("NPWP Pimpinan Perusahaan Harus Diisi").notOneOf([Yup.ref('npwp_perusahaan'),Yup.ref('npwp_pj')], 'NPWP Tidak Boleh sama'),
+        npwp_pimpinan: Yup.string().required("NPWP Pimpinan Perusahaan Harus Diisi").notOneOf([Yup.ref('npwp_perusahaan'),Yup.ref('npwp_pj')], 'NPWP Tidak Boleh sama').test('exists', 'Data tidak ditemukan', async value => {
+            // console.log(value)
+          if (!value) return false; // Skip validation if value is empty or null
+
+          try {
+            const response = await ApiService.post('/referensi/get-npwp', { npwp: value }).then((resp) => {
+              if (resp.status === 200) {
+                if(resp.data.success === false){
+                  return false
+                }
+                else{
+                  return true
+                }
+              } else {
+                return false
+              }
+            }).catch((error) => {
+                  return false
+            });
+            return response
+            // Assume the API returns { exists: true } or { exists: false }
+          } catch (error) {
+            console.error('API call error:', error);
+            return false; // Validation fails if there is an error
+          }
+        }),
         email_pimpinan: Yup.string().email().required("Email Pimpinan Perusahaan Harus Diisi").label("Email Pimpinan Perusahaan"),
         telepon_pimpinan: Yup.string().required("Telepon Pimpinan Perusahaan Harus Diisi"),
 
-        npwp_pj: Yup.string().required("NPWP Penanggung Jawab Perusahaan Harus Diisi").notOneOf([Yup.ref('npwp_perusahaan'),Yup.ref('npwp_pimpinan')], 'NPWP Tidak Boleh sama'),
+        npwp_pj: Yup.string().required("NPWP Penanggung Jawab Perusahaan Harus Diisi").notOneOf([Yup.ref('npwp_perusahaan'),Yup.ref('npwp_pimpinan')], 'NPWP Tidak Boleh sama').test('exists', 'Data tidak ditemukan', async value => {
+            // console.log(value)
+          if (!value) return false; // Skip validation if value is empty or null
+
+          try {
+            const response = await ApiService.post('/referensi/get-npwp', { npwp: value }).then((resp) => {
+              if (resp.status === 200) {
+                if(resp.data.success === false){
+                  return false
+                }
+                else{
+                  return true
+                }
+              } else {
+                return false
+              }
+            }).catch((error) => {
+                  return false
+            });
+            return response
+            // Assume the API returns { exists: true } or { exists: false }
+          } catch (error) {
+            console.error('API call error:', error);
+            return false; // Validation fails if there is an error
+          }
+        }),
         email_pj: Yup.string().email().required("Email Penanggung Jawab Perusahaan Harus Diisi").label("Email Penanggung Jawab Perusahaan"),
         telepon_pj: Yup.string().required("Telepon Penanggung Jawab Perusahaan Harus Diisi"),
         jabatan_pj : Yup.string().required("Jabatan Penanggung Jawab Perusahaan Harus Diisi"),
@@ -294,7 +375,7 @@ export default defineComponent({
                 // 940874100045000 NUGRAHA RAMADHAN PUTRA
               setTimeout(() => {
                 ApiService.post('/auth/mitra/register', { data: formData.value }).then((resp) => {
-                  console.log('resp',resp)
+                  // console.log('resp',resp)
                   loadingRegister.value = true;
                   let resApi = {};
                   if (resp.status === 200) {

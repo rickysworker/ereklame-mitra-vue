@@ -112,7 +112,7 @@ export default defineComponent({
           submitButton.value!.disabled = true;
           // Activate loading indicator
           submitButton.value?.setAttribute("data-kt-indicator", "on");
-          console.log(formData.value)
+          // console.log(formData.value)
           // let check = await store.forgotPassword(formData.value);
           // console.log(check)
 
@@ -121,7 +121,7 @@ export default defineComponent({
           submitButton.value!.disabled = false;
         }
       }).catch((err) => {
-            console.log(err)
+            // console.log(err)
             ElNotification({ title: 'Error', message: err.response.data.message, type: 'error', duration: 2500, })
           });
     };
@@ -157,7 +157,7 @@ export default defineComponent({
           }).catch((err) => {
             submitButtonCheck.value?.removeAttribute("data-kt-indicator");
             submitButtonCheck.value!.disabled = false;
-            console.log(err.response.data.message)
+            // console.log(err.response.data.message)
             Swal.fire({
               text: 'Data Tidak Ditemukan',
               icon: "error",
@@ -204,7 +204,7 @@ export default defineComponent({
           }).catch((err) => {
             submitButtonCheck.value?.removeAttribute("data-kt-indicator");
             submitButtonCheck.value!.disabled = false;
-            console.log(err.response.data.message)
+            // console.log(err.response.data.message)
             Swal.fire({
               text: err.response.data.message as string,
               icon: "error",

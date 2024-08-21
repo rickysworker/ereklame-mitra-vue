@@ -276,7 +276,7 @@
      }
  
      const handleSizeChange = async(val: number) => {
-         console.log(`${val} items per page`)
+        //  console.log(`${val} items per page`)
          loading.value = true
          // console.log(`current page: ${val}`)
          sendData.value.item_per_page = val

@@ -14,7 +14,7 @@
           <!-- <el-input :model-value="value" v-bind="field" :validate-event="false" placeholder="Isikan NPWP" clearable  @change="handleNPWP"
             size="large" /> -->
             <el-input :model-value="value" v-bind="field" :validate-event="false" placeholder="Isikan NPWP" size="large" :formatter="(value) => `${value}`.replace(/\$\s?|\D/g, '')" 
-                  :parser="(value) => value.replace(/\$\s?|\D/g, '')" />
+                  :parser="(value) => value.replace(/\$\s?|\D/g, '')" :disabled="isDisabled"/>
         </Field>
         <!-- <Field class="form-control form-control-solid" type="email" placeholder="" name="email" autocomplete="off" /> -->
         <div class="fv-plugins-message-container">
@@ -89,6 +89,7 @@ export default defineComponent({
     const dataUser = ref<any>();
     const refForm = ref<HTMLElement | any>();
     const npwp_exist = ref<Boolean>(false)
+    const isDisabled = ref(false); 
     const submitButton = ref<HTMLButtonElement | null>(null);
     const submitButtonCheck = ref<HTMLButtonElement | null>(null);
     //Create form validation object
@@ -119,7 +120,7 @@ export default defineComponent({
           submitButton.value!.disabled = true;
           // Activate loading indicator
           submitButton.value?.setAttribute("data-kt-indicator", "on");
-          console.log(formData.value)
+          // console.log(formData.value)
           let check = await store.forgotPassword(formData.value);
           // console.log(check)
 
@@ -128,7 +129,7 @@ export default defineComponent({
           submitButton.value!.disabled = false;
         }
       }).catch((err) => {
-            console.log(err)
+            // console.log(err)
             ElNotification({ title: 'Error', message: err.response.data.message, type: 'error', duration: 2500, })
           });
     };
@@ -144,7 +145,6 @@ export default defineComponent({
           let itemUser 
           itemUser = await checkNpwp(formData.value.npwp);
           if( itemUser){ 
-            console.log(itemUser)
             npwp_exist.value = true
             formDataEmail.value.email1 = itemUser.email_perusahaan
             formDataEmail.value.email2 = itemUser.email_pimpinan
@@ -152,6 +152,7 @@ export default defineComponent({
             submitButtonCheck.value?.removeAttribute("data-kt-indicator");
             // eslint-disable-next-line
             submitButtonCheck.value!.disabled = false;
+            isDisabled.value = true
           }
           else{
             submitButtonCheck.value?.removeAttribute("data-kt-indicator");
@@ -197,7 +198,7 @@ export default defineComponent({
           }).catch((err) => {
             submitButtonCheck.value?.removeAttribute("data-kt-indicator");
             submitButtonCheck.value!.disabled = false;
-            console.log(err.response.data.message)
+            // console.log(err.response.data.message)
             Swal.fire({
               text: 'Data tidak di temukan',
               icon: "error",
@@ -222,6 +223,7 @@ export default defineComponent({
       handleNPWP,
       formDataEmail,
       formData,
+      isDisabled,
       refForm,
       submitButtonCheck,
     };

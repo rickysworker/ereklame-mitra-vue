@@ -283,7 +283,7 @@ export default defineComponent({
             let datapush = [{}]
             let data = router.currentRoute.value.query.cfgMenu
             ApiService.post('/config/timeline/dataset', { }).then((resp) => {
-                console.log('timeline',resp.data.data)
+                // console.log('timeline',resp.data.data)
                 if (resp.status === 200) {
                     configMenu.value = resp.data.data
                     configMenu.value.splice(0,1)
