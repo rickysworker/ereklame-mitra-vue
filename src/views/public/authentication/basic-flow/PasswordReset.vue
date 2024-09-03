@@ -33,12 +33,12 @@
             </div>
             <div class="p-2">
               <Field v-model="formData.email" class="form-check-input" type="radio"
-                                        value="email_pj" name="email2" id="option2" />&nbsp;
+                                        value="email_pimpinan" name="email2" id="option2" />&nbsp;
                   <label for="option2">{{ formDataEmail.email2 }}</label>
             </div>
             <div class="p-2">
               <Field v-model="formData.email" class="form-check-input" type="radio"
-                                        value="email_pimpinan" name="email3" id="option3" />&nbsp;
+                                        value="email_pj" name="email3" id="option3" />&nbsp;
                   <label for="option3">{{ formDataEmail.email3 }}</label>
             </div>
         </div>

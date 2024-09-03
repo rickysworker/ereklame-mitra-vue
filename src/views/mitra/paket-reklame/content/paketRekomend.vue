@@ -16,8 +16,8 @@
       </div>
       <!-- <div class="separator mt-2"></div> -->
       <div class="mx-2 mb-4 pt-2 position-relative z-index-1">
-        <div class="pt-5 row g-5 mt-2 animated ">
-          <template  v-for="(item, index) in items" :key="index">
+        <div  v-loading="loadRecomend" class="pt-5 row g-5 mt-2 animated ">
+          <template v-if='statusexistrec'  v-for="(item, index) in items" :key="index">
               <div class="col-12 col-md-3">
                 <div class="card card-rounded-top shadow-sm h-100 hover-elevate-up">
                   <div class="p-0 overlay overflow-hidden">
@@ -43,6 +43,14 @@
                 </div>
               </div>
           </template>
+          <div v-else>
+            <div class="no-data-container">
+              <div class="no-data-icon">&#128577;</div>
+              <div class="no-data-message">No Data Available</div>
+              <div class="no-data-description">Please check back later or try refreshing the page.</div>
+            </div>
+          </div>
+          <!-- <span v-else >test</span> -->
         </div>
       </div>
     </div>
@@ -95,14 +103,25 @@ export default defineComponent({
            "sort" : 'DESC'
          }
      );
+    const loadRecomend = ref<boolean>(true)
+    const statusexistrec = ref<boolean>(true)
+
     onMounted(async() => {
       let dataLoad 
+      // loadRecomend.value = true
       dataLoad = await loadDataReklame()
-      if(dataLoad?.data){
+      if(dataLoad?.data.length > 0){
         items.value = dataLoad.data
-        
+        loadRecomend.value = false
+        statusexistrec.value = true
+        console.log(dataLoad?.data)
         // console.log(items.value)
       }
+      else{
+        loadRecomend.value = false
+        statusexistrec.value = false
+      }
+      // console.log(loadRecomend.value)
 
     })
 
@@ -110,7 +129,7 @@ export default defineComponent({
     const loadDataReklame = async () => {
       return new Promise((resolve, reject) => {
         setTimeout(() => {
-          ApiService.post('/paket/list', sendData.value   ).then((resp) => {
+          ApiService.post('/paket-reklame/list', sendData.value   ).then((resp) => {
             // console.log('bmd',resp.data)
             let resApi = {};
               if (resp.status === 200) {
@@ -195,8 +214,33 @@ export default defineComponent({
       items,
       getAssetPath,
       truncatedWords,
-      refreshRoute
+      refreshRoute,
+      loadRecomend,
+      statusexistrec
     };
   },
 });
 </script>
+<style>
+.no-data-container {
+    text-align: center;
+    background-color: #fff;
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+.no-data-icon {
+    font-size: 50px;
+    color: #ff6347;
+    margin-bottom: 20px;
+}
+.no-data-message {
+    font-size: 24px;
+    color: #333;
+}
+.no-data-description {
+    font-size: 16px;
+    color: #666;
+    margin-top: 10px;
+}
+</style>

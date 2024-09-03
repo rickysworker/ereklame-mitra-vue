@@ -527,7 +527,7 @@ const routes: Array<RouteRecordRaw> = [
         },
       },
       {
-        path: "/password-confirm/:id",
+        path: "/password-confirm/:id/:token",
         name: "password-confirm",
         component: () =>
           import("@/views/public/authentication/basic-flow/PasswordConfirm.vue"),

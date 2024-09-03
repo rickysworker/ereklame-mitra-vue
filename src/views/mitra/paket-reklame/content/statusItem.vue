@@ -15,7 +15,7 @@
                 </h6>
                 <label class="text-dark ">
                   Paket ini belum dapat di ikuti, silakan menunggu hingga pemilihan paket yang dilakukan pada tanggal 
-                  <span class="text-info fw-bold pe-7 text-decoration-underline">{{ timelines_process.start_date }}  - {{ timelines_process.end_date }} </span>
+                  <span class="text-info fw-bold pe-7 text-decoration-underline">{{ convertTime(timelines_process.start_date) }}  - {{ convertTime(timelines_process.end_date) }} </span>
                 </label>
               </div>
             </div>
@@ -70,7 +70,7 @@
                   Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>,
                 </h6>
                 <label class="text-dark  ">Silakan menunggu proses verifikasi dokumen yang akan berlangsung pada periode : 
-                  <span class="text-info  pe-7 text-decoration-underline">{{ timelines_process.start_date }}  - {{ timelines_process.end_date }} </span>
+                  <span class="text-info  pe-7 text-decoration-underline">{{ convertTime(timelines_process.start_date) }}  - {{ convertTime(timelines_process.end_date) }} </span>
                 </label>
               </div>
             </div>
@@ -123,7 +123,7 @@
                   Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>,
                 </h6>
                 <label class="text-dark  ">Mohon menunggu periode pengumuman hasil verifikasi akan diumumkan pada tanggal : 
-                  <span class="text-info  pe-7 text-decoration-underline">{{ timelines_process.start_date }}  - {{ timelines_process.end_date }} </span>
+                  <span class="text-info  pe-7 text-decoration-underline">{{ convertTime(timelines_process.start_date) }}  - {{ convertTime(timelines_process.end_date) }} </span>
                 </label>
               </div>
             </div>
@@ -218,7 +218,7 @@
                 </div>
                 <label class="text-dark  ">Diharapkan kepada bapak/ibu calon mitra untuk mengikuti kegiatan ini dan 
                     periode Aanwijzing akan berlangsung pada tanggal : 
-                  <span class="text-info  pe-7 text-decoration-underline">{{ timelines_process.start_date }}  - {{ timelines_process.end_date }} </span>
+                  <span class="text-info  pe-7 text-decoration-underline">{{ convertTime(timelines_process.start_date) }}  - {{ convertTime(timelines_process.end_date) }} </span>
                 </label>
               </div>
             </div>
@@ -367,7 +367,7 @@
                 <p>Diharapkan kepada bapak/ibu calon mitra untuk mengikuti kegiatan ini</p>
                 <p>Berikut rundown acara untuk peninjauan kondisi existing : <a class="badge badge-light-primary" href="#">rundown acara.pdf</a></p>
                 <label class="text-dark ">Peninjauan kondisi akan berlangsung pada tanggal : 
-                  <span class="text-info  pe-7 text-decoration-underline">{{ timelines_process.start_date }}  - {{ timelines_process.end_date }} </span>
+                  <span class="text-info  pe-7 text-decoration-underline">{{ convertTime(timelines_process.start_date) }}  - {{ convertTime(timelines_process.end_date) }} </span>
                 </label>
               </div>
             </div>
@@ -403,7 +403,7 @@
                   Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>,
                 </h6>
                 <label class="text-dark ">Tahap pembayaran uang jaminan akan di lakukan pada periode : 
-                  <span class="text-info  pe-7 text-decoration-underline">{{ timelines_process.start_date }}  - {{ timelines_process.end_date }} </span>
+                  <span class="text-info  pe-7 text-decoration-underline">{{ convertTime(timelines_process.start_date) }}  - {{ convertTime(timelines_process.end_date) }} </span>
                 </label>
               </div>
             </div>
@@ -530,7 +530,7 @@
                   </div>
                 </div>
                 <label class="text-dark ">Silakan upload bukti pembayaran uang jaminan sesuai dengan Surat Tanda Setoran (STS) pada periode
-                  <span class="text-info text-decoration-underline">{{ timelines_process.start_date }}  - {{ timelines_process.end_date }}</span>.
+                  <span class="text-info text-decoration-underline">{{ convertTime(timelines_process.start_date) }}  - {{ convertTime(timelines_process.end_date) }}</span>.
                 </label>
               </div>
             </div>
@@ -568,7 +568,7 @@
                   Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>,
                 </h6>
                 <p>Silakan menunggu proses verifikasi pembayaran jaminan yang akan berlangsung pada periode : 
-                  <span class="text-info pe-7 text-decoration-underline">{{ timelines_process.start_date }}  - {{ timelines_process.end_date }} </span>
+                  <span class="text-info pe-7 text-decoration-underline">{{ convertTime(timelines_process.start_date) }}  - {{ convertTime(timelines_process.end_date) }} </span>
                 </p>
               </div>
             </div>
@@ -638,7 +638,7 @@
                  Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>,
                 </h6>
                 <p >Mohon menunggu pengumuman mitra tahap penawaran yang sedang berlangsung karena dan dilakukan penyeleksian mitra sampai periode :
-                <span class="text-info text-decoration-underline">{{ timelines_process.start_date }} - {{ timelines_process.end_date }} </span>.
+                <span class="text-info text-decoration-underline">{{ convertTime(timelines_process.start_date) }} - {{ convertTime(timelines_process.end_date) }} </span>.
                 </p>
               </div>
             </div>
@@ -674,7 +674,7 @@
                   Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>,
                 </h6>
                 <p >Tahap pengembalian uang jaminan penawaran segera berlangsung, mohon untuk menunggu tahap pengembalian uang jaminan penawaran yang akan berlangsung pada periode : 
-                  <span class="text-info fw-bold pe-7 text-decoration-underline">{{ timelines_process.start_date }}  - {{ timelines_process.end_date }} </span>
+                  <span class="text-info fw-bold pe-7 text-decoration-underline">{{ convertTime(timelines_process.start_date) }}  - {{ convertTime(timelines_process.end_date) }} </span>
                 </p>
               </div>
             </div>
@@ -793,7 +793,7 @@
                   Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>,
                 </h6>
                 <p> Tahap penyampaian dokumen penawaran segera berlangsung, silakan menunggu tahap penyampaian dokumen penawaran yang akan dilakukan pada periode : 
-                  <span class="text-info fw-bold pe-7 text-decoration-underline">{{ timelines_process.start_date }}  - {{ timelines_process.end_date }} </span>
+                  <span class="text-info fw-bold pe-7 text-decoration-underline">{{ convertTime(timelines_process.start_date) }}  - {{ convertTime(timelines_process.end_date) }} </span>
                 </p>
               </div>
             </div>
@@ -864,7 +864,7 @@
                   Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>, 
                 </h6>
                 <label class="text-dark ">Silakan menunggu proses verifikasi dokumen penawaran yang akan berlangsung pada periode : 
-                  <span class="text-info pe-7 text-decoration-underline">{{ timelines_process.start_date }}  - {{ timelines_process.end_date }} </span>
+                  <span class="text-info pe-7 text-decoration-underline">{{ convertTime(timelines_process.start_date) }}  - {{ convertTime(timelines_process.end_date) }} </span>
                 </label>
               </div>
             </div>
@@ -918,7 +918,7 @@
                   Halo <span class="text-decoration-underline">{{ dataUser.nama_perusahaan }}</span>, 
                 </h6>
                 <label class="text-dark ">Mohon menunggu pengumuman pemenang penawaran yang dilakukan pada periode :
-                  <span class="text-info pe-7 text-decoration-underline">{{ timelines_process.start_date }}  - {{ timelines_process.end_date }} </span>
+                  <span class="text-info pe-7 text-decoration-underline">{{ convertTime(timelines_process.start_date) }}  - {{ convertTime(timelines_process.end_date) }} </span>
                 </label>
               </div>
 
@@ -936,7 +936,7 @@
                   Halo <span class="text-decoration-underline">{{ dataUser.nama_perusahaan }}</span>,
                 </h6>
                 <label class="text-dark ">Pengumuman pemenang penawaran akan di informasikan pada periode : 
-                  <span class="text-info  pe-7 text-decoration-underline">{{ timelines_process.start_date }}  - {{ timelines_process.end_date }} </span>
+                  <span class="text-info  pe-7 text-decoration-underline">{{ convertTime(timelines_process.start_date) }}  - {{ convertTime(timelines_process.end_date) }} </span>
                 </label>
               </div>
             </div>
@@ -974,7 +974,7 @@ Pengumuman Pemenang Pemilihan Mitra Sewa Titik Reklame sudah dapat diunduh.</lab
                   Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>, 
                 </h6>
                 <label class="text-dark ">Mohon untuk menunggu tahap pengembalian uang jaminan yang akan berlangsung pada periode : 
-                  <span class="text-info fw-bold pe-7 text-decoration-underline">{{ timelines_process.start_date }}  - {{ timelines_process.end_date }} </span>
+                  <span class="text-info fw-bold pe-7 text-decoration-underline">{{ convertTime(timelines_process.start_date) }}  - {{ convertTime(timelines_process.end_date) }} </span>
                 </label>
               </div>
             </div>
@@ -1093,7 +1093,7 @@ Pengumuman Pemenang Pemilihan Mitra Sewa Titik Reklame sudah dapat diunduh.</lab
                   Halo <span class="text-decoration-underline">{{ dataUser.nama_perusahaan }}</span>, 
                 </h6>
                 <label class="text-dark">Tahap pelunasan akan di lakukan pada periode : 
-                  <span class="text-info pe-7 text-decoration-underline">{{ timelines_process.start_date }}  - {{ timelines_process.end_date }} </span>
+                  <span class="text-info pe-7 text-decoration-underline">{{ convertTime(timelines_process.start_date) }}  - {{ convertTime(timelines_process.end_date) }} </span>
                 </label>
               </div>
             </div>
@@ -1225,7 +1225,7 @@ Pengumuman Pemenang Pemilihan Mitra Sewa Titik Reklame sudah dapat diunduh.</lab
                   </div>
                 </div>
                 <label class="text-dark ">Silakan upload bukti pembayaran pelunasan sesuai dengan Surat Tanda Setoran (STS) pada periode
-                  <span class="text-info text-decoration-underline">{{ timelines_process.start_date }}  - {{ timelines_process.end_date }}</span>.
+                  <span class="text-info text-decoration-underline">{{ convertTime(timelines_process.start_date) }}  - {{ convertTime(timelines_process.end_date) }}</span>.
                 </label>
               </div>
             </div>
@@ -1263,7 +1263,7 @@ Pengumuman Pemenang Pemilihan Mitra Sewa Titik Reklame sudah dapat diunduh.</lab
                   Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>, 
                 </h6>
                 <label class="text-dark ">Tahap akan berlangsung pada periode : 
-                  <span class="text-info pe-7 text-decoration-underline">{{ timelines_process.start_date }}  - {{ timelines_process.end_date }} </span>
+                  <span class="text-info pe-7 text-decoration-underline">{{ convertTime(timelines_process.start_date) }}  - {{ convertTime(timelines_process.end_date) }} </span>
                 </label>
               </div>
             </div>
@@ -1317,7 +1317,7 @@ Pengumuman Pemenang Pemilihan Mitra Sewa Titik Reklame sudah dapat diunduh.</lab
                    Halo <span class="text-decoration-underline">{{ dataUser.nama_perusahaan }}</span>,
                 </h6>
                 <label class="text-dark ">Penandatanganan PKS akan dilaksanakan pada periode : 
-                  <span class="text-info  pe-7 text-decoration-underline">{{ timelines_process.start_date }}  - {{ timelines_process.end_date }} </span>
+                  <span class="text-info  pe-7 text-decoration-underline">{{ convertTime(timelines_process.start_date) }}  - {{ convertTime(timelines_process.end_date) }} </span>
                 </label>
               </div>
             </div>
@@ -1404,13 +1404,14 @@ Pengumuman Pemenang Pemilihan Mitra Sewa Titik Reklame sudah dapat diunduh.</lab
       <div class="p-5 border-top border-bottom border-secondary">
         <div v-for="(item, i) in formLabel" class="d-flex flex-column flex-lg-row">
           <div class="my-5 w-100 w-lg-500px">
-            <span class="fw-bolder" > {{ item }} </span>
+            <span class="fw-bolder" > {{ item.label }} </span>
           </div>
           <div class="my-5">
             <span class="fw-bolder" > : </span>
           </div>
-          <div class="my-5">
-            <a href="#" download> &nbsp; Document_{{ i }}.pdf </a>
+          <div v-loading='loadingDocument' class="my-5" :class="getDokumen(item.value,i)">
+            <a :href="item.url" download> &nbsp; {{ truncatedWordsDoc(item.file_name) }}.pdf </a>
+            <!-- <pre>{{ formLabel }}</pre> -->
           </div>
         </div>
       </div>
@@ -1636,6 +1637,7 @@ export default defineComponent({
     const dataUser = ref<any>(props.formDataUser)
     const timeline_configs = ref<any>(props.timeline_config)
     const showBAPenawaran = ref(false)
+    const loadingDocument = ref(true)
     const disablePenawaran = ref(false)
     
     const formLabel = ref<any>()
@@ -1853,6 +1855,58 @@ export default defineComponent({
         ElNotification({ title: 'Error', message: err, type: 'error', duration: 2500, })
       });
     }
+    const getAPIDokumen = (val,i)=>{
+      return new Promise((resolve, reject) => {
+        setTimeout(() => {
+          ApiService.post('/mitra/penyampaian-dokumen/dataset',  {paket_id:id.value,label:val} ).then((resp) => {
+            // console.log('test',resp.data)
+            let resApi = {};
+              if (resp.status === 200) {
+                if(resp.data.success === false){
+                  resApi = {
+                    data: {},
+                    message: 'Data Tidak Ditemukan',
+                    status : resp.status
+                  }
+                }
+                else{
+                  resApi = {
+                    data: resp.data.data,
+                    message: 'Data Ditemukan',
+                    status : resp.status
+                  };  
+                  // console.log(timelines_process.value)
+                }
+              } else {
+                resApi = {
+                  data: {},
+                  message: 'Data Tidak Ditemukan',
+                  status : 404
+                }
+              }
+
+            resolve(resApi); 
+          }).catch((err) => {
+          })
+        }, 500);
+      });
+    }
+    const getDokumen = async(val,i) =>{
+        let item
+        item = await getAPIDokumen(val,i)
+        // console.log(data)
+        formLabel.value[i].url = item.data?.file?.url
+        formLabel.value[i].file_name = item.data?.file?.file_name 
+        loadingDocument.value = false
+    }
+
+    const truncatedWordsDoc = (val) => {
+       const words = val ? val : ''
+       if ( words.length > 15) {
+         return words.substring(0, 15) + (words.length > 15 ? '...' : '');
+       }
+       return val;
+     }
 
     onMounted(() => {
       })
@@ -1865,21 +1919,23 @@ export default defineComponent({
           let numberbatasbawah = props.batas_bawah_number ? props.batas_bawah_number * 20 / 100 : 0
           nilaiBatasBawah_number.value =parserColumnValue('numberNoFractionCurrency', numberbatasbawah) 
           let data = props.current_timeline ? props.current_timeline : {}
+          // console.log(data)
           if(data){
             status.value = false
             statusDone.value = false
             timelines_process.value = data
             let today = new Date()
+            let kode = data.code ? data.code : data.kode ? data.kode : ''
             let start_date = data ? new Date(data.start_date) : null
             if (start_date && start_date > today) {
                 status.value = false;
             } else {
                 status.value = true;
             }
-            if(data.status === 'Done'){
+            if(data.label_status === 'done'){
               statusDone.value = true
             }
-            if(data.status === 'Fail'){
+            if(data.label_status === 'fail'){
               rejectedStatus.value = true
               penyampaianDokumenStatus.value = false
               verifDokKualifStatus.value = false
@@ -1896,7 +1952,7 @@ export default defineComponent({
               verifPelunasanStatus.value = false
               PKSStatus.value = false
             }
-            if(data.code === 'penyampaian-dok-persyaratan' && data.status !== 'Fail'){
+            if(kode === 'penyampaian-dok-persyaratan' && data.label_status !== 'fail'){
               penyampaianDokumenStatus.value = true
               pengumumanVerifikasiStatus.value = false
               verifDokKualifStatus.value = false
@@ -1915,7 +1971,7 @@ export default defineComponent({
               acceptedStatus.value = false
               rejectedStatus.value = false
             }
-            else if(data.code === 'verif-dok-persyaratan' && data.status !== 'Fail' ){
+            else if(kode === 'verif-dok-persyaratan' && data.label_status !== 'fail' ){
               penyampaianDokumenStatus.value = false
               verifDokKualifStatus.value = true
               pengumumanVerifikasiStatus.value = false
@@ -1934,7 +1990,7 @@ export default defineComponent({
               acceptedStatus.value = false
               rejectedStatus.value = false
             }
-            else if(data.code === 'pengumuman-dok-persyaratan' && data.status !== 'Fail' ){
+            else if(kode === 'pengumuman-dok-persyaratan' && data.label_status !== 'fail' ){
               penyampaianDokumenStatus.value = false
               verifDokKualifStatus.value = false
               pengumumanVerifikasiStatus.value = true
@@ -1953,7 +2009,7 @@ export default defineComponent({
               acceptedStatus.value = false
               rejectedStatus.value = false
             }
-            else if(data.code === 'aanwijzing' && data.status !== 'Fail' ){
+            else if(kode === 'aanwijzing' && data.label_status !== 'fail' ){
               penyampaianDokumenStatus.value = false
               pengumumanVerifikasiStatus.value = false
               verifDokKualifStatus.value = false
@@ -1972,7 +2028,7 @@ export default defineComponent({
               acceptedStatus.value = false
               rejectedStatus.value = false
             }
-            else if(data.code === 'tinjau-kondisi-existing' && data.status !== 'Fail' ){
+            else if(kode === 'tinjau-kondisi-existing' && data.label_status !== 'fail' ){
               penyampaianDokumenStatus.value = false
               verifDokKualifStatus.value = false
               pengumumanVerifikasiStatus.value = false
@@ -1991,7 +2047,7 @@ export default defineComponent({
               acceptedStatus.value = false
               rejectedStatus.value = false
             }
-            else if(data.code === 'pembayaran-jaminan' && data.status !== 'Fail' ){
+            else if(kode === 'pembayaran-jaminan' && data.label_status !== 'fail' ){
               penyampaianDokumenStatus.value = false
               verifDokKualifStatus.value = false
               pengumumanVerifikasiStatus.value = false
@@ -2010,7 +2066,7 @@ export default defineComponent({
               acceptedStatus.value = false
               rejectedStatus.value = false
             }
-            else if(data.code === 'verif-pembayaran-jaminan' && data.status !== 'Fail' ){
+            else if(kode === 'verif-pembayaran-jaminan' && data.label_status !== 'fail' ){
               penyampaianDokumenStatus.value = false
               verifDokKualifStatus.value = false
               pengumumanVerifikasiStatus.value = false
@@ -2029,7 +2085,7 @@ export default defineComponent({
               acceptedStatus.value = false
               rejectedStatus.value = false
             }
-            else if(data.code === 'pengumuman-mitra-tahap-penawaran' && data.status !== 'Fail' ){
+            else if(kode === 'pengumuman-mitra-tahap-penawaran' && data.label_status !== 'fail' ){
               penyampaianDokumenStatus.value = false
               verifDokKualifStatus.value = false
               pengumumanVerifikasiStatus.value = false
@@ -2048,7 +2104,7 @@ export default defineComponent({
               acceptedStatus.value = false
               rejectedStatus.value = false
             }
-            else if(data.code === 'pengembalian-jaminan' && data.status !== 'Fail' ){
+            else if(kode === 'pengembalian-jaminan' && data.label_status !== 'fail' ){
               penyampaianDokumenStatus.value = false
               verifDokKualifStatus.value = false
               pengumumanVerifikasiStatus.value = false
@@ -2068,7 +2124,7 @@ export default defineComponent({
               acceptedStatus.value = false
               rejectedStatus.value = false
             }
-            else if(data.code === 'submit-dokumen-penawaran' && data.status !== 'Fail' ){
+            else if(kode === 'submit-dokumen-penawaran' && data.label_status !== 'fail' ){
               penyampaianDokumenStatus.value = false
               verifDokKualifStatus.value = false
               pengumumanVerifikasiStatus.value = false
@@ -2087,7 +2143,7 @@ export default defineComponent({
               acceptedStatus.value = false
               rejectedStatus.value = false
             }
-            else if(data.code === 'open-dokumen-penawaran' && data.status !== 'Fail' ){
+            else if(kode === 'open-dokumen-penawaran' && data.label_status !== 'fail' ){
               penyampaianDokumenStatus.value = false
               verifDokKualifStatus.value = false
               pengumumanVerifikasiStatus.value = false
@@ -2106,7 +2162,7 @@ export default defineComponent({
               acceptedStatus.value = false
               rejectedStatus.value = false
             }
-            else if(data.code === 'penetapan-mitra-pemenang' && data.status !== 'Fail' ){
+            else if(kode === 'penetapan-mitra-pemenang' && data.label_status !== 'fail' ){
               penyampaianDokumenStatus.value = false
               verifDokKualifStatus.value = false
               pengumumanVerifikasiStatus.value = false
@@ -2124,7 +2180,7 @@ export default defineComponent({
               acceptedStatus.value = false
               rejectedStatus.value = false
             }
-            else if(data.code === 'pengembalian-jaminan-penawaran' && data.status !== 'Fail' ){
+            else if(kode === 'pengembalian-jaminan-penawaran' && data.label_status !== 'fail' ){
               penyampaianDokumenStatus.value = false
               verifDokKualifStatus.value = false
               pengumumanVerifikasiStatus.value = false
@@ -2142,7 +2198,7 @@ export default defineComponent({
               acceptedStatus.value = false
               rejectedStatus.value = false
             }
-            else if(data.code === 'pelunasan' && data.status !== 'Fail'){
+            else if(kode === 'pelunasan' && data.label_status !== 'fail'){
               penyampaianDokumenStatus.value = false
               verifDokKualifStatus.value = false
               pengumumanVerifikasiStatus.value = false
@@ -2161,7 +2217,7 @@ export default defineComponent({
               acceptedStatus.value = false
               rejectedStatus.value = false
             }
-            else if(data.code === 'verif-pembayaran-pelunasan' && data.status !== 'Fail'){
+            else if(kode === 'verif-pembayaran-pelunasan' && data.label_status !== 'fail'){
               penyampaianDokumenStatus.value = false
               verifDokKualifStatus.value = false
               pengumumanVerifikasiStatus.value = false
@@ -2180,7 +2236,7 @@ export default defineComponent({
               acceptedStatus.value = false
               rejectedStatus.value = false
             }
-            else if(data.code === 'penandatanganan-pks' && data.status !== 'Fail' ){
+            else if(kode === 'penandatanganan-pks' && data.label_status !== 'fail' ){
               penyampaianDokumenStatus.value = false
               verifDokKualifStatus.value = false
               pengumumanVerifikasiStatus.value = false
@@ -2201,42 +2257,52 @@ export default defineComponent({
             }
           }
           if(dataUser.value.jenis_penyelenggara === 'biro-reklame'){
-            formLabel.value = {
-              label1: '1. Form Pernyataan Administrasi',
-              label2: '2. Akta Pendirian',
-              label3: '3. Nomor Induk Berusaha (NIB)',
-              label4: '4. Nomor Pokok Wajib Pajak (NPWP)',
-              label5: '5. Izin Pelaku Teknis Bangunan (IPTB) - Minimal gol. B',
-              label6: '6. Surat Izin Usaha Jasa Konstruksi (SIUJK)',
-              label7: '7. Nomor Pokok Wajib Pajak Reklame Daerah (NPWPD)',
-              label8: '8. Rekening Atas Nama Perusahaan',
-              label9: '9. Surat Pernyataan Peserta',
-            }
+            formLabel.value = [
+              {label: '1. Form Pernyataan Administrasi',value:'persyaratan_administrasi'},
+              {label: '2. Akta Pendirian', value:'no_akta_pendirian'},
+              {label: '3. Nomor Induk Berusaha (NIB)', value:'no_induk_usaha'},
+              {label: '4. Nomor Pokok Wajib Pajak (NPWP)', value:'no_npwp'},
+              {label: '5. Izin Pelaku Teknis Bangunan (IPTB) - Minimal gol. B', value:'IPTB'},
+              {label: '6. Surat Izin Usaha Jasa Konstruksi (SIUJK)', value:'SIUJK'},
+              {label: '7. Nomor Pokok Wajib Pajak Reklame Daerah (NPWPD)', value:'NPWPD'},
+              {label: '8. Rekening Atas Nama Perusahaan', value:'rekening_usaha'},
+              {label: '9. Surat Pernyataan Peserta', value:'pernyataan_peserta'},
+          ]
           }
           else if (dataUser.value.jenis_penyelenggara === 'pemilik-reklame' && dataUser.value.jenis_entitas === 'corporate'){
-            formLabel.value = {
-              label1: '1. Form Pernyataan Administrasi',
-              label2: '2. Akta Pendirian',
-              label3: '3. Nomor Induk Berusaha (NIB)',
-              label4: '4. Nomor Pokok Wajib Pajak (NPWP)',
-              label5: '5. Identitas diri Direksi (KTP/SIM/PASPOR) / yang dikuasakan',
-              label6: '6. Surat kuasa jika dikuasakan',
-              label7: '7. Surat Pernyataan Peserta',
-            }
+            formLabel.value = [
+              {label: '1. Form Pernyataan Administrasi',value:'persyaratan_administrasi'},
+              {label: '2. Akta Pendirian',value:'no_akta_pendirian'},
+              {label: '3. Nomor Induk Berusaha (NIB)',value:'no_induk_usaha'},
+              {label: '4. Nomor Pokok Wajib Pajak (NPWP)',value:'no_npwp'},
+              {label: '5. Identitas diri Direksi (KTP/SIM/PASPOR) / yang dikuasakan',value:'ktp'},
+              {label: '6. Surat kuasa jika dikuasakan',value:'surat_kuasa'},
+              {label: '7. Surat Pernyataan Peserta',value:'pernyataan_peserta'},
+            ]
           }
           else if (dataUser.value.jenis_penyelenggara === 'pemilik-reklame' && dataUser.value.jenis_entitas === 'personal'){
-            formLabel.value = {
-              label1: '1. Form Pernyataan Administrasi',
-              label2: '2. KTP/SIM/PASPOR atau yang dikuasakan',
-              label3: '3. Surat kuasa pengurusan - jika dikuasakan',
-              label4: '4. Izin Pelaku Teknis Bangunan (IPTB) - Minimal gol. B',
-              label5: '5. Surat Izin Usaha Jasa Konstruksi (SIUJK)',
-              label6: '6. Surat Pernyataan Peserta',
-            }
+            formLabel.value = [
+              {label: '1. Form Pernyataan Administrasi',value:'persyaratan_administrasi'},
+              {label: '2. KTP/SIM/PASPOR atau yang dikuasakan',value:'ktp'},
+              {label: '3. Surat kuasa pengurusan - jika dikuasakan',value:'surat_kuasa'},
+              {label: '4. Izin Pelaku Teknis Bangunan (IPTB) - Minimal gol. B',value:'IPTB'},
+              {label: '5. Surat Izin Usaha Jasa Konstruksi (SIUJK)',value:'SIUJK'},
+              {label: '6. Surat Pernyataan Peserta',value:'pernyataan_peserta'},
+          ]
           }
         },
         { deep: true } // Enable deep watch
     );
+
+
+    const convertTime = (date) => {
+      const year = new Date(date).getFullYear();
+      const month = ('0' + (new Date(date).getMonth() + 1)).slice(-2); 
+      const day = ('0' + new Date(date).getDate()).slice(-2);
+
+      const formattedDate = `${year}-${month}-${day}`;
+      return formattedDate
+    }
 
     return {
       getAssetPath,
@@ -2291,6 +2357,10 @@ export default defineComponent({
       formUploadPelunasan,
       setUploadBuktiPelunasan,
       setUploadSTSPelunasan,
+      convertTime,
+      getDokumen,
+      loadingDocument,
+      truncatedWordsDoc
     };
   },
 });

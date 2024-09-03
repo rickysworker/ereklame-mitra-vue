@@ -58,9 +58,9 @@ export default defineConfig(({ mode }) => {
         host: true,
         port: 8081,
         proxy: {
-          // '/api': "https://jakaset.jakarta.go.id/reklame-api/st"
-          "/api": "http://localhost:8080/",
-          "/files": "http://localhost:8080/",
+          '/api': "https://jakaset.jakarta.go.id/reklame-api/st"
+          // "/api": "http://localhost:8080/",
+          // "/files": "http://localhost:8080/",
         }
       },
     };

@@ -198,7 +198,7 @@
      const loadDataList = async () => {
        return new Promise((resolve, reject) => {
          setTimeout(() => {
-           ApiService.post('/paket/list',  sendData.value ).then((resp) => {
+           ApiService.post('/paket-reklame/list',  sendData.value ).then((resp) => {
              // console.log(resp.data)
              let resApi = {};
                if (resp.status === 200) {
@@ -227,16 +227,7 @@
                }
              resolve(resApi); 
            }).catch((err) => {
-             Swal.fire({
-               text: err.response.data.message as string,
-               icon: "error",
-               buttonsStyling: false,
-               confirmButtonText: "Tutup",
-               heightAuto: false,
-               customClass: {
-                 confirmButton: "btn fw-semibold btn-light-danger",
-               },
-             });
+             
            })
          }, 500);
        });

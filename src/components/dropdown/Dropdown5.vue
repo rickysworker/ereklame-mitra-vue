@@ -14,12 +14,12 @@
 
     <!--begin::Menu item-->
     <div class="menu-item px-5">
-      <a href="#" class="menu-link px-5"> Edit Profile</a>
+      <a  class="menu-link px-5"> Edit Profile</a>
     </div>
     <!--end::Menu item-->
     <!--begin::Menu item-->
     <div class="menu-item px-5">
-      <a href="#" class="menu-link px-5"> Reset Password </a>
+      <a class="menu-link px-5"> Reset Password </a>
     </div>
     <!--end::Menu item-->
   </div>

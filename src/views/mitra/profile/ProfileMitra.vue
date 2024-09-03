@@ -13,8 +13,8 @@
               <div class="d-flex flex-column">
                 <!--begin::Name-->
                 <div class="d-flex align-items-center mb-5">
-                  <a href="#" class="text-gray-800 text-hover-primary fs-2 fw-bold me-1" >{{userdata.nama_perusahaan}}</a>
-                  <a href="#">
+                  <a  class="text-gray-800 text-hover-primary fs-2 fw-bold me-1" >{{userdata.nama_perusahaan}}</a>
+                  <a >
                     <span class="svg-icon svg-icon-1 svg-icon-primary">
                       <inline-svg :src="getAssetPath('media/icons/duotune/general/gen026.svg')"/>
                     </span>

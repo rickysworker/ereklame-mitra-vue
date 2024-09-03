@@ -37,15 +37,15 @@
                     <div class="d-flex justify-content-start flex-column">
                       <a
                         class="text-gray-800 text-hover-primary mb-1 fs-6"
-                        >{{ row }}</a
+                        >{{ row.label }}</a
                       >
                     </div>
                   </div>
                 </td>
 
-                <td class="text-start pe-0">
-                  <a href='' class="badge badge-light-primary fw-bold fs-6"
-                    download>Dokumen_{{ i }}.pdf</a>
+                <td class="text-start pe-0" v-loading="loading">
+                  <a :href=row?.url class="badge badge-light-primary fw-bold fs-6" :class="
+                  cekdata(row.value,i)"> {{ row.file_name }}</a>
                 </td>
 
                 <td class="text-end">
@@ -69,18 +69,6 @@
           <!--end::Table body-->
         </table>
       </div>
-      <div class="col-12 mt-10">
-        <el-pagination
-        v-model:current-page="currentPage4"
-        v-model:page-size="pageSize4"
-        :page-sizes="[10, 20, 30, 40]"
-        :background="background"
-        layout="total, sizes, prev, pager, next, jumper"
-        :total="100"
-        @size-change="handleSizeChange"
-        @current-change="handleCurrentChange"
-        />
-    </div>
       <!--end::Table-->
       </div>
       <!--end::Card body-->
@@ -91,6 +79,8 @@
   
   <script lang="ts">
   import { getAssetPath } from "@/core/helpers/assets";
+import ApiService from "@/core/services/ApiService";
+import { ElNotification } from "element-plus";
   import { defineComponent,onMounted,ref} from "vue";
 
   export default defineComponent({
@@ -102,173 +92,96 @@
         className: { type: String, required: false },
     },
     setup() {
-        const currentPage4 = ref(4)
-        const pageSize4 = ref(10)
-        const background = ref(true)
         const formLabel = ref<any>()
-        const table = [
-      {
-        img: getAssetPath("media/stock/600x600/img-49.jpg"),
-        title: "Mivy App",
-        name: "Jane Cooper",
-        description: "Testing Reklame 01",
-        countobject: "10",
-        price: "32,400",
-        statistics: "9.2",
-        enddate: "2024-05-01 09:02:01",
-        startdate: "2024-04-01 10:02:01",
-        icon: true,
-        chartColor: "success",
-        status: {
-          label: "In Process",
-          state: "primary",
-        },
-      },
-      {
-        img: getAssetPath("media/stock/600x600/img-40.jpg"),
-        title: "Avionica",
-        name: "Esther Howard",
-        description: "Testing Reklame 02",
-        countobject: "20",
-        price: "256,910",
-        statistics: "0.4",
-        icon: false,
-        enddate: "2024-05-01 09:02:01",
-        startdate: "2024-04-01 10:02:01",
-        chartColor: "danger",
-        status: {
-          label: "On Hold",
-          state: "warning",
-        },
-      },
-      {
-        img: getAssetPath("media/stock/600x600/img-39.jpg"),
-        title: "Charto CRM",
-        name: "Jenny Wilson",
-        description: "Testing Reklame 03",
-        countobject: "5",
-        price: "8,220",
-        statistics: "9.2",
-        enddate: "2024-05-01 09:02:01",
-        startdate: "2024-04-01 10:02:01",
-        icon: true,
-        chartColor: "success",
-        status: {
-          label: "In Process",
-          state: "primary",
-        },
-      },
-      {
-        img: getAssetPath("media/stock/600x600/img-47.jpg"),
-        title: "Tower Hill",
-        name: "Cody Fisher",
-        description: "Testing Reklame 04",
-        countobject: "12",
-        price: "74,000",
-        enddate: "2024-05-01 09:02:01",
-        startdate: "2024-04-01 10:02:01",
-        statistics: "9.2",
-        icon: true,
-        chartColor: "success",
-        status: {
-          label: "Completed",
-          state: "success",
-        },
-      },
-      {
-        img: getAssetPath("media/stock/600x600/img-48.jpg"),
-        title: "9 Degree",
-        name: "Savannah Nguyen",
-        countobject: "13",
-        description: "Testing Reklame 05",
-        price: "183,300",
-        statistics: "0.4",
-        enddate: "2024-05-01 09:02:01",
-        startdate: "2024-04-01 10:02:01",
-        icon: false,
-        chartColor: "danger",
-        status: {
-          label: "In Process",
-          state: "primary",
-        },
-      },
-        ];
-
-
+        const loading = ref(false)
         const userdata =  localStorage.getItem("data_user") !== 'undefined'
         ? JSON.parse((localStorage.getItem("data_user") as string))
         : {};
         
         
         onMounted(() => {
+          loading.value = true
             if(userdata){
               if(userdata.jenis_penyelenggara === 'biro-reklame'){
-                formLabel.value = {
-                  label1: '1. Form Pernyataan Administrasi',
-                  label2: '2. Akta Pendirian',
-                  label3: '3. Nomor Induk Berusaha (NIB)',
-                  label4: '4. Nomor Pokok Wajib Pajak (NPWP)',
-                  label5: '5. Izin Pelaku Teknis Bangunan (IPTB) - Minimal gol. B',
-                  label6: '6. Surat Izin Usaha Jasa Konstruksi (SIUJK)',
-                  label7: '7. Nomor Pokok Wajib Pajak Reklame Daerah (NPWPD)',
-                  label8: '8. Rekening Atas Nama Perusahaan',
-                  label9: '9. Surat Pernyataan Peserta',
-                }
+                formLabel.value = [
+                  {label: '1. Form Persyaratan Administrasi',value:'persyaratan_administrasi'},
+                  {label: '2. Akta Pendirian',value:'no_akta_pendirian'},
+                  {label: '3. Nomor Induk Berusaha (NIB)',value:'no_induk_usaha'},
+                  {label: '4. Nomor Pokok Wajib Pajak (NPWP)',value:'no_npwp'},
+                  {label: '5. Izin Pelaku Teknis Bangunan (IPTB) - Minimal gol. B',value:'IPTB'},
+                  {label: '6. Surat Izin Usaha Jasa Konstruksi (SIUJK)',value:'SIUJK'},
+                  {label: '7. Nomor Pokok Wajib Pajak Reklame Daerah (NPWPD)',value:'NPWPD'},
+                  {label: '8. Rekening Atas Nama Perusahaan',value:'rekening_usaha'},
+                  {label: '9. Surat Pernyataan Peserta',value:'pernyataan_peserta'},
+                ]
               }
               else if (userdata.jenis_penyelenggara === 'pemilik-reklame' && userdata.jenis_entitas === 'corporate'){
-                formLabel.value = {
-                  label1: '1. Form Pernyataan Administrasi',
-                  label2: '2. Akta Pendirian',
-                  label3: '3. Nomor Induk Berusaha (NIB)',
-                  label4: '4. Nomor Pokok Wajib Pajak (NPWP)',
-                  label5: '5. Identitas diri Direksi (KTP/SIM/PASPOR) / yang dikuasakan',
-                  label6: '6. Surat kuasa jika dikuasakan',
-                  label7: '7. Surat Pernyataan Peserta',
-                }
+                formLabel.value = [
+                  {label: '1. Form Persyaratan Administrasi',value:'persyaratan_administrasi'},
+                  {label: '2. Akta Pendirian',value:'no_akta_pendirian'},
+                  {label: '3. Nomor Induk Berusaha (NIB)',value:'no_induk_usaha'},
+                  {label: '4. Nomor Pokok Wajib Pajak (NPWP)',value:'no_npwp'},
+                  {label: '5. Identitas diri Direksi (KTP/SIM/PASPOR) / yang dikuasakan',value:'ktp'},
+                  {label: '6. Surat kuasa jika dikuasakan',value:'surat_kuasa'},
+                  {label: '7. Surat Pernyataan Peserta',value:'pernyataan_peserta'},
+                ]
               }
               else if (userdata.jenis_penyelenggara === 'pemilik-reklame' && userdata.jenis_entitas === 'personal'){
-                formLabel.value = {
-                  label1: '1. Form Pernyataan Administrasi',
-                  label2: '2. KTP/SIM/PASPOR atau yang dikuasakan',
-                  label3: '3. Surat kuasa pengurusan - jika dikuasakan',
-                  label4: '4. Izin Pelaku Teknis Bangunan (IPTB) - Minimal gol. B',
-                  label5: '5. Surat Izin Usaha Jasa Konstruksi (SIUJK)',
-                  label6: '6. Surat Pernyataan Peserta',
-                }
+                formLabel.value = [
+                  {label: '1. Form Persyaratan Administrasi',value:'persyaratan_administrasi'},
+                  {label: '2. KTP/SIM/PASPOR atau yang dikuasakan',value:'ktp'},
+                  {label: '3. Surat kuasa pengurusan - jika dikuasakan',value:'surat_kuasa'},
+                  {label: '4. Izin Pelaku Teknis Bangunan (IPTB) - Minimal gol. B',value:'IPTB'},
+                  {label: '5. Surat Izin Usaha Jasa Konstruksi (SIUJK)',value:'SIUJK'},
+                  {label: '6. Surat Pernyataan Peserta',value:'pernyataan_peserta'},
+                ]
               }
             }
+
         })
 
-        const handleSizeChange = (val: number) => {
-            console.log(`${val} items per page`)
-        }
-        const handleCurrentChange = (val: number) => {
-            console.log(`current page: ${val}`)
-        }
-
         const search = ref<string>("");
-        const searchItems = () => {
-          // table.value.splice(0, table.value.length, ...initCustomers.value);
-          // if (search.value !== "") {
-          //     let results: Array<ICustomer> = [];
-          //     for (let j = 0; j < table.value.length; j++) {
-          //     if (searchingFunc(tableData.value[j], search.value)) {
-          //         results.push(tableData.value[j]);
-          //     }
-          //     }
-          //     tableData.value.splice(0, tableData.value.length, ...results);
-          // }
-        };
+
+        const cekdata = async (data,i) => {
+          let datas 
+          datas = await getDokumen(data)
+          // console.log(datas.file_name)
+          formLabel.value[i].url = datas.url 
+          formLabel.value[i].file_name = datas.file_name 
+          loading.value = false
+          // return false
+        }
+        
+        const getDokumen = async (data) => {
+          // loading.value= true
+          return new Promise((resolve, reject) => {
+            setTimeout(() => {
+             ApiService.post("mitra/penyampaian-dokumen/dataset", {label:data})
+                        .then((response) => {
+                            // console.log(response.data.data)
+                          if(response.data.status_code == 200){
+                            const file = response.data?.data?.file
+                            resolve(file)
+                          }
+                          else{
+                            resolve({file_name:'No Data'})
+                            // return 'test'
+                          }
+                        }).catch((err) => {
+                            resolve({file_name:'No Data'})
+                            // return 'test'
+              });
+              // console.log(formUploadPersonal)
+            }
+            ,500)
+          })
+        }
 
       return {
-        table,
-        currentPage4,
-        pageSize4,
-        background,
+        loading,
         formLabel,
-        handleSizeChange,
-        handleCurrentChange,
         getAssetPath,
+        cekdata
       };
     },
   });

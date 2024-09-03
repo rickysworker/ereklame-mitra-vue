@@ -58,8 +58,8 @@
                 <dd class="row ">
                   <label class="col-md-8 col-8 fs-7 w-lg-200px ">Surat Pengumuman Paket</label>
                   <span class="col-1 col-md-1 fs-7" style="text-align: right;">:</span>
-                  <span class="col-3 col-md-3 badge badge-light-primary fw-bold fs-7">{{ dataShown.file_pengumuman_paket?.file_name }} &nbsp;
-                  <i class='bi bi-projector-fill text-primary fs-7'></i></span>
+                  <a :href='dataShown.file_pengumuman_paket?.url' class="col-3 col-md-3 badge badge-light-primary fw-bold fs-7" target="_blank">{{ truncatedWordsDoc(dataShown.file_pengumuman_paket?.file_name) }} &nbsp;
+                  <i class='bi bi-projector-fill text-primary fs-7'></i></a>
                 </dd>
             </el-tab-pane>
             <el-tab-pane label="Deskripsi" name="second">
@@ -204,8 +204,8 @@
               aria-labelledby="kt_activity_today_tab">
               <!--begin::Timeline-->
               <div class="timeline" >
-                <div class="timeline-item" v-for="item in dataShown.timeline">
-                    <KTActivityItem1 v-if='item.is_display_mitra' :dataset="item" :label="item.name" :status="item.ref_status" :dateStart="convertTime(item.start_date)" :dateEnd="convertTime(item.end_date)" :icon='item.icons' :current_timeline="timelines_process" @itemTimeline="setDataTLonclick"></KTActivityItem1>
+                <div class="timeline-item" v-for="item in timelineStore">
+                    <KTActivityItem1 v-if='item.is_display_mitra' :dataset="item" :label="item.nama" :status="item.label_status" :dateStart="convertTime(item.start_date)" :dateEnd="convertTime(item.end_date)" :icon='item.icons' :current_timeline="timelines_process" @itemTimeline="setDataTLonclick"></KTActivityItem1>
                   </div>
               </div>
               <!--end::Timeline-->
@@ -229,7 +229,7 @@
         
 <script lang="ts">
 import { getAssetPath } from "@/core/helpers/assets";
-import { defineComponent, ref ,computed, onMounted } from "vue";
+import { defineComponent, ref ,computed, onMounted,watch } from "vue";
 import { ErrorMessage, Field, Form as VForm } from "vee-validate";
 import { v4 as uuidv4 } from "uuid";
 import * as Yup from "yup";
@@ -310,8 +310,8 @@ export default defineComponent({
     const rejectedStatus = ref(false)
     const scroll_target = ref()
     const dataStore = dataTemplate
-    const dataShown = ref<any>(
-      {}
+    const timelineStore = ref<any>()
+    const dataShown = ref<any>({}
     )
 
     const searchDataObject = ref<any>({
@@ -341,24 +341,41 @@ export default defineComponent({
       if(idPaket.value){
         const load = await loadDataList()
         const loadObject = await loadDataObject()
+        let tl = await loadDataTimeLine()
         if(load){
-          console.log(load)
           dataShown.value = load
           loading.value = false
           nilaiBatasBawah_number.value = parseFloat(dataShown.value.nilai_batas_bawah)
           nilaiBatasBawah.value = parserColumnValue('numberNoFractionCurrency', dataShown.value.nilai_batas_bawah)
-          let item = dataShown.value?.current_timeline[0]
-          timelines_process.value = item
+          // let item = dataShown.value?.current_timeline[0]
+          // timelines_process.value = item
           window.addEventListener('scroll', handleScroll)
         }
         if(loadObject){
           dataObject.value = loadObject
-          console.log(dataObject.value)
+          // console.log(dataObject.value)
           loadingObject.value = false
+        }
+        if(tl){
+          timelineStore.value = tl
+          // console.log(timelineStore.value)
+          loading.value = false
         }
       }
     })
 
+    watch(
+      () => timelineStore.value,
+      (nD, oD) => {
+          if(timelineStore.value.data){
+            timelineStore.value = timelineStore.value.data
+            // console.log(timelineStore.value)
+            // console.log(current_tl.value.code)
+          }
+          
+      },
+      { deep: true } // Enable deep watch
+    );
     const loadDataList = async () => {
       return new Promise((resolve, reject) => {
         setTimeout(() => {
@@ -432,6 +449,42 @@ export default defineComponent({
       });
     }
 
+    const loadDataTimeLine = async () => {
+      return new Promise((resolve, reject) => {
+        setTimeout(() => {
+          ApiService.post('/paket-reklame/list-timeline',  {paket_id:idPaket.value} ).then((resp) => {
+            // console.log('test',resp.data)
+            let resApi = {};
+              if (resp.status === 200) {
+                if(resp.data.success === false){
+                  resApi = {
+                    data: {},
+                    message: 'Data Tidak Ditemukan',
+                    status : resp.status
+                  }
+                }
+                else{
+                  resApi = {
+                    data: resp.data.data,
+                    message: 'Data Ditemukan',
+                    status : resp.status
+                  };  
+                  timelines_process.value = resp.data.current_timeline
+                  // console.log(timelines_process.value)
+                }
+              } else {
+                resApi = {
+                  data: {},
+                  message: 'Data Tidak Ditemukan',
+                  status : 404
+                }
+              }
+            resolve(resApi); 
+          }).catch((err) => {
+          })
+        }, 500);
+      });
+    }
     const tableData = [
       {
         img: getAssetPath("media/stock/600x600/img-40.jpg"),
@@ -466,13 +519,16 @@ export default defineComponent({
     ];
 
     const handleScroll = () => {
-      if(window.scrollY > 95 && window.screen.width > 800){  
-        isSticky.value = window.scrollY > 95; // Adjust this value as needed
-        hideSticky.value = false
-      }
-      else{
-        isSticky.value = false; // Adjust this value as needed
-        hideSticky.value = true
+      let w = window.innerWidth;
+      if(w >991){
+        if(window.scrollY > 95 && window.screen.width > 800){  
+          isSticky.value = window.scrollY > 95; // Adjust this value as needed
+          hideSticky.value = false
+        }
+        else{
+          isSticky.value = false; // Adjust this value as needed
+          hideSticky.value = true
+        }
       }
     }
     
@@ -482,10 +538,15 @@ export default defineComponent({
 
     
     const setDataTLonclick = (data) => {
-      // console.log(data.value)
+      
+        
+      let tanggal_awal = data.start_date ? new Date(data.start_date) : new Date()
+      let today = new Date()
+        if (tanggal_awal < today) {
+        scroll_target.value.scrollIntoView({behavior:'smooth'})
+        timelines_process.value = data
+      }
       // console.log(timelines_process.value)
-      scroll_target.value.scrollIntoView({behavior:'smooth'})
-      timelines_process.value = data
       // console.log(timelines_process.value)
     };
     
@@ -537,32 +598,40 @@ export default defineComponent({
         }
     }
 
-    const dataRecomendChange = async(data) => {
-      console.log(data)
-      // console.log(timelines_process.value)
-      scroll_target.value.scrollIntoView({behavior:'smooth'})
+    // const dataRecomendChange = async(data) => {
+    //   console.log(data)
+    //   // console.log(timelines_process.value)
+    //   scroll_target.value.scrollIntoView({behavior:'smooth'})
 
-      loading.value = true
-      loadingObject.value = true
-      const load = await loadDataList()
-      const loadObject = await loadDataObject()
-      if(load){
-        console.log(load)
-        dataShown.value = load
-        loading.value = false
-        nilaiBatasBawah_number.value = parseFloat(dataShown.value.nilai_batas_bawah)
-        nilaiBatasBawah.value = parserColumnValue('numberNoFractionCurrency', dataShown.value.nilai_batas_bawah)
-        let item = dataShown.value?.current_timeline[0]
-        timelines_process.value = item
-        window.addEventListener('scroll', handleScroll)
-      }
-      if(loadObject){
-        dataObject.value = loadObject
-        console.log(dataObject.value)
-        loadingObject.value = false
-      }
-      // console.log(timelines_process.value)
-    };
+    //   loading.value = true
+    //   loadingObject.value = true
+    //   const load = await loadDataList()
+    //   const loadObject = await loadDataObject()
+    //   if(load){
+    //     console.log(load)
+    //     dataShown.value = load
+    //     loading.value = false
+    //     nilaiBatasBawah_number.value = parseFloat(dataShown.value.nilai_batas_bawah)
+    //     nilaiBatasBawah.value = parserColumnValue('numberNoFractionCurrency', dataShown.value.nilai_batas_bawah)
+    //     let item = dataShown.value?.current_timeline[0]
+    //     timelines_process.value = item
+    //     window.addEventListener('scroll', handleScroll)
+    //   }
+    //   if(loadObject){
+    //     dataObject.value = loadObject
+    //     console.log(dataObject.value)
+    //     loadingObject.value = false
+    //   }
+    //   // console.log(timelines_process.value)
+    // };
+
+    const truncatedWordsDoc = (val) => {
+       const words = val ? val : ''
+       if ( words.length > 15) {
+         return words.substring(0, 15) + (words.length > 15 ? '...' : '');
+       }
+       return val;
+     }
     
     return {
       getAssetPath,
@@ -595,6 +664,7 @@ export default defineComponent({
       acceptedStatus,
       rejectedStatus,
       verifikasiStatus,
+      timelineStore,
       MulaiPaket,
       detailVerifikasiStatus,
       activeName,
@@ -611,7 +681,8 @@ export default defineComponent({
       pageSize4,
       background,
       totalPagination,
-      dataRecomendChange
+      truncatedWordsDoc
+      // dataRecomendChange
     };
   },
 });

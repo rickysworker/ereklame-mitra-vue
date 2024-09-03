@@ -9,7 +9,7 @@
                 {{ maxUploadHuman }} </i>
             </div>
         </div>
-        <div class="flex-column flex-lg-row-auto w-100 w-lg-400px">
+        <div  class="flex-column flex-lg-row-auto w-100 w-lg-400px">
             <el-upload v-loading="loadingUpload" class="elplus-file-uploader d-flex flex-row flex-wrap " :http-request="handleUpload" :show-file-list="false"
                 :accept="fileAcceptable">
                 <img v-if="imgTumbnailUrl" :src="imgTumbnailUrl" @error="setAltImg" class="elthumbail"/>
@@ -73,17 +73,38 @@ export default defineComponent({
         const loadingUpload = ref(false)
         
         onMounted(() => {
-            // console.log(ext)
-            if (ext.value === 'application/pdf') {
-                imgTumbnailUrl.value = getAssetPath('media/svg/files/pdf.svg');
-            }
-            ApiService.post("mitra/penyampaian-dokumen/upload",  {label:props.labelValue})
-            .then((response) => {
-                console.log(response.data)
-            }).catch((err) => {
-                
-                console.log(err)
-            })
+            loadingUpload.value = true
+            // if(props.labelValue != 'persyaratan_administrasi' && props.labelValue != 'pernyataan_peserta' ){
+                ApiService.post("mitra/penyampaian-dokumen/dataset",  {label:props.labelValue})
+                .then((response) => {
+                    if(response.data?.status_code === 200){
+                        const file = response.data?.data?.file
+                        const fileExt = file.url.substring(file.url.lastIndexOf(".")+1)
+                        if (fileExt === 'pdf') {
+                            imgTumbnailUrl.value = getAssetPath('media/svg/files/pdf.svg');
+                            fileName.value = file.file_name
+                        }
+                        else{
+                            imgTumbnailUrl.value = file.url
+                            // console.log(imgTumbnailUrl.value)
+                            fileName.value = file.file_name
+                        }
+                        emit("uploadSingleFile", file.url);
+                    }
+                    else{
+                        imgTumbnailUrl.value = ''
+                    }
+                    loadingUpload.value = false
+                }).catch((err) => {
+                    // console.log(err)
+                    imgTumbnailUrl.value = ''
+                    loadingUpload.value = false
+                })
+            // }
+            // else{
+            //     imgTumbnailUrl.value = ''
+            //     loadingUpload.value = false
+            // }
         })
 
         watch(
@@ -137,6 +158,7 @@ export default defineComponent({
                             fileName.value = uploadFile.file.name;
                             loadingUpload.value = false
 
+                            emit("uploadSingleFile", uploadFile.file);
                         }
                         else{
                             imgTumbnailUrl.value=''
@@ -162,9 +184,6 @@ export default defineComponent({
 
                 imgTumbnailUrl.value=''
             }
-
-            
-
             
         }
 

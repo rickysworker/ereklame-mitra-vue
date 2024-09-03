@@ -14,7 +14,7 @@
       <div class="mb-10 bg-light-info p-8 rounded">
         <div class="text-info">
           Gunakan NPWP : <strong>1234567812345678</strong> dan password :
-          <strong>demo</strong> untuk masuk.
+          <strong>Admin@2024</strong> untuk masuk.
         </div>
       </div>
       <div class="fv-row mb-10">

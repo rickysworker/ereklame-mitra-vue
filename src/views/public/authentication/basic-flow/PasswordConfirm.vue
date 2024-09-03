@@ -67,6 +67,7 @@ export default defineComponent({
   setup() {
     const route = useRouter()
     const idMitra = ref<any>(route.currentRoute.value.params.id)
+    const tokenMitra = ref<any>(route.currentRoute.value.params.token)
     const dataUser = ref<any>();
     const refForm = ref<HTMLElement | any>();
     const npwp_exist = ref<Boolean>(false)
@@ -98,6 +99,7 @@ export default defineComponent({
     });
     
     onMounted(async() => {
+      // console.log(route.currentRoute.value)
       dataUser.value = await checkData(idMitra.value)
     })
     //Form submit function
@@ -113,12 +115,12 @@ export default defineComponent({
           // Activate loading indicator
           submitButton.value?.setAttribute("data-kt-indicator", "on");
           // console.log(formData.value)
-          // let check = await store.forgotPassword(formData.value);
+          let check = await forgotPasswords(formData.value);
           // console.log(check)
 
           submitButton.value?.removeAttribute("data-kt-indicator");
-          // eslint-disable-next-line
           submitButton.value!.disabled = false;
+          // eslint-disable-next-line
         }
       }).catch((err) => {
             // console.log(err)
@@ -172,49 +174,43 @@ export default defineComponent({
         }, 500);
       });
     };
-
     const forgotPasswords = (data: any) => {
       // console.log(npwp)
       return new Promise((resolve, reject) => {
         setTimeout(() => {
           // 907351191036000
-          ApiService.post('mitra/confirm_password', { data }).then((resp) => {
+          let item = {
+            "parameter_id":idMitra.value, // id_mitra
+            "token": tokenMitra.value, // token dari url
+            "password":data.password,
+            "konfirmasi_password":data.password_confirmation
+          }
+          ApiService.post('auth/mitra/confirm_password', item).then((resp) => {
             // console.log(resp.data)
             let resApi = {};
-              if (resp.status === 200) {
-                if(resp.data.success === false){
-                  resApi = {
-                    data: {},
-                    message: 'Data Tidak Berhasil Di Simpan'
-                  }
-                }
-                else{
-                  resApi = {
-                    data: resp.data.data,
-                    message: 'Data Berhasil Di Simpan'
-                  };
-                }
-              } else {
+              if (resp.data.status_code === 200) {
+
+                ElNotification({ title: 'Error', message: resp.data.message, type: 'success', duration: 2500, })
+              } 
+              else {
+
+                ElNotification({ title: 'Error', message: resp.data.message, type: 'error', duration: 2500, })
                 resApi = {
                   data: {},
                   message: 'Data Tidak Berhasil Di Simpan'
                 }
               }
-            resolve(resp.data.data); 
+
+              submitButton.value!.disabled = false;
+              submitButton.value?.removeAttribute("data-kt-indicator");
+              resolve(resp.data.status_code); 
           }).catch((err) => {
-            submitButtonCheck.value?.removeAttribute("data-kt-indicator");
-            submitButtonCheck.value!.disabled = false;
             // console.log(err.response.data.message)
-            Swal.fire({
-              text: err.response.data.message as string,
-              icon: "error",
-              buttonsStyling: false,
-              confirmButtonText: "Tutup",
-              heightAuto: false,
-              customClass: {
-                confirmButton: "btn fw-semibold btn-light-danger",
-              },
-            });
+            submitButton.value!.disabled = false;
+            submitButton.value?.removeAttribute("data-kt-indicator");
+
+            ElNotification({ title: 'Error', message: err.response.data.message, type: 'error', duration: 2500, })
+            // console.log(err.response.data.message)
           })
         }, 500);
       });

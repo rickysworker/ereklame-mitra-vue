@@ -65,6 +65,7 @@
 
 <script lang="ts">
 import { getAssetPath } from "@/core/helpers/assets";
+import ApiService from "@/core/services/ApiService";
 import { defineComponent, ref, onMounted, watch } from "vue";
 
 export default defineComponent({
@@ -100,7 +101,16 @@ export default defineComponent({
     
     const goToDetail = () => {
       labelActive.value = ''
-      if(statusdata.value){
+      if(statusdata.value ){
+        
+        let tanggal_awal = dateStartdata.value ? new Date(dateStartdata.value) : new Date()
+        let today = new Date()
+        // if(statusdata.value != 'wait'){
+          // console.log(tanggal_awal < today)
+        if (tanggal_awal < today) {
+          labelActive.value = 'bg-light-warning p-3 fw-bolder'
+        }
+        // }
         // labelActive.value = 'fw-bolder'
         emit("itemTimeline", datasets.value);
       }
@@ -108,37 +118,27 @@ export default defineComponent({
     };
   
   onMounted(() => {
-    console.log(statusdata.value)
-        if(statusdata.value){
+    
           let tanggal_awal = dateStartdata.value ? new Date(dateStartdata.value) : null
           let today = new Date()
           labelHoverTL.value = ''
-          if (tanggal_awal && tanggal_awal > today ) {
+              // labelActive.value = 'bg-light-warning p-3 fw-bolder'
+          if (tanggal_awal && tanggal_awal > today) {
+            
+            console.log(statusdata.value)
             statusProcess.value = false
             colorStatus.value = 'bg-secondary'
           } 
           else {
-            if(statusdata.value === 'Done'){
+            // console.log(statusdata.value)
+            if(statusdata.value === 'done'){
+              labelActive.value = 'bg-light-warning p-3 fw-bolder'
               statusFinish.value = true
               colorStatus.value = 'bg-success'
               labelHoverTL.value = 'text-hover-success'
+              statusProcess.value = true
             }
-            else if(statusdata.value === 'Open'){
-              statusFinish.value = false
-              colorStatus.value = 'bg-primary'
-              // labelActive.value = 'fw-bolder'
-              labelHoverTL.value = 'text-hover-primary'
-            }
-            else if(statusdata.value === 'Fail'){
-              statusReject.value = true
-              statusFinish.value = false
-              colorStatus.value = 'bg-danger'
-              labelHoverTL.value = 'text-hover-danger'
-            }
-            else {
-              colorStatus.value = 'bg-secondary'
-            }
-            if(datasets.value.code === current_tl.value.code){
+            else if(statusdata.value === 'open'){
               labelActive.value = 'bg-light-warning p-3 fw-bolder'
               statusFinish.value = false
               colorStatus.value = 'bg-primary'
@@ -146,14 +146,23 @@ export default defineComponent({
               labelHoverTL.value = 'text-hover-primary'
               statusProcess.value = true
             }
-            else{
-              labelActive.value = ''
+            else if(statusdata.value === 'fail'){
+              labelActive.value = 'bg-light-warning p-3 fw-bolder'
+              statusReject.value = true
+              statusFinish.value = false
+              colorStatus.value = 'bg-danger'
+              labelHoverTL.value = 'text-hover-danger'
             }
-              // console.log(statusdata.value)
-              // statusProcess.value = true
+            else {
+              labelActive.value = 'bg-light-warning p-3 fw-bolder'
+              statusFinish.value = false
+              colorStatus.value = 'bg-primary'
+              // labelActive.value = 'fw-bolder'
+              labelHoverTL.value = 'text-hover-primary'
+              statusProcess.value = true
             }
+          }
 
-        }
       })
 
   watch(
@@ -164,22 +173,7 @@ export default defineComponent({
             statusdata.value = props.status
             dateStartdata.value = props.dateStart
             dateEnddata.value = props.dateEnd
-            console.log(datasets.value.code)
-            console.log(current_tl.value.code)
           }
-          
-      },
-      { deep: true } // Enable deep watch
-  );
-  watch(
-      () => props.current_timeline,
-      (nD, oD) => {
-        if(datasets.value.code === props.current_timeline?.code){
-          labelActive.value = 'bg-light-warning p-3 fw-bolder'
-        }
-        else{
-          labelActive.value = ''
-        }
           
       },
       { deep: true } // Enable deep watch

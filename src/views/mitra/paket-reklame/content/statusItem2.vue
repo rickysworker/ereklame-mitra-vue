@@ -282,7 +282,7 @@
   
 
   <!-- Modal Penyampaian Dokumen -->
-  <el-dialog v-model="dialogFormUpload" title="Formulir Persyaratan Dokumen" class="fw-bolder" top="7vh" width="80%" :close-on-click-modal=false>
+  <el-dialog v-model="dialogFormUpload"  title="Formulir Persyaratan Dokumen" class="fw-bolder" top="7vh" width="80%" :close-on-click-modal=false >
       <div class="mb-2">
         <span >Download Formulir : </span>
       </div>
@@ -305,54 +305,54 @@
         <div class="p-5">
           <!-- Biro -->
           <Field v-model="formUploadBiro.uploadPesyaratanAdministrasi" name="uploadPesyaratanAdministrasi" v-slot="{ value, field, errorMessage }">
-                <UploadSingleFile v-bind="field" :model-value="value" :object="value" :label="labelBiro.label1" labelValue="persyaratan_administrasi" :file-acceptable="'application/pdf'"  >
+                <UploadSingleFile v-bind="field" :model-value="value" :object="value" :label="labelBiro.label1" labelValue="persyaratan_administrasi" :file-acceptable="'application/pdf'"  @uploadSingleFile="setFormUploadPernyataan">
                 </UploadSingleFile>
           </Field>
           <div class="separator border-secondary my-2"></div>
           <Field v-model="formUploadBiro.uploadAktaPendirian" name="uploadAktaPendirian" v-slot="{ value, field, errorMessage }">
                 <UploadSingleFile v-bind="field" :model-value="value" :object="value" :label="labelBiro.label2"
-                    :file-acceptable="'application/pdf,image/jpg, image/jpeg, image/png,'" labelValue="no_akta_pendirian"  >
+                    :file-acceptable="'application/pdf,image/jpg, image/jpeg, image/png,'" labelValue="no_akta_pendirian"  @uploadSingleFile="setUploadaktaPendirian">
                 </UploadSingleFile>
           </Field>
           <div class="separator border-secondary my-2"></div>
           <Field v-model="formUploadBiro.uploadNomorIndukBerusaha" name="uploadNomorIndukBerusaha" v-slot="{ value, field, errorMessage }">
                 <UploadSingleFile v-bind="field" :model-value="value" :object="value" :label="labelBiro.label3"
-                :file-acceptable="'application/pdf,image/jpg, image/jpeg, image/png,'" labelValue="no_induk_usaha"   >
+                :file-acceptable="'application/pdf,image/jpg, image/jpeg, image/png,'" labelValue="no_induk_usaha"   @uploadSingleFile="setUploadNIB" >
                 </UploadSingleFile>
           </Field>
           <div class="separator border-secondary my-2"></div>
           <Field v-model="formUploadBiro.uploadNomorPokokWajibPajak" name="uploadNomorPokokWajibPajak" v-slot="{ value, field, errorMessage }">
                 <UploadSingleFile v-bind="field" :model-value="value" :object="value" :label="labelBiro.label4"
-                    :file-acceptable="'application/pdf,image/jpg, image/jpeg, image/png,'"  labelValue="no_npwp"   >
+                    :file-acceptable="'application/pdf,image/jpg, image/jpeg, image/png,'"  labelValue="no_npwp"   @uploadSingleFile="setUploadNPWP" >
                 </UploadSingleFile>
           </Field>
           <div class="separator border-secondary my-2"></div>
           <Field v-model="formUploadBiro.uploadIzinPelakuTeknisBangunan" name="uploadIzinPelakuTeknisBangunan" v-slot="{ value, field, errorMessage }">
                 <UploadSingleFile v-bind="field" :model-value="value" :object="value" :label="labelBiro.label5"
-                    :file-acceptable="'application/pdf,image/jpg, image/jpeg, image/png,'" labelValue="IPTB"   >
+                    :file-acceptable="'application/pdf,image/jpg, image/jpeg, image/png,'" labelValue="IPTB"   @uploadSingleFile="setUploadIPTB" >
                 </UploadSingleFile>
           </Field>
           <div class="separator border-secondary my-2"></div>
           <Field v-model="formUploadBiro.uploadSuratIzinUsahaKonstruksi" name="uploadSuratIzinUsahaKonstruksi" v-slot="{ value, field, errorMessage }">
                 <UploadSingleFile v-bind="field" :model-value="value" :object="value" :label="labelBiro.label6"
-                    :file-acceptable="'application/pdf,image/jpg, image/jpeg, image/png,'"  labelValue="SIUJK"  >
+                    :file-acceptable="'application/pdf,image/jpg, image/jpeg, image/png,'"  labelValue="SIUJK"  @uploadSingleFile="setUploadSIUJK">
                 </UploadSingleFile>
           </Field>
           <div class="separator border-secondary my-2"></div>
           <Field v-model="formUploadBiro.uploadNomorPokokWajibPajakReklameDaerah" name="uploadNomorPokokWajibPajakReklameDaerah" v-slot="{ value, field, errorMessage }">
                 <UploadSingleFile v-bind="field" :model-value="value" :object="value" :label="labelBiro.label7"
-                    :file-acceptable="'application/pdf,image/jpg, image/jpeg, image/png,'" labelValue="NPWPD"   >
+                    :file-acceptable="'application/pdf,image/jpg, image/jpeg, image/png,'" labelValue="NPWPD" @uploadSingleFile="setUploadNPWPD"  >
                 </UploadSingleFile>
           </Field>
           <div class="separator border-secondary my-2"></div>
           <Field v-model="formUploadBiro.uploadRekeningAtasNamaPerusahaan" name="uploadRekeningAtasNamaPerusahaan" v-slot="{ value, field, errorMessage }">
                 <UploadSingleFile v-bind="field" :model-value="value" :object="value" :label="labelBiro.label8"
-                    :file-acceptable="'application/pdf,image/jpg, image/jpeg, image/png,'"   labelValue="rekening_usaha"   >
+                    :file-acceptable="'application/pdf,image/jpg, image/jpeg, image/png,'"   labelValue="rekening_usaha"   @uploadSingleFile="setUploadRekeningPerusahaan">
                 </UploadSingleFile>
           </Field>
           <div class="separator border-secondary my-2"></div>
           <Field v-model="formUploadBiro.uploadPernyataanPeserta" name="uploadPernyataanPeserta" v-slot="{ value, field, errorMessage }">
-                <UploadSingleFile v-bind="field" :model-value="value" :object="value" :label="labelBiro.label9" labelValue="pernyataan_peserta" :file-acceptable="'application/pdf'"  >
+                <UploadSingleFile v-bind="field" :model-value="value" :object="value" :label="labelBiro.label9" labelValue="pernyataan_peserta" :file-acceptable="'application/pdf'"  @uploadSingleFile="setUploadPernyataanPeserta">
                 </UploadSingleFile>
           </Field>
         </div>
@@ -362,37 +362,37 @@
         <div class="p-5">
           <!-- 'pemilik-reklame - personal' -->
           <Field v-model="formUploadPersonal.uploadPesyaratanAdministrasi" name="uploadPesyaratanAdministrasi" v-slot="{ value, field, errorMessage }">
-                <UploadSingleFile v-bind="field" :model-value="value" :object="value" :label="labelPersonal.label1"  labelValue="persyaratan_administrasi"  :file-acceptable="'application/pdf'"  >
+                <UploadSingleFile v-bind="field" :model-value="value" :object="value" :label="labelPersonal.label1"  labelValue="persyaratan_administrasi"  :file-acceptable="'application/pdf'"  @uploadSingleFile="setFormUploadPernyataan">
                 </UploadSingleFile>
           </Field>
           <div class="separator border-secondary my-2"></div>
           <Field v-model="formUploadPersonal.uploadKTP" name="uploadKTP" v-slot="{ value, field, errorMessage }">
                 <UploadSingleFile v-bind="field" :model-value="value" :object="value" :label="labelPersonal.label2"
-                    :file-acceptable="'application/pdf,image/jpg, image/jpeg, image/png,'" labelValue="ktp"  >
+                    :file-acceptable="'application/pdf,image/jpg, image/jpeg, image/png,'" labelValue="ktp" @uploadSingleFile="setUploadKTP" >
                 </UploadSingleFile>
           </Field>
           <div class="separator border-secondary my-2"></div>
           <Field v-model="formUploadPersonal.uploadSuratKuasa" name="uploadSuratKuasa" v-slot="{ value, field, errorMessage }">
                 <UploadSingleFile v-bind="field" :model-value="value" :object="value" :label="labelPersonal.label3"
-                :file-acceptable="'application/pdf,image/jpg, image/jpeg, image/png,'"  labelValue="surat_kuasa"  >
+                :file-acceptable="'application/pdf,image/jpg, image/jpeg, image/png,'"  labelValue="surat_kuasa"  @uploadSingleFile="setUploadSuratKuasa" >
                 </UploadSingleFile>
           </Field>
           <div class="separator border-secondary my-2"></div>
           <Field v-model="formUploadPersonal.uploadIzinPelakuTeknisBangunan" name="uploadIzinPelakuTeknisBangunan" v-slot="{ value, field, errorMessage }">
                 <UploadSingleFile v-bind="field" :model-value="value" :object="value" :label="labelPersonal.label4"
-                    :file-acceptable="'application/pdf,image/jpg, image/jpeg, image/png,'"   labelValue="IPTB"   >
+                    :file-acceptable="'application/pdf,image/jpg, image/jpeg, image/png,'"   labelValue="IPTB" @uploadSingleFile="setUploadIPTB"  >
                 </UploadSingleFile>
           </Field>
           <div class="separator border-secondary my-2"></div>
           <Field v-model="formUploadPersonal.uploadSuratIzinUsahaKonstruksi" name="uploadSuratIzinUsahaKonstruksi" v-slot="{ value, field, errorMessage }">
                 <UploadSingleFile v-bind="field" :model-value="value" :object="value" :label="labelPersonal.label5"
-                    :file-acceptable="'application/pdf,image/jpg, image/jpeg, image/png,'"  labelValue="SIUJK"  >
+                    :file-acceptable="'application/pdf,image/jpg, image/jpeg, image/png,'"  labelValue="SIUJK" @uploadSingleFile="setUploadSIUJK" >
                 </UploadSingleFile>
           </Field>
           <div class="separator border-secondary my-2"></div>
           <Field v-model="formUploadPersonal.uploadPernyataanPeserta" name="uploadPernyataanPeserta" v-slot="{ value, field, errorMessage }">
                 <UploadSingleFile v-bind="field" :model-value="value" :object="value" :label="labelPersonal.label6"
-                    :file-acceptable="'application/pdf'" labelValue="pernyataan_peserta"  >
+                    :file-acceptable="'application/pdf'" labelValue="pernyataan_peserta" @uploadSingleFile="setUploadPernyataanPeserta" >
                 </UploadSingleFile>
           </Field>
         </div>
@@ -402,43 +402,43 @@
         <div class="p-5">
           <!-- 'pemilik-reklame - corporate' -->
           <Field v-model="formUploadCorporate.uploadPesyaratanAdministrasi" name="uploadPesyaratanAdministrasi" v-slot="{ value, field, errorMessage }">
-                <UploadSingleFile v-bind="field" :model-value="value" :object="value" :label="labelCorporate.label1" labelValue="persyaratan_administrasi" :file-acceptable="'application/pdf'"  >
+                <UploadSingleFile v-bind="field" :model-value="value" :object="value" :label="labelCorporate.label1" labelValue="persyaratan_administrasi" :file-acceptable="'application/pdf'" @uploadSingleFile="setFormUploadPernyataan"  >
                 </UploadSingleFile>
           </Field>
           <div class="separator border-secondary my-2"></div>
           <Field v-model="formUploadCorporate.uploadAktaPendirian" name="uploadAktaPendirian" v-slot="{ value, field, errorMessage }">
                 <UploadSingleFile v-bind="field" :model-value="value" :object="value" :label="labelCorporate.label2"
-                    :file-acceptable="'application/pdf,image/jpg, image/jpeg, image/png,'" labelValue="no_akta_pendirian"  >
+                    :file-acceptable="'application/pdf,image/jpg, image/jpeg, image/png,'" labelValue="no_akta_pendirian"   @uploadSingleFile="setUploadaktaPendirian">
                 </UploadSingleFile>
           </Field>
           <div class="separator border-secondary my-2"></div>
           <Field v-model="formUploadCorporate.uploadNomorIndukBerusaha" name="uploadNomorIndukBerusaha" v-slot="{ value, field, errorMessage }">
                 <UploadSingleFile v-bind="field" :model-value="value" :object="value" :label="labelCorporate.label3"
-                :file-acceptable="'application/pdf,image/jpg, image/jpeg, image/png,'" labelValue="no_induk_usaha"  >
+                :file-acceptable="'application/pdf,image/jpg, image/jpeg, image/png,'" labelValue="no_induk_usaha" @uploadSingleFile="setUploadNIB"  >
                 </UploadSingleFile>
           </Field>
           <div class="separator border-secondary my-2"></div>
           <Field v-model="formUploadCorporate.uploadNomorPokokWajibPajak" name="uploadNomorPokokWajibPajak" v-slot="{ value, field, errorMessage }">
                 <UploadSingleFile v-bind="field" :model-value="value" :object="value" :label="labelCorporate.label4"
-                    :file-acceptable="'application/pdf,image/jpg, image/jpeg, image/png,'"  labelValue="no_npwp"   >
+                    :file-acceptable="'application/pdf,image/jpg, image/jpeg, image/png,'"  labelValue="no_npwp" @uploadSingleFile="setUploadNPWP"  >
                 </UploadSingleFile>
           </Field>
           <div class="separator border-secondary my-2"></div>
           <Field v-model="formUploadCorporate.uploadKTP" name="uploadKTP" v-slot="{ value, field, errorMessage }">
                 <UploadSingleFile v-bind="field" :model-value="value" :object="value" :label="labelCorporate.label5"
-                    :file-acceptable="'application/pdf,image/jpg, image/jpeg, image/png,'"  labelValue="ktp"  >
+                    :file-acceptable="'application/pdf,image/jpg, image/jpeg, image/png,'"  labelValue="ktp" @uploadSingleFile="setUploadKTP" >
                 </UploadSingleFile>
           </Field>
           <div class="separator border-secondary my-2"></div>
           <Field v-model="formUploadCorporate.uploadSuratKuasa" name="uploadSuratKuasa" v-slot="{ value, field, errorMessage }">
                 <UploadSingleFile v-bind="field" :model-value="value" :object="value" :label="labelCorporate.label6"
-                    :file-acceptable="'application/pdf,image/jpg, image/jpeg, image/png,'"  labelValue="surat_kuasa"  >
+                    :file-acceptable="'application/pdf,image/jpg, image/jpeg, image/png,'"  labelValue="surat_kuasa" @uploadSingleFile="setUploadSuratKuasa"   >
                 </UploadSingleFile>
           </Field>
           <div class="separator border-secondary my-2"></div>
           <Field v-model="formUploadCorporate.uploadPernyataanPeserta" name="uploadPernyataanPeserta" v-slot="{ value, field, errorMessage }">
                 <UploadSingleFile v-bind="field" :model-value="value" :object="value" :label="labelCorporate.label7"
-                    :file-acceptable="'application/pdf'" labelValue="pernyataan_peserta"  >
+                    :file-acceptable="'application/pdf'" labelValue="pernyataan_peserta"  @uploadSingleFile="setUploadPernyataanPeserta" >
                 </UploadSingleFile>
           </Field>
         </div>
@@ -466,6 +466,7 @@ import UploadSingleFile from "@/components/base/UploadSingleFile.vue";
 import * as Yup from "yup";
 import ApiService from "@/core/services/ApiService";
 import { useRouter, useRoute } from 'vue-router';
+import Swal from "sweetalert2";
 
 export default defineComponent({
   name: "status Item",
@@ -483,7 +484,8 @@ export default defineComponent({
   setup(props, { emit }) {
     let timelines_process = ref<any>()
     const router = useRouter();
-    const formDataUser = ref<any>()
+    const idPaket = ref<any>(router.currentRoute.value.params.id)
+    const formDataUser = ref<any>(props.formUser)
     const dialogFormUpload = ref(false)
     const status = ref<any>()
     const statusDone = ref<any>()
@@ -537,6 +539,19 @@ export default defineComponent({
       formAktaPendirian: Yup.string().nullable().required('Form Akta Pendirian Harap di isi'),
       formPersyaratanAdminstrasi: Yup.string().nullable().required('Form Persyaratan Administrasi tidak boleh kosong'),
     });
+
+    onMounted(() => {
+      if(formDataUser.value.jenis_penyelenggara === 'biro-reklame'){
+        // formUploadBiro.value.formPersyaratanAdminstrasi = data
+      }
+      else if(formDataUser.value.jenis_penyelenggara === 'pemilik-reklame' && formDataUser.value.jenis_entitas === 'personal'){
+        // formUploadPersonal.value.formPersyaratanAdminstrasi = data
+      }
+      else if(formDataUser.value.jenis_penyelenggara === 'pemilik-reklame' && formDataUser.value.jenis_entitas === 'corporate'){
+        // formUploadCorporate.value.formPersyaratanAdminstrasi = data
+      }
+      
+    })
 
     const labelBiro = ref<any>({
       label1: '1. Form Persyaratan Administrasi',
@@ -606,6 +621,94 @@ export default defineComponent({
     }
 
 
+    const setFormUploadPernyataan = (data) => {
+      if(formDataUser.value.jenis_penyelenggara === 'biro-reklame'){
+        formUploadBiro.value.formPersyaratanAdminstrasi = data
+      }
+      else if(formDataUser.value.jenis_penyelenggara === 'pemilik-reklame' && formDataUser.value.jenis_entitas === 'personal'){
+        formUploadPersonal.value.formPersyaratanAdminstrasi = data
+      }
+      else if(formDataUser.value.jenis_penyelenggara === 'pemilik-reklame' && formDataUser.value.jenis_entitas === 'corporate'){
+        formUploadCorporate.value.formPersyaratanAdminstrasi = data
+      }
+      
+      // console.log(formUploadPersonal.value)
+    };
+    const setUploadaktaPendirian = (data) => {
+      if(formDataUser.value.jenis_penyelenggara === 'biro-reklame'){
+        formUploadBiro.value.formAktaPendirian = data
+      }
+      else if(formDataUser.value.jenis_penyelenggara === 'pemilik-reklame' && formDataUser.value.jenis_entitas === 'corporate'){
+        formUploadCorporate.value.formAktaPendirian = data
+      }
+    };
+    const setUploadNIB = (data) => {
+      if(formDataUser.value.jenis_penyelenggara === 'biro-reklame'){
+        formUploadBiro.value.formNomorIndukBerusaha = data
+      }
+      else if(formDataUser.value.jenis_penyelenggara === 'pemilik-reklame' && formDataUser.value.jenis_entitas === 'corporate'){
+        formUploadCorporate.value.formNomorIndukBerusaha = data
+      }
+    };
+    const setUploadNPWP= (data) => {
+        // console.log(formDataUser.value.jenis_entitas)
+      if(formDataUser.value.jenis_penyelenggara === 'biro-reklame'){
+        formUploadBiro.value.formNomorPokokWajibPajak = data
+      }
+      else if(formDataUser.value.jenis_penyelenggara === 'pemilik-reklame' && formDataUser.value.jenis_entitas === 'corporate'){
+        formUploadCorporate.value.formNomorPokokWajibPajak = data
+      }
+    };
+    const setUploadIPTB= (data) => {
+      if(formDataUser.value.jenis_penyelenggara === 'biro-reklame'){
+        formUploadBiro.value.formIzinPelakuTeknisBangunan = data
+      }
+      else if(formDataUser.value.jenis_penyelenggara === 'pemilik-reklame' && formDataUser.value.jenis_entitas === 'personal'){
+        formUploadPersonal.value.formIzinPelakuTeknisBangunan = data
+      }
+    };
+    const setUploadSIUJK = (data) => {
+      if(formDataUser.value.jenis_penyelenggara === 'biro-reklame'){
+        formUploadBiro.value.formSuratIzinUsahaKonstruksi = data
+      }
+      else if(formDataUser.value.jenis_penyelenggara === 'pemilik-reklame' && formDataUser.value.jenis_entitas === 'personal'){
+        formUploadPersonal.value.formSuratIzinUsahaKonstruksi = data
+      }
+    };
+    const setUploadNPWPD = (data) => {
+      formUploadBiro.value.formNomorPokokWajibPajakReklameDaerah = data
+    };
+    const setUploadRekeningPerusahaan = (data) => {
+      formUploadBiro.value.formRekeningAtasNamaPerusahaan = data
+    };
+    const setUploadPernyataanPeserta = (data) => {
+      if(formDataUser.value.jenis_penyelenggara === 'biro-reklame'){
+        formUploadBiro.value.formPernyataanPeserta = data
+      }
+      else if(formDataUser.value.jenis_penyelenggara === 'pemilik-reklame' && formDataUser.value.jenis_entitas === 'personal'){
+        formUploadPersonal.value.formPernyataanPeserta = data
+      }
+      else if(formDataUser.value.jenis_penyelenggara === 'pemilik-reklame' && formDataUser.value.jenis_entitas === 'corporate'){
+        formUploadCorporate.value.formPernyataanPeserta = data
+      }
+    };
+
+    const setUploadKTP = (data) => {
+      if(formDataUser.value.jenis_penyelenggara === 'pemilik-reklame' && formDataUser.value.jenis_entitas === 'personal'){
+        formUploadPersonal.value.formKTP = data
+      }
+      else if(formDataUser.value.jenis_penyelenggara === 'pemilik-reklame' && formDataUser.value.jenis_entitas === 'corporate'){
+        formUploadCorporate.value.formKTP = data
+      }
+    };
+    const setUploadSuratKuasa = (data) => {
+      if(formDataUser.value.jenis_penyelenggara === 'pemilik-reklame' && formDataUser.value.jenis_entitas === 'personal'){
+        formUploadPersonal.value.formSuratKuasa = data
+      }
+      else if(formDataUser.value.jenis_penyelenggara === 'pemilik-reklame' && formDataUser.value.jenis_entitas === 'corporate'){
+        formUploadCorporate.value.formSuratKuasa = data
+      }
+    };
     const labelCorporate = ref<any>({
       label1: '1. Form Persyaratan Administrasi',
       label2: '2. Akta Pendirian',
@@ -639,123 +742,144 @@ export default defineComponent({
       // console.log(formUploadPersonal)
     }
 
-    const submitFormUpload = () => {
-      if(formDataUser.value.jenis_penyelenggara === 'biro-reklame'){
-        
-        checkdataBiro.validate(formUploadBiro.value).then(async(result) => {
-          // console.log(result)
-          if (result) {
-            const files = {
-                formPersyaratanAdminstrasi:formUploadBiro.value.formPersyaratanAdminstrasi,
-                formAktaPendirian:formUploadBiro.value.formAktaPendirian,
-                formNomorIndukBerusaha: formUploadBiro.value.formNomorIndukBerusaha,
-                formNomorPokokWajibPajak: formUploadBiro.value.formNomorPokokWajibPajak,
-                formIzinPelakuTeknisBangunan: formUploadBiro.value.formIzinPelakuTeknisBangunan,
-                formSuratIzinUsahaKonstruksi: formUploadBiro.value.formSuratIzinUsahaKonstruksi,
-                formNomorPokokWajibPajakReklameDaerah: formUploadBiro.value.formNomorPokokWajibPajakReklameDaerah,
-                formRekeningAtasNamaPerusahaan: formUploadBiro.value.formRekeningAtasNamaPerusahaan,
-                formPernyataanPeserta:formUploadBiro.value.formPernyataanPeserta,
-            }
-            const dataID = ref<any>({id:props.id,jenis_penyelenggara:formDataUser.value.jenis_penyelenggara})
-            ApiService.postFormData("api/mitra/penyampaian-dokumen/confirm", dataID.value, files)
-                .then((response) => {
-                  dataID.value = response.data.data;
-                    router.push({
-                        path: `paket-reklame/show/${response.data.data.id}/`,
-                    })
-                    ElNotification({ title: 'Success', message: response.data.message, type: 'success', duration: 1500, })
-                }).catch((err) => {
-                    ElNotification({ title: 'Error', message: err.response.data.message, type: 'error', duration: 2500, })
+    const submitFormUpload = () => {  
+      Swal.fire({
+        title: "<strong>Daftar Paket</strong>",
+        icon: "info",
+        html: `
+          Apakah anda yakin melakukan pendaftaran pada paket ini? 
+        `,
+        // showCloseButton: true,
+        showCancelButton: true,
+        allowOutsideClick: false,
+        focusConfirm: false,
+        confirmButtonText: `
+          <i class="fa fa-thumbs-up"></i> Yes
+        `,
+        confirmButtonAriaLabel: "Thumbs up, great!",
+        cancelButtonText: `
+          <i class="fa fa-times"></i> No
+        `,
+        cancelButtonAriaLabel: "Thumbs down"
+      }).then((result) => {
+        if (result.isConfirmed) {
+          if(formDataUser.value.jenis_penyelenggara === 'biro-reklame'){
+            
+            checkdataBiro.validate(formUploadBiro.value).then(async(result) => {
+              // console.log(result)
+              if (result) {
+                const files = {
+                    formPersyaratanAdminstrasi:formUploadBiro.value.formPersyaratanAdminstrasi,
+                    formAktaPendirian:formUploadBiro.value.formAktaPendirian,
+                    formNomorIndukBerusaha: formUploadBiro.value.formNomorIndukBerusaha,
+                    formNomorPokokWajibPajak: formUploadBiro.value.formNomorPokokWajibPajak,
+                    formIzinPelakuTeknisBangunan: formUploadBiro.value.formIzinPelakuTeknisBangunan,
+                    formSuratIzinUsahaKonstruksi: formUploadBiro.value.formSuratIzinUsahaKonstruksi,
+                    formNomorPokokWajibPajakReklameDaerah: formUploadBiro.value.formNomorPokokWajibPajakReklameDaerah,
+                    formRekeningAtasNamaPerusahaan: formUploadBiro.value.formRekeningAtasNamaPerusahaan,
+                    formPernyataanPeserta:formUploadBiro.value.formPernyataanPeserta,
+                }
+                const dataID = ref<any>({id:props.id,jenis_penyelenggara:formDataUser.value.jenis_penyelenggara})
+                ApiService.post("mitra/penyampaian-dokumen/confirm", {paket_id:idPaket.value})
+                    .then((response) => {
+                      dataID.value = response.data.data;
+                      ElNotification({ title: 'Success', message: 'Anda berhasil mendaftar paket ini!', type: 'success', duration: 1500, })
+                        router.push({
+                            path: `paket-reklame/show/${response.data.data.id}/`,
+                        })
+                    }).catch((err) => {
+                        ElNotification({ title: 'Error', message: err.response.data.message, type: 'error', duration: 2500, })
+                });
+                resetformUploadBiro()
+                // ElNotification({ title: 'Sukses', message: 'Sukses upload dan mengikuti paket', type: 'success', duration: 2500, })
+                dialogFormUpload.value = false
+              } else {
+                  ElNotification({ title: 'Error', message: 'Gagal mengikuti paket', type: 'error', duration: 2500, })
+              }
+            }).catch((err) => {
+              // console.log(err)
+              ElNotification({ title: 'Error', message: err, type: 'error', duration: 2500, })
             });
-            resetformUploadBiro()
-            ElNotification({ title: 'Sukses', message: 'Sukses upload dan mengikuti paket', type: 'success', duration: 2500, })
-            dialogFormUpload.value = false
-          } else {
-              ElNotification({ title: 'Error', message: 'Gagal upload dan mengikuti paket', type: 'error', duration: 2500, })
+            // // checkdataBiro
           }
-        }).catch((err) => {
-          // console.log(err)
-          ElNotification({ title: 'Error', message: err, type: 'error', duration: 2500, })
-        });
-        // // checkdataBiro
-      }
-      else if(formDataUser.value.jenis_penyelenggara === 'pemilik-reklame' && formDataUser.value.jenis_entitas === 'personal'){
-        // console.log(formUploadPersonal)
+          else if(formDataUser.value.jenis_penyelenggara === 'pemilik-reklame' && formDataUser.value.jenis_entitas === 'personal'){
 
-        checkdataPersonal.validate(formUploadPersonal.value).then(async(result) => {
-          // console.log(result)
-          if (result) {
-            const files = {
-                formPersyaratanAdminstrasi:formUploadPersonal.value.formPersyaratanAdminstrasi,
-                formKTP: formUploadPersonal.value.formKTP,
-                formSuratKuasa: formUploadPersonal.value.formSuratKuasa,
-                formIzinPelakuTeknisBangunan: formUploadPersonal.value.formIzinPelakuTeknisBangunan,
-                formSuratIzinUsahaKonstruksi: formUploadPersonal.value.formSuratIzinUsahaKonstruksi,
-                formPernyataanPeserta:formUploadPersonal.value.formPernyataanPeserta,
-            }
-            
-            const dataID = ref<any>({id:props.id,jenis_penyelenggara:formDataUser.value.jenis_penyelenggara,jenis_entitas:formDataUser.value.jenis_entitas})
-            ApiService.postFormData("referensi/test-file/upload", dataID.value, files)
-                .then((response) => {
-                  dataID.value = response.data.data;
-                    router.push({
-                        path: `paket-reklame/show/${response.data.data.id}/`,
-                    })
-                    ElNotification({ title: 'Success', message: response.data.message, type: 'success', duration: 1500, })
-                }).catch((err) => {
-                    ElNotification({ title: 'Error', message: err.response.data.message, type: 'error', duration: 2500, })
+            checkdataPersonal.validate(formUploadPersonal.value).then(async(result) => {
+              if (result) {
+                const files = {
+                    formPersyaratanAdminstrasi:formUploadPersonal.value.formPersyaratanAdminstrasi,
+                    formKTP: formUploadPersonal.value.formKTP,
+                    formSuratKuasa: formUploadPersonal.value.formSuratKuasa,
+                    formIzinPelakuTeknisBangunan: formUploadPersonal.value.formIzinPelakuTeknisBangunan,
+                    formSuratIzinUsahaKonstruksi: formUploadPersonal.value.formSuratIzinUsahaKonstruksi,
+                    formPernyataanPeserta:formUploadPersonal.value.formPernyataanPeserta,
+                }
+                
+                const dataID = ref<any>({id:props.id,jenis_penyelenggara:formDataUser.value.jenis_penyelenggara,jenis_entitas:formDataUser.value.jenis_entitas})
+                ApiService.post("mitra/penyampaian-dokumen/confirm", {paket_id:idPaket.value})
+                    .then((response) => {
+                        ElNotification({ title: 'Success', message: 'Anda berhasil mendaftar paket ini!', type: 'success', duration: 1500, })
+                      dataID.value = response.data.data;
+                        router.push({
+                            path: `paket-reklame/show/${response.data.data.id}/`,
+                        })
+                    }).catch((err) => {
+                        ElNotification({ title: 'Error', message: err.response.data.message, type: 'error', duration: 2500, })
+                });
+                resetformUploadPersonal()
+                // ElNotification({ title: 'Sukses', message: 'Sukses upload dan mengikuti paket', type: 'success', duration: 2500, })
+                dialogFormUpload.value = false
+              } else {
+                console.log(result)
+                ElNotification({ title: 'Error', message: 'Gagal mengikuti paket', type: 'error', duration: 2500, })
+              }
+            }).catch((err) => {
+              ElNotification({ title: 'Error', message: err, type: 'error', duration: 2500, })
             });
-            resetformUploadPersonal()
-            ElNotification({ title: 'Sukses', message: 'Sukses upload dan mengikuti paket', type: 'success', duration: 2500, })
-            dialogFormUpload.value = false
-          } else {
-            ElNotification({ title: 'Error', message: 'Gagal upload dan mengikuti paket', type: 'error', duration: 2500, })
           }
-        }).catch((err) => {
-          // console.log(err)
-          ElNotification({ title: 'Error', message: err, type: 'error', duration: 2500, })
-        });
-      }
-      else if(formDataUser.value.jenis_penyelenggara === 'pemilik-reklame' && formDataUser.value.jenis_entitas === 'corporate'){
-        checkdataCorporate.validate(formUploadCorporate.value).then(async(result) => {
-          // console.log(result)
-          if (result) {
-            const files = {
-                formPersyaratanAdminstrasi:formUploadCorporate.value.formPersyaratanAdminstrasi,
-                formAktaPendirian: formUploadCorporate.value.formAktaPendirian,
-                formNomorIndukBerusaha: formUploadCorporate.value.formNomorIndukBerusaha,
-                formNomorPokokWajibPajak: formUploadCorporate.value.formNomorPokokWajibPajak,
-                formKTP: formUploadCorporate.value.formKTP,
-                formSuratKuasa: formUploadCorporate.value.formSuratKuasa,
-                formPernyataanPeserta:formUploadCorporate.value.formPernyataanPeserta,
-            }
-            
-            const dataID = ref<any>({id:props.id,jenis_penyelenggara:formDataUser.value.jenis_penyelenggara,jenis_entitas:formDataUser.value.jenis_entitas})
-            ApiService.postFormData("referensi/test-file/upload", dataID.value, files)
-                .then((response) => {
-                  dataID.value = response.data.data;
-                    router.push({
-                        path: `paket-reklame/show/${response.data.data.id}/`,
-                    })
-                    ElNotification({ title: 'Success', message: response.data.message, type: 'success', duration: 1500, })
-                }).catch((err) => {
-                    ElNotification({ title: 'Error', message: err.response.data.message, type: 'error', duration: 2500, })
+          else if(formDataUser.value.jenis_penyelenggara === 'pemilik-reklame' && formDataUser.value.jenis_entitas === 'corporate'){
+            checkdataCorporate.validate(formUploadCorporate.value).then(async(result) => {
+              // console.log(result)
+              if (result) {
+                const files = {
+                    formPersyaratanAdminstrasi:formUploadCorporate.value.formPersyaratanAdminstrasi,
+                    formAktaPendirian: formUploadCorporate.value.formAktaPendirian,
+                    formNomorIndukBerusaha: formUploadCorporate.value.formNomorIndukBerusaha,
+                    formNomorPokokWajibPajak: formUploadCorporate.value.formNomorPokokWajibPajak,
+                    formKTP: formUploadCorporate.value.formKTP,
+                    formSuratKuasa: formUploadCorporate.value.formSuratKuasa,
+                    formPernyataanPeserta:formUploadCorporate.value.formPernyataanPeserta,
+                }
+                
+                const dataID = ref<any>({id:props.id,jenis_penyelenggara:formDataUser.value.jenis_penyelenggara,jenis_entitas:formDataUser.value.jenis_entitas})
+                ApiService.post("mitra/penyampaian-dokumen/confirm", {paket_id:idPaket.value})
+                    .then((response) => {
+                      dataID.value = response.data.data;
+                      ElNotification({ title: 'Success', message: 'Anda berhasil mendaftar paket ini!', type: 'success', duration: 1500, })
+                        router.push({
+                            path: `paket-reklame/show/${response.data.data.id}/`,
+                        })
+                    }).catch((err) => {
+                        ElNotification({ title: 'Error', message: err.response.data.message, type: 'error', duration: 2500, })
+                });
+                resetformUploadCorporate()
+                // ElNotification({ title: 'Sukses', message: 'Sukses upload dan mengikuti paket', type: 'success', duration: 2500, })
+                dialogFormUpload.value = false
+              } else {
+                ElNotification({ title: 'Error', message: 'Gagal mengikuti paket', type: 'error', duration: 2500, })
+              }
+            }).catch((err) => {
+              // console.log(err)
+              ElNotification({ title: 'Error', message: err, type: 'error', duration: 2500, })
             });
-            resetformUploadCorporate()
-            // ElNotification({ title: 'Sukses', message: 'Sukses upload dan mengikuti paket', type: 'success', duration: 2500, })
-            dialogFormUpload.value = false
-          } else {
-            ElNotification({ title: 'Error', message: 'Gagal upload dan mengikuti paket', type: 'error', duration: 2500, })
           }
-        }).catch((err) => {
-          // console.log(err)
-          ElNotification({ title: 'Error', message: err, type: 'error', duration: 2500, })
-        });
-      }
+        } else if (result.isDenied) {
+          Swal.fire('Changes are not saved', '', 'info')
+        }
+      })
+
     };
 
-  onMounted(() => {
-    })
 
   watch(
       () => props.current_timeline,
@@ -763,25 +887,27 @@ export default defineComponent({
         let data = props.current_timeline ? props.current_timeline : {}
         formDataUser.value = props.formUser ? props.formUser : {}
         if(data){
+            // console.log(data)
           status.value = false
           statusDone.value = false
           timelines_process.value = data
           let today = new Date()
           let tanggal_awal = data ? new Date(data.start_date) : null
-            // console.log(data.code)
+          let kode = data.code ? data.code : data.kode ? data.kode : ''
+            // console.log(kode)
           if (tanggal_awal && tanggal_awal > today) {
               status.value = false;
           } 
           else {
               status.value = true;
           }
-          if (data.status === 'Done') {
+          if (data.label_status === 'done') {
               statusDone.value = true;
           } 
           else {
               statusDone.value = false;
           }
-          if(data.status === 'Fail'){
+          if(data.label_status === 'fail'){
             penyampaianDokumenStatus.value = false
             pengumumanVerifikasiStatus.value = false
             verifDokKualifStatus.value = false
@@ -801,7 +927,7 @@ export default defineComponent({
             acceptedStatus.value = false
             rejectedStatus.value = true
           }
-          if(data.code === 'penyampaian-dok-persyaratan' && data.status !== 'Fail'){
+          if(kode === 'penyampaian-dok-persyaratan' && data.label_status !== 'fail'){
               penyampaianDokumenStatus.value = true
               pengumumanVerifikasiStatus.value = false
               verifDokKualifStatus.value = false
@@ -820,7 +946,7 @@ export default defineComponent({
               acceptedStatus.value = false
               rejectedStatus.value = false
           }
-          else if(data.code === 'verif-dok-persyaratan' && data.status !== 'Fail' ){
+          else if(kode === 'verif-dok-persyaratan' && data.label_status !== 'fail' ){
             penyampaianDokumenStatus.value = false
             verifDokKualifStatus.value = true
             pengumumanVerifikasiStatus.value = false
@@ -840,7 +966,7 @@ export default defineComponent({
             acceptedStatus.value = false
             rejectedStatus.value = false
           }
-          else if(data.code === 'pengumuman-dok-persyaratan' && data.status !== 'Fail' ){
+          else if(kode === 'pengumuman-dok-persyaratan' && data.label_status !== 'fail' ){
             penyampaianDokumenStatus.value = false
             verifDokKualifStatus.value = false
             pengumumanVerifikasiStatus.value = true
@@ -860,7 +986,7 @@ export default defineComponent({
             acceptedStatus.value = false
             rejectedStatus.value = false
           }
-          else if(data.code === 'aanwijzing' && data.status !== 'Fail' ){
+          else if(kode === 'aanwijzing' && data.label_status !== 'fail' ){
             penyampaianDokumenStatus.value = false
             pengumumanVerifikasiStatus.value = false
             verifDokKualifStatus.value = false
@@ -880,7 +1006,7 @@ export default defineComponent({
             acceptedStatus.value = false
             rejectedStatus.value = false
           }
-          else if(data.code === 'tinjau-kondisi-existing' && data.status !== 'Fail' ){
+          else if(kode === 'tinjau-kondisi-existing' && data.label_status !== 'fail' ){
             penyampaianDokumenStatus.value = false
             verifDokKualifStatus.value = false
             pengumumanVerifikasiStatus.value = false
@@ -900,7 +1026,7 @@ export default defineComponent({
             acceptedStatus.value = false
             rejectedStatus.value = false
           }
-          else if(data.code === 'pembayaran-jaminan' && data.status !== 'Fail' ){
+          else if(kode === 'pembayaran-jaminan' && data.label_status !== 'fail' ){
             penyampaianDokumenStatus.value = false
             verifDokKualifStatus.value = false
             pengumumanVerifikasiStatus.value = false
@@ -920,7 +1046,7 @@ export default defineComponent({
             acceptedStatus.value = false
             rejectedStatus.value = false
           }
-          else if(data.code === 'verif-pembayaran-jaminan' && data.status !== 'Fail' ){
+          else if(kode === 'verif-pembayaran-jaminan' && data.label_status !== 'fail' ){
             penyampaianDokumenStatus.value = false
             verifDokKualifStatus.value = false
             pengumumanVerifikasiStatus.value = false
@@ -940,7 +1066,7 @@ export default defineComponent({
             acceptedStatus.value = false
             rejectedStatus.value = false
           }
-          else if(data.code === 'pengumuman-mitra-tahap-penawaran' && data.status !== 'Fail' ){
+          else if(kode === 'pengumuman-mitra-tahap-penawaran' && data.label_status !== 'fail' ){
             penyampaianDokumenStatus.value = false
             verifDokKualifStatus.value = false
             pengumumanVerifikasiStatus.value = false
@@ -960,7 +1086,7 @@ export default defineComponent({
             acceptedStatus.value = false
             rejectedStatus.value = false
           }
-          else if(data.code === 'pengembalian-jaminan' && data.status !== 'Fail' ){
+          else if(kode === 'pengembalian-jaminan' && data.label_status !== 'fail' ){
             penyampaianDokumenStatus.value = false
             verifDokKualifStatus.value = false
             pengumumanVerifikasiStatus.value = false
@@ -980,7 +1106,7 @@ export default defineComponent({
             acceptedStatus.value = false
             rejectedStatus.value = false
           }
-          else if(data.code === 'submit-dokumen-penawaran' && data.status !== 'Fail' ){
+          else if(kode === 'submit-dokumen-penawaran' && data.label_status !== 'fail' ){
             penyampaianDokumenStatus.value = false
             verifDokKualifStatus.value = false
             pengumumanVerifikasiStatus.value = false
@@ -1000,7 +1126,7 @@ export default defineComponent({
             acceptedStatus.value = false
             rejectedStatus.value = false
           }
-          else if(data.code === 'open-dokumen-penawaran' && data.status !== 'Fail' ){
+          else if(kode === 'open-dokumen-penawaran' && data.label_status !== 'fail' ){
             penyampaianDokumenStatus.value = false
             verifDokKualifStatus.value = false
             pengumumanVerifikasiStatus.value = false
@@ -1020,7 +1146,7 @@ export default defineComponent({
             acceptedStatus.value = false
             rejectedStatus.value = false
           }
-          else if(data.code === 'pengembalian-jaminan-penawaran' && data.status !== 'Fail' ){
+          else if(kode === 'pengembalian-jaminan-penawaran' && data.label_status !== 'fail' ){
             penyampaianDokumenStatus.value = false
             verifDokKualifStatus.value = false
             pengumumanVerifikasiStatus.value = false
@@ -1039,7 +1165,7 @@ export default defineComponent({
             acceptedStatus.value = false
             rejectedStatus.value = false
           }
-          else if(data.code === 'penetapan-mitra-pemenang' && data.status !== 'Fail' ){
+          else if(kode === 'penetapan-mitra-pemenang' && data.label_status !== 'fail' ){
             penyampaianDokumenStatus.value = false
             verifDokKualifStatus.value = false
             pengumumanVerifikasiStatus.value = false
@@ -1059,7 +1185,7 @@ export default defineComponent({
             acceptedStatus.value = false
             rejectedStatus.value = false
           }
-          else if(data.code === 'pelunasan' && data.status !== 'Fail'){
+          else if(kode === 'pelunasan' && data.label_status !== 'fail'){
             penyampaianDokumenStatus.value = false
             verifDokKualifStatus.value = false
             pengumumanVerifikasiStatus.value = false
@@ -1079,7 +1205,7 @@ export default defineComponent({
             acceptedStatus.value = false
             rejectedStatus.value = false
           }
-          else if(data.code === 'verif-pembayaran-pelunasan' && data.status !== 'Fail'){
+          else if(kode === 'verif-pembayaran-pelunasan' && data.label_status !== 'fail'){
             penyampaianDokumenStatus.value = false
             verifDokKualifStatus.value = false
             pengumumanVerifikasiStatus.value = false
@@ -1099,7 +1225,7 @@ export default defineComponent({
             acceptedStatus.value = false
             rejectedStatus.value = false
           }
-          else if(data.code === 'penandatanganan-pks' && data.status !== 'Fail' ){
+          else if(kode === 'penandatanganan-pks' && data.label_status !== 'fail' ){
             penyampaianDokumenStatus.value = false
             verifDokKualifStatus.value = false
             pengumumanVerifikasiStatus.value = false
@@ -1163,8 +1289,27 @@ export default defineComponent({
       rejectedStatus ,
       statusDone,
       verifPembayaranJaminanStatus,
-      pengembalianUangJaminanStatus
+      pengembalianUangJaminanStatus,
+      
+      setFormUploadPernyataan,
+      setUploadaktaPendirian,
+      setUploadNIB,
+      setUploadNPWP,
+      setUploadPernyataanPeserta,
+      setUploadIPTB,
+      setUploadSIUJK,
+      setUploadNPWPD,
+      setUploadRekeningPerusahaan,
+
+      setUploadKTP,
+      setUploadSuratKuasa,
+      
     };
   },
 });
 </script>
+<style>
+.swal2-container {
+  z-index: 20000 !important;
+}
+</style>

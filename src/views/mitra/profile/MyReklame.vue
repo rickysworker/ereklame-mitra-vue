@@ -15,11 +15,32 @@
                 :src="getAssetPath('media/icons/duotune/general/gen021.svg')"
                 />
             </span>
-            <input type="text"
+            <!-- <input type="text"
                 class="form-control form-control-solid w-250px ps-15"
-                placeholder="Search"/>
-
-            <div class="mx-2">
+                placeholder="Search"/> -->
+                <el-select 
+                  placeholder="Cari Berdasarkan"
+                  size="large"
+                  v-model="searchBy.label"
+                  id="searchByCari" 
+                  class="form-control-solid"
+                  style="width: 150px">
+                  <el-option
+                    v-for="item in optionsSelectCari"
+                    :key="item.value"
+                    :label="item.label"
+                    :value="item.value"
+                  />
+                </el-select>
+                <div class="d-flex align-items-center position-relative w-550px">
+                    <span class="svg-icon svg-icon-1 position-absolute ms-6">
+                        <i class="bi bi-search fs-2"></i>
+                    </span>
+                    <input type="text" v-model="searchBy.value"
+                    class="form-control form-control-solid w-100 ps-15" @keyup.enter="handleEnterSearch"
+                    placeholder="Tentukan dan ketikan kata kunci pencarian, kemudian tekan 'enter' ..." clearable/>
+                </div>
+            <!-- <div class="mx-2">
                 <select class="form-select form-select-solid select2-hidden-accessible" >
                     <option label="" value="">Filter Status</option>
                     <option label="Approved" value="1">Approved</option>
@@ -27,7 +48,7 @@
                     <option label="In Process" value="3">In Process</option>
                     <option label="Rejected" value="4">Rejected</option>
                 </select>
-            </div>
+            </div> -->
         </div>
         
         <!--end::Search-->
@@ -38,18 +59,17 @@
       <!--begin::Card body-->
       <div class="card-body p-9">
         <!--begin::Table container-->
-      <div class="table-responsive">
+      <div class="table-responsive" v-loading="loading">
         <!--begin::Table-->
         <table class="table table-row-dashed align-middle gs-0 gy-3 my-0">
           <!--begin::Table head-->
           <thead>
             <tr class="fs-7 fw-bold text-gray-400 border-bottom-0">
-              <th class="p-0 pb-3 min-w-175px text-start">NAMA PAKET</th>
-              <th class="p-0 pb-3 min-w-100px text-start">DESKRIPSI</th>
+              <th class="p-0 pb-3 min-w-250px text-start">NAMA PAKET</th>
               <th class="p-0 pb-3 min-w-100px text-end">JUMLAH OBJECT</th>
-              <th class="p-0 pb-3 min-w-100px text-end">WAKTU MULAI</th>
-              <th class="p-0 pb-3 min-w-100px text-end">WAKTU SELESAI</th>
-              <th class="p-0 pb-3 min-w-175px text-end pe-12">STATUS</th>
+              <th class="p-0 pb-3 min-w-100px text-end">MASA PAKET</th>
+              <th class="p-0 pb-3 min-w-100px text-end">NOMINAL BATAS BAWAH</th>
+              <!-- <th class="p-0 pb-3 min-w-175px text-end pe-12">STATUS</th> -->
               <th class="p-0 pb-3 w-50px text-end">VIEW</th>
             </tr>
           </thead>
@@ -57,36 +77,33 @@
 
           <!--begin::Table body-->
           <tbody>
-            <template v-for="(row, i) in table" :key="i">
+            <template v-for="(row, i) in dataSet.data" :key="i">
               <tr>
                 <td>
                   <div class="d-flex align-items-center">
                     <div class="symbol symbol-50px me-3">
-                      <img :src="row.img" class="" alt="" />
+                      <img :src="row.cover?.url" class="" alt="" />
                     </div>
 
                     <div class="d-flex justify-content-start flex-column">
-                      <a
-                        href="#"
-                        class="text-gray-800 fw-bold text-hover-primary mb-1 fs-6"
-                        >{{ row.title }}</a
-                      >
-                      <span class="text-gray-400 fw-semibold d-block fs-7">{{
+                      <router-link :to="`/paket-reklame/show/${row.id}`">
+                        <a
+                          :href="`/paket-reklame/show/${row.id}`"
+                          class="text-gray-800 fw-bold text-hover-primary mb-1 fs-6"
+                          >{{ row.nama_paket }}</a
+                        >
+                      </router-link>
+                      <!-- <span class="text-gray-400 fw-semibold d-block fs-7">{{
                         row.name
-                      }}</span>
+                      }}</span> -->
                     </div>
                   </div>
-                </td>
-
-                <td class="text-start pe-0">
-                  <span class="text-gray-600 fw-bold fs-6"
-                    >{{ row.description }}</span>
                 </td>
 
                 <td class="text-end pe-0">
                   <!--begin::Label-->
                   <span class="badge badge-light-success fs-base" >
-                    {{ row.countobject }}
+                    {{ row.total_objek }}
                   </span>
                   <!--end::Label-->
                 </td>
@@ -94,7 +111,7 @@
                 <td class="text-end pe-0">
                   <!--begin::Label-->
                   <span class="badge badge-light-success fs-base" >
-                    {{ row.startdate }}
+                    {{ row.masa_sewa_tahun }} Tahun {{ row.masa_sewa_hari }} Hari
                   </span>
                   <!--end::Label-->
                 </td>
@@ -102,30 +119,32 @@
                 <td class="text-end pe-0">
                   <!--begin::Label-->
                   <span class="badge badge-light-danger fs-base" >
-                    {{ row.enddate }}
+                      {{  parserColumnValue('numberNoFractionCurrency', row.nilai_batas_bawah) }}
                   </span>
                   <!--end::Label-->
                 </td>
-                <td class="text-end pe-12">
+                <!-- <td class="text-end pe-12">
                   <span
-                    :class="`badge py-3 px-4 fs-7 badge-light-${row.status.state}`"
-                    >{{ row.status.label }}</span
+                    class="badge badge-light-info"
+                    >{{checkStatus(row.status_paket) }}</span
                   >
-                </td>
+                </td> -->
 
                 <td class="text-end">
-                  <a
-                    h="#"
-                    class="btn btn-sm btn-icon btn-bg-light btn-active-color-primary w-30px h-30px"
-                  >
-                    <span class="svg-icon svg-icon-5 svg-icon-gray-700">
-                      <inline-svg
-                        :src="
-                          getAssetPath('media/icons/duotune/arrows/arr001.svg')
-                        "
-                      />
-                    </span>
-                  </a>
+                  <router-link :to="`/paket-reklame/show/${row.id}`">
+                    <a
+                      :href="`/paket-reklame/show/${row.id}`"
+                      class="btn btn-sm btn-icon btn-bg-light btn-active-color-primary w-30px h-30px"
+                    > 
+                      <span class="svg-icon svg-icon-5 svg-icon-gray-700">
+                        <inline-svg
+                          :src="
+                            getAssetPath('media/icons/duotune/arrows/arr001.svg')
+                          "
+                        />
+                      </span>
+                    </a>
+                    </router-link>
                 </td>
               </tr>
             </template>
@@ -137,10 +156,10 @@
         <el-pagination
         v-model:current-page="currentPage4"
         v-model:page-size="pageSize4"
-        :page-sizes="[10, 20, 30, 40]"
+        :page-sizes="[5, 10, 20, 30]"
         :background="background"
         layout="total, sizes, prev, pager, next, jumper"
-        :total="100"
+        :total="dataPagin?.record_total"
         @size-change="handleSizeChange"
         @current-change="handleCurrentChange"
         />
@@ -155,7 +174,10 @@
   
   <script lang="ts">
   import { getAssetPath } from "@/core/helpers/assets";
-  import { defineComponent,ref} from "vue";
+  import ApiService from "@/core/services/ApiService";
+  import { defineComponent,ref, onMounted} from "vue";
+  import { parserColumnValue } from "@/core/helpers/parser";
+import { ElNotification } from "element-plus";
 
   export default defineComponent({
     name: "my Reklame",
@@ -166,8 +188,8 @@
         className: { type: String, required: false },
     },
     setup() {
-        const currentPage4 = ref(4)
-        const pageSize4 = ref(10)
+        const currentPage4 = ref(1)
+        const pageSize4 = ref(5)
         const background = ref(true)
         const table = [
       {
@@ -257,35 +279,169 @@
       },
         ];
 
-        const handleSizeChange = (val: number) => {
-            console.log(`${val} items per page`)
-        }
-        const handleCurrentChange = (val: number) => {
-            console.log(`current page: ${val}`)
+        const searchBy = ref<any>({
+          value:'',
+          label:''
+        })
+
+        const optionsSelectCari = ref<any>(
+          [
+            {
+              value: 'nama_paket',
+              label: 'Nama Paket',
+            },
+            {
+              value: 'deskripsi_paket',
+              label: 'Deskripsi',
+            },
+          ]
+        )
+        
+        const dataSet = ref<any>({data:[]})
+        const search = ref<string>("");
+        const loading = ref(true)
+        const sendData = ref<any>(
+          {
+              "search": null,
+              "search_by" : "",
+              "item_per_page": pageSize4.value,
+              "page" : currentPage4.value,
+              "filter_fields" : [
+                {
+                  "field_name" : "ref_status",
+                  "operator":"=",
+                  "value" : 2 // 1,2,3,4
+                },
+              ],
+              "sort_by" : "created_at",
+              "sort" : 'DESC'
+            }
+        );
+        const dataPagin =ref<any>(
+          {item_per_page: 5,
+            page: 1,
+            page_total: 1,
+            record_shown: 2,
+            record_total: 0
+          }
+        )
+        onMounted(async() => {
+          const load = await loadDataList()
+            if(load){
+              dataSet.value = load
+              // console.log(dataSet.value)
+              loading.value = false
+            }
+        })
+        const loadDataList = async () => {
+          return new Promise((resolve, reject) => {
+            setTimeout(() => {
+              ApiService.post('/paket/list-on-mitra',  sendData.value ).then((resp) => {
+                // console.log(resp.data)
+                let resApi = {};
+                  if (resp.status === 200) {
+                    if(resp.data.success === false){
+                      resApi = {
+                        data: {},
+                        message: 'Data Tidak Ditemukan',
+                        status : resp.status
+                      }
+                    }
+                    else{
+                      resApi = {
+                        data: resp.data.data,
+                        message: 'Data Ditemukan',
+                        status : resp.status
+                      };
+                      dataPagin.value = resp.data.record_information
+                    }
+                  } else {
+                    resApi = {
+                      data: {},
+                      message: 'Data Tidak Ditemukan',
+                      status : 404
+                    }
+                  }
+                resolve(resApi); 
+              }).catch((err) => {
+                
+              })
+            }, 500);
+          });
         }
 
-        const search = ref<string>("");
-        const searchItems = () => {
-          // table.value.splice(0, table.value.length, ...initCustomers.value);
-          // if (search.value !== "") {
-          //     let results: Array<ICustomer> = [];
-          //     for (let j = 0; j < table.value.length; j++) {
-          //     if (searchingFunc(tableData.value[j], search.value)) {
-          //         results.push(tableData.value[j]);
-          //     }
-          //     }
-          //     tableData.value.splice(0, tableData.value.length, ...results);
-          // }
-        };
+ 
+        const handleEnterSearch = async() =>{
+          loading.value = true
+          if(searchBy.value.label){
+            sendData.value.search = searchBy.value.value
+            sendData.value.search_by = searchBy.value.label
+    
+            const load = await loadDataList()
+            
+            if(load){
+              dataSet.value = load
+            }
+            loading.value = false
+          }
+          else{
+            loading.value = false
+            // document.getElementById('myInput').focus();
+            ElNotification({ title: 'Attention', message: 'Silahkan pilih pencarian', type: 'warning', duration: 1500, })
+            
+          }
+        }
+        
+        const handleSizeChange = async(val: number) => {
+            //  console.log(`${val} items per page`)
+            loading.value = true
+            // console.log(`current page: ${val}`)
+            sendData.value.item_per_page = val
+            const load = await loadDataList()
+            if(load){
+              dataSet.value = load
+              loading.value = false
+            }
+        }
+    
+        const handleCurrentChange = async(val: number) => {
+            loading.value = true
+            // console.log(`current page: ${val}`)
+            sendData.value.page = val
+            const load = await loadDataList()
+            if(load){
+              dataSet.value = load
+              loading.value = false
+            }
+        }
+
+        // const checkStatus = (val) => {
+        //   if(val === 'open'){
+        //     return 'Berlangsung'
+        //   }
+        //   if(val === 'fail'){
+        //     return 'Berlangsung'
+        //   }
+        // };
+
+        
 
       return {
+        loading,
         table,
+        dataSet,
         currentPage4,
         pageSize4,
+        searchBy,
         background,
         handleSizeChange,
         handleCurrentChange,
         getAssetPath,
+        parserColumnValue,
+        handleEnterSearch,
+        optionsSelectCari,
+        dataPagin,
+        // checkStatus
       };
     },
   });

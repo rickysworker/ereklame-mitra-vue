@@ -36,6 +36,7 @@
                 </div>
                 
             </div>
+            
             <div  class="d-flex flex-column flex-xl-row-fluid ">
                 <template v-if="activeConfigPage.kode ">
                     <div class="animated card border border-gray-300 min-h-500px">
@@ -122,8 +123,20 @@
                                     </div>
                                 </template>
                                 <div v-if="tableData.length > 0" class="px-1">
-                                    <el-pagination :page-sizes="[5, 10, 50, 100, 200, 500]" :small="false"
-                                        layout="total, prev, pager, next, sizes" :total="400" />
+                                    <div class="d-flex align-items-center position-relative w-100 gap-4">
+                                        <span>{{textpagination}}</span>
+                                        <el-pagination
+                                        size="small"
+                                        v-model:current-page="currentPage4"
+                                        v-model:page-size="pageSize4"
+                                        :page-sizes="[5, 10, 15, 20]"
+                                        :background="background"
+                                        layout=" sizes, prev, pager, next, jumper"
+                                        :total="totalPagination"
+                                        @size-change="handleSizeChange"
+                                        @current-change="handleCurrentChange"
+                                        />
+                                        </div>
                                 </div>
                             </div>
 
@@ -165,123 +178,36 @@ export default defineComponent({
         const route = useRoute();
         const router = useRouter();
         const cfgMenus = ref<any>(router.currentRoute.value.query.cfgMenu)
-        const configMenus = [
-            {
-                id: "verif-dok-kualif",
-                bIcon: "bi-easel2",
-                title: "Verifikasi Dokumen Kualifikasi",
-                desc: "JAMC melakukan verifikasi dokumen setiap mitra yang mengikuti paket reklame, apakah sesuai atau tidak sesuai. ",
-                jumlah: 2,
-            },
-            {
-                id: "pengumuman-hasil-kualif",
-                bIcon: "bi-easel2",
-                title: "Pengumuman Hasil Verifikasi",
-                desc: "JAMC mengumumkan hasil verifikasi dokumen persyaratan administrasi",
-                jumlah: 3,
-            },
-            {
-                id: "aanwijzing",
-                bIcon: "bi-easel2",
-                title: "Aanwijzing",
-                desc: "JAMC dan Mitra melakukan tahap Anwijzing secara online",
-                jumlah: 3,
-            },
-            {
-                id: "tinjau-kondisi-existing",
-                bIcon: "bi-easel2",
-                title: "Peninjauan Kondisi Existing",
-                desc: "Peninjauan Kondisi Eksisting dilakukan terhadap JPO dan Flyover. Peninjauan dilakukan oleh JAMC dan Mitra",
-                jumlah: 3,
-            },
-            {
-                id: "pembayaran-jaminan",
-                bIcon: "bi-easel2",
-                title: "Pembayaran Uang Jaminan",
-                desc: "Mitra melakukan pembayaran uang jaminan sebesar 20% dari nilai batas bawah",
-                jumlah: 3,
-            },
-            {
-                id: "verif-pembayaran-jaminan",
-                bIcon: "bi-easel2",
-                title: "Verifikasi Pembayaran Uang Jaminan",
-                desc: "JAMC melakukan verifikasi jaminan setiap mitra",
-                jumlah: 3,
-            },
-            {
-                id: "pengumuman-mitra-tahap-penawaran",
-                bIcon: "bi-easel2",
-                title: "Pengumuman Mitra Tahap Penawaran",
-                desc: "JAMC mengumumkan Mitra Yang Dapat Mengikuti Tahapan Penawaran berdasarkan hasil verifikasi uang pembayaran",
-                jumlah: 4,
-            },
-            {
-                id: "pengembalian-uang-jaminan-penawaran",
-                bIcon: "bi-easel2",
-                title: "Pengembalian Uang Jaminan Penawaran",
-                desc: "JAMC melakukan pengembalian uang jaminan kepada peserta yang dinyatakan tidak sesuai berdasarkan hasil verifikasi",
-                jumlah: 3,
-            },
-            
-            {
-                id: "submit-dokumen-penawaran",
-                bIcon: "bi-easel2",
-                title: "Penyampaian Dokumen Penawaran",
-                desc: "Mitra menginput nilai penawaran harga sewa titik reklame dan menyampaikan dokumen penawaran",
-                jumlah: 3,
-            },
-            {
-                id: "open-dokumen-penawaran",
-                bIcon: "bi-easel2",
-                title: "Verifikasi Dokumen Penawaran",
-                desc: "JAMC melakukan verifikasi dokumen penawaran harga sewa titik reklame",
-                jumlah: 3,
-            },
-            
-            {
-                id: "penetapan-mitra-pemenang",
-                bIcon: "bi-easel2",
-                title: "Penetapan Mitra Pemenang",
-                desc: "Proses verifikasi oleh kasatpel, kepala JAMC, dan Kepala BPAD untuk menetapkan mitra pemenang",
-                jumlah: 4,
-            },
-            {
-                id: "pengembalian-uang-jaminan",
-                bIcon: "bi-easel2",
-                title: "Pengembalian Uang Jaminan",
-                desc: "JAMC melakukan pengembalian uang jaminan kepada peserta yang dinyatakan tidak sesuai berdasarkan hasil verifikasi.",
-                jumlah: 3,
-            },
-            {
-                id: "pelunasan",
-                bIcon: "bi-easel2",
-                title: "Pembayaran Uang Pelunasan",
-                desc: "Mitra melakukan pembayaran uang pelunasan uang sewa titik reklame dan melakukan upload Bukti Bayar",
-                jumlah: 3,
-            },
-            
-            {
-                id: "verif-pelunasan",
-                bIcon: "bi-easel2",
-                title: "Verifikasi Uang Pelunasan",
-                desc: "Lorem ipsum dolor sit amet consectetur adipiscing elit velit varius rhoncus",
-                jumlah: 3,
-            },
-            {
-                id: "penandatanganan-pks",
-                bIcon: "bi-easel2",
-                title: "Penandatanganan PKS",
-                desc: "Lorem ipsum dolor sit amet consectetur adipiscing elit velit varius rhoncus",
-                jumlah: 3,
-            },
-        ];
         const configMenu = ref<any>()
         const activeConfigPage = ref<any>()
         const loadMenuConfig = ref<Boolean>(false)
+        const codeTL = ref(cfgMenus.value ? cfgMenus.value : '')
+        const tableData = ref<any>([{}])
+        const loadingTable = ref<Boolean>(false);
+        const dlgFilterVisible = ref<Boolean>(false);
+        const formFilter = ref<any>({});
+        const data = dataTemplate
+        const recordInfo = ref<any>({});
+
+        const currentPage4 = ref(1)
+        const pageSize4 = ref(5)
+        const background = ref(true)
+
+        const textpagination = ref()
+        const totalPagination = ref<number>(0)
+        const payloads = ref<any>({
+            "kode": codeTL.value,
+            "search": null,
+            "search_by" : "nama_paket",
+            "item_per_page": pageSize4.value,
+            "page" : currentPage4.value,
+            "filter_fields" : [
+            ],
+            "sort_by" : "kode",
+            "sort" : "ASC"
+        });
 
         onMounted(() => {
-            let datapush = [{}]
-            let data = router.currentRoute.value.query.cfgMenu
             ApiService.post('/config/timeline/dataset', { }).then((resp) => {
                 // console.log('timeline',resp.data.data)
                 if (resp.status === 200) {
@@ -289,50 +215,14 @@ export default defineComponent({
                     configMenu.value.splice(0,1)
                     activeConfigPage.value = configMenu.value[0]
                     loadMenuConfig.value = true
-                    // console.log(loadMenuConfig.value)
-                    if(!data){
-                        for(let item of dataTemplate){
-                            if(item.timeline_process === "verif-dok-persyaratan"){
-                                for(let data of item.timeline){
-                                    if(data.code === "verif-dok-persyaratan"
-                                    // && ( new Date() <= new Date(data.end_date) )
-                                    ){
-                                        datapush.push(item)
-                                    }
-                                }
-                            }
-                        }
-                        switchConfigMenu(configMenu.value[0])
-                    }
-                    else{
-                        for(let item of configMenu.value){
-                            if(item.kode === data){
-                                switchConfigMenu(item)
-                            }
-                        }
-                        for(let item of dataTemplate){
-                            if(item.timeline_process === data){
-                                for(let data2 of item.timeline){
-                                    if(data2.code === data  
-                                    // && ( new Date() <= new Date(data2.end_date) )
-                                    ){
-                                        datapush.push(item)
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    
-                    // console.log(data)
-                    datapush.splice(0,1)
-                    // console.log(datapush)
-                    tableData.value = datapush
+
+                    getTableData();
                 }
                 else {
                     ElNotification({ title: 'Error', message: resp.data.massage, type: 'error', duration: 1500, })
                   }
             }).catch((error) => {
-                console.log('Error:', error);
+                // console.log('Error:', error);
                   Swal.fire({
                     title: "<strong><u>Error Message</u></strong>",
                     icon: "error",
@@ -342,48 +232,9 @@ export default defineComponent({
                     `,
                    });
             })
-            // console.log(router.currentRoute.value)
-            // if(!data){
-            //     for(let item of dataTemplate){
-            //         if(item.timeline_process === 'verif-dok-kualif'){
-            //             for(let data of item.timeline){
-            //                 if(data.code === 'verif-dok-kualif'  
-            //                 // && ( new Date() <= new Date(data.end_date) )
-            //                 ){
-            //                     datapush.push(item)
-            //                 }
-            //             }
-            //         }
-            //     }
-            //     switchConfigMenu(configMenu[0])
-            // }
-            // else{
-            //     for(let item of configMenu){
-            //         if(item.id === data){
-            //             switchConfigMenu(item)
-            //         }
-            //     }
-            //     for(let item of dataTemplate){
-            //         if(item.timeline_process === data){
-            //             for(let data2 of item.timeline){
-            //                 if(data2.code === data  
-            //                 // && ( new Date() <= new Date(data2.end_date) )
-            //                 ){
-            //                     datapush.push(item)
-            //                 }
-            //             }
-            //         }
-            //     }
-            // }
-            
-            // // console.log(data)
-            // datapush.splice(0,1)
-            // // console.log(datapush)
-            // tableData.value = datapush
             
         });
         
-        const tableData = ref<any>([{}])
         // const tableData = ref<any>([
         //     {
         //         id: 1,
@@ -434,64 +285,91 @@ export default defineComponent({
             router.push({ path: `/my-reklame`, query: { cfgMenu: menu.kode } });
             activeConfigPage.value = menu;
             let datapush = [{}]
-            for(let item of dataTemplate){
-                if(menu.kode === item.timeline_process){
-                    for(let data of item.timeline){
-                        if(data.code === menu.kode  
-                        // && ( new Date() <= new Date(data.end_date) )
-                        ){
-                            datapush.push(item)
-                        }
-                    }
-                }
-            }
-            datapush.splice(0,1)
-            // console.log(datapush)
-            tableData.value = datapush
-            // Then Get Data Base Menu
+            payloads.value.kode = menu.kode
             getTableData();
         }
         const classMenu = (menu) => {
             let cls = '';
-            if (menu.id == route.query.cfgMenu) {
+            if (menu.kode == route.query.cfgMenu) {
                 cls += 'cursor-pointer text-primary rounded bg-hover-light-primary fw-bold'
             }
             return cls;
         }
 
         /* Get Data */
-        const loadingTable = ref<Boolean>(false);
-        const dlgFilterVisible = ref<Boolean>(false);
-        const formFilter = ref<any>({});
-        const data = dataTemplate
-        const recordInfo = ref<any>({});
-        const payloads = ref<any>({
-            search: null,
-            filter_fields: [],
-            sort_by: 'label',
-            sort: 'ASC',
-            page: 1,
-            item_per_page: 10
-        });
-        const getTableData = (params: any = null) => {
+        
+        const getTableData = () => {
             // tableData.value = [];
-            payloads.value = { ...payloads.value, ...params };
+            let data = payloads.value
             loadingTable.value = true;
-
             setTimeout(() => {
-                loadingTable.value = false;
+                console.log(payloads.value)
+                ApiService.post('/mitra/getPaketByKdTimeline', data ).then((resp) => {
+                    console.log('test',resp.data)
+                    let resApi = {};
+                    if (resp.status === 200) {
+                        if(resp.data.success === false){
+                            resApi = {
+                                data: {},
+                                message: 'Data Tidak Ditemukan',
+                                status : resp.status
+                            }
+                        }
+                        else{
+                            tableData.value = resp.data.data,
+                            // console.log(tableData.value)
+
+                            textpagination.value = 'Menampilkan ' + resp.data.record_information.record_shown + ' dari ' + resp.data.record_information.record_total + ' total data'
+                            totalPagination.value = resp.data.record_information.record_total
+                            resApi = {
+                                data: resp.data.data,
+                                message: 'Data Ditemukan',
+                                status : resp.status
+                            };  
+                        }
+                    } else {
+                        resApi = {
+                            data: {},
+                            message: 'Data Tidak Ditemukan',
+                            status : 404
+                        }
+                    }
+
+                    loadingTable.value = false;
+                }).catch((err) => {
+
+                    loadingTable.value = false;
+                })
             }, 500);
         };
 
-        onMounted(() => {
-            getTableData();
-        })
 
+        watch(
+            () => codeTL.value,
+            () => {
+                getTableData();
+                
+            },
+            { deep: true } // Enable deep watch
+        );
 
+     const handleSizeChange = async(val: number) => {
+        //  console.log(`${val} items per page`)
+        //  loading.value = true
+         // console.log(`current page: ${val}`)
+         getTableData();
+     }
+ 
+     const handleCurrentChange = async(val: number) => {
+        getTableData();
+     }
+ 
       
         return {
+            codeTL,
             route,
             configMenu,
+            payloads,
             switchConfigMenu,
             activeConfigPage,
             classMenu,
@@ -499,8 +377,14 @@ export default defineComponent({
             parserColumnValue,
             loadingTable,
             tableData,
-            configMenus,
             loadMenuConfig,
+            pageSize4,
+            currentPage4,
+            textpagination,
+            totalPagination,
+            background,
+            handleSizeChange,
+            handleCurrentChange
         }
     }
 })
