@@ -25,70 +25,91 @@
    <div class="card-body">
      <div v-loading='loading' 
        element-loading-text="Sedang Memuat..."
-       class="pt-5 row g-5 mt-2 animated ">
-       <template v-for="(item, index) in dataList.data" :key="item">
-         <div class="col-12 col-md-4">
-           <div class="card card-rounded-top shadow-sm h-100 hover-elevate-up">
-             <div class="p-0 overlay overflow-hidden ">
-               <div class="overlay-wrapper">
-                 <img :src="checkCover(item.cover)" alt="" class="w-100 rounded h-250px" style="object-fit: cover;"/>
-               </div>
-               <div class="overlay-layer bg-dark bg-opacity-25 align-items-center justify-content-center">
-                 <div class="d-flex flex-grow-1 flex-center py-5">
-                   <router-link :to="`/paket-reklame/show/${item.id}`">
-                     <span class="btn btn-light-primary btn-shadow ms-2">Detail Paket</span>
-                   </router-link>
-                 </div>
-               </div>
-             </div>
-             <div class="card-body p-5 d-flex flex-column">
-               <div clas s="text-truncate mb-5">
-                 <span class="fs-4 fs-lg-2 fw-bolder">{{ item.nama_paket }}</span>
-               </div>
-               <div class="fs-5">
- 
-                 {{ truncatedWords(item.deskripsi_paket)}}
-                 <!-- {{  }} -->
-               </div>
-             </div>
-             <div class="d-flex justify-content-end px-5">
-               <div class="d-flex badge badge-light-warning text-dark">
-                 <i class="bi bi-stopwatch-fill fs-3 me-2 text-danger"></i>Periode :
-                 {{ convertTime(item.all_timeline[0].start_date) }} - {{ convertTime(item.all_timeline[0].end_date) }}
-               </div>
-             </div>
-             <div class="card-footer p-5 d-flex flex-column gap-2">
-               <div class="fs-6 d-flex flex-column flex-md-row flex-wrap justify-content-between gap-4">
-                 <dd class="row col-12 col-lg-12">
-                   <label class="col-7 col-md-7 fs-7 w-lg-200px"><i class='bi bi-cash text-primary'></i>&nbsp; Nilai Batas Bawah</label>
-                   <span class="col-1 col-md-1 fs-7" style="text-align: right;">:</span>
-                   <span class="col-4 col-md-4 fs-7 badge badge-light-primary fw-bold">{{
-                       parserColumnValue('numberNoFractionCurrency', item.nilai_batas_bawah) }}
-                   </span>
-                 </dd>
-                 <dd class="row col-12 col-lg-12">
-                   <label class="col-6 col-md-6 fs-7 w-lg-200px ">
-                   <i class=' bi bi-hourglass-split text-danger'></i>  &nbsp;Masa Sewa</label>
-                   <span class="col-1 col-md-1 fs-7" style="text-align: right;">:</span>
-                   <span class="col-4 col-md-4 fs-7 badge badge-light-danger fw-bold" >{{item.masa_sewa_tahun }} Tahun {{item.masa_sewa_hari }} Hari</span>
-                 </dd>
-                 <dd class="row col-12 col-lg-12">
-                   <label class="col-md-7 col-7 fs-7 w-lg-200px">
-                   <i class='bi bi-projector-fill text-info fs-7'></i> &nbsp;Jumlah Objek</label>
-                   <span class="col-1 col-md-1 fs-7" style="text-align: right;">:</span>
-                   <span class="col-md-4 col-4 fs-7 badge badge-light-info fw-bold">{{ item.total_objek }} </span>
-                 </dd>
-                 <dd class="row col-12 col-lg-12">
-                   <label class="col-md-7 col-7 fs-7 w-lg-200px "> 
-                   <i class='bi bi-projector-fill text-primary fs-7'></i> &nbsp;Surat Pengumuman Paket</label>
-                   <span class="col-1 col-md-1 fs-7" style="text-align: right;">:</span>
-                   <a :href=item.file_pengumuman_paket class="col-4 col-md-4 badge badge-light-primary fw-bold fs-7" target="_blank" download>{{truncatedWordsDoc(item.nama_file_pengumuman_paket)}} &nbsp;</a>
-                 </dd>
-               </div>
-             </div>
-           </div>
-         </div>
-       </template>
+       class="mt-2 animated ">
+
+      <div v-if="dataList.data.length > 0" class="pt-5 row g-5 ">
+        <template v-for="(item, index) in dataList.data" :key="item">
+          <div class="col-12 col-md-4">
+            <div class="card card-rounded-top shadow-sm h-100 hover-elevate-up">
+              <div class="p-0 overlay overflow-hidden ">
+                <div class="overlay-wrapper">
+                  <img :src="checkCover(item.cover)" alt="" class="w-100 rounded h-250px" style="object-fit: cover;"/>
+                </div>
+                <div class="overlay-layer bg-dark bg-opacity-25 align-items-center justify-content-center">
+                  <div class="d-flex flex-grow-1 flex-center py-5">
+                    <router-link :to="`/paket-reklame/show/${item.id}`">
+                      <span class="btn btn-light-primary btn-shadow ms-2">Detail Paket</span>
+                    </router-link>
+                  </div>
+                </div>
+              </div>
+              <div class="card-body p-5 d-flex flex-column">
+                <div clas s="text-truncate mb-5">
+                  <span class="fs-4 fs-lg-2 fw-bolder">{{ item.nama_paket }}</span>
+                </div>
+                <div class="fs-5">
+  
+                  {{ truncatedWords(item.deskripsi_paket)}}
+                  <!-- {{  }} -->
+                </div>
+              </div>
+              <div class="d-flex justify-content-end px-5">
+                <div class="d-flex badge badge-light-warning text-dark">
+                  <i class="bi bi-stopwatch-fill fs-3 me-2 text-danger"></i>Periode :
+                  {{ convertTime(item.all_timeline[0].start_date) }} - {{ convertTime(item.all_timeline[0].end_date) }}
+                </div>
+              </div>
+              <div class="card-footer p-5 d-flex flex-column gap-2">
+                <div class="fs-6 d-flex flex-column flex-md-row flex-wrap justify-content-between gap-4">
+                  <dd class="row col-12 col-lg-12">
+                    <label class="col-7 col-md-7 fs-7 w-lg-200px"><i class='bi bi-cash text-primary'></i>&nbsp; Nilai Batas Bawah</label>
+                    <span class="col-1 col-md-1 fs-7" style="text-align: right;">:</span>
+                    <span class="col-4 col-md-4 fs-7 badge badge-light-primary fw-bold">{{
+                        parserColumnValue('numberNoFractionCurrency', item.nilai_batas_bawah) }}
+                    </span>
+                  </dd>
+                  <dd class="row col-12 col-lg-12">
+                    <label class="col-6 col-md-6 fs-7 w-lg-200px ">
+                    <i class=' bi bi-hourglass-split text-danger'></i>  &nbsp;Masa Sewa</label>
+                    <span class="col-1 col-md-1 fs-7" style="text-align: right;">:</span>
+                    <span class="col-4 col-md-4 fs-7 badge badge-light-danger fw-bold" >{{item.masa_sewa_tahun }} Tahun {{item.masa_sewa_hari }} Hari</span>
+                  </dd>
+                  <dd class="row col-12 col-lg-12">
+                    <label class="col-md-7 col-7 fs-7 w-lg-200px">
+                    <i class='bi bi-projector-fill text-info fs-7'></i> &nbsp;Jumlah Objek</label>
+                    <span class="col-1 col-md-1 fs-7" style="text-align: right;">:</span>
+                    <span class="col-md-4 col-4 fs-7 badge badge-light-info fw-bold">{{ item.total_objek }} </span>
+                  </dd>
+                  <dd class="row col-12 col-lg-12">
+                    <label class="col-md-7 col-7 fs-7 w-lg-200px "> 
+                    <i class='bi bi-projector-fill text-primary fs-7'></i> &nbsp;Surat Pengumuman Paket</label>
+                    <span class="col-1 col-md-1 fs-7" style="text-align: right;">:</span>
+                    <a :href=item.file_pengumuman_paket class="col-4 col-md-4 badge badge-light-primary fw-bold fs-7" target="_blank" download>{{truncatedWordsDoc(item.nama_file_pengumuman_paket)}} &nbsp;</a>
+                  </dd>
+                </div>
+              </div>
+            </div>
+          </div>
+        </template>
+      </div>
+      <div v-else>
+        <div v-if="themeMode == 'light'" class="no-data-container" style="background-color: white;">
+              <div class="no-data-icon">
+                  <img :src="getAssetPath('media/illustrations/sigma-1/18.png')" class="w-25"
+                  >
+              </div>
+              <div class="no-data-message">Paket tidak tersedia</div>
+              <div class="no-data-description">Silahkan kembali lagi nanti atau lakukan refresh pada halaman ini.</div>
+          </div>
+          <div v-else class="no-data-container">
+              <div class="no-data-icon">
+                  <img :src="getAssetPath('media/illustrations/sigma-1/18-dark.png')" class="w-25"
+                  >
+              </div>
+              <div class="no-data-message">Paket tidak tersedia</div>
+              <div class="no-data-description">Silahkan kembali lagi nanti atau lakukan refresh pada halaman ini.</div>
+          </div>
+      </div>
  
        <div  class="col-12 mt-5">
              <div class="d-flex align-items-center position-relative w-100 gap-4">
@@ -116,11 +137,9 @@
  import { defineComponent, ref,onMounted } from "vue";
  import { ErrorMessage, Field, Form as VForm } from "vee-validate";
  import { parserColumnValue } from "@/core/helpers/parser";
- import { v4 as uuidv4 } from "uuid";
- import { Search as SearchIcon } from '@element-plus/icons-vue';
  import ApiService from "@/core/services/ApiService";
- import Swal from "sweetalert2";
  import { ElNotification } from "element-plus";
+import { themeMode } from "@/core/helpers/config";
  
  export default defineComponent({
    name: "PaketReklameList",
@@ -298,6 +317,7 @@
  
          const load = await loadDataList()
          
+         console.log(load)
          if(load){
            dataList.value = load
          }
@@ -305,6 +325,7 @@
        }
        else{
          // document.getElementById('myInput').focus();
+         loading.value = false
          ElNotification({ title: 'Attention', message: 'Silahkan pilih pencarian', type: 'warning', duration: 1500, })
          
        }
@@ -326,6 +347,7 @@
        background,
        searchBy,
        totalPagination,
+       themeMode,
        handleEnterSearch,
        truncatedWords,
        truncatedWordsDoc,
@@ -410,5 +432,28 @@
  .slider-demo-block .demonstration + .el-slider {
    flex: 0 0 80%;
  }
+ 
+ .no-data-container {
+            margin-top: 50px;
+            text-align: center;
+            /* background-color: #fff; */
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+.no-data-icon {
+    font-size: 50px;
+    color: #ff6347;
+    margin-bottom: 20px;
+}
+.no-data-message {
+    font-size: 24px;
+    /* color: #333; */
+}
+.no-data-description {
+    font-size: 16px;
+    /* color: #666; */
+    margin-top: 10px;
+}
  </style>
  

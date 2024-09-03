@@ -4,8 +4,8 @@
 
     <!--begin::Body-->
     <div class="card-body pt-5">
-      <div class="d-flex flex-row flex-xl-row justify-content-between gap-2 ">
-        <div class="fs-1 fw-bolder animated">
+      <div class="d-flex flex-row flex-xl-row justify-content-between gap-2 mb-5" style="border-bottom: 1px;">
+        <div class="fs-1 fw-bolder animated text-success ">
           Paket Rekomendasi Lainya
         </div>
         <div>
@@ -15,8 +15,8 @@
         </div>
       </div>
       <!-- <div class="separator mt-2"></div> -->
-      <div class="mx-2 mb-4 pt-2 position-relative z-index-1">
-        <div  v-loading="loadRecomend" class="pt-5 row g-5 mt-2 animated ">
+      <div class="mx-2 mb-4 pt-2 position-relative z-index-1 ">
+        <div  v-loading="loadRecomend" class="p-2 row g-5 animated box-paket">
           <template v-if='statusexistrec'  v-for="(item, index) in items" :key="index">
               <div class="col-12 col-md-3">
                 <div class="card card-rounded-top shadow-sm h-100 hover-elevate-up">
@@ -45,9 +45,15 @@
           </template>
           <div v-else>
             <div class="no-data-container">
-              <div class="no-data-icon">&#128577;</div>
-              <div class="no-data-message">No Data Available</div>
-              <div class="no-data-description">Please check back later or try refreshing the page.</div>
+              <div class="no-data-icon">
+                  <img v-if="themeMode == 'light'" :src="getAssetPath('media/illustrations/sigma-1/18.png')" class="w-25"
+                  >
+                  <img v-else :src="getAssetPath('media/illustrations/sigma-1/18-dark.png')" class="w-25"
+                  >
+                  <!-- &#128577; -->
+              </div>
+              <div class="no-data-message">Paket tidak tersedia</div>
+              <div class="no-data-description">Silahkan kembali lagi nanti atau lakukan refresh pada halaman ini.</div>
             </div>
           </div>
           <!-- <span v-else >test</span> -->
@@ -66,6 +72,7 @@ import Dropdown1 from "@/components/dropdown/Dropdown1.vue";
 import dataTemplate from "@/core/data/paket";
 import { useRouter } from 'vue-router';
 import ApiService from "@/core/services/ApiService";
+import { themeMode } from "@/core/helpers/config";
 
 export default defineComponent({
   name: "paketRekomendReklame",
@@ -215,6 +222,7 @@ export default defineComponent({
       getAssetPath,
       truncatedWords,
       refreshRoute,
+      themeMode,
       loadRecomend,
       statusexistrec
     };
@@ -229,6 +237,10 @@ export default defineComponent({
     border-radius: 8px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
+.box-paket{
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
 .no-data-icon {
     font-size: 50px;
     color: #ff6347;
@@ -236,11 +248,11 @@ export default defineComponent({
 }
 .no-data-message {
     font-size: 24px;
-    color: #333;
+    /* color: #333; */
 }
 .no-data-description {
     font-size: 16px;
-    color: #666;
+    /* color: #666; */
     margin-top: 10px;
 }
 </style>

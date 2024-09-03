@@ -64,8 +64,9 @@
                                 </div>
                             </div>
                             <div v-loading="loadingTable" style="min-height: 150px;">
-                                <template v-for="(item, i) in tableData" :key="i">
-                                    <div>
+                                <div v-if="tableData.length > 0">
+                                    <template v-for="(item, i) in tableData" :key="i">
+                                        <!-- <pre>{{ item }}</pre> -->
                                         <div class="animated card border border-gray-300 my-5">
                                             <div class="card-body p-5">
                                                 <div class="row">
@@ -115,29 +116,43 @@
                                                 </div>
                                             </div>
                                             <div class="card-footer p-4">
-                                                <router-link :to="`/paket-reklame/show/${item.uuid}`">
+                                                <router-link :to="`/paket-reklame/show/${item.paket_id}`">
                                                     <button class="btn btn-sm btn-primary align-items-center fw-bold" style="float: right;"><i class="bi bi-eye-fill fs-3 me-1"></i>Lihat Detail</button>
                                                 </router-link>
                                             </div>
                                         </div>
+                                    </template>
+                                    <div class="px-1">
+                                        <div class="d-flex align-items-center position-relative w-100 gap-4">
+                                            <span>{{textpagination}}</span>
+                                            <el-pagination
+                                            size="small"
+                                            v-model:current-page="currentPage4"
+                                            v-model:page-size="pageSize4"
+                                            :page-sizes="[5, 10, 15, 20]"
+                                            :background="background"
+                                            layout=" sizes, prev, pager, next, jumper"
+                                            :total="totalPagination"
+                                            @size-change="handleSizeChange"
+                                            @current-change="handleCurrentChange"
+                                            />
+                                            </div>
                                     </div>
-                                </template>
-                                <div v-if="tableData.length > 0" class="px-1">
-                                    <div class="d-flex align-items-center position-relative w-100 gap-4">
-                                        <span>{{textpagination}}</span>
-                                        <el-pagination
-                                        size="small"
-                                        v-model:current-page="currentPage4"
-                                        v-model:page-size="pageSize4"
-                                        :page-sizes="[5, 10, 15, 20]"
-                                        :background="background"
-                                        layout=" sizes, prev, pager, next, jumper"
-                                        :total="totalPagination"
-                                        @size-change="handleSizeChange"
-                                        @current-change="handleCurrentChange"
-                                        />
-                                        </div>
                                 </div>
+                                <div v-else>
+                                    <div class="no-data-container">
+                                        <div class="no-data-icon">
+                                            <img v-if="themeMode == 'light'" :src="getAssetPath('media/illustrations/sigma-1/18.png')" class="w-25"
+                                            >
+                                            <img v-else :src="getAssetPath('media/illustrations/sigma-1/18-dark.png')" class="w-25"
+                                            >
+                                            <!-- &#128577; -->
+                                        </div>
+                                        <div class="no-data-message">Paket tidak tersedia</div>
+                                        <div class="no-data-description">Silahkan kembali lagi nanti atau lakukan refresh pada halaman ini.</div>
+                                    </div>
+                                </div>
+                                
                             </div>
 
                         </div>
@@ -168,6 +183,7 @@ import { parserColumnValue } from "@/core/helpers/parser";
 import ApiService from "@/core/services/ApiService";
 import Swal from "sweetalert2";
 import { ElNotification } from "element-plus";
+import { themeMode } from "@/core/helpers/config";
 
 
 export default defineComponent({
@@ -383,6 +399,7 @@ export default defineComponent({
             textpagination,
             totalPagination,
             background,
+            themeMode,
             handleSizeChange,
             handleCurrentChange
         }
@@ -441,6 +458,28 @@ export default defineComponent({
         }
         .dot:nth-child(3) {
             animation-delay: 0.12s;
+        }
+        .no-data-container {
+            margin-top: 50px;
+            text-align: center;
+            /* background-color: #fff; */
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        .no-data-icon {
+            font-size: 50px;
+            color: #ff6347;
+            margin-bottom: 20px;
+        }
+        .no-data-message {
+            font-size: 24px;
+            /* color: #333; */
+        }
+        .no-data-description {
+            font-size: 16px;
+            /* color: #666; */
+            margin-top: 10px;
         }
 
 

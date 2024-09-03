@@ -7,7 +7,7 @@
           <h1>{{ dataShown.nama_paket }}</h1>
         </div>
         <div class="flex-warp">
-              <StatusItem2 :current_timeline="timelines_process" :formUser="formDataUser" :id="idPaket"></StatusItem2>
+              <StatusItem2 :current_timeline="timelines_process ? timelines_process : timelineStore[0]" :formUser="formDataUser" :id="idPaket"></StatusItem2>
         </div>
       </div>
     </div>
@@ -32,7 +32,7 @@
               {{ dataShown.nama_paket }}
             </div>
             <div class="card-toolbar ">
-              <StatusItem2 :current_timeline="timelines_process" :formUser="formDataUser" :id="idPaket"></StatusItem2>
+              <StatusItem2 :current_timeline="timelines_process ? timelines_process : timelineStore[0]" :formUser="formDataUser" :id="idPaket"></StatusItem2>
             </div>
           </div>
           <el-tabs v-model="activeName" class="demo-tabs px-5 animated" @tab-click="handleClick">
@@ -68,7 +68,7 @@
             </el-tab-pane>
           </el-tabs>
           <div class="card-footer w-100 " >
-            <StatusItem :current_timeline="timelines_process" :batas_bawah="nilaiBatasBawah" :batas_bawah_number="nilaiBatasBawah_number" :id="idPaket" :formDataUser="formDataUser" ></StatusItem>
+            <StatusItem :current_timeline="timelines_process ? timelines_process : timelineStore[0]" :batas_bawah="nilaiBatasBawah" :batas_bawah_number="nilaiBatasBawah_number" :id="idPaket" :formDataUser="formDataUser" ></StatusItem>
           </div>
         </div>
       </div>
@@ -310,7 +310,7 @@ export default defineComponent({
     const rejectedStatus = ref(false)
     const scroll_target = ref()
     const dataStore = dataTemplate
-    const timelineStore = ref<any>()
+    const timelineStore = ref<any>([])
     const dataShown = ref<any>({}
     )
 
@@ -538,8 +538,6 @@ export default defineComponent({
 
     
     const setDataTLonclick = (data) => {
-      
-        
       let tanggal_awal = data.start_date ? new Date(data.start_date) : new Date()
       let today = new Date()
         if (tanggal_awal < today) {
