@@ -3,8 +3,9 @@
     <!-- <pre>{{ dataShown.data }}</pre> -->
     <div :class="['header', { 'header--sticky': isSticky }]" :hidden="hideSticky" >
       <div class="d-flex flex-row justify-content-between">
-        <div>
-          <h1>{{ dataShown.nama_paket }}</h1>
+        <div class="flex-warp">
+          <h1 v-if="themeMode==='light'" >{{ dataShown.nama_paket }}</h1>
+          <h1 v-else style="color:black">{{ dataShown.nama_paket }}</h1>
         </div>
         <div class="flex-warp">
               <StatusItem2 :current_timeline="timelines_process ? timelines_process : timelineStore[0]" :formUser="formDataUser" :id="idPaket"></StatusItem2>
@@ -205,7 +206,7 @@
               <!--begin::Timeline-->
               <div class="timeline" >
                 <div class="timeline-item" v-for="item in timelineStore">
-                    <KTActivityItem1 v-if='item.is_display_mitra' :dataset="item" :label="item.nama" :status="item.label_status" :dateStart="convertTime(item.start_date)" :dateEnd="convertTime(item.end_date)" :icon='item.icons' :current_timeline="timelines_process" @itemTimeline="setDataTLonclick"></KTActivityItem1>
+                    <KTActivityItem1 v-if='item.is_display_mitra' :dataset="item" :label="item.nama" :status="item.status_mitra_timeline" :dateStart="convertTime(item.start_date)" :dateEnd="convertTime(item.end_date)" :icon='item.icons' :current_timeline="timelines_process" @itemTimeline="setDataTLonclick"></KTActivityItem1>
                   </div>
               </div>
               <!--end::Timeline-->
@@ -250,6 +251,7 @@ import { useRouter } from "vue-router";
 import type { TabsPaneContext } from 'element-plus'
 import dataTemplate from "@/core/data/paket";
 import ApiService from "@/core/services/ApiService";
+import { themeMode } from "@/core/helpers/config";
 
 export default defineComponent({
   name: "mitra-detail-paket-reklame",
@@ -670,6 +672,7 @@ export default defineComponent({
       idPaket,
       loading,
       scroll_target,
+      themeMode,
       convertTime,
       checkCenterMap,
       loadingObject,

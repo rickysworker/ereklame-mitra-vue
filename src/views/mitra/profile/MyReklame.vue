@@ -57,131 +57,133 @@
       <!--begin::Card header-->
   
       <!--begin::Card body-->
-      <div v-if='dataSet.data.length > 0' class="card-body p-9">
-        <!--begin::Table container-->
-        <div class="table-responsive" v-loading="loading">
-          <!--begin::Table-->
-          <table class="table table-row-dashed align-middle gs-0 gy-3 my-0">
-            <!--begin::Table head-->
-            <thead>
-              <tr class="fs-7 fw-bold text-gray-400 border-bottom-0">
-                <th class="p-0 pb-3 min-w-250px text-start">NAMA PAKET</th>
-                <th class="p-0 pb-3 min-w-100px text-end">JUMLAH OBJECT</th>
-                <th class="p-0 pb-3 min-w-100px text-end">MASA PAKET</th>
-                <th class="p-0 pb-3 min-w-100px text-end">NOMINAL BATAS BAWAH</th>
-                <!-- <th class="p-0 pb-3 min-w-175px text-end pe-12">STATUS</th> -->
-                <th class="p-0 pb-3 w-50px text-end">VIEW</th>
-              </tr>
-            </thead>
-            <!--end::Table head-->
-
-            <!--begin::Table body-->
-            <tbody>
-              <template v-for="(row, i) in dataSet.data" :key="i">
-                <tr>
-                  <td>
-                    <div class="d-flex align-items-center">
-                      <div class="symbol symbol-50px me-3">
-                        <img :src="row.cover?.url" class="" alt="" />
-                      </div>
-
-                      <div class="d-flex justify-content-start flex-column">
-                        <router-link :to="`/paket-reklame/show/${row.id}`">
-                          <a
-                            :href="`/paket-reklame/show/${row.id}`"
-                            class="text-gray-800 fw-bold text-hover-primary mb-1 fs-6"
-                            >{{ row.nama_paket }}</a
-                          >
-                        </router-link>
-                        <!-- <span class="text-gray-400 fw-semibold d-block fs-7">{{
-                          row.name
-                        }}</span> -->
-                      </div>
-                    </div>
-                  </td>
-
-                  <td class="text-end pe-0">
-                    <!--begin::Label-->
-                    <span class="badge badge-light-success fs-base" >
-                      {{ row.total_objek }}
-                    </span>
-                    <!--end::Label-->
-                  </td>
-
-                  <td class="text-end pe-0">
-                    <!--begin::Label-->
-                    <span class="badge badge-light-success fs-base" >
-                      {{ row.masa_sewa_tahun }} Tahun {{ row.masa_sewa_hari }} Hari
-                    </span>
-                    <!--end::Label-->
-                  </td>
-
-                  <td class="text-end pe-0">
-                    <!--begin::Label-->
-                    <span class="badge badge-light-danger fs-base" >
-                        {{  parserColumnValue('numberNoFractionCurrency', row.nilai_batas_bawah) }}
-                    </span>
-                    <!--end::Label-->
-                  </td>
-                  <!-- <td class="text-end pe-12">
-                    <span
-                      class="badge badge-light-info"
-                      >{{checkStatus(row.status_paket) }}</span
-                    >
-                  </td> -->
-
-                  <td class="text-end">
-                    <router-link :to="`/paket-reklame/show/${row.id}`">
-                      <a
-                        :href="`/paket-reklame/show/${row.id}`"
-                        class="btn btn-sm btn-icon btn-bg-light btn-active-color-primary w-30px h-30px"
-                      > 
-                        <span class="svg-icon svg-icon-5 svg-icon-gray-700">
-                          <inline-svg
-                            :src="
-                              getAssetPath('media/icons/duotune/arrows/arr001.svg')
-                            "
-                          />
-                        </span>
-                      </a>
-                      </router-link>
-                  </td>
+      <div v-loading="loading">
+        <div v-if='dataSet.data.length > 0' class="card-body p-9" >
+          <!--begin::Table container-->
+          <div v-loading='loading' class="table-responsive" >
+            <!--begin::Table-->
+            <table class="table table-row-dashed align-middle gs-0 gy-3 my-0">
+              <!--begin::Table head-->
+              <thead>
+                <tr class="fs-7 fw-bold text-gray-400 border-bottom-0">
+                  <th class="p-0 pb-3 min-w-250px text-start">NAMA PAKET</th>
+                  <th class="p-0 pb-3 min-w-100px text-end">JUMLAH OBJECT</th>
+                  <th class="p-0 pb-3 min-w-100px text-end">MASA PAKET</th>
+                  <th class="p-0 pb-3 min-w-100px text-end">NOMINAL BATAS BAWAH</th>
+                  <!-- <th class="p-0 pb-3 min-w-175px text-end pe-12">STATUS</th> -->
+                  <th class="p-0 pb-3 w-50px text-end">VIEW</th>
                 </tr>
-              </template>
-            </tbody>
-            <!--end::Table body-->
-          </table>
+              </thead>
+              <!--end::Table head-->
+
+              <!--begin::Table body-->
+              <tbody>
+                <template v-for="(row, i) in dataSet.data" :key="i">
+                  <tr>
+                    <td>
+                      <div class="d-flex align-items-center">
+                        <div class="symbol symbol-50px me-3">
+                          <img :src="row.cover?.url" class="" alt="" />
+                        </div>
+
+                        <div class="d-flex justify-content-start flex-column">
+                          <router-link :to="`/paket-reklame/show/${row.id}`">
+                            <a
+                              :href="`/paket-reklame/show/${row.id}`"
+                              class="text-gray-800 fw-bold text-hover-primary mb-1 fs-6"
+                              >{{ row.nama_paket }}</a
+                            >
+                          </router-link>
+                          <!-- <span class="text-gray-400 fw-semibold d-block fs-7">{{
+                            row.name
+                          }}</span> -->
+                        </div>
+                      </div>
+                    </td>
+
+                    <td class="text-end pe-0">
+                      <!--begin::Label-->
+                      <span class="badge badge-light-success fs-base" >
+                        {{ row.total_objek }}
+                      </span>
+                      <!--end::Label-->
+                    </td>
+
+                    <td class="text-end pe-0">
+                      <!--begin::Label-->
+                      <span class="badge badge-light-success fs-base" >
+                        {{ row.masa_sewa_tahun }} Tahun {{ row.masa_sewa_hari }} Hari
+                      </span>
+                      <!--end::Label-->
+                    </td>
+
+                    <td class="text-end pe-0">
+                      <!--begin::Label-->
+                      <span class="badge badge-light-danger fs-base" >
+                          {{  parserColumnValue('numberNoFractionCurrency', row.nilai_batas_bawah) }}
+                      </span>
+                      <!--end::Label-->
+                    </td>
+                    <!-- <td class="text-end pe-12">
+                      <span
+                        class="badge badge-light-info"
+                        >{{checkStatus(row.status_paket) }}</span
+                      >
+                    </td> -->
+
+                    <td class="text-end">
+                      <router-link :to="`/paket-reklame/show/${row.id}`">
+                        <a
+                          :href="`/paket-reklame/show/${row.id}`"
+                          class="btn btn-sm btn-icon btn-bg-light btn-active-color-primary w-30px h-30px"
+                        > 
+                          <span class="svg-icon svg-icon-5 svg-icon-gray-700">
+                            <inline-svg
+                              :src="
+                                getAssetPath('media/icons/duotune/arrows/arr001.svg')
+                              "
+                            />
+                          </span>
+                        </a>
+                        </router-link>
+                    </td>
+                  </tr>
+                </template>
+              </tbody>
+              <!--end::Table body-->
+            </table>
+          </div>
+          <div class="col-12 mt-10">
+          <el-pagination
+          v-model:current-page="currentPage4"
+          v-model:page-size="pageSize4"
+          :page-sizes="[5, 10, 20, 30]"
+          :background="background"
+          layout="total, sizes, prev, pager, next, jumper"
+          :total="dataPagin?.record_total"
+          @size-change="handleSizeChange"
+          @current-change="handleCurrentChange"
+          />
+          </div>
+        <!--end::Table-->
         </div>
-        <div class="col-12 mt-10">
-        <el-pagination
-        v-model:current-page="currentPage4"
-        v-model:page-size="pageSize4"
-        :page-sizes="[5, 10, 20, 30]"
-        :background="background"
-        layout="total, sizes, prev, pager, next, jumper"
-        :total="dataPagin?.record_total"
-        @size-change="handleSizeChange"
-        @current-change="handleCurrentChange"
-        />
-        </div>
-      <!--end::Table-->
-      </div>
-      <div v-else class="card-body p-9">
-        <div v-if="themeMode == 'light'" class="no-data-container" style="background-color: white;">
-            <div class="no-data-icon">
-                <img :src="getAssetPath('media/illustrations/sigma-1/18.png')" class="w-25"
-                >
-            </div>
-            <div class="no-data-message">Paket tidak tersedia</div>
-            <div class="no-data-description">Silahkan kembali lagi nanti atau lakukan refresh pada halaman ini.</div>
-        </div>
-        <div v-else class="no-data-container">
-            <div class="no-data-icon">
-                <img :src="getAssetPath('media/illustrations/sigma-1/18-dark.png')" class="w-25"
-                >
-            </div>
-            <div class="no-data-message">Paket tidak tersedia</div>
-            <div class="no-data-description">Silahkan kembali lagi nanti atau lakukan refresh pada halaman ini.</div>
+        <div v-else class="card-body p-9">
+          <div v-if="themeMode == 'light'" class="no-data-container" style="background-color: white;">
+              <div class="no-data-icon">
+                  <img :src="getAssetPath('media/illustrations/sigma-1/18.png')" class="w-25"
+                  >
+              </div>
+              <div class="no-data-message">Paket tidak tersedia</div>
+              <div class="no-data-description">Silahkan kembali lagi nanti atau lakukan refresh pada halaman ini.</div>
+          </div>
+          <div v-else class="no-data-container">
+              <div class="no-data-icon">
+                  <img :src="getAssetPath('media/illustrations/sigma-1/18-dark.png')" class="w-25"
+                  >
+              </div>
+                <div class="no-data-message fw-bold" style="color:black;">Paket tidak tersedia</div>
+                <div class="no-data-description" style="color:black;">Silahkan kembali lagi nanti atau lakukan refresh pada halaman ini.</div>
+          </div>
         </div>
       </div>
       <!--end::Card body-->
@@ -345,6 +347,7 @@
           }
         )
         onMounted(async() => {
+          loading.value = true
           const load = await loadDataList()
             if(load){
               dataSet.value = load

@@ -13,13 +13,16 @@
     <!--end::Menu item-->
 
     <!--begin::Menu item-->
-    <div class="menu-item px-5">
+    <!-- <div class="menu-item px-5">
       <a  class="menu-link px-5"> Edit Profile</a>
-    </div>
+    </div> -->
     <!--end::Menu item-->
     <!--begin::Menu item-->
     <div class="menu-item px-5">
-      <a class="menu-link px-5"> Reset Password </a>
+
+      <router-link to="/mitra-profile/password-reset" class="link-primary fs-6">
+        <a class="menu-link px-5" > Reset Password </a>
+      </router-link>
     </div>
     <!--end::Menu item-->
   </div>

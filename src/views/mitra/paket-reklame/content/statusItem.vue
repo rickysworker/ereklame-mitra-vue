@@ -229,30 +229,15 @@
                 :src="getAssetPath('media/icons/duotune/coding/cod002.svg')"
               />
             </span>
-            <div class="d-flex flex-column flex-md-row flex-wrap flex-md-nowrap align-items-start">
-              <div class="mb-3 mb-md-0 fw-semibold text-wrap w-100">
+            <div v-loading="loadingAanwijzing" class="d-flex flex-column flex-md-row flex-wrap flex-md-nowrap align-items-start">
+              <div v-if="infoAanwijzing?.content != ''" class="mb-3 mb-md-0 fw-semibold text-wrap w-100">
                 <h5 class="text-dark fw-bold mb-3 mt-3">Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>,</h5>
-                <p>Kami sampaikan bahwa Aanwijzing akan dilakukan secara online menggunakan zoom meeting pada:</p>
-                <div class="card mb-3">
-                  <div class="card-body py-3 px-4 border rounded border-dashed border-primary">
-                    <div class="row mb-2">
-                      <dd class="col-3 col-md-3">Hari / Tanggal</dd>
-                      <dd class="col-1"><span style="float:right">:</span></dd>
-                      <dd class="col-8 col-md-8">Selasa, 27 Juni 2024</dd>
-                    </div>
-                    <div class="row mb-2">
-                      <dd class="col-3 col-md-3">Waktu</dd>
-                      <dd class="col-1"><span style="float:right">:</span></dd>
-                      <dd class="col-8 col-md-8">09.00 WIB</dd>
-                    </div>
-                    <div class="row mb-2">
-                      <dd class="col-3 col-md-3">Link</dd>
-                      <dd class="col-1"><span style="float:right">:</span></dd>
-                      <dd class="col-8 col-md-8"><a class='flex flex-md-warp' href="https://zoom.us/hdjafha2asodihf208y32hhv9q34=3498hg">Link Zoom</a></dd>
-                    </div>
-                  </div>
-                </div>
-                <p>Diharapkan kepada bapak/ibu calon mitra untuk mengikuti kegiatan ini.</p>
+
+                <div v-html="infoAanwijzing?.content"></div>
+              </div>
+              <div v-else class="mb-3 mb-md-0 fw-semibold text-wrap w-100">
+                <h5 class="text-dark fw-bold mb-3 mt-3">Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>,</h5>
+                <p>Kami sampaikan bahwa informasi Aanwijzing belum dapat di tampilkan, silahkan menunggu kembali.</p>
               </div>
             </div>
           </div>
@@ -1409,8 +1394,9 @@ Pengumuman Pemenang Pemilihan Mitra Sewa Titik Reklame sudah dapat diunduh.</lab
           <div class="my-5">
             <span class="fw-bolder" > : </span>
           </div>
-          <div v-loading='loadingDocument' class="my-5" :class="getDokumen(item.value,i)">
-            <a :href="item.url" download> &nbsp; {{ truncatedWordsDoc(item.file_name) }}.pdf </a>
+          <div v-loading='loadingDocument' class="my-5">
+            <a v-if="item.file_name" :href="item.url" download> &nbsp; {{ truncatedWordsDoc(item.file_name) }} </a>
+            <a v-else class="badge badge-light-warning text-danger fw-bold fs-6">Dokumen tidak ditemukan</a>
             <!-- <pre>{{ formLabel }}</pre> -->
           </div>
         </div>
@@ -1638,6 +1624,8 @@ export default defineComponent({
     const timeline_configs = ref<any>(props.timeline_config)
     const showBAPenawaran = ref(false)
     const loadingDocument = ref(true)
+    const loadingAanwijzing = ref(true)
+    const infoAanwijzing = ref<any>()
     const disablePenawaran = ref(false)
     
     const formLabel = ref<any>()
@@ -1855,10 +1843,9 @@ export default defineComponent({
         ElNotification({ title: 'Error', message: err, type: 'error', duration: 2500, })
       });
     }
-    const getAPIDokumen = (val,i)=>{
-      return new Promise((resolve, reject) => {
-        setTimeout(() => {
-          ApiService.post('/mitra/penyampaian-dokumen/dataset',  {paket_id:id.value,label:val} ).then((resp) => {
+    const getAanwijzingInfo = async()=>{
+      setTimeout(() => {
+          ApiService.post('/paket-aanwijzing/info',  {paket_id:id.value} ).then((resp) => {
             // console.log('test',resp.data)
             let resApi = {};
               if (resp.status === 200) {
@@ -1870,12 +1857,13 @@ export default defineComponent({
                   }
                 }
                 else{
+                  infoAanwijzing.value = resp.data.data
                   resApi = {
                     data: resp.data.data,
                     message: 'Data Ditemukan',
                     status : resp.status
                   };  
-                  // console.log(timelines_process.value)
+                  console.log(resApi)
                 }
               } else {
                 resApi = {
@@ -1884,26 +1872,17 @@ export default defineComponent({
                   status : 404
                 }
               }
-
-            resolve(resApi); 
+              loadingAanwijzing.value = false
           }).catch((err) => {
+            loadingAanwijzing.value = false
           })
         }, 500);
-      });
     }
-    const getDokumen = async(val,i) =>{
-        let item
-        item = await getAPIDokumen(val,i)
-        // console.log(data)
-        formLabel.value[i].url = item.data?.file?.url
-        formLabel.value[i].file_name = item.data?.file?.file_name 
-        loadingDocument.value = false
-    }
-
     const truncatedWordsDoc = (val) => {
-       const words = val ? val : ''
-       if ( words.length > 15) {
-         return words.substring(0, 15) + (words.length > 15 ? '...' : '');
+       const data = val.split('.').pop();
+       let wordslength = val.split('.').slice(0, -1).join('.')
+       if ( wordslength.length > 15) {
+         return wordslength.substring(0, 15) + (wordslength.length > 15 ? '...' : '') + data;
        }
        return val;
      }
@@ -1926,16 +1905,17 @@ export default defineComponent({
             timelines_process.value = data
             let today = new Date()
             let kode = data.code ? data.code : data.kode ? data.kode : ''
+            let statusTL = data.label_status ? data.label_status : data.status_mitra_timeline ? data.status_mitra_timeline : ''
             let start_date = data ? new Date(data.start_date) : null
             if (start_date && start_date > today) {
                 status.value = false;
             } else {
                 status.value = true;
             }
-            if(data.label_status === 'done'){
+            if(statusTL === 'done'){
               statusDone.value = true
             }
-            if(data.label_status === 'fail'){
+            if(statusTL === 'fail'){
               rejectedStatus.value = true
               penyampaianDokumenStatus.value = false
               verifDokKualifStatus.value = false
@@ -1952,7 +1932,7 @@ export default defineComponent({
               verifPelunasanStatus.value = false
               PKSStatus.value = false
             }
-            if(kode === 'penyampaian-dok-persyaratan' && data.label_status !== 'fail'){
+            if(kode === 'penyampaian-dok-persyaratan' && statusTL !== 'fail'){
               penyampaianDokumenStatus.value = true
               pengumumanVerifikasiStatus.value = false
               verifDokKualifStatus.value = false
@@ -1971,7 +1951,7 @@ export default defineComponent({
               acceptedStatus.value = false
               rejectedStatus.value = false
             }
-            else if(kode === 'verif-dok-persyaratan' && data.label_status !== 'fail' ){
+            else if(kode === 'verif-dok-persyaratan' && statusTL !== 'fail' ){
               penyampaianDokumenStatus.value = false
               verifDokKualifStatus.value = true
               pengumumanVerifikasiStatus.value = false
@@ -1990,7 +1970,7 @@ export default defineComponent({
               acceptedStatus.value = false
               rejectedStatus.value = false
             }
-            else if(kode === 'pengumuman-dok-persyaratan' && data.label_status !== 'fail' ){
+            else if(kode === 'pengumuman-dok-persyaratan' && statusTL !== 'fail' ){
               penyampaianDokumenStatus.value = false
               verifDokKualifStatus.value = false
               pengumumanVerifikasiStatus.value = true
@@ -2009,7 +1989,7 @@ export default defineComponent({
               acceptedStatus.value = false
               rejectedStatus.value = false
             }
-            else if(kode === 'aanwijzing' && data.label_status !== 'fail' ){
+            else if(kode === 'aanwijzing' && statusTL !== 'fail' ){
               penyampaianDokumenStatus.value = false
               pengumumanVerifikasiStatus.value = false
               verifDokKualifStatus.value = false
@@ -2027,8 +2007,9 @@ export default defineComponent({
               PKSStatus.value = false
               acceptedStatus.value = false
               rejectedStatus.value = false
+              getAanwijzingInfo()
             }
-            else if(kode === 'tinjau-kondisi-existing' && data.label_status !== 'fail' ){
+            else if(kode === 'tinjau-kondisi-existing' && statusTL !== 'fail' ){
               penyampaianDokumenStatus.value = false
               verifDokKualifStatus.value = false
               pengumumanVerifikasiStatus.value = false
@@ -2047,7 +2028,7 @@ export default defineComponent({
               acceptedStatus.value = false
               rejectedStatus.value = false
             }
-            else if(kode === 'pembayaran-jaminan' && data.label_status !== 'fail' ){
+            else if(kode === 'pembayaran-jaminan' && statusTL !== 'fail' ){
               penyampaianDokumenStatus.value = false
               verifDokKualifStatus.value = false
               pengumumanVerifikasiStatus.value = false
@@ -2066,7 +2047,7 @@ export default defineComponent({
               acceptedStatus.value = false
               rejectedStatus.value = false
             }
-            else if(kode === 'verif-pembayaran-jaminan' && data.label_status !== 'fail' ){
+            else if(kode === 'verif-pembayaran-jaminan' && statusTL !== 'fail' ){
               penyampaianDokumenStatus.value = false
               verifDokKualifStatus.value = false
               pengumumanVerifikasiStatus.value = false
@@ -2085,7 +2066,7 @@ export default defineComponent({
               acceptedStatus.value = false
               rejectedStatus.value = false
             }
-            else if(kode === 'pengumuman-mitra-tahap-penawaran' && data.label_status !== 'fail' ){
+            else if(kode === 'pengumuman-mitra-tahap-penawaran' && statusTL !== 'fail' ){
               penyampaianDokumenStatus.value = false
               verifDokKualifStatus.value = false
               pengumumanVerifikasiStatus.value = false
@@ -2104,7 +2085,7 @@ export default defineComponent({
               acceptedStatus.value = false
               rejectedStatus.value = false
             }
-            else if(kode === 'pengembalian-jaminan' && data.label_status !== 'fail' ){
+            else if(kode === 'pengembalian-jaminan' && statusTL !== 'fail' ){
               penyampaianDokumenStatus.value = false
               verifDokKualifStatus.value = false
               pengumumanVerifikasiStatus.value = false
@@ -2124,7 +2105,7 @@ export default defineComponent({
               acceptedStatus.value = false
               rejectedStatus.value = false
             }
-            else if(kode === 'submit-dokumen-penawaran' && data.label_status !== 'fail' ){
+            else if(kode === 'submit-dokumen-penawaran' && statusTL !== 'fail' ){
               penyampaianDokumenStatus.value = false
               verifDokKualifStatus.value = false
               pengumumanVerifikasiStatus.value = false
@@ -2143,7 +2124,7 @@ export default defineComponent({
               acceptedStatus.value = false
               rejectedStatus.value = false
             }
-            else if(kode === 'open-dokumen-penawaran' && data.label_status !== 'fail' ){
+            else if(kode === 'open-dokumen-penawaran' && statusTL !== 'fail' ){
               penyampaianDokumenStatus.value = false
               verifDokKualifStatus.value = false
               pengumumanVerifikasiStatus.value = false
@@ -2162,7 +2143,7 @@ export default defineComponent({
               acceptedStatus.value = false
               rejectedStatus.value = false
             }
-            else if(kode === 'penetapan-mitra-pemenang' && data.label_status !== 'fail' ){
+            else if(kode === 'penetapan-mitra-pemenang' && statusTL !== 'fail' ){
               penyampaianDokumenStatus.value = false
               verifDokKualifStatus.value = false
               pengumumanVerifikasiStatus.value = false
@@ -2180,7 +2161,7 @@ export default defineComponent({
               acceptedStatus.value = false
               rejectedStatus.value = false
             }
-            else if(kode === 'pengembalian-jaminan-penawaran' && data.label_status !== 'fail' ){
+            else if(kode === 'pengembalian-jaminan-penawaran' && statusTL !== 'fail' ){
               penyampaianDokumenStatus.value = false
               verifDokKualifStatus.value = false
               pengumumanVerifikasiStatus.value = false
@@ -2198,7 +2179,7 @@ export default defineComponent({
               acceptedStatus.value = false
               rejectedStatus.value = false
             }
-            else if(kode === 'pelunasan' && data.label_status !== 'fail'){
+            else if(kode === 'pelunasan' && statusTL !== 'fail'){
               penyampaianDokumenStatus.value = false
               verifDokKualifStatus.value = false
               pengumumanVerifikasiStatus.value = false
@@ -2217,7 +2198,7 @@ export default defineComponent({
               acceptedStatus.value = false
               rejectedStatus.value = false
             }
-            else if(kode === 'verif-pembayaran-pelunasan' && data.label_status !== 'fail'){
+            else if(kode === 'verif-pembayaran-pelunasan' && statusTL !== 'fail'){
               penyampaianDokumenStatus.value = false
               verifDokKualifStatus.value = false
               pengumumanVerifikasiStatus.value = false
@@ -2236,7 +2217,7 @@ export default defineComponent({
               acceptedStatus.value = false
               rejectedStatus.value = false
             }
-            else if(kode === 'penandatanganan-pks' && data.label_status !== 'fail' ){
+            else if(kode === 'penandatanganan-pks' && statusTL !== 'fail' ){
               penyampaianDokumenStatus.value = false
               verifDokKualifStatus.value = false
               pengumumanVerifikasiStatus.value = false
@@ -2290,6 +2271,32 @@ export default defineComponent({
               {label: '6. Surat Pernyataan Peserta',value:'pernyataan_peserta'},
           ]
           }
+          loadingDocument.value = true
+          setTimeout(() => {
+                ApiService.post("mitra/penyampaian-dokumen/dataset", {})
+                  .then((response) => {
+                    if(response.data.status_code == 200){
+                      const file = response.data?.data
+                      for(let data of file ){
+                        let item = formLabel.value.find(({ value }) => value === data.label);
+                        let index = formLabel.value.findIndex(({ value }) => value === data.label);
+                        if(item){
+                          formLabel.value[index].url = data.file.url 
+                          formLabel.value[index].file_name = data.file.file_name 
+                        }
+                      }
+                      loadingDocument.value = false
+                    }
+                    else{
+                      loadingDocument.value = false
+                      // return 'test'
+                    }
+                  }).catch((err) => {
+                    loadingDocument.value = false
+                  });
+                  // console.log(formUploadPersonal)
+                }
+              ,500)
         },
         { deep: true } // Enable deep watch
     );
@@ -2344,6 +2351,7 @@ export default defineComponent({
       disablePenawaran,
       formLabel ,
       popUpDialogCekDokumen,
+      loadingAanwijzing,
       submitPenawaran,
       getInitiateJaminan,
       parserColumnValue,
@@ -2358,9 +2366,10 @@ export default defineComponent({
       setUploadBuktiPelunasan,
       setUploadSTSPelunasan,
       convertTime,
-      getDokumen,
       loadingDocument,
-      truncatedWordsDoc
+      truncatedWordsDoc,
+      getAanwijzingInfo,
+      infoAanwijzing
     };
   },
 });

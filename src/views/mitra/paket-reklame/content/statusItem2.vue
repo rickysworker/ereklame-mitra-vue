@@ -783,10 +783,11 @@ export default defineComponent({
                 ApiService.post("mitra/penyampaian-dokumen/confirm", {paket_id:idPaket.value})
                     .then((response) => {
                       dataID.value = response.data.data;
+                      window.location.reload()
                       ElNotification({ title: 'Success', message: 'Anda berhasil mendaftar paket ini!', type: 'success', duration: 1500, })
-                        router.push({
-                            path: `paket-reklame/show/${response.data.data.id}/`,
-                        })
+                        // router.push({
+                        //     path: `paket-reklame/show/${response.data.data.id}/`,
+                        // })
                     }).catch((err) => {
                         ElNotification({ title: 'Error', message: err.response.data.message, type: 'error', duration: 2500, })
                 });
@@ -819,10 +820,11 @@ export default defineComponent({
                 ApiService.post("mitra/penyampaian-dokumen/confirm", {paket_id:idPaket.value})
                     .then((response) => {
                         ElNotification({ title: 'Success', message: 'Anda berhasil mendaftar paket ini!', type: 'success', duration: 1500, })
+                      window.location.reload()
                       dataID.value = response.data.data;
-                        router.push({
-                            path: `paket-reklame/show/${response.data.data.id}/`,
-                        })
+                        // router.push({
+                        //     path: `paket-reklame/show/${response.data.data.id}/`,
+                        // })
                     }).catch((err) => {
                         ElNotification({ title: 'Error', message: err.response.data.message, type: 'error', duration: 2500, })
                 });
@@ -856,9 +858,10 @@ export default defineComponent({
                     .then((response) => {
                       dataID.value = response.data.data;
                       ElNotification({ title: 'Success', message: 'Anda berhasil mendaftar paket ini!', type: 'success', duration: 1500, })
-                        router.push({
-                            path: `paket-reklame/show/${response.data.data.id}/`,
-                        })
+                      window.location.reload()
+                        // router.push({
+                        //     path: `paket-reklame/show/${response.data.data.id}/`,
+                        // })
                     }).catch((err) => {
                         ElNotification({ title: 'Error', message: err.response.data.message, type: 'error', duration: 2500, })
                 });
@@ -894,6 +897,8 @@ export default defineComponent({
           let today = new Date()
           let tanggal_awal = data ? new Date(data.start_date) : null
           let kode = data.code ? data.code : data.kode ? data.kode : ''
+          
+          let statusTL = data.label_status ? data.label_status : data.status_mitra_timeline ? data.status_mitra_timeline : ''
             // console.log(kode)
           if (tanggal_awal && tanggal_awal > today) {
               status.value = false;
@@ -901,13 +906,13 @@ export default defineComponent({
           else {
               status.value = true;
           }
-          if (data.label_status === 'done') {
+          if (statusTL === 'done') {
               statusDone.value = true;
           } 
           else {
               statusDone.value = false;
           }
-          if(data.label_status === 'fail'){
+          if(statusTL === 'fail'){
             penyampaianDokumenStatus.value = false
             pengumumanVerifikasiStatus.value = false
             verifDokKualifStatus.value = false
@@ -927,7 +932,7 @@ export default defineComponent({
             acceptedStatus.value = false
             rejectedStatus.value = true
           }
-          if(kode === 'penyampaian-dok-persyaratan' && data.label_status !== 'fail'){
+          if(kode === 'penyampaian-dok-persyaratan' && statusTL !== 'fail'){
               penyampaianDokumenStatus.value = true
               pengumumanVerifikasiStatus.value = false
               verifDokKualifStatus.value = false
@@ -946,7 +951,7 @@ export default defineComponent({
               acceptedStatus.value = false
               rejectedStatus.value = false
           }
-          else if(kode === 'verif-dok-persyaratan' && data.label_status !== 'fail' ){
+          else if(kode === 'verif-dok-persyaratan' && statusTL !== 'fail' ){
             penyampaianDokumenStatus.value = false
             verifDokKualifStatus.value = true
             pengumumanVerifikasiStatus.value = false
@@ -966,7 +971,7 @@ export default defineComponent({
             acceptedStatus.value = false
             rejectedStatus.value = false
           }
-          else if(kode === 'pengumuman-dok-persyaratan' && data.label_status !== 'fail' ){
+          else if(kode === 'pengumuman-dok-persyaratan' && statusTL !== 'fail' ){
             penyampaianDokumenStatus.value = false
             verifDokKualifStatus.value = false
             pengumumanVerifikasiStatus.value = true
@@ -986,7 +991,7 @@ export default defineComponent({
             acceptedStatus.value = false
             rejectedStatus.value = false
           }
-          else if(kode === 'aanwijzing' && data.label_status !== 'fail' ){
+          else if(kode === 'aanwijzing' && statusTL !== 'fail' ){
             penyampaianDokumenStatus.value = false
             pengumumanVerifikasiStatus.value = false
             verifDokKualifStatus.value = false
@@ -1006,7 +1011,7 @@ export default defineComponent({
             acceptedStatus.value = false
             rejectedStatus.value = false
           }
-          else if(kode === 'tinjau-kondisi-existing' && data.label_status !== 'fail' ){
+          else if(kode === 'tinjau-kondisi-existing' && statusTL !== 'fail' ){
             penyampaianDokumenStatus.value = false
             verifDokKualifStatus.value = false
             pengumumanVerifikasiStatus.value = false
@@ -1026,7 +1031,7 @@ export default defineComponent({
             acceptedStatus.value = false
             rejectedStatus.value = false
           }
-          else if(kode === 'pembayaran-jaminan' && data.label_status !== 'fail' ){
+          else if(kode === 'pembayaran-jaminan' && statusTL !== 'fail' ){
             penyampaianDokumenStatus.value = false
             verifDokKualifStatus.value = false
             pengumumanVerifikasiStatus.value = false
@@ -1046,7 +1051,7 @@ export default defineComponent({
             acceptedStatus.value = false
             rejectedStatus.value = false
           }
-          else if(kode === 'verif-pembayaran-jaminan' && data.label_status !== 'fail' ){
+          else if(kode === 'verif-pembayaran-jaminan' && statusTL !== 'fail' ){
             penyampaianDokumenStatus.value = false
             verifDokKualifStatus.value = false
             pengumumanVerifikasiStatus.value = false
@@ -1066,7 +1071,7 @@ export default defineComponent({
             acceptedStatus.value = false
             rejectedStatus.value = false
           }
-          else if(kode === 'pengumuman-mitra-tahap-penawaran' && data.label_status !== 'fail' ){
+          else if(kode === 'pengumuman-mitra-tahap-penawaran' && statusTL !== 'fail' ){
             penyampaianDokumenStatus.value = false
             verifDokKualifStatus.value = false
             pengumumanVerifikasiStatus.value = false
@@ -1086,7 +1091,7 @@ export default defineComponent({
             acceptedStatus.value = false
             rejectedStatus.value = false
           }
-          else if(kode === 'pengembalian-jaminan' && data.label_status !== 'fail' ){
+          else if(kode === 'pengembalian-jaminan' && statusTL !== 'fail' ){
             penyampaianDokumenStatus.value = false
             verifDokKualifStatus.value = false
             pengumumanVerifikasiStatus.value = false
@@ -1106,7 +1111,7 @@ export default defineComponent({
             acceptedStatus.value = false
             rejectedStatus.value = false
           }
-          else if(kode === 'submit-dokumen-penawaran' && data.label_status !== 'fail' ){
+          else if(kode === 'submit-dokumen-penawaran' && statusTL !== 'fail' ){
             penyampaianDokumenStatus.value = false
             verifDokKualifStatus.value = false
             pengumumanVerifikasiStatus.value = false
@@ -1126,7 +1131,7 @@ export default defineComponent({
             acceptedStatus.value = false
             rejectedStatus.value = false
           }
-          else if(kode === 'open-dokumen-penawaran' && data.label_status !== 'fail' ){
+          else if(kode === 'open-dokumen-penawaran' && statusTL !== 'fail' ){
             penyampaianDokumenStatus.value = false
             verifDokKualifStatus.value = false
             pengumumanVerifikasiStatus.value = false
@@ -1146,7 +1151,7 @@ export default defineComponent({
             acceptedStatus.value = false
             rejectedStatus.value = false
           }
-          else if(kode === 'pengembalian-jaminan-penawaran' && data.label_status !== 'fail' ){
+          else if(kode === 'pengembalian-jaminan-penawaran' && statusTL !== 'fail' ){
             penyampaianDokumenStatus.value = false
             verifDokKualifStatus.value = false
             pengumumanVerifikasiStatus.value = false
@@ -1165,7 +1170,7 @@ export default defineComponent({
             acceptedStatus.value = false
             rejectedStatus.value = false
           }
-          else if(kode === 'penetapan-mitra-pemenang' && data.label_status !== 'fail' ){
+          else if(kode === 'penetapan-mitra-pemenang' && statusTL !== 'fail' ){
             penyampaianDokumenStatus.value = false
             verifDokKualifStatus.value = false
             pengumumanVerifikasiStatus.value = false
@@ -1185,7 +1190,7 @@ export default defineComponent({
             acceptedStatus.value = false
             rejectedStatus.value = false
           }
-          else if(kode === 'pelunasan' && data.label_status !== 'fail'){
+          else if(kode === 'pelunasan' && statusTL !== 'fail'){
             penyampaianDokumenStatus.value = false
             verifDokKualifStatus.value = false
             pengumumanVerifikasiStatus.value = false
@@ -1205,7 +1210,7 @@ export default defineComponent({
             acceptedStatus.value = false
             rejectedStatus.value = false
           }
-          else if(kode === 'verif-pembayaran-pelunasan' && data.label_status !== 'fail'){
+          else if(kode === 'verif-pembayaran-pelunasan' && statusTL !== 'fail'){
             penyampaianDokumenStatus.value = false
             verifDokKualifStatus.value = false
             pengumumanVerifikasiStatus.value = false
@@ -1225,7 +1230,7 @@ export default defineComponent({
             acceptedStatus.value = false
             rejectedStatus.value = false
           }
-          else if(kode === 'penandatanganan-pks' && data.label_status !== 'fail' ){
+          else if(kode === 'penandatanganan-pks' && statusTL !== 'fail' ){
             penyampaianDokumenStatus.value = false
             verifDokKualifStatus.value = false
             pengumumanVerifikasiStatus.value = false

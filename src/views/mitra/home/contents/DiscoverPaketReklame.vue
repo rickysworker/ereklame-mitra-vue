@@ -64,9 +64,16 @@
     <div v-loading="loading" >
       <div v-if="dataList.data.length > 0" class="pt-5 row g-5 ">
         <template v-for="(item, index) in dataList.data" :key="item">
-          <div class="col-12 col-md-4">
-            <div class="card card-rounded-top shadow-sm h-100 hover-elevate-up">
-              <div class="p-0 overlay overflow-hidden ">
+          <div class=" col-12 col-md-4">                
+            <div class="ribbon ribbon-end ribbon-clip " >
+              <div class="ribbon-label fs-7 text-dark" style="margin-top: 15px;" >
+                <i class="bi bi-stopwatch-fill fs-3 me-2 text-danger"></i>
+                {{ convertTime(item.all_timeline[0].start_date) }} - {{ convertTime(item.all_timeline[0].end_date) }}
+                <span class="ribbon-inner bg-light-warning"></span>
+              </div>
+            </div>
+            <div class="card card-rounded-top shadow-sm h-100 hover-elevate-up ">
+              <div class="p-0 overlay overflow-hidden " >
                 <div class="overlay-wrapper">
                   <img :src="checkCover(item.cover)" alt="" class="w-100 rounded h-250px" style="object-fit: cover;"/>
                 </div>
@@ -81,17 +88,6 @@
               <div class="card-body p-5 d-flex flex-column">
                 <div clas s="text-truncate mb-5">
                   <span class="fs-4 fs-lg-2 fw-bolder">{{ item.nama_paket }}</span>
-                </div>
-                <div class="fs-5">
-
-                  {{ truncatedWords(item.deskripsi_paket)}}
-                  <!-- {{  }} -->
-                </div>
-              </div>
-              <div class="d-flex justify-content-end px-5">
-                <div class="d-flex badge badge-light-warning text-dark">
-                  <i class="bi bi-stopwatch-fill fs-3 me-2 text-danger"></i>Periode :
-                  {{ convertTime(item.all_timeline[0].start_date) }} - {{ convertTime(item.all_timeline[0].end_date) }}
                 </div>
               </div>
               <div class="card-footer p-5 d-flex flex-column gap-2">
@@ -162,6 +158,7 @@ import router from "@/router/router";
 import  ContentTimelineVue from "./ContentTimeline.vue";
 import ApiService from "@/core/services/ApiService";
 import { themeMode } from "@/core/helpers/config";
+import moment from "moment";
 
 export default defineComponent({
   name: "DiscoverPaketReklame",
@@ -342,7 +339,9 @@ export default defineComponent({
       const month = ('0' + (new Date(date).getMonth() + 1)).slice(-2); 
       const day = ('0' + new Date(date).getDate()).slice(-2);
 
-      const formattedDate = `${year}-${month}-${day}`;
+      const formattedDate = moment(date).format('DD MMM YYYY');
+      // console.log(te)
+      // const formattedDate = `${year}-${month}-${day}`;
       return formattedDate
     }
     return {

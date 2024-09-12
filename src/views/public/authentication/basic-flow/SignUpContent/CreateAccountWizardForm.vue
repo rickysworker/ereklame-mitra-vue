@@ -13,15 +13,19 @@
         </el-button>
       </div>
       <div>
-        <el-button v-if="currentStepIndex === totalSteps - 1 && isOpenSubmit === true" color="#1B84FF" :loading="loadingRegister" size="large"
-          data-kt-stepper-action="submit" @click="doRegister">
-          Submit
-          <i class="bi bi-check-lg fs-3 ms-2 me-0 text-white"></i>
-        </el-button>
-        <el-button v-else color="#1B84FF" :loading="loadingRegister" size="large" @click="handleStep">
-          Selanjutnya
-          <i class="bi bi-arrow-right fs-3 ms-2 me-0 text-white"></i>
-        </el-button>
+        <div v-if="currentStepIndex === totalSteps - 1 && isOpenSubmit === true">
+          <el-button color="#1B84FF" :loading="loadingRegister" size="large"
+            data-kt-stepper-action="submit" @click="doRegister">
+            Submit
+            <i class="bi bi-check-lg fs-3 ms-2 me-0 text-white"></i>
+          </el-button>
+        </div>
+        <div v-else>
+          <el-button v-loading="loadingRegister" color="#1B84FF" :loading="loadingRegister" size="large" @click="handleStep">
+            Selanjutnya
+            <i class="bi bi-arrow-right fs-3 ms-2 me-0 text-white"></i>
+          </el-button>
+        </div>
       </div>
     </div>
 
@@ -177,17 +181,16 @@ export default defineComponent({
           if (!value) return false; // Skip validation if value is empty or null
 
           try {
-            
             const response = await ApiService.post('/referensi/get-npwp', { npwp: value }).then((resp) => {
               if (resp.status === 200) {
                 if(resp.data.success === false){
-
                   return false
                 }
                 else{
                   return true
                 }
-              } else {
+              } 
+              else {
                 return false
               }
             
@@ -205,64 +208,100 @@ export default defineComponent({
         }),
         telepon_perusahaan: Yup.string().required("Telepon Perusahaan Harus Diisi"),
 
-        npwp_pimpinan: Yup.string().required("NPWP Pimpinan Perusahaan Harus Diisi").notOneOf([Yup.ref('npwp_perusahaan'),Yup.ref('npwp_pj')], 'NPWP Tidak Boleh sama').test('exists', 'Data tidak ditemukan', async value => {
+        npwp_pimpinan: Yup.string().when("jenis_entitas", {
+            is: (val) => {
+              return val !== "personal";
+            },
+            then: (s) => s.required("NPWP Pimpinan Perusahaan Harus Diisi").notOneOf([Yup.ref('npwp_perusahaan'),Yup.ref('npwp_pj')], 'NPWP Tidak Boleh sama').test('exists', 'Data tidak ditemukan', async value => {
             // console.log(value)
-          if (!value) return false; // Skip validation if value is empty or null
+                if (!value) return false; // Skip validation if value is empty or null
 
-          try {
-            const response = await ApiService.post('/referensi/get-npwp', { npwp: value }).then((resp) => {
-              if (resp.status === 200) {
-                if(resp.data.success === false){
-                  return false
+                try {
+                  const response = await ApiService.post('/referensi/get-npwp', { npwp: value }).then((resp) => {
+                    if (resp.status === 200) {
+                      if(resp.data.success === false){
+                        return false
+                      }
+                      else{
+                        return true
+                      }
+                    } else {
+                      return false
+                    }
+                  }).catch((error) => {
+                        return false
+                  });
+                  return response
+                  // Assume the API returns { exists: true } or { exists: false }
+                } catch (error) {
+                  console.error('API call error:', error);
+                  return false; // Validation fails if there is an error
                 }
-                else{
-                  return true
-                }
-              } else {
-                return false
-              }
-            }).catch((error) => {
-                  return false
-            });
-            return response
-            // Assume the API returns { exists: true } or { exists: false }
-          } catch (error) {
-            console.error('API call error:', error);
-            return false; // Validation fails if there is an error
-          }
+              })
+          }),
+        email_pimpinan: Yup.string().email().when("jenis_entitas", {
+            is: (val) => {
+              return val !== "personal";
+            },
+            then: (s) => s.required("Email Pimpinan Perusahaan Harus Diisi").label("Email Pimpinan Perusahaan")
         }),
-        email_pimpinan: Yup.string().email().required("Email Pimpinan Perusahaan Harus Diisi").label("Email Pimpinan Perusahaan"),
-        telepon_pimpinan: Yup.string().required("Telepon Pimpinan Perusahaan Harus Diisi"),
+        telepon_pimpinan: Yup.string().when("jenis_entitas", {
+            is: (val) => {
+              return val !== "personal";
+            },
+            then: (s) => s.required("Telepon Pimpinan Perusahaan Harus Diisi")
+        }),
 
-        npwp_pj: Yup.string().required("NPWP Penanggung Jawab Perusahaan Harus Diisi").notOneOf([Yup.ref('npwp_perusahaan'),Yup.ref('npwp_pimpinan')], 'NPWP Tidak Boleh sama').test('exists', 'Data tidak ditemukan', async value => {
+        npwp_pj: Yup.string().when("jenis_entitas", {
+            is: (val) => {
+              return val !== "personal";
+            },
+            then: (s) => s.required("NPWP Penanggung Jawab Perusahaan Harus Diisi").notOneOf([Yup.ref('npwp_perusahaan'),Yup.ref('npwp_pimpinan')], 'NPWP Tidak Boleh sama').test('exists', 'Data tidak ditemukan', async value => {
             // console.log(value)
-          if (!value) return false; // Skip validation if value is empty or null
+              if (!value) return false; // Skip validation if value is empty or null
 
-          try {
-            const response = await ApiService.post('/referensi/get-npwp', { npwp: value }).then((resp) => {
-              if (resp.status === 200) {
-                if(resp.data.success === false){
-                  return false
-                }
-                else{
-                  return true
-                }
-              } else {
-                return false
+              try {
+                const response = await ApiService.post('/referensi/get-npwp', { npwp: value }).then((resp) => {
+                  if (resp.status === 200) {
+                    if(resp.data.success === false){
+                      return false
+                    }
+                    else{
+                      return true
+                    }
+                  } else {
+                    return false
+                  }
+                }).catch((error) => {
+                      return false
+                });
+                return response
+                // Assume the API returns { exists: true } or { exists: false }
+              } catch (error) {
+                console.error('API call error:', error);
+                return false; // Validation fails if there is an error
               }
-            }).catch((error) => {
-                  return false
-            });
-            return response
-            // Assume the API returns { exists: true } or { exists: false }
-          } catch (error) {
-            console.error('API call error:', error);
-            return false; // Validation fails if there is an error
-          }
+            })
+          }),
+        email_pj: Yup.string().email().when("jenis_entitas", {
+            is: (val) => {
+              return val !== "personal";
+            },
+            then: (s) => s.required("Email Penanggung Jawab Perusahaan Harus Diisi").label("Email Penanggung Jawab Perusahaan")
         }),
-        email_pj: Yup.string().email().required("Email Penanggung Jawab Perusahaan Harus Diisi").label("Email Penanggung Jawab Perusahaan"),
-        telepon_pj: Yup.string().required("Telepon Penanggung Jawab Perusahaan Harus Diisi"),
-        jabatan_pj : Yup.string().required("Jabatan Penanggung Jawab Perusahaan Harus Diisi"),
+
+        telepon_pj: Yup.string().when("jenis_entitas", {
+            is: (val) => {
+              return val !== "personal";
+            },
+            then: (s) => s.required("Telepon Penanggung Jawab Perusahaan Harus Diisi")
+        }),
+        jabatan_pj: Yup.string().when("jenis_entitas", {
+            is: (val) => {
+              return val !== "personal";
+            },
+            then: (s) => s.required("Jabatan Penanggung Jawab Perusahaan Harus Diisi")
+        }),
       }),
       Yup.object().shape({
         // email_credential: Yup.string().email().required("Email Credential Harus Diisi").label("Email Credential"),
@@ -424,7 +463,7 @@ export default defineComponent({
                     title: "<strong><u>Error Message</u></strong>",
                     icon: "error",
                     html: `
-                     <label>`+ error.response.data.message+`</label>
+                    //  <label>`+ error.response.data.message+`</label>
                      <a>`+ error.response.data.message+`</a>
                     `,
                    });

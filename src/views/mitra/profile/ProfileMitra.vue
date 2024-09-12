@@ -24,15 +24,21 @@
   
                 <!--begin::Info-->
                 <div class="d-flex flex-wrap fw-semobold fs-6 mb-4 pe-2">
-                  <a href="#" class="d-flex align-items-center text-gray-400 text-hover-primary me-5 mb-2">
+                  <a  class="d-flex align-items-center text-gray-400 text-hover-primary me-5 mb-2">
                     <span class="svg-icon svg-icon-4 me-1">
                       <inline-svg :src="getAssetPath('/media/icons/duotune/communication/com006.svg')"/>
                     </span>
                     {{userdata.jenis_penyelenggara}} - {{userdata.jenis_entitas}}
                   </a>
+                  <a  class="d-flex align-items-center text-gray-400 text-hover-primary me-5 mb-2">
+                    <span class="svg-icon svg-icon-4 me-1">
+                      <inline-svg :src="getAssetPath('/media/icons/duotune/general/gen024.svg')"/>
+                    </span>NPWP : 
+                    {{userdata.npwp_perusahaan}}
+                  </a>
                 </div>
                 <div class="d-flex flex-wrap fw-semobold fs-6 mb-4 pe-2">
-                  <a href="#" class="d-flex align-items-center text-gray-400 text-hover-primary me-5 mb-2" >
+                  <a  class="d-flex align-items-center text-gray-400 text-hover-primary me-5 mb-2" >
                     <span class="svg-icon svg-icon-4 me-1">
                       <inline-svg :src="getAssetPath('media/icons/duotune/general/gen018.svg')"/>
                     </span>
@@ -44,13 +50,13 @@
                   </a>
                 </div>
                 <div class="d-flex flex-wrap fw-semobold fs-6 mb-4 pe-2">
-                  <a href="#" class="d-flex align-items-center text-gray-400 text-hover-primary mb-2">
+                  <a  class="d-flex align-items-center text-gray-400 text-hover-primary mb-2">
                     <span class="svg-icon svg-icon-4 me-1">
                       <inline-svg :src="getAssetPath('/media/icons/duotune/communication/com011.svg')"/>
                     </span>
                     {{userdata.email_perusahaan}}
                   </a>
-                  <a href="#" class="d-flex align-items-center text-gray-400 text-hover-primary mb-2">
+                  <a  class="d-flex align-items-center text-gray-400 text-hover-primary mb-2">
                     <span class="svg-icon svg-icon-4 me-1">
                       <inline-svg :src="getAssetPath('/media/icons/duotune/electronics/elc002.svg')"/>
                     </span>

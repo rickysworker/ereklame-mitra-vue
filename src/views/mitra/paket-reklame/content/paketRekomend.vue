@@ -15,10 +15,18 @@
         </div>
       </div>
       <!-- <div class="separator mt-2"></div> -->
-      <div class="mx-2 mb-4 pt-2 position-relative z-index-1 ">
-        <div  v-loading="loadRecomend" class="p-2 row g-5 animated box-paket">
+      <div v-loading="loadRecomend" class="mx-2 mb-4 pt-2 position-relative z-index-1 row g-5 animated 
+      ">
+        
           <template v-if='statusexistrec'  v-for="(item, index) in items" :key="index">
               <div class="col-12 col-md-3">
+                <div class="ribbon ribbon-end ribbon-clip " >
+                  <div class="ribbon-label fs-7 text-dark" style="margin-top: 15px;" >
+                    <i class="bi bi-stopwatch-fill fs-3 me-2 text-danger"></i>
+                    {{ convertTime(item.all_timeline[0].start_date) }} - {{ convertTime(item.all_timeline[0].end_date) }}
+                    <span class="ribbon-inner bg-light-warning"></span>
+                  </div>
+                </div>
                 <div class="card card-rounded-top shadow-sm h-100 hover-elevate-up">
                   <div class="p-0 overlay overflow-hidden">
                     <div class="overlay-wrapper">
@@ -32,32 +40,39 @@
                       </div>
                     </div>
                   </div>
-                  <div class="card-body p-5 d-flex flex-column">
-                    <div clas s="text-truncate mb-5">
-                      <span class="fs-4 fs-lg-2 fw-bolder">{{ item.nama_paket }}</span>
+                  <div class="card-body p-5 d-flex flex-column" >
+                    <div class="text-truncate mb-5">
+                      <label class="fs-7 fs-lg-2 fw-bolder text-dark">{{ truncatedWords(item.nama_paket) }}</label>
                     </div>
-                    <div class="fs-5">
+                    <!-- <div class="fs-6">
                         {{ truncatedWords(item.deskripsi_paket)}}
-                    </div>
+                    </div> -->
                   </div>
                 </div>
               </div>
           </template>
           <div v-else>
-            <div class="no-data-container">
-              <div class="no-data-icon">
-                  <img v-if="themeMode == 'light'" :src="getAssetPath('media/illustrations/sigma-1/18.png')" class="w-25"
-                  >
-                  <img v-else :src="getAssetPath('media/illustrations/sigma-1/18-dark.png')" class="w-25"
-                  >
-                  <!-- &#128577; -->
+            <div v-if="themeMode == 'light'" style="background-color: white;" class="no-data-container">
+              <div >
+                <div class="no-data-icon">
+                    <img :src="getAssetPath('media/illustrations/sigma-1/18.png')" class="w-25"
+                    >
+                </div>
+                <div class="no-data-message">Paket tidak tersedia</div>
+                <div class="no-data-description">Silahkan kembali lagi nanti atau lakukan refresh pada halaman ini.</div>
               </div>
-              <div class="no-data-message">Paket tidak tersedia</div>
-              <div class="no-data-description">Silahkan kembali lagi nanti atau lakukan refresh pada halaman ini.</div>
             </div>
+            <div v-else class="no-data-icon">
+              <div >
+                  <img :src="getAssetPath('media/illustrations/sigma-1/18-dark.png')" class="w-25"
+                  >
+              </div>
+              <div class="no-data-message fw-bold" style="color:black;">Paket tidak tersedia</div>
+              <div class="no-data-description" style="color:black;">Silahkan kembali lagi nanti atau lakukan refresh pada halaman ini.</div>
+          </div>
           </div>
           <!-- <span v-else >test</span> -->
-        </div>
+        
       </div>
     </div>
     <!--end::Body-->
@@ -73,6 +88,7 @@ import dataTemplate from "@/core/data/paket";
 import { useRouter } from 'vue-router';
 import ApiService from "@/core/services/ApiService";
 import { themeMode } from "@/core/helpers/config";
+import moment from "moment";
 
 export default defineComponent({
   name: "paketRekomendReklame",
@@ -121,7 +137,7 @@ export default defineComponent({
         items.value = dataLoad.data
         loadRecomend.value = false
         statusexistrec.value = true
-        console.log(dataLoad?.data)
+        // console.log(dataLoad?.data)
         // console.log(items.value)
       }
       else{
@@ -132,6 +148,10 @@ export default defineComponent({
 
     })
 
+    const convertTime = (date) => {
+       const formattedDate = moment(date).format('DD MMM YYYY');
+       return formattedDate
+     }
 
     const loadDataReklame = async () => {
       return new Promise((resolve, reject) => {
@@ -205,8 +225,8 @@ export default defineComponent({
     }
     const truncatedWords = (val) => {
        const words = val
-       if (words.length > 50) {
-         return words.substring(0, 50) + (words.length > 50 ? '...' : '');
+       if (words.length > 15) {
+         return words.substring(0, 15) + (words.length > 15 ? '...' : '');
        }
        return val;
      }
@@ -222,6 +242,7 @@ export default defineComponent({
       getAssetPath,
       truncatedWords,
       refreshRoute,
+      convertTime,
       themeMode,
       loadRecomend,
       statusexistrec

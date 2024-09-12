@@ -25,7 +25,12 @@
       <!--begin::Mobile logo-->
       <div class="d-flex align-items-center flex-grow-1 flex-lg-grow-0">
         <div class="d-lg-none">
-          <img alt="Logo" :src="getAssetPath('media/logos/default-small.svg')" class="h-30px" />
+          <img v-if="themeMode === 'light' && layout === 'light-header'" alt="Logo"
+            :src="getAssetPath('media/landing/LOGS-02.png')"
+            class="h-80px h-lg-100px app-sidebar-logo-default" />
+          <img v-else alt="Logo"
+            :src="getAssetPath('media/landing/JAMC_White.png')"
+            class="h-80px h-lg-50px app-sidebar-logo-default" />
         </div>
       </div>
       <!--end::Mobile logo-->

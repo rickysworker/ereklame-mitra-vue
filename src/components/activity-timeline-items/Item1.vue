@@ -125,7 +125,7 @@ export default defineComponent({
               // labelActive.value = 'bg-light-warning p-3 fw-bolder'
           if (tanggal_awal && tanggal_awal > today) {
             
-            console.log(statusdata.value)
+            // console.log(statusdata.value)
             statusProcess.value = false
             colorStatus.value = 'bg-secondary'
           } 

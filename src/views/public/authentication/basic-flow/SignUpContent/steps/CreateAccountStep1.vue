@@ -30,7 +30,7 @@
           </div>
           <div class="col-lg-6">
             <Field v-model="formData.jenis_penyelenggara" type="radio" class="btn-check" name="jenis_penyelenggara"
-              value="biro-reklame" id="kt_create_account_form_jenis_biro_reklame" />
+              value="biro-reklame" id="kt_create_account_form_jenis_biro_reklame" @click="resetEntitas()" />
             <label class="btn btn-outline btn-outline-dashed btn-outline-default p-6 d-flex align-items-center h-100"
               for="kt_create_account_form_jenis_biro_reklame">
               <KTIcon icon-name="educare" icon-class="fs-2x me-2" />
@@ -94,7 +94,11 @@ export default defineComponent({
   },
   setup(props, { emit }) {
 
+  const resetEntitas = () => {
+    props.formData.jenis_entitas = null
+  }
     return {
+      resetEntitas
     };
   }
 });

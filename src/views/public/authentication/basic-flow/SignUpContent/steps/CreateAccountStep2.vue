@@ -8,7 +8,8 @@
           <a href="#" class="text-primary fw-bold">Help Page</a>.
         </div> -->
       </div>
-      <div class="d-flex flex-column gap-5 accordion" id="form_mitra">
+      <!-- <pre>{{ formData }}</pre> -->
+      <div v-if="formData.jenis_entitas != 'personal'" class="d-flex flex-column gap-5 accordion" id="form_mitra">
         <div id="form_npwp_1" class="card shadow-sm accordion-item">
           <div >
               <div
@@ -249,6 +250,86 @@
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+      </div>
+      <div v-else class="d-flex flex-column gap-5 accordion" id="form_mitra">
+        <div id="form_npwp_1" class="card shadow-sm accordion-item">
+          <div >
+              <div
+                style="content: ''; position: absolute; display: block; top: 10px; left: 0px; width: 6px; height: 50px; background-color: var(--bs-primary); border-top-right-radius: 10px; border-bottom-right-radius: 10px; z-index: 99;">
+              </div>
+            <div class="accordion-header">
+              <div class="card-title text-muted ">
+                  <button class="accordion-button fs-4 fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#form_npwp_body_1" aria-expanded="true" aria-controls="form_npwp_1" >
+                  Perorangan
+                </button>
+              </div>
+            </div>
+          </div>
+          <div id="form_npwp_body_1" class="accordion-collapse collapse show" ref='stepcollapse1' aria-labelledby="form_npwp_1" data-bs-parent="#form_mitra">
+            <div class="card-body accordion-body" >
+              <div class="row mb-5">
+                <div class="d-flex align-items-center form-label mb-3 required">
+                  NPWP
+                  <i class="fas fa-exclamation-circle ms-2 fs-7" v-tooltip
+                    title="Silahkan isi NPWP Perusahaan"></i>
+                </div>
+                <Field v-model="formData.npwp_perusahaan" name="npwp_perusahaan" v-slot="{ value, field, errorMessage }">
+                  <el-input :model-value="value" v-bind="field" :validate-event="false" placeholder="Isikan NPWP" clearable
+                    size="large" :formatter="(value) => `${value}`.replace(/\$\s?|\D/g, '')"
+                    :parser="(value) => value.replace(/\$\s?|\D/g, '')" @change="onChangeNpwp1" />
+                </Field>
+                <ErrorMessage name="npwp_perusahaan" class="fv-plugins-message-container invalid-feedback "></ErrorMessage>
+              </div>
+              <template v-if="displayInfoNpwp1">
+                <div ref="info-npwp-1" v-loading="loadingNpwp1" class="row mb-5 px-3">
+                  <div class="rounded bg-light-primary p-5 fs-7 text-muted min-h-50px">
+                    <div v-if="infoDataNpwp1.hasOwnProperty('data') && Object.keys(infoDataNpwp1.data).length !== 0">
+                      <div class="fs-4 fw-bold">{{ infoDataNpwp1.data.nama }}</div>
+                      <div>{{ infoDataNpwp1.data.alamat }}</div>
+                      <div>
+                        {{ infoDataNpwp1.data.kota }}
+                        {{ (infoDataNpwp1.data.kecamatan) ? ' | ' + infoDataNpwp1.data.kecamatan : '' }}
+                        {{ (infoDataNpwp1.data.kelurahan) ? ' | ' + infoDataNpwp1.data.kelurahan : '' }}
+                      </div>
+                    </div>
+                    <div v-else-if="infoDataNpwp1.hasOwnProperty('data') && Object.keys(infoDataNpwp1.data).length == 0">
+                      <div class="fs-7 fw-semobold text-danger text-center">{{ infoDataNpwp1.message }}</div>
+                    </div>
+                  </div>
+
+                </div>
+              </template>
+              <div class="row my-5">
+                <div class="col-12 col-md-6">
+                  <div class="d-flex align-items-center form-label mb-3 required">
+                    Email
+                  </div>
+                  <Field v-model="formData.email_perusahaan" name="email_perusahaan"
+                    v-slot="{ value, field, errorMessage }">
+                    <el-input :model-value="value" v-bind="field" :validate-event="false" placeholder="Isikan Email"
+                      clearable size="large" />
+                  </Field>
+                  <ErrorMessage name="email_perusahaan" class="fv-plugins-message-container invalid-feedback">
+                  </ErrorMessage>
+                </div>
+                <div class="col-12 col-md-6">
+                  <div class="d-flex align-items-center form-label mb-3 required">
+                    Telepon
+                  </div>
+                  <Field v-model="formData.telepon_perusahaan" name="telepon_perusahaan"
+                    v-slot="{ value, field, errorMessage }">
+                    <el-input :model-value="value" v-bind="field" :validate-event="false" placeholder="Isikan Telepon"
+                      clearable size="large" :formatter="(value) => `${value}`.replace(/\$\s?|\D/g, '')"
+                      :parser="(value) => value.replace(/\$\s?|\D/g, '')" />
+                  </Field>
+                  <ErrorMessage name="telepon_perusahaan" class="fv-plugins-message-container invalid-feedback">
+                  </ErrorMessage>
+                </div>
+              </div>
+            </div>
+
           </div>
         </div>
       </div>

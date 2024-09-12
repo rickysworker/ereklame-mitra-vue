@@ -72,7 +72,7 @@
                                                 <div class="row">
                                                     <div class="col-12 col-md-4">
                                                         <div class="mb-5 h-100 w-100 bgi-no-repeat bgi-size-cover bgi-position-x-center bgi-position-y-bottom"
-                                                            :style="{ 'background-image': 'url(' + item.carousel_img?.[0].path + ')', 'background-size': 'cover', 'background-repeat': 'no-repeat', 'border-radius': '10px' }">
+                                                            :style="{ 'background-image': 'url(' + item.cover?.[0].url + ')', 'background-size': 'cover', 'background-repeat': 'no-repeat', 'border-radius': '10px' }">
                                                             &nbsp;
                                                         </div>
                                                     </div>
@@ -81,14 +81,10 @@
                                                             <div class="text-uppercase fs-5 fw-semibold">{{ item.nama_paket
                                                             }}</div>
                                                             <div class="badge badge-light-primary badge-sm">
-                                                                <span v-for="(data, index) in item.timeline" :key="data">
-                                                                    <span v-if="data.code === item.timeline_process">
-                                                                        <span v-if="data.status == 'Open' && new Date(data.start_date) >= new Date()" class="text-info"> Mendatang </span>
-                                                                        <span v-if="data.status == 'Open' && new Date(data.start_date) <= new Date()" > Berlangsung </span>
-                                                                        <span v-if="data.status == 'Done'" class="text-success"> Berakhir </span>
-                                                                        <span v-if="data.status == 'Fail'" class="text-danger"> Tidak Lolos </span>
-                                                                    </span>
-                                                                </span>
+                                                                <span v-if="(item.status == 'open' || item.status == 'open') && new Date(item.start_date) >= new Date()" class="text-info"> Mendatang </span>
+                                                                <span v-if="item.status == 'open' && new Date(item.start_date) <= new Date()" > Berlangsung </span>
+                                                                <span v-if="item.status == 'done'" class="text-success"> Berakhir </span>
+                                                                <span v-if="item.status == 'fail'" class="text-danger"> Tidak Lolos </span>
                                                             </div>
                                                         </div>
                                                         <div>
@@ -105,10 +101,8 @@
                                                             </div>
                                                             <div><i class='bi bi-calendar3 fs-6 me-2 text-success'></i>
                                                                 <span class="fw-semibold">Jadwal Pelaksanaan</span> : 
-                                                                <span v-for="(data, index) in item.timeline" :key="data">
-                                                                    <span v-if="data.code === item.timeline_process">
-                                                                        {{ data.start_date }} - {{ data.end_date }}
-                                                                    </span>
+                                                                <span>
+                                                                    {{ convertTime(item.start_date) }} - {{ convertTime(item.end_date) }}
                                                                 </span>
                                                             </div>
                                                         </div>
@@ -148,8 +142,9 @@
                                             >
                                             <!-- &#128577; -->
                                         </div>
-                                        <div class="no-data-message">Paket tidak tersedia</div>
-                                        <div class="no-data-description">Silahkan kembali lagi nanti atau lakukan refresh pada halaman ini.</div>
+                                        
+                                        <div class="no-data-message fw-bold" style="color:black;">Paket tidak tersedia</div>
+                                        <div class="no-data-description" style="color:black;">Silahkan kembali lagi nanti atau lakukan refresh pada halaman ini.</div>
                                     </div>
                                 </div>
                                 
@@ -184,6 +179,7 @@ import ApiService from "@/core/services/ApiService";
 import Swal from "sweetalert2";
 import { ElNotification } from "element-plus";
 import { themeMode } from "@/core/helpers/config";
+import moment from "moment";
 
 
 export default defineComponent({
@@ -319,9 +315,9 @@ export default defineComponent({
             let data = payloads.value
             loadingTable.value = true;
             setTimeout(() => {
-                console.log(payloads.value)
+                // console.log(payloads.value)
                 ApiService.post('/mitra/getPaketByKdTimeline', data ).then((resp) => {
-                    console.log('test',resp.data)
+                    // console.log('test',resp.data)
                     let resApi = {};
                     if (resp.status === 200) {
                         if(resp.data.success === false){
@@ -379,6 +375,14 @@ export default defineComponent({
      const handleCurrentChange = async(val: number) => {
         getTableData();
      }
+    const convertTime = (date) => {
+      // const year = new Date(date).getFullYear();
+      // const month = ('0' + (new Date(date).getMonth() + 1)).slice(-2); 
+      // const day = ('0' + new Date(date).getDate()).slice(-2);
+      const formattedDate = moment(date).format('DD MMM YYYY');
+      return formattedDate
+    }
+
  
       
         return {
@@ -401,7 +405,8 @@ export default defineComponent({
             background,
             themeMode,
             handleSizeChange,
-            handleCurrentChange
+            handleCurrentChange,
+            convertTime
         }
     }
 })
