@@ -13,7 +13,7 @@
       </div>
       <div class="mb-10 bg-light-info p-8 rounded">
         <div class="text-info">
-          Gunakan NPWP : <strong>1234567812345678</strong> dan password :
+          Gunakan NPWP : <strong>8765432187654321</strong> dan password :
           <strong>Admin@2024</strong> untuk masuk.
         </div>
       </div>
@@ -83,12 +83,12 @@ export default defineComponent({
     const refVFormData = ref<HTMLElement | any>();
     const loadingOnSubmit = ref<Boolean>(false);
     const formData = ref<any>({
-      npwp: '1234567812345678',
+      npwp: '8765432187654321',
       password: 'Admin@2024',
     });
 
     const formDataVal = ref<any>({
-      npwp: '1234567812345678',
+      npwp: '8765432187654321',
       password: 'Admin@2024',
       email_verified: false
     });

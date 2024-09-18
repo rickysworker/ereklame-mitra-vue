@@ -433,27 +433,24 @@
                           <label class=" text-dark">Upload STS Jaminan</label>
                           <ul>
                             <li class="fs-9 text-muted">
-                              Download Template STS ( <a class="badge badge-light" href="#">template_sts.pdf</a>)
+                              Download Template STS ( <a class="badge badge-light" :href="getAssetPath('media/file/FORMAT STS PENYELENGGARAAN REKLAME.docx')">template_sts.pdf</a>)
                             </li>
                             <li class="fs-9 text-muted">
                               File Extension  (
                               <span class="badge badge-light">.pdf</span>)
                             </li>
-                            <li class="fs-9 text-muted">
-                              Aspect Ratio ( 1 : 1 )
-                            </li>
                           </ul>
                         </div>
                         <div class="col-1 col-lg-1"><span style="float:right">:</span></div>
                         <div class="col-5 col-lg-5">
-                          <Field v-model="formUploadJaminan.uploadSTS"  name="uploadSTS" v-slot="{ value, field, errorMessage }">
+                          <Field v-model="formUploadJaminan.upload_sts"  name="upload_sts" v-slot="{ value, field, errorMessage }">
                             <uploadFileMini :model-value="value" :object="value" 
                               v-bind="field" :file-acceptable="'application/pdf'" @uploadSingleMini="setUploadSTS">
                             </uploadFileMini>
                           </Field>
                         </div>
                       </div>
-                      <div class="row col-12 col-lg-12 mt-4">
+                      <div class="row col-12 col-lg-12">
                         <div class="col-6 col-lg-6">
                           <label class=" text-dark">Upload Bukti Bayar </label> 
                           <ul>
@@ -466,14 +463,11 @@
                               <span class="badge badge-light">.jpeg</span> |
                               <span class="badge badge-light">.png</span> )
                             </li>
-                            <li class="fs-9 text-muted">
-                              Aspect Ratio ( 1 : 1 )
-                            </li>
                           </ul>
                         </div>
                         <div class="col-1 col-lg-1"><span style="float:right">:</span></div>
                         <div class="col-5 col-lg-5">
-                          <Field v-model="formUploadJaminan.uploadBuktiJaminan" name="uploadBuktiJaminan" v-slot="{ value, field, errorMessage }">
+                          <Field v-model="formUploadJaminan.upload_bukti_jaminan" name="upload_bukti_jaminan" v-slot="{ value, field, errorMessage }">
                             <uploadFileMini v-bind="field" :model-value="value" :object="value" :file-acceptable="'image/jpg, image/jpeg, image/png'" @uploadSingleMini="setUploadBuktiJaminan" >
                             </uploadFileMini>
                           </Field>
@@ -481,7 +475,7 @@
                       </div>
                       <div class="row col-12 col-lg-12">
                         <div class="col-6 col-lg-6">
-                            <label class=" text-dark">Tanggal Bayar</label>
+                            <label class=" text-dark">Tanggal Bukti Bayar</label>
                         </div>
                         <div class="col-1 col-lg-1"><span style="float:right">:</span></div>
                         <div class="col-5 col-lg-5">
@@ -492,6 +486,7 @@
                               type="date"
                               placeholder="Pick a date"
                               size="small" 
+                              :disabled-date="disabledDate"
                               class="w-50"
                             />
                           </Field>
@@ -1150,7 +1145,7 @@ Pengumuman Pemenang Pemilihan Mitra Sewa Titik Reklame sudah dapat diunduh.</lab
                         </div>
                         <div class="col-1 col-lg-1"><span style="float:right">:</span></div>
                         <div class="col-5 col-lg-5">
-                          <Field v-model="formUploadPelunasan.uploadSTS"  name="uploadSTS" v-slot="{ value, field, errorMessage }">
+                          <Field v-model="formUploadPelunasan.upload_sts"  name="upload_sts" v-slot="{ value, field, errorMessage }">
                             <uploadFileMini :model-value="value" :object="value" 
                               v-bind="field" :file-acceptable="'application/pdf'" @uploadSingleMini="setUploadSTSPelunasan">
                             </uploadFileMini>
@@ -1750,9 +1745,9 @@ export default defineComponent({
     
     const getInitiateJaminan = () => ({
       id : props.id,
-      uploadBuktiJaminan : null,
+      upload_bukti_jaminan : null,
       tanggal_bayar : '',
-      uploadSTS:null,
+      upload_sts:null,
       fileBuktiJaminan:null,
       fileSTS:null,
     });
@@ -1760,7 +1755,7 @@ export default defineComponent({
     
     const setUploadBuktiJaminan = (data) =>{
       // console.log(data)
-      // formUploadJaminan.value.uploadBuktiJaminan = data
+      // formUploadJaminan.value.upload_bukti_jaminan = data
       formUploadJaminan.value.fileBuktiJaminan = data
     }
     
@@ -1772,7 +1767,7 @@ export default defineComponent({
       id : props.id,
       uploadBuktiPelunasan : null,
       tanggal_bayar : '',
-      uploadSTS:null,
+      upload_sts:null,
       fileBuktiPelunasan:null,
       fileSTS:null,
     });
@@ -2301,7 +2296,9 @@ export default defineComponent({
         { deep: true } // Enable deep watch
     );
 
-
+    const disabledDate = (time: Date) => {
+        return time.getTime() > Date.now()
+    }
     const convertTime = (date) => {
       const year = new Date(date).getFullYear();
       const month = ('0' + (new Date(date).getMonth() + 1)).slice(-2); 
@@ -2369,7 +2366,8 @@ export default defineComponent({
       loadingDocument,
       truncatedWordsDoc,
       getAanwijzingInfo,
-      infoAanwijzing
+      infoAanwijzing,
+      disabledDate
     };
   },
 });

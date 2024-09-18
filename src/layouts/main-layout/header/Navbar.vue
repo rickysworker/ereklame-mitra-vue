@@ -1,8 +1,8 @@
 <template>
   <div class="app-navbar flex-shrink-0">
-    <!-- <div class="app-navbar-item align-items-stretch ms-1 ms-lg-3">
-      <KTSearch />
-    </div> -->
+    <div class="app-navbar-item align-items-stretch ms-1 ms-lg-3">
+      <!-- <KTSearch /> -->
+    </div>
     <!-- <div class="app-navbar-item ms-1 ms-lg-3">
       <div
         class="btn btn-icon btn-custom btn-icon-muted btn-active-light btn-active-color-primary w-30px h-30px w-md-40px h-md-40px"
@@ -13,6 +13,29 @@
       </div>
       <KTQuickLinksMenu />
     </div> -->
+    
+    <!--begin::Notifications-->
+    <div class="app-navbar-item ms-1 ms-lg-3">
+      <!--begin::Menu- wrapper-->
+      <div
+        class="btn btn-icon btn-custom btn-icon-muted btn-active-light btn-active-color-primary w-30px h-30px w-md-40px h-md-40px"
+        data-kt-menu-trigger="click"
+        data-kt-menu-attach="parent"
+        data-kt-menu-placement="bottom-end"
+      >
+        <el-badge value="3" :max="99" type="danger" >
+          <span class="svg-icon svg-icon-1">
+            <inline-svg
+              :src="getAssetPath('media/icons/duotune/general/gen007.svg')"
+            />
+          </span>
+        </el-badge>
+        
+      </div>
+      <KTNotificationMenu/>
+      <!--end::Menu wrapper-->
+    </div>
+    <!--end::Notifications-->
     <div class="app-navbar-item ms-1 ms-lg-3">
       <a href="#" class="btn btn-icon btn-active-light-primary btn-custom w-30px h-30px w-md-40px h-md-40px"
         data-kt-menu-trigger="{default:'click', lg: 'hover'}" data-kt-menu-attach="parent"
@@ -55,6 +78,7 @@ import KTSearch from "@/layouts/main-layout/search/Search.vue";
 import KTQuickLinksMenu from "@/layouts/main-layout/menus/QuickLinksMenu.vue";
 import KTUserMenu from "@/layouts/main-layout/menus/UserAccountMenu.vue";
 import KTThemeModeSwitcher from "@/layouts/main-layout/theme-mode/ThemeModeSwitcher.vue";
+import KTNotificationMenu from "@/layouts/main-layout/menus/NotificationsMenu.vue";
 import { useThemeStore } from "@/stores/theme";
 import JwtService from "@/core/services/JwtService";
 import { useAuthStore } from "@/stores/auth";
@@ -66,6 +90,7 @@ export default defineComponent({
     KTQuickLinksMenu,
     KTUserMenu,
     KTThemeModeSwitcher,
+    KTNotificationMenu,
   },
   setup() {
     const store = useThemeStore();

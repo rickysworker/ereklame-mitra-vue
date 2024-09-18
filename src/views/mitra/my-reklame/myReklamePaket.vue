@@ -12,8 +12,7 @@
                                     <!-- <pre>{{configMenus}}</pre> -->
                                     <div class="symbol symbol-40px me-6">
                                         <span class="symbol-label bg-light-primary">
-                                            <el-badge value="3" :max="99" type="danger"
-                                                >
+                                            <el-badge value="3" :max="99" type="danger" >
                                                 <span class="svg-icon svg-icon-2x">
                                                     <i class="bi fs-2 text-dark bi-easel2" ></i>
                                                 </span>

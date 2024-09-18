@@ -19,7 +19,7 @@
             WELCOME
             <span class="badge badge-light-success fw-bold fs-8 px-2 py-1 ms-2">Pro</span>
           </div>
-          <a href="#" class="fw-semobold text-muted text-hover-primary fs-7"
+          <a href="" class="fw-semobold text-muted text-hover-primary fs-7"
             >{{userdata.nama_perusahaan}}</a
           >
         </div>

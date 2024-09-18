@@ -346,11 +346,12 @@ export default defineComponent({
   name: "create-account-step-2",
   components: {
     ErrorMessage,
-    Field
+    Field,
   },
   props: {
     formData: { type: Object, required: true }
   },
+  emit:['emitNpwpPerusahaan','emitNpwpPimpinan','emitNpwpPJ'],
   setup(props, { emit }) {
     /* NPWP 1 */
     const loadingNpwp1 = ref(false);
@@ -362,171 +363,132 @@ export default defineComponent({
     
     const onChangeNpwp1 = async (value: any) => {
       infoDataNpwp1.value = {};
+      let itemSts = false
       if (value) {
         displayInfoNpwp1.value = true;
         loadingNpwp1.value = true;
-        if( value.length >= 15 && value.length <= 16 ){
-          infoDataNpwp1.value = await checkNpwp(value);
-          if(infoDataNpwp1.value != 400){
-            props.formData.email_perusahaan = infoDataNpwp1.value?.data?.email;
-            props.formData.telepon_perusahaan = infoDataNpwp1.value?.data?.telp;
-            props.formData.nama_perusahaan = infoDataNpwp1.value?.data?.nama
-            props.formData.alamat_perusahaan = {
-              jalan : infoDataNpwp1.value?.data?.alamat,
-              kelurahan : infoDataNpwp1.value?.data?.kelurahan,
-              kecamatan : infoDataNpwp1.value?.data?.kecamatan,
-              kabkot : infoDataNpwp1.value?.data?.kabkot,
-              provinsi : infoDataNpwp1.value?.data?.provinsi
-            }
+        infoDataNpwp1.value = await checkNpwp(value);
+        if(infoDataNpwp1.value != 400){
+          itemSts = true
+          props.formData.email_perusahaan = infoDataNpwp1.value?.data?.email;
+          props.formData.telepon_perusahaan = infoDataNpwp1.value?.data?.telp;
+          props.formData.nama_perusahaan = infoDataNpwp1.value?.data?.nama
+          props.formData.alamat_perusahaan = {
+            jalan : infoDataNpwp1.value?.data?.alamat,
+            kelurahan : infoDataNpwp1.value?.data?.kelurahan,
+            kecamatan : infoDataNpwp1.value?.data?.kecamatan,
+            kabkot : infoDataNpwp1.value?.data?.kabkot,
+            provinsi : infoDataNpwp1.value?.data?.provinsi
           }
-          else{
-            infoDataNpwp1.value = {
-                data: {},
-                message: 'Data NPWP tidak di temukan'
-            }
-            // props.formData.npwp_perusahaan = 'not-found'
-            displayInfoNpwp1.value = false;
-          }
-          // console.log(infoDataNpwp1)
-          loadingNpwp1.value = false;
+          // emit('emitNpwpPerusahaan',true)
         }
         else{
-          displayInfoNpwp1.value = false;
+          itemSts = false
           infoDataNpwp1.value = {
-                data: {},
-                message: 'Data NPWP harus 15 atau 16 digit'
-              }
-          loadingNpwp1.value = false;
+              data: {},
+              message: 'NPWP tidak di temukan'
+          }
+          // props.formData.npwp_perusahaan = 'not-found';
         }
+        // console.log(infoDataNpwp1)
+        loadingNpwp1.value = false;
       } else {
-        displayInfoNpwp1.value = false;
+        itemSts = false
+          infoDataNpwp1.value = {
+              data: {},
+              message: 'NPWP tidak di temukan'
+          }
+        // emit("emitNpwpPerusahaan", false);
       };
+      emit('emitNpwpPerusahaan',itemSts)
     };
     /* NPWP 2 */
     const loadingNpwp2 = ref(false);
     const displayInfoNpwp2 = ref<Boolean>(false);
     const infoDataNpwp2 = ref<any>({});
+    
     const onChangeNpwp2 = async (value: any) => {
+      let itemSts = false
       infoDataNpwp2.value = {};
       if (value) {
         displayInfoNpwp2.value = true;
         loadingNpwp2.value = true;
-        if( value.length >= 15 && value.length <= 16 ){
-          infoDataNpwp2.value = await checkNpwp(value);
+        infoDataNpwp2.value = await checkNpwp(value);
 
-          if(infoDataNpwp2.value != 400){
-            props.formData.email_pimpinan = infoDataNpwp2.value.data.email;
-            props.formData.telepon_pimpinan = infoDataNpwp2.value.data.telp;
-            props.formData.nama_pimpinan = infoDataNpwp2.value.data.nama
-            props.formData.alamat_pimpinan = {
-              jalan : infoDataNpwp2.value.data.alamat,
-              kelurahan : infoDataNpwp2.value.data.kelurahan,
-              kecamatan : infoDataNpwp2.value.data.kecamatan,
-              kabkot : infoDataNpwp2.value.data.kabkot,
-              provinsi : infoDataNpwp2.value.data.provinsi
-            }
+        if(infoDataNpwp2.value != 400){
+          itemSts = true
+          props.formData.email_pimpinan = infoDataNpwp2.value.data.email;
+          props.formData.telepon_pimpinan = infoDataNpwp2.value.data.telp;
+          props.formData.nama_pimpinan = infoDataNpwp2.value.data.nama
+          props.formData.alamat_pimpinan = {
+            jalan : infoDataNpwp2.value.data.alamat,
+            kelurahan : infoDataNpwp2.value.data.kelurahan,
+            kecamatan : infoDataNpwp2.value.data.kecamatan,
+            kabkot : infoDataNpwp2.value.data.kabkot,
+            provinsi : infoDataNpwp2.value.data.provinsi
           }
-          else{
-            infoDataNpwp2.value = {
-              data: {},
-              message: 'Data NPWP tidak di temukan'
-            }
-            // props.formData.npwp_pimpinan = 'not-found-pimpinan'
-            displayInfoNpwp2.value = false;
-          }
-          loadingNpwp2.value = false;
         }
         else{
-          
+          itemSts = false
           infoDataNpwp2.value = {
-              data: {},
-              message: 'Data NPWP harus 15 atau 16 digit'
+            data: {},
+            message: 'NPWP tidak di temukan'
           }
-          displayInfoNpwp2.value = false;
-          loadingNpwp2.value = false;
+          // props.formData.npwp_pimpinan = 'not-found-pimpinan'
+          // displayInfoNpwp2.value = false;
         }
-      } else {
-        displayInfoNpwp2.value = false;
+        loadingNpwp2.value = false;
+      }
+      else {
+        itemSts = false
+        // displayInfoNpwp2.value = false;
       };
+      emit('emitNpwpPimpinan',itemSts)
     };
     /* NPWP 3 */
     const loadingNpwp3 = ref(false);
     const displayInfoNpwp3 = ref<Boolean>(false);
     const infoDataNpwp3 = ref<any>({});
+
     const onChangeNpwp3 = async (value: any) => {
       infoDataNpwp3.value = {};
+      let itemSts = false
       if (value) {
         displayInfoNpwp3.value = true;
         loadingNpwp3.value = true;
-        if( value.length >= 15 && value.length <= 16 ){ 
-          infoDataNpwp3.value = await checkNpwp(value);
-          if( infoDataNpwp3.value != 400){
-            props.formData.email_pj = infoDataNpwp3.value.data?.email;
-            props.formData.telepon_pj = infoDataNpwp3.value.data?.telp;
-            props.formData.nama_pj = infoDataNpwp3.value.data?.nama
-            props.formData.alamat_pj = {
-              jalan : infoDataNpwp3.value.data?.alamat,
-              kelurahan : infoDataNpwp3.value.data?.kelurahan,
-              kecamatan : infoDataNpwp3.value.data?.kecamatan,
-              kabkot : infoDataNpwp3.value.data?.kabkot,
-              provinsi : infoDataNpwp3.value.data?.provinsi
-            }
+        infoDataNpwp3.value = await checkNpwp(value);
+        if( infoDataNpwp3.value != 400){
+          itemSts = true
+          props.formData.email_pj = infoDataNpwp3.value.data?.email;
+          props.formData.telepon_pj = infoDataNpwp3.value.data?.telp;
+          props.formData.nama_pj = infoDataNpwp3.value.data?.nama
+          props.formData.alamat_pj = {
+            jalan : infoDataNpwp3.value.data?.alamat,
+            kelurahan : infoDataNpwp3.value.data?.kelurahan,
+            kecamatan : infoDataNpwp3.value.data?.kecamatan,
+            kabkot : infoDataNpwp3.value.data?.kabkot,
+            provinsi : infoDataNpwp3.value.data?.provinsi
           }
-          else{
-            infoDataNpwp3.value = {
-              data: {},
-              message: 'Data NPWP tidak di temukan'
-            }
-            // props.formData.npwp_pj = 'not-found-pj'
-            displayInfoNpwp3.value = false
-          }
-          loadingNpwp3.value = false;
         }
-        // safasf
         else{
+          itemSts = false
           infoDataNpwp3.value = {
-              data: {},
-              message: 'Data NPWP harus 15 atau 16 digit'
+            data: {},
+            message: 'NPWP tidak di temukan'
           }
-          loadingNpwp3.value = false;
-          displayInfoNpwp3.value = false
+          // props.formData.npwp_pj = 'not-found-pj'
+          // displayInfoNpwp3.value = false
         }
-      } else {
-        displayInfoNpwp3.value = false;
+        loadingNpwp3.value = false;
+      }
+      else {
+      itemSts = false
+      // displayInfoNpwp3.value = false;
       };
+      emit('emitNpwpPJ',itemSts)
+      
     };
-    const dummDataNpwp = [
-      {
-        npwp: '12345',
-        nama: 'PT Banjkorp Aplikasi Sejahtera',
-        email: 'info@banjkorp.com',
-        telepon: '085640937357',
-        alamat: 'Jalan Gombel Lama No 105 RT02/RW05 Semarang',
-        kota: 'Semarang',
-        kecamatan: 'Banyumanik',
-        kelurahan: 'Tinjomoyo',
-      },
-      {
-        npwp: '54321',
-        nama: 'Aldy Hernawan',
-        email: 'aldy@banjkorp.com',
-        telepon: '08768889199109',
-        alamat: 'Jalan Gombel Lama No 105 RT02/RW05 Semarang',
-        kota: 'Semarang',
-        kecamatan: 'Banyumanik',
-        kelurahan: 'Tinjomoyo',
-      },
-      {
-        npwp: '98765',
-        nama: 'Bambang',
-        email: 'pj@banjkorp.com',
-        telepon: '0854678888112',
-        alamat: 'Jalan Gombel Lama No 105 RT02/RW05 Semarang',
-        kota: 'Semarang',
-        kecamatan: 'Banyumanik',
-        kelurahan: 'Tinjomoyo',
-      },
-    ];
+
     const checkNpwp = (npwp: any) => {
       // console.log(npwp)
       return new Promise((resolve, reject) => {
@@ -569,11 +531,13 @@ export default defineComponent({
       });
     };
     return {
+      
       onChangeNpwp1,
       loadingNpwp1,
       displayInfoNpwp1,
       infoDataNpwp1,
       form_npwp_body_1,
+      
 
       onChangeNpwp2,
       loadingNpwp2,
