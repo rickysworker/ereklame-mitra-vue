@@ -27,7 +27,7 @@
        element-loading-text="Sedang Memuat..."
        class="mt-2 animated ">
 
-      <div v-if="dataList.data.length > 0" class="pt-5 row g-5 ">
+      <div v-if="dataList.data?.length > 0" class="pt-5 row g-5 ">
         <template v-for="(item, index) in dataList.data" :key="item">
           <div class="col-12 col-md-4">
             <div class="ribbon ribbon-end ribbon-clip " >
@@ -99,16 +99,20 @@
                   <img :src="getAssetPath('media/illustrations/sigma-1/18.png')" class="w-25"
                   >
               </div>
-              <div class="no-data-message">Paket tidak tersedia</div>
-              <div class="no-data-description">Silahkan kembali lagi nanti atau lakukan refresh pada halaman ini.</div>
+                <div class="no-data-message">"Oops, paket belum tersedia!" </div>
+                <div class="no-data-description">"Mungkin karena belum ada paket baru atau paket saat ini masih berlangsung."</div>
+                <div class="no-data-description">"Jangan khawatir, coba cek kembali nanti atau hubungi kami untuk informasi lebih lanjut."</div>
           </div>
           <div v-else class="no-data-container">
               <div class="no-data-icon">
                   <img :src="getAssetPath('media/illustrations/sigma-1/18-dark.png')" class="w-25"
                   >
               </div>
-              <div class="no-data-message">Paket tidak tersedia</div>
-              <div class="no-data-description">Silahkan kembali lagi nanti atau lakukan refresh pada halaman ini.</div>
+              <div class="no-data-message">"Oops, paket belum tersedia!" </div>
+                
+
+                <div class="no-data-description" style="color: white;">"Mungkin karena belum ada paket baru atau paket saat ini masih berlangsung."</div>
+                <div class="no-data-description" style="color: white;" >"Jangan khawatir, coba cek kembali nanti atau hubungi kami untuk informasi lebih lanjut."</div>
           </div>
       </div>
  
@@ -220,7 +224,7 @@ import moment from "moment";
        return new Promise((resolve, reject) => {
          setTimeout(() => {
            ApiService.post('/paket-reklame/list',  sendData.value ).then((resp) => {
-             // console.log(resp.data)
+            //  console.log(resp.data)
              let resApi = {};
                if (resp.status === 200) {
                  if(resp.data.success === false){
@@ -248,7 +252,7 @@ import moment from "moment";
                }
              resolve(resApi); 
            }).catch((err) => {
-             
+            console.log(err)
            })
          }, 500);
        });
@@ -256,7 +260,7 @@ import moment from "moment";
      const rndNumber = () => Math.floor(Math.random() * 80) + 1;
      const limitbatas = ref<any>(parserColumnValue('numberNoFractionCurrency', 1000000000))
      const truncatedWords = (val) => {
-       const words = val
+       const words = val ? val : ''
        if (words.length > 100) {
          return words.substring(0, 100) + (words.length > 100 ? '...' : '');
        }
@@ -264,12 +268,15 @@ import moment from "moment";
      }
  
      const truncatedWordsDoc = (val) => {
-       const words = val
-       if (words.length > 15) {
-         return words.substring(0, 15) + (words.length > 15 ? '...' : '');
-       }
-       return val;
-     }
+       const words = val ? val : ''
+      if(val){
+          if (words.length > 15) {
+            return words.substring(0, 15) + (words.length > 15 ? '...' : '');
+          }
+          return val;
+      }
+      return val;
+    }
  
      const checkCover = (val) =>{
        if(val){
@@ -319,7 +326,7 @@ import moment from "moment";
  
          const load = await loadDataList()
          
-         console.log(load)
+        //  console.log(load)
          if(load){
            dataList.value = load
          }

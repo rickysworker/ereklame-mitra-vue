@@ -129,16 +129,18 @@
                   <img :src="getAssetPath('media/illustrations/sigma-1/18.png')" class="w-25"
                   >
               </div>
-              <div class="no-data-message">Paket tidak tersedia</div>
-              <div class="no-data-description">Silahkan kembali lagi nanti atau lakukan refresh pada halaman ini.</div>
+                <div class="no-data-message">"Oops, paket belum tersedia!" </div>
+                <div class="no-data-description">"Mungkin karena belum ada paket baru atau paket saat ini masih berlangsung."</div>
+                <div class="no-data-description">"Jangan khawatir, coba cek kembali nanti atau hubungi kami untuk informasi lebih lanjut."</div>
           </div>
           <div v-else class="no-data-container">
               <div class="no-data-icon">
                   <img :src="getAssetPath('media/illustrations/sigma-1/18-dark.png')" class="w-25"
                   >
               </div>
-              <div class="no-data-message">Paket tidak tersedia</div>
-              <div class="no-data-description">Silahkan kembali lagi nanti atau lakukan refresh pada halaman ini.</div>
+                <div class="no-data-message">"Oops, paket belum tersedia!" </div>
+                <div class="no-data-description">"Mungkin karena belum ada paket baru atau paket saat ini masih berlangsung."</div>
+                <div class="no-data-description">"Jangan khawatir, coba cek kembali nanti atau hubungi kami untuk informasi lebih lanjut."</div>
           </div>
       </div>
     <div class="mt-10 text-center">
@@ -321,8 +323,11 @@ export default defineComponent({
 
     const truncatedWordsDoc = (val) => {
       const words = val
-      if (words.length > 15) {
-        return words.substring(0, 15) + (words.length > 15 ? '...' : '');
+      if(val){
+        if (words.length > 15) {
+          return words.substring(0, 15) + (words.length > 15 ? '...' : '');
+        }
+        return val;
       }
       return val;
     }

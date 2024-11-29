@@ -99,13 +99,13 @@ export default defineComponent({
     });
 
     const onSubmitLogin = () => {
-      refVFormData.value.validate().then(result => {
+      refVFormData.value.validate().then(async result => {
         if (result.valid) {
         loadingOnSubmit.value = true;
           store.logout();
           // console.log(formData.value)
-          ApiService.post("auth/mitra/login", formData.value).then((response) => {
-            store.setAuth(response.data.data);
+          ApiService.post("auth/mitra/login", formData.value).then(async (response) => {
+            await store.setAuth(response.data.data);
             router.push({ name: "homepage" });
             loadingOnSubmit.value = false;
           }).catch((err) => {

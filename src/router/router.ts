@@ -91,7 +91,25 @@ const routes: Array<RouteRecordRaw> = [
         component: () => import("@/views/mitra/my-reklame/myReklamePaket.vue"),
         meta: {
           pageTitle: "Timeline Saya",
-          breadcrumbs: ["Timeline Saya"],
+          breadcrumbs: ["Monitoring","Timeline Saya"],
+        },
+      },
+      {
+        path: "/pengembalian-dana",
+        name: "Pengembalian Dana",
+        component: () => import("@/views/mitra/pengembalian-dana/PengembalianDana.vue"),
+        meta: {
+          pageTitle: "Pengembalian Dana",
+          breadcrumbs: ["Monitoring","Pengembalian Dana"],
+        },
+      },
+      {
+        path: "/reklame-saya",
+        name: "Reklame Saya",
+        component: () => import("@/views/mitra/katalog-saya/katalogSaya.vue"),
+        meta: {
+          pageTitle: "Reklame Saya",
+          breadcrumbs: ["Monitoring","Reklame Saya"],
         },
       },
       {
@@ -136,12 +154,21 @@ const routes: Array<RouteRecordRaw> = [
       {
         path: "/paket-reklame/show/:id",
         name: "paket-reklame-show",
-        component: () => import("@/views/mitra/paket-reklame/PaketReklameShow.vue"),
+        component: () => import("@/views/mitra/detail-paket/PaketReklameShow.vue"),
         meta: {
           pageTitle: "Detail Paket Reklame",
           breadcrumbs: ["Paket Reklame"],
         },
       },
+      // {
+      //   path: "/paket-reklame/show/:id",
+      //   name: "paket-reklame-show",
+      //   component: () => import("@/views/mitra/paket-reklame/PaketReklameShow.vue"),
+      //   meta: {
+      //     pageTitle: "Detail Paket Reklame",
+      //     breadcrumbs: ["Paket Reklame"],
+      //   },
+      // },
       {
         path: "/dashboard",
         name: "dashboard",

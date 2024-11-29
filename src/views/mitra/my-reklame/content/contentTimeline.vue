@@ -1,9 +1,9 @@
-<template>
+<template >
   <!--begin::List Widget 1-->
-  <div class="card" :class="widgetClasses">
+  <div class="card" :class="widgetClasses" >
 
     <!--begin::Body-->
-    <div class="card-body pt-5">
+    <div class="card-body pt-5" >
       <template v-for="(item, index) in items" :key="index">
         <!--begin::Item-->
         <div

@@ -1,0 +1,219 @@
+<template>
+    <el-drawer :show-close="false" v-model="drawerVisible" title="Timeline Paket" :with-header="true" :size="drawerSize"
+        :before-close="handleClose">
+        <template #header="{ close, titleId, titleClass }">
+            <div class="d-flex flex-column">
+                <h4 :id="titleId" :class="titleClass">Timeline Paket</h4>
+                <div class="mt-2">
+                    <div class="d-flex align-items-center position-relative my-1">
+                        <span class="svg-icon svg-icon-1 position-absolute ms-6">
+                            <i class="bi bi-search fs-2"></i>
+                        </span>
+                        <input type="text" v-model="searchQuery" @input="doSearchTimeline()"
+                            class="form-control w-100 ps-15" placeholder="Cari Timeline" />
+                    </div>
+                </div>
+            </div>
+        </template>
+        <div class="mt-0">
+            <div class="timeline">           
+                <template v-for="(item, index) in dsTimeline" :key="item.code">
+                    <div class="timeline-item" :class='hideshow(item,index)' :id="`timelineItem-${index}`">
+                        <div class="timeline-line w-20px"></div>
+                        <div class="timeline-icon symbol symbol-circle symbol-20px me-4">
+                            <div class="symbol-label" :class="bgIconColor(item.ref_status)">
+                                <span class="pulse-ring"></span>
+                            </div>
+                        </div>
+                        <div class="timeline-content mt-n4" :class="setClassTlContent(item)" @click="clickCurrentContent(item)" style="cursor: pointer;">
+                            <div class="d-flex flex-wrap justify-content-between align-items-center">
+                                <div class="d-flex align-items-center">
+                                    <span class="fw-bold fs-7 text-capitalize">{{ item.nama ? item.nama : item.name
+                                    }}</span>
+                                </div>
+                            </div>
+                            <div class="my-2 d-flex flex-wrap gap-2">
+                                <template>
+                                    <div class="badge badge-light-warning text-danger badge-sm border border-warning p-2">
+                                        {{ parserColumnValue('dateOnly', item.start_date) }}
+                                        -
+                                        {{ parserColumnValue('dateOnly', item.end_date) }}
+                                    </div>
+                                </template>
+                                <div class="badge badge-sm border border-gray-300 p-2 text-capitalize"
+                                    :class="parserBadgeClass('refStatusMitraTimeline', item.ref_status)">{{
+                                        item.status_mitra_timeline }}</div>
+                            </div>
+                            <div class="">
+                                <p class="text-gray-700 fs-8" style="text-align:justify;">{{
+                                    item.deskripsi_timeline }}</p>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+            </div>
+        </div>
+    </el-drawer>
+</template>
+
+<script lang="ts">
+import { defineComponent, ref, onMounted, onUnmounted, watch, nextTick } from "vue";
+import { getAssetPath } from "@/core/helpers/assets";
+import { parserColumnValue, parserBadgeClass } from "@/core/helpers/parser";
+import { useRouter, useRoute } from 'vue-router';
+
+export default defineComponent({
+    name: "show-comp-timeline-drawer",
+    components: {
+    },
+    props: {
+        paketData: { type: Object, required: true },
+        timeline: { type: Object, required: true },
+        visible: { type: Boolean, required: true },
+        currentSet:{ type: Object, required: true },
+    },
+    emits: ['drawerClose','currentTl'],
+    setup(props, { emit }) {
+        const route = useRoute();
+        const router = useRouter();
+
+        const screenWidth = ref(window.visualViewport?.width || 0);
+        const screenHeight = ref(window.visualViewport?.height || 0);
+        const scrollTargetSection2 = ref()
+        const updateScreenSize = () => {
+            screenWidth.value = window.visualViewport?.width || 0;
+            screenHeight.value = window.visualViewport?.height || 0;
+        };
+        const drawerSize = ref('35%');
+        const setDrawerSize = () => {
+            if (screenWidth.value <= 425) {
+                drawerSize.value = '100%';
+            } else if (screenWidth.value <= 768) {
+                drawerSize.value = '360px';
+            } else {
+                drawerSize.value = '500px';
+            }
+        }
+
+        onMounted(() => {
+            window.visualViewport?.addEventListener('resize', updateScreenSize);
+            setDrawerSize();
+        });
+
+        onUnmounted(() => {
+            window.visualViewport?.removeEventListener('resize', updateScreenSize);
+            setDrawerSize();
+        });
+
+        const drawerVisible = ref<Boolean>(false);
+        const dsTimeline = ref<any>(props.timeline);
+        watch(() => props.visible, (first, second) => {
+            drawerVisible.value = first;
+            dsTimeline.value = { ...props.timeline };
+            checkindex()
+        });
+
+        // Watch for route changes
+        watch(route, (newRoute, oldRoute) => {
+            // Check if route is the same path, but only query parameters change
+            if (newRoute.path === oldRoute.path && newRoute.query !== oldRoute.query) {
+                drawerVisible.value = false;
+            }
+        });
+        const handleClose = () => {
+            emit('drawerClose', true);
+        };
+
+        const scrollTarget = ref<HTMLElement | any>();
+        const searchQuery = ref('');
+        const doSearchTimeline = () => {
+            let data = props.timeline.filter(item => item.nama.toLowerCase().includes(searchQuery.value.toLowerCase()));
+            dsTimeline.value = data
+        };
+
+        const bgIconColor = (status: any) => {
+            let clsBg = '';
+            if (status == 4) {
+                clsBg = 'bg-success';
+            } else if (status == 3 || status == 5) {
+                clsBg = 'bg-danger';
+            } else if (status == 2 ) {
+                clsBg = 'bg-primary';
+            }
+            return clsBg;
+        }
+
+        const checkindex = ()=>{
+            let data = props.currentSet
+            let item = props.paketData.timeline.findIndex(item => item.code === data.code );
+            
+            scrollToItem(item-1);
+            
+        }
+        const scrollToItem = (index) => {
+            nextTick(() => {
+                const target = document.getElementById(`timelineItem-${index}`);
+            // console.log(target)
+                if (target) {
+                target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        };
+        const setClassTlContent = (item: any) => {
+            let cls = '';
+            /* Check Router */
+            if (route.query.tlc == item.code) {
+                if (item.ref_status > 1 ) {
+                    cls += 'bg-light-warning';
+                }
+            }
+            /* Check Status */
+            if (['1', '11'].includes(item.ref_status)) {
+                cls += ' opacity-50';
+            }else{
+                cls += ' hover-elevate-up';
+            }
+            return cls;
+        }
+        const clickCurrentContent = (item:any)=>{
+            emit('currentTl', item);
+            emit('drawerClose', true);
+        }
+
+        const hideshow = (item:any,index)=>{
+            setTimeout(() => {
+                if(item.status_mitra_timeline === 'fail' || item.status_mitra_timeline === 'canceled'){
+                    // console.log(props.currentSet)
+                    if(item.kode !== props.currentSet.code){
+                        const target = document.getElementById(`timelineItem-${index}`);
+                        // console.log(document.getElementById(`timelineItem-${index}`))
+                        if (target) {
+                            target.hidden = true; // Explicitly set hidden to true
+                        } 
+                    }
+                }
+            },100)
+        }
+        return {
+            hideshow,
+            screenWidth,
+            screenHeight,
+            drawerSize,
+            getAssetPath,
+            parserColumnValue,
+            parserBadgeClass,
+            handleClose,
+            drawerVisible,
+            dsTimeline,
+
+            searchQuery,
+            doSearchTimeline,
+            route,
+
+            bgIconColor,
+            setClassTlContent,
+            clickCurrentContent
+        };
+    },
+});
+</script>

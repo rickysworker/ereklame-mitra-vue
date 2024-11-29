@@ -86,7 +86,7 @@
               <!--end::Actions-->
             </div>
             <!--end::Title-->
-  
+            <div class="separator my-4"></div>
             <!--begin::Stats-->
             <div class="d-flex flex-wrap flex-stack">
               <!--begin::Wrapper-->
@@ -95,12 +95,13 @@
                 <div class="d-flex flex-wrap">
 
                   <!--begin::Stat-->
-                  <div class="border border-gray-300 border-dashed rounded min-w-125px py-3 px-4 me-6 mb-3" >
+                  <div class="border border-gray-300 border-dashed rounded min-w-125px py-3 px-4 me-6 mb-3" 
+                  style="background-color:rgb(241, 239, 232)" >
                     <!--begin::Number-->
                     <div class="d-flex align-items-center">
-                      <!-- <span class="svg-icon svg-icon-3 svg-icon-primary me-2">
-                        <inline-svg :src=" getAssetPath('media/icons/duotune/arrows/arr056.svg')"/>
-                      </span> -->
+                      <span class="svg-icon svg-icon-3 svg-icon-primary me-2">
+                        <inline-svg :src=" getAssetPath('media/icons/duotune/arrows/arr058.svg')"/>
+                      </span>
                       <div
                         class="fs-2 fw-bold"
                         data-kt-countup="true"
@@ -112,24 +113,25 @@
                     <!--end::Number-->
   
                     <!--begin::Label-->
-                    <div class="fw-semobold fs-6 text-gray-400">Mengikuti Lelang</div>
+                    <div class="fw-semobold fs-6">Mengikuti Lelang</div>
                     <!--end::Label-->
                   </div>
                   <!--end::Stat-->
 
                   <!--begin::Stat-->
-                  <div class="border border-gray-300 border-dashed rounded min-w-125px py-3 px-4 me-6 mb-3">
+                  <div class="border border-gray-300 border-dashed rounded min-w-125px py-3 px-4 me-6 mb-3" 
+                  style="background-color:rgb(241, 239, 232)">
                     <!--begin::Number-->
                     <div class="d-flex align-items-center">
-                      <!-- <span class="svg-icon svg-icon-success me-2">
+                      <span class="svg-icon svg-icon-primary me-2">
                         <inline-svg
                           :src="
-                            getAssetPath('media/icons/duotune/arrows/arr066.svg')
+                            getAssetPath('media/icons/duotune/general/gen020.svg')
                           "
                         />
-                      </span> -->
+                      </span>
                       <div
-                        class="fs-2 fw-bold  text-success"
+                        class="fs-2 fw-bold"
                         data-kt-countup="true"
                         data-kt-countup-value="4500"
                       >
@@ -139,21 +141,22 @@
                     <!--end::Number-->
   
                     <!--begin::Label-->
-                    <div class="fw-semobold fs-6 text-gray-400">Menang Lelang</div>
+                    <div class="fw-semobold fs-6 ">Menang Lelang</div>
                     <!--end::Label-->
                   </div>
                   <!--end::Stat-->
   
                   <!--begin::Stat-->
-                  <div class="border border-gray-300 border-dashed rounded min-w-125px py-3 px-4 me-6 mb-3">
+                  <div class="border border-gray-300 border-dashed rounded min-w-125px py-3 px-4 me-6 mb-3" 
+                  style="background-color:rgb(241, 239, 232)">
                     <!--begin::Number-->
                     <div class="d-flex align-items-center">
-                      <!-- <span class="svg-icon svg-icon-3 svg-icon-success me-2">
-                        <inline-svg :src="getAssetPath('media/icons/duotune/arrows/arr066.svg')"
+                      <span class="svg-icon svg-icon-3 svg-icon-primary me-2">
+                        <inline-svg :src="getAssetPath('media/icons/duotune/general/gen040.svg')"
                         />
-                      </span> -->
+                      </span>
                       <div
-                        class="fs-2 fw-bold text-danger"
+                        class="fs-2 fw-bold"
                         data-kt-countup="true"
                         data-kt-countup-value="25"
                       >
@@ -163,23 +166,24 @@
                     <!--end::Number-->
   
                     <!--begin::Label-->
-                    <div class="fw-semobold fs-6 text-gray-400">Kalah Lelang</div>
+                    <div class="fw-semobold fs-6 ">Kalah Lelang</div>
                     <!--end::Label-->
                   </div>
                   <!--end::Stat-->
 
 
                    <!--begin::Stat-->
-                   <div class="border border-gray-300 border-dashed rounded min-w-125px py-3 px-4 me-6 mb-3">
+                   <div class="border border-gray-300 border-dashed rounded min-w-125px py-3 px-4 me-6 mb-3" 
+                  style="background-color:rgb(241, 239, 232)">
                     <!--begin::Number-->
                     <div class="d-flex align-items-center">
-                      <!-- <span class="svg-icon svg-icon-success me-2">
+                      <span class="svg-icon svg-icon-primary me-2">
                         <inline-svg
                           :src="
-                            getAssetPath('media/icons/duotune/arrows/arr066.svg')
+                            getAssetPath('media/icons/duotune/general/gen032.svg')
                           "
                         />
-                      </span> -->
+                      </span>
                       <div
                         class="fs-2 fw-bold"
                         data-kt-countup="true"
@@ -191,20 +195,21 @@
                     <!--end::Number-->
   
                     <!--begin::Label-->
-                    <div class="fw-semobold fs-6 text-gray-400">Lelang Berlangsung</div>
+                    <div class="fw-semobold fs-6 ">Lelang Berlangsung</div>
                     <!--end::Label-->
                   </div>
                   <!--end::Stat-->
                   <!--begin::Stat-->
-                  <div class="border border-gray-300 border-dashed rounded min-w-125px py-3 px-4 me-6 mb-3">
+                  <div class="border border-gray-300 border-dashed rounded min-w-125px py-3 px-4 me-6 mb-3" 
+                  style="background-color:rgb(241, 239, 232)">
                     <!--begin::Number-->
                     <div class="d-flex align-items-center">
-                      <!-- <span class="svg-icon svg-icon-3 svg-icon-success me-2">
-                        <inline-svg :src="getAssetPath('media/icons/duotune/arrows/arr066.svg')"
+                      <span class="svg-icon svg-icon-3 svg-icon-primary me-2">
+                        <inline-svg :src="getAssetPath('media/icons/duotune/general/gen032.svg')"
                         />
-                      </span> -->
+                      </span>
                       <div
-                        class="fs-2 fw-bold text-primary"
+                        class="fs-2 fw-bold "
                         data-kt-countup="true"
                         data-kt-countup-value="60"
                         data-kt-countup-prefix="%"
@@ -215,7 +220,7 @@
                     <!--end::Number-->
   
                     <!--begin::Label-->
-                    <div class="fw-semobold fs-6 text-gray-400">Success Rate</div>
+                    <div class="fw-semobold fs-6 ">Success Rate</div>
                     <!--end::Label-->
                   </div>
                   <!--end::Stat-->
@@ -225,6 +230,7 @@
               </div>
               <!--end::Wrapper-->
             </div>
+            <div class="separator my-2"></div>
             <!--end::Stats-->
           </div>
           <!--end::Info-->

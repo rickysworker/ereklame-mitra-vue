@@ -3,6 +3,7 @@ import { getAssetPath } from "@/core/helpers/assets";
 export interface MenuItem {
   heading?: string;
   sectionTitle?: string;
+  routeGroup?:string;
   route?: string;
   pages?: Array<MenuItem>;
   svgIcon?: string;
@@ -25,12 +26,31 @@ const MainMenuConfig: Array<MenuItem> = [
         svgIcon: getAssetPath("media/icons/duotune/general/gen017.svg"),
         fontIcon: "bi-app-indicator",
       },
+      
       {
-        heading: "Timeline Saya",
-        route: "/my-reklame?cfgMenu=verif-dok-persyaratan",
-        svgIcon: getAssetPath("media/icons/duotune/general/gen022.svg"),
-        fontIcon: "bi-app-indicator",
+        sectionTitle: "Monitoring",
+        svgIcon: getAssetPath("media/icons/duotune/electronics/elc004.svg"),
+        route: "/",
+        pages: [
+          {
+            heading: "Reklame Saya",
+            route: "/reklame-saya",
+            svgIcon: getAssetPath("media/icons/duotune/finance/fin006.svg"),
+          },
+          {
+            heading: "Timeline Saya",
+            route: "/my-reklame?cfgMenu=verif-dok-persyaratan",
+            svgIcon: getAssetPath("media/icons/duotune/finance/fin001.svg"),
+          },
+          {
+            heading: "Pengembalian Dana",
+            route: "/pengembalian-dana",
+            svgIcon: getAssetPath("media/icons/duotune/finance/fin008.svg"),
+            // routeGroup: "/main/paket-reklame-actions/",
+          },
+        ],
       },
+     
     ],
   },
 ];

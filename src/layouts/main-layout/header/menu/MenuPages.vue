@@ -8,88 +8,31 @@
             <span class="menu-title">{{ translate(menuItem.heading) }}</span>
           </router-link>
         </div>
-      </template>
-    </template>
-    <div v-if="item.heading" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-start"
-      class="menu-item menu-lg-down-accordion me-lg-1">
-      <span v-if="item.route" class="menu-link py-3" :class="{ active: hasActiveChildren(item.route) }">
-        <span class="menu-title">{{ translate(item.heading) }}</span>
-        <span class="menu-arrow d-lg-none"></span>
-      </span>
-      <div class="menu-sub menu-sub-lg-down-accordion menu-sub-lg-dropdown menu-rounded-0 py-lg-4 w-lg-225px">
-        <template v-for="(menuItem, j) in item.pages" :key="j">
-          <div v-if="menuItem.sectionTitle" data-kt-menu-trigger="{default:'click', lg: 'hover'}"
-            data-kt-menu-placement="right-start" class="menu-item menu-lg-down-accordion">
-            <span v-if="menuItem.route" class="menu-link py-3" :class="{ active: hasActiveChildren(menuItem.route) }">
-              <span class="menu-icon">
-                <i v-if="headerMenuIcons === 'font'" :class="menuItem.fontIcon" class="bi fs-3"></i>
-                <span v-if="headerMenuIcons === 'svg'" class="svg-icon svg-icon-2">
-                  <inline-svg :src="menuItem.svgIcon" />
-                </span>
-              </span>
-              <span class="menu-title">{{
-                translate(menuItem.sectionTitle)
-              }}</span>
-              <span class="menu-arrow"></span>
+        <div v-else class="menu-item me-lg-1">
+          <div v-if="menuItem.sectionTitle" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-start"
+            class="menu-item menu-lg-down-accordion me-lg-1">
+            <span v-if="menuItem.route" class="menu-link py-3" active-class="active">
+              <el-badge is-dot type="danger" >
+              </el-badge>
+              <img style="width: 20%;" :src="menuItem.svgIcon" alt="image" /> &nbsp;
+              <span class="menu-title">{{ translate(menuItem.sectionTitle) }}</span>
+              <span class="menu-arrow "></span>
             </span>
-            <div class="menu-sub menu-sub-lg-down-accordion menu-sub-lg-dropdown menu-active-bg py-lg-4 w-lg-225px">
-              <template v-for="(menuItem1, k) in menuItem.sub" :key="k">
-                <div v-if="menuItem1.sectionTitle" data-kt-menu-trigger="{default:'click', lg: 'hover'}"
-                  data-kt-menu-placement="right-start" class="menu-item menu-lg-down-accordion">
-                  <span v-if="menuItem1.route" class="menu-link py-3"
-                    :class="{ active: hasActiveChildren(menuItem1.route) }">
-                    <span class="menu-bullet">
-                      <span class="bullet bullet-dot"></span>
-                    </span>
-                    <span class="menu-title">{{
-                      translate(menuItem1.sectionTitle)
-                    }}</span>
-                    <span class="menu-arrow"></span>
-                  </span>
-                  <div class="menu-sub menu-sub-lg-down-accordion menu-sub-lg-dropdown menu-active-bg py-lg-4 w-lg-225px">
-                    <template v-for="(menuItem2, l) in menuItem1.sub" :key="l">
-                      <div class="menu-item">
-                        <router-link v-if="menuItem2.route && menuItem2.heading" class="menu-link py-3"
-                          active-class="active" :to="menuItem2.route">
-                          <span class="menu-bullet">
-                            <span class="bullet bullet-dot"></span>
-                          </span>
-                          <span class="menu-title">{{
-                            translate(menuItem2.heading)
-                          }}</span>
-                        </router-link>
-                      </div>
-                    </template>
-                  </div>
-                </div>
-                <div v-if="menuItem1.heading" class="menu-item">
-                  <router-link v-if="menuItem1.route" class="menu-link" active-class="active" :to="menuItem1.route">
-                    <span class="menu-bullet">
-                      <span class="bullet bullet-dot"></span>
-                    </span>
-                    <span class="menu-title">{{
-                      translate(menuItem1.heading)
-                    }}</span>
+            <div class="menu-sub menu-sub-lg-down-accordion menu-sub-lg-dropdown menu-rounded-0 py-lg-4 w-lg-225px">
+              <template v-for="(menuItems, j) in menuItem.pages" :key="j">
+                <div v-if="menuItems.heading" class="menu-item">
+                  <router-link v-if="menuItems.route && menuItems.route" class="menu-link" active-class="active"
+                    :to="menuItems.route">
+                    <img style="width: 10%;" :src="menuItems.svgIcon" alt="image" /> &nbsp;
+                    <span class="menu-title">{{ translate(menuItems.heading) }}</span>
                   </router-link>
                 </div>
               </template>
             </div>
           </div>
-          <div v-if="menuItem.heading" class="menu-item">
-            <router-link v-if="menuItem.route && menuItem.route" class="menu-link" active-class="active"
-              :to="menuItem.route">
-              <span class="menu-icon">
-                <span class="svg-icon svg-icon-2">
-                  <inline-svg :src="getAssetPath('media/icons/duotune/layouts/lay009.svg')
-                    " />
-                </span>
-              </span>
-              <span class="menu-title">{{ translate(menuItem.heading) }}</span>
-            </router-link>
-          </div>
-        </template>
-      </div>
-    </div>
+        </div>
+      </template>
+    </template>
   </template>
 </template>
 
@@ -110,6 +53,7 @@ export default defineComponent({
     const route = useRoute();
 
     const hasActiveChildren = (match: string) => {
+      console.log(route.path.indexOf(match) )
         return route.path.indexOf(match) !== -1;
     };
 

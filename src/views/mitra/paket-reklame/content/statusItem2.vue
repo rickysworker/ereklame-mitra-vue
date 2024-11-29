@@ -782,9 +782,11 @@ export default defineComponent({
                 const dataID = ref<any>({id:props.id,jenis_penyelenggara:formDataUser.value.jenis_penyelenggara})
                 ApiService.post("mitra/penyampaian-dokumen/confirm", {paket_id:idPaket.value})
                     .then((response) => {
-                      dataID.value = response.data.data;
-                      window.location.reload()
                       ElNotification({ title: 'Success', message: 'Anda berhasil mendaftar paket ini!', type: 'success', duration: 1500, })
+                      setTimeout(() => {
+                        dataID.value = response.data.data;
+                        window.location.reload()
+                      },2500);  
                         // router.push({
                         //     path: `paket-reklame/show/${response.data.data.id}/`,
                         // })
@@ -819,9 +821,12 @@ export default defineComponent({
                 const dataID = ref<any>({id:props.id,jenis_penyelenggara:formDataUser.value.jenis_penyelenggara,jenis_entitas:formDataUser.value.jenis_entitas})
                 ApiService.post("mitra/penyampaian-dokumen/confirm", {paket_id:idPaket.value})
                     .then((response) => {
-                        ElNotification({ title: 'Success', message: 'Anda berhasil mendaftar paket ini!', type: 'success', duration: 1500, })
-                      window.location.reload()
-                      dataID.value = response.data.data;
+                      ElNotification({ title: 'Success', message: 'Anda berhasil mendaftar paket ini!', type: 'success', duration: 1500, })
+                      
+                      setTimeout(() => {
+                        dataID.value = response.data.data;
+                        window.location.reload()
+                      },2500);  
                         // router.push({
                         //     path: `paket-reklame/show/${response.data.data.id}/`,
                         // })
@@ -856,9 +861,12 @@ export default defineComponent({
                 const dataID = ref<any>({id:props.id,jenis_penyelenggara:formDataUser.value.jenis_penyelenggara,jenis_entitas:formDataUser.value.jenis_entitas})
                 ApiService.post("mitra/penyampaian-dokumen/confirm", {paket_id:idPaket.value})
                     .then((response) => {
-                      dataID.value = response.data.data;
                       ElNotification({ title: 'Success', message: 'Anda berhasil mendaftar paket ini!', type: 'success', duration: 1500, })
-                      window.location.reload()
+                      
+                      setTimeout(() => {
+                        dataID.value = response.data.data;
+                        window.location.reload()
+                      },2500);  
                         // router.push({
                         //     path: `paket-reklame/show/${response.data.data.id}/`,
                         // })
@@ -890,7 +898,6 @@ export default defineComponent({
         let data = props.current_timeline ? props.current_timeline : {}
         formDataUser.value = props.formUser ? props.formUser : {}
         if(data){
-            // console.log(data)
           status.value = false
           statusDone.value = false
           timelines_process.value = data
@@ -899,8 +906,7 @@ export default defineComponent({
           let kode = data.code ? data.code : data.kode ? data.kode : ''
           
           let statusTL = data.label_status ? data.label_status : data.status_mitra_timeline ? data.status_mitra_timeline : ''
-            // console.log(kode)
-          if (tanggal_awal && tanggal_awal > today) {
+          if (statusTL === 'wait') {
               status.value = false;
           } 
           else {

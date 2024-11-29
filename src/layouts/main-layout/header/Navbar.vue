@@ -14,6 +14,13 @@
       <KTQuickLinksMenu />
     </div> -->
     
+    <div class="app-navbar-item ms-1 ms-lg-3">
+      
+      <a class="fw-semobold text-muted text-hover-primary fs-7"
+            >{{userdata.nama_perusahaan ? userdata.nama_perusahaan : ''}}</a
+          >
+    </div>
+    
     <!--begin::Notifications-->
     <div class="app-navbar-item ms-1 ms-lg-3">
       <!--begin::Menu- wrapper-->
@@ -23,7 +30,7 @@
         data-kt-menu-attach="parent"
         data-kt-menu-placement="bottom-end"
       >
-        <el-badge value="3" :max="99" type="danger" >
+        <el-badge is-dot type="danger" >
           <span class="svg-icon svg-icon-1">
             <inline-svg
               :src="getAssetPath('media/icons/duotune/general/gen007.svg')"
@@ -73,7 +80,7 @@
 
 <script lang="ts">
 import { getAssetPath } from "@/core/helpers/assets";
-import { defineComponent, computed ,ref, onMounted} from "vue";
+import { defineComponent, computed ,ref, onMounted, watch} from "vue";
 import KTSearch from "@/layouts/main-layout/search/Search.vue";
 import KTQuickLinksMenu from "@/layouts/main-layout/menus/QuickLinksMenu.vue";
 import KTUserMenu from "@/layouts/main-layout/menus/UserAccountMenu.vue";
@@ -95,6 +102,12 @@ export default defineComponent({
   setup() {
     const store = useThemeStore();
     const displayGetStarted = ref<Boolean>(false);
+    // const userdata = ref<any>(JSON.parse(window.localStorage.getItem('data_user') as string || '' as string) || {});
+
+    const userdata =  ref<any>(window.localStorage.getItem("data_user") !== 'undefined'
+      ? JSON.parse((window.localStorage.getItem("data_user") as string))
+      : {})
+
 
     onMounted(() => {
       displayGetStarted.value = true
@@ -103,6 +116,9 @@ export default defineComponent({
       // }
       // console.log(JwtService.getToken())
     });
+
+
+
     const themeMode = computed(() => {
       // showButtonGetStarted
       return store.mode;
@@ -112,7 +128,8 @@ export default defineComponent({
     return {
       themeMode,
       getAssetPath,
-      displayGetStarted
+      displayGetStarted,
+      userdata
     };
   },
 });

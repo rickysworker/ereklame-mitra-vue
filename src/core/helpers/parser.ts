@@ -63,3 +63,61 @@ export const parserColumnValue = (fname: colValuefname, value: any, param: any =
     }
     return toReturn;
 };
+
+
+type fnameBadge = 'refStatusPaket' | 'refStatusPengembalianDana' | 'refStatusTimeline' | 'refStatusMitraTimeline'
+export const parserBadgeClass = (fname: fnameBadge, value: any, param: any = null): any => {
+    let toReturn = '';
+    switch (fname) {
+        
+        case 'refStatusMitraTimeline':
+            if (value == 1) {
+                toReturn = 'badge-secondary';
+            } else if (value == 2) {
+                toReturn = 'badge-light-primary';
+            } else if (value == 3 || value == 5) {
+                toReturn = 'badge-light-danger';
+            } else if (value == 4) {
+                toReturn = 'badge-light-success';
+            }
+            break
+        case 'refStatusPaket':
+            if (value == 1) {
+                toReturn = 'badge-secondary';
+            } else if (value == 2) {
+                toReturn = 'badge-light-primary';
+            } else if (value == 4) {
+                toReturn = 'badge-light-danger';
+            } else {
+                toReturn = 'badge-info'
+            }
+            break
+        case 'refStatusTimeline':
+            if (value == 1) {
+                toReturn = 'badge-secondary';
+            } else if (value == 2) {
+                toReturn = 'badge-light-primary';
+            } else if (value == 6) {
+                toReturn = 'badge-success';
+            } else if (value == 8) {
+                toReturn = 'badge-danger';
+            } else {
+                toReturn = 'badge-info'
+            }
+            break
+        case 'refStatusPengembalianDana':
+            if (value == 'dana-dikembalikan') {
+                toReturn = 'badge-success';
+            }
+            else {
+                toReturn = 'badge-secondary'
+            }
+            break
+        default:
+            toReturn = value
+    }
+    return toReturn;
+};
+
+export default { parserColumnValue,  parserBadgeClass, }
+

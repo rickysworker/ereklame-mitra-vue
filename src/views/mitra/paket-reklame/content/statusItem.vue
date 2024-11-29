@@ -70,7 +70,7 @@
                   Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>,
                 </h6>
                 <label class="text-dark  ">Silakan menunggu proses verifikasi dokumen yang akan berlangsung pada periode : 
-                  <span class="text-info  pe-7 text-decoration-underline">{{ convertTime(timelines_process.start_date) }}  - {{ convertTime(timelines_process.end_date) }} </span>
+                  <span class="text-info  pe-7 text-decoration-underline">{{ convertTime(timelines_process.start_date) }}  - {{ convertTime(timelines_process.end_date) }}</span>
                 </label>
               </div>
             </div>
@@ -150,34 +150,15 @@
                 :src="getAssetPath('media/icons/duotune/general/gen003.svg')"
               />
             </span>
-            <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
-              <div class="mb-3 mb-md-0 fw-semobold text-wrap">
-                <h6 class="text-dark fw-bold">
-                  Selamat <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>,
-                </h6>
-                <p> Dokumen anda telah di setujui dari hasil verifikasi. Aanwijzing akan dilakukan secara online menggunakan zoom meeting dengan keterangan sebagai berikut:</p>
-                    <p></p>
-                <div class="card mb-3">
-                  <div class="card-body py-3 px-4 border rounded border-dashed border-primary">
-                    <div class="row mb-2">
-                      <dd class="col-3 col-md-3">Hari / Tanggal</dd>
-                      <dd class="col-1"><span style="float:right">:</span></dd>
-                      <dd class="col-8 col-md-8">Selasa, 05 Juni 2024</dd>
-                    </div>
-                    <div class="row mb-2">
-                      <dd class="col-3 col-md-3">Waktu</dd>
-                      <dd class="col-1"><span style="float:right">:</span></dd>
-                      <dd class="col-8 col-md-8">09.00 WIB</dd>
-                    </div>
-                    <div class="row mb-2">
-                      <dd class="col-3 col-md-3">Link</dd>
-                      <dd class="col-1"><span style="float:right">:</span></dd>
-                      <dd class="col-8 col-md-8"><a class='flex flex-md-warp' href="https://zoom.us/hdjafha2asodihf208y32hhv9q34=3498hg">Link Zoom</a></dd>
-                    </div>
-                  </div>
-                </div>
-                <label>
-                  <p>Diharapkan kepada bapak/ibu calon mitra untuk mengikuti kegiatan ini dan mohon menunggu tahap pengumuman verifikasi.</p></label>
+            <div v-loading="loadingAanwijzing" class="d-flex flex-column flex-md-row flex-wrap flex-md-nowrap align-items-start">
+              <div v-if="infoAanwijzing?.content != ''" class="mb-3 mb-md-0 fw-semibold text-wrap w-100">
+                <h5 class="text-dark fw-bold mb-3 mt-3">Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>,</h5>
+                <div>Selamat Anda lolos dalam tahap verifikasi dan dapat melanjutkan ke tahap Aanwijzing.</div>
+                <div v-html="infoAanwijzing?.content"></div>
+              </div>
+              <div v-else class="mb-3 mb-md-0 fw-semibold text-wrap w-100">
+                <h5 class="text-dark fw-bold mb-3 mt-3">Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>,</h5>
+                <p>Selamat Anda lolos dalam tahap verifikasi dan dapat melanjutkan ke tahap Aanwijzing namun informasi Aanwijzing belum dapat di tampilkan, silahkan menunggu kembali.</p>
               </div>
             </div>
           </div>
@@ -191,35 +172,17 @@
                 :src="getAssetPath('media/icons/duotune/arrows/arr011.svg')"
               />
             </span>
-            <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
-              <div class="mb-3 mb-md-0 fw-semobold text-wrap">
-                <h6 class="text-dark fw-bold">
-                  Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>,
-                </h6>
-                <p>Aanwijzing akan dilakukan secara online menggunakan zoom meeting dengan keterangan sebagai berikut :</p>
-                <div class="card mb-3">
-                  <div class="card-body py-3 px-4 border rounded border-dashed border-primary">
-                    <div class="row mb-2">
-                      <dd class="col-3 col-md-3">Hari / Tanggal</dd>
-                      <dd class="col-1"><span style="float:right">:</span></dd>
-                      <dd class="col-8 col-md-8">Selasa, 05 Juni 2024</dd>
-                    </div>
-                    <div class="row mb-2">
-                      <dd class="col-3 col-md-3">Waktu</dd>
-                      <dd class="col-1"><span style="float:right">:</span></dd>
-                      <dd class="col-8 col-md-8">09.00 WIB</dd>
-                    </div>
-                    <div class="row mb-2">
-                      <dd class="col-3 col-md-3">Link</dd>
-                      <dd class="col-1"><span style="float:right">:</span></dd>
-                      <dd class="col-8 col-md-8"><a class='flex flex-md-warp' href="https://zoom.us/hdjafha2asodihf208y32hhv9q34=3498hg">Link Zoom</a></dd>
-                    </div>
-                  </div>
+            <div v-loading="loadingAanwijzing" class="d-flex flex-column flex-md-row flex-wrap flex-md-nowrap align-items-start">
+              <div v-if="infoAanwijzing?.content != ''" class="mb-3 mb-md-0 fw-semibold text-wrap w-100">
+                <h5 class="text-dark fw-bold mb-3 mt-3">Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>,</h5>
+                <div>Selamat Anda lolos dalam tahap verifikasi dan dapat melanjutkan ke tahap Aanwijzing.</div>
+                <div v-html="infoAanwijzing?.content">
                 </div>
-                <label class="text-dark  ">Diharapkan kepada bapak/ibu calon mitra untuk mengikuti kegiatan ini dan 
-                    periode Aanwijzing akan berlangsung pada tanggal : 
-                  <span class="text-info  pe-7 text-decoration-underline">{{ convertTime(timelines_process.start_date) }}  - {{ convertTime(timelines_process.end_date) }} </span>
-                </label>
+                <span>Kegiatan ini akan segera berlangsung, dan mohon menunggu.</span>
+              </div>
+              <div v-else class="mb-3 mb-md-0 fw-semibold text-wrap w-100">
+                <h5 class="text-dark fw-bold mb-3 mt-3">Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>,</h5>
+                <p>Kami sampaikan bahwa informasi Aanwijzing belum dapat di tampilkan, silahkan menunggu kembali.</p>
               </div>
             </div>
           </div>
@@ -247,34 +210,16 @@
                 :src="getAssetPath('media/icons/duotune/general/gen003.svg')"
               />
             </span>
-            <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
-              <div class="mb-3 mb-md-0 fw-semobold text-wrap">
-                <h6 class="text-dark fw-bold">
-                  Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>,
-                </h6>
-                <p>Aanwijzing telah dilaksanakan dan kami sampaikan bahwa Peninjauan Kondisi Eksisting akan dilakukan pada:</p>
-                <div class="card mb-3">
-                  <div class="card-body py-3 px-4 border rounded border-dashed border-primary">
-                    <div class="row mb-2">
-                      <dd class="col-3 col-md-3">Hari / Tanggal</dd>
-                      <dd class="col-1"><span style="float:right">:</span></dd>
-                      <dd class="col-8 col-md-8">Selasa, 28 Juni 2024</dd>
-                    </div>
-                    <div class="row mb-2">
-                      <dd class="col-3 col-md-3">Waktu</dd>
-                      <dd class="col-1"><span style="float:right">:</span></dd>
-                      <dd class="col-8 col-md-8">09.00 WIB</dd>
-                    </div>
-                    <div class="row mb-2">
-                      <dd class="col-3 col-md-3">Lokasi</dd>
-                      <dd class="col-1"><span style="float:right">:</span></dd>
-                      <dd class="col-8 col-md-8">Kantor JAMC</dd>
-                    </div>
-                  </div>
-                </div>
-                <p>Diharapkan kepada bapak/ibu calon mitra untuk mengikuti kegiatan ini.</p>
-                <p>Berikut rundown acara untuk peninjauan kondisi existing : <a class="badge badge-light-primary" href="#">rundown acara.pdf</a></p>
-                <label class="text-dark">Silakan download BA Aanwijzing : <a href=""  class="badge badge-light-primary">berita_acara.pdf</a></label>
+            <div v-loading="loadingKondisiExisting" class="d-flex flex-column flex-md-row flex-wrap flex-md-nowrap align-items-start">
+              <div v-if="infoKondisiExisting?.content != ''" class="mb-3 mb-md-0 fw-semibold text-wrap w-100">
+                <h5 class="text-dark fw-bold mb-3 mt-3">Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>,</h5>
+                <div>Selamat Anda dapat mengikuti tahap Peninjauan Kondisi Existing.</div>
+                <div v-html="infoKondisiExisting?.content"></div>
+                <div><label>Berikut rundown peninjauan kondisi existing : <a :href='infoKondisiExisting?.file_rundown.url' class="badge badge-light-primary">{{ infoKondisiExisting?.file_rundown.file_name }}</a></label></div>
+              </div>
+              <div v-else class="mb-3 mb-md-0 fw-semibold text-wrap w-100">
+                <h5 class="text-dark fw-bold mb-3 mt-3">Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>,</h5>
+                  <p>Kami sampaikan bahwa informasi Peninjauan Kondisi Existing belum dapat di tampilkan, silahkan menunggu kembali.</p>
               </div>
             </div>
           </div>
@@ -288,33 +233,15 @@
                 :src="getAssetPath('media/icons/duotune/coding/cod002.svg')"
               />
             </span>
-            <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
-              <div class="mb-3 mb-md-0 fw-semobold text-wrap">
-                <h6 class="text-dark fw-bold">
-                  Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>,
-                </h6>
-                <p>Peninjauan kondisi existing objek reklame akan dilakukan dengan informasi sebagai berikut:</p>
-                <div class="card mb-3">
-                  <div class="card-body py-3 px-4 border rounded border-dashed border-primary">
-                    <div class="row mb-2">
-                      <dd class="col-3 col-md-3">Hari / Tanggal</dd>
-                      <dd class="col-1"><span style="float:right">:</span></dd>
-                      <dd class="col-8 col-md-8">Selasa, 04 Juni 2024 s/d 14 Juni 2024</dd>
-                    </div>
-                    <div class="row mb-2">
-                      <dd class="col-3 col-md-3">Waktu</dd>
-                      <dd class="col-1"><span style="float:right">:</span></dd>
-                      <dd class="col-8 col-md-8">09.00 WIB</dd>
-                    </div>
-                    <div class="row mb-2">
-                      <dd class="col-3 col-md-3">Lokasi</dd>
-                      <dd class="col-1"><span style="float:right">:</span></dd>
-                      <dd class="col-8 col-md-8">Kantor JAMC</dd>
-                    </div>
-                  </div>
-                </div>
-                <p>Bagi bapak/ibu calon mitra yang ingin mengikuti kegiatan ini, diharapkan hadir sesuai dengan waktu dan lokasi yang telah ditentukan. </p>
-                <p>Berikut rundown acara untuk peninjauan kondisi existing : <a class="badge badge-light-primary" href="#">rundown acara.pdf</a></p>
+            <div v-loading="loadingKondisiExisting" class="d-flex flex-column flex-md-row flex-wrap flex-md-nowrap align-items-start">
+              <div v-if="infoKondisiExisting?.content != ''" class="mb-3 mb-md-0 fw-semibold text-wrap w-100">
+                <h5 class="text-dark fw-bold mb-3 mt-3">Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>,</h5>
+                <div v-html="infoKondisiExisting?.content"></div>
+                <div><label>Berikut rundown peninjauan kondisi existing : <a :href='infoKondisiExisting?.file_rundown.url' class="badge badge-light-primary">{{ infoKondisiExisting?.file_rundown.file_name }} </a></label></div>
+              </div>
+              <div v-else class="mb-3 mb-md-0 fw-semibold text-wrap w-100">
+                <h5 class="text-dark fw-bold mb-3 mt-3">Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>,</h5>
+                  <p>Kami sampaikan bahwa informasi Peninjauan Kondisi Existing belum dapat di tampilkan, silahkan menunggu kembali.</p>
               </div>
             </div>
           </div>
@@ -324,36 +251,16 @@
                 :src="getAssetPath('media/icons/duotune/arrows/arr011.svg')"
               />
             </span>
-            <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
-              <div class="mb-3 mb-md-0 fw-semobold text-wrap">
-                <h6 class="text-dark fw-bold">
-                  Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>,
-                </h6>
-                <p>Kami sampaikan bahwa peninjauan kondisi eksisting akan dilakukan pada:</p>
-                <div class="card mb-3">
-                  <div class="card-body py-3 px-4 border rounded border-dashed border-primary">
-                    <div class="row mb-2">
-                      <dd class="col-3 col-md-3">Hari / Tanggal</dd>
-                      <dd class="col-1"><span style="float:right">:</span></dd>
-                      <dd class="col-8 col-md-8">Selasa, 28 Juni 2024</dd>
-                    </div>
-                    <div class="row mb-2">
-                      <dd class="col-3 col-md-3">Waktu</dd>
-                      <dd class="col-1"><span style="float:right">:</span></dd>
-                      <dd class="col-8 col-md-8">09.00 WIB</dd>
-                    </div>
-                    <div class="row mb-2">
-                      <dd class="col-3 col-md-3">Lokasi</dd>
-                      <dd class="col-1"><span style="float:right">:</span></dd>
-                      <dd class="col-8 col-md-8">Kantor JAMC</dd>
-                    </div>
-                  </div>
-                </div>
-                <p>Diharapkan kepada bapak/ibu calon mitra untuk mengikuti kegiatan ini</p>
-                <p>Berikut rundown acara untuk peninjauan kondisi existing : <a class="badge badge-light-primary" href="#">rundown acara.pdf</a></p>
-                <label class="text-dark ">Peninjauan kondisi akan berlangsung pada tanggal : 
-                  <span class="text-info  pe-7 text-decoration-underline">{{ convertTime(timelines_process.start_date) }}  - {{ convertTime(timelines_process.end_date) }} </span>
-                </label>
+            <div v-loading="loadingKondisiExisting" class="d-flex flex-column flex-md-row flex-wrap flex-md-nowrap align-items-start">
+              <div v-if="infoKondisiExisting?.content != ''" class="mb-3 mb-md-0 fw-semibold text-wrap w-100">
+                <h5 class="text-dark fw-bold mb-3 mt-3">Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>,</h5>
+                <div v-html="infoKondisiExisting?.content"></div>
+                <div><label>Berikut rundown peninjauan kondisi existing : <a :href='infoKondisiExisting?.file_rundown.url' class="badge badge-light-primary">{{ infoKondisiExisting?.file_rundown.file_name }} </a></label></div>
+                <span>Kegiatan ini akan segera berlangsung, dan mohon menunggu.</span>
+              </div>
+              <div v-else class="mb-3 mb-md-0 fw-semibold text-wrap w-100">
+                <h5 class="text-dark fw-bold mb-3 mt-3">Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>,</h5>
+                  <p>Kami sampaikan bahwa informasi Peninjauan Kondisi Existing belum dapat di tampilkan, silahkan menunggu kembali.</p>
               </div>
             </div>
           </div>
@@ -368,7 +275,7 @@
                 <h6 class="text-dark fw-bold">
                   Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>,
                 </h6>
-                <label class="text-dark ">Peninjauan kondisi eksisting telah selesai dan silakan download Berita Acara Peninjauan Kondisi Eksisting: <a href="" class="badge badge-light-primary" >berita_acara.pdf</a>, mohon menunggu tahap selanjutnya.</label>
+                <label class="text-dark ">Peninjauan kondisi eksisting telah selesai, mohon menunggu tahap selanjutnya.</label>
               </div>
             </div>
           </div>
@@ -528,7 +435,7 @@
                 </h6>
                 <label class="text-dark">Tahap pembayaran uang jaminan telah selesai dan mohon menunggu tahap selanjutnya.</label>
               </div>
-              <el-button class='bg-primary my-1' color="#1B84FF" :loading="false" @click="popUpDialogPembayaranJaminan = true" size="small" style="float: right;">
+              <el-button class='bg-primary my-1' color="#1B84FF"  @click="getDataJaminan " size="small" style="float: right;" :loading="loadingPembayaranJaminan">
                 <span class="fw-bolder me-2">Lihat Dokumen</span><i class="bi bi-file-eye-fill fs-4 text-white"></i>
               </el-button>
             </div>
@@ -601,7 +508,7 @@
                 <h6 class="text-dark fw-bold">
                  Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>,
                 </h6>
-                <p >Mohon Menunggu Tahap Pengumuman Mitra yang dapat mengikuti tahap penawaran yang akan berlangsung, silakan menunggu hingga periode pengumuman selesai.
+                <p >Mohon menunggu tahap pengumuman mitra yang dapat mengikuti tahap penawaran yang akan berlangsung, silakan menunggu hingga periode pengumuman selesai.
                 </p>
               </div>
             </div>
@@ -635,7 +542,8 @@
                  Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>,
                 </h6>
                 <p>
-                  Anda dinyatakan lolos dan dapat mengikuti tahap Penawaran, mohon menunggu tahap selanjutnya.</p>
+                 <span class="fw-bold">Selamat!</span> anda dinyatakan lolos dan dapat mengikuti tahap Penawaran, mohon menunggu tahap selanjutnya.
+                </p>
               </div>
             </div>
           </div>
@@ -792,9 +700,9 @@
                 <p>Tahap Dokumen Penawaran sedang berlangsung, silakan memasukan nominal penawaran yang akan anda tawarkan.</p>
                 <div class="card mb-3">
                   <div class="card-body py-3 px-5 border rounded border-dashed border-primary w-100">
-                  <div class="d-flex flex-column w-100 flex-lg-row gap-5">
+                  <div class="d-flex flex-column  flex-lg-row gap-5">
                     <label class="text-dark">Nominal Penawaran : &nbsp;</label>
-                    <div class="mb-5">
+                    <div class="mb-5 col-md-6" >
                       <el-input v-model="nominalPenawaran" size='small' :validate-event="false" placeholder="Rp . 0," clearable :formatter="formatCurrency" :parser="parseCurrency" @keyup.enter="submitPenawaran" :disabled="disablePenawaran"/>
                     </div>
                     <div v-if='!showBAPenawaran' class="mb-3 text-center" style="margin-left: 20px;">
@@ -1180,7 +1088,7 @@ Pengumuman Pemenang Pemilihan Mitra Sewa Titik Reklame sudah dapat diunduh.</lab
                       </div>
                       <div class="row col-12 col-lg-12">
                         <div class="col-6 col-lg-6">
-                            <label class=" text-dark">Tanggal Bayar</label>
+                            <label class=" text-dark">Tanggal Bukti Bayar</label>
                         </div>
                         <div class="col-1 col-lg-1"><span style="float:right">:</span></div>
                         <div class="col-5 col-lg-5">
@@ -1433,29 +1341,29 @@ Pengumuman Pemenang Pemilihan Mitra Sewa Titik Reklame sudah dapat diunduh.</lab
             <div class="separator my-2 border-secondary"></div>
             <div class="row col-12 col-lg-12 mb-2">
               <div class="col-6 col-lg-6">
-                <label class=" text-dark">Upload STS Jaminan</label>
+                <label class=" text-dark">File STS Jaminan</label>
               </div>
               <div class="col-1 col-lg-1"><span style="float:right">:</span></div>
               <div class="col-5 col-lg-5">
-                <a href='' class="fs-7" download>STS_Upload_Jaminan.pdf</a>
+                <a :href='dataPembayaranJaminan?.file_sts?.url' class="fs-7" target="blank">{{dataPembayaranJaminan.file_sts?.file_name}}</a>
               </div>
             </div>
             <div class="row col-12 col-lg-12 mb-2">
               <div class="col-6 col-lg-6">
-                <label class=" text-dark">Upload Bukti Bayar </label> 
+                <label class=" text-dark">File Bukti Bayar </label> 
               </div>
               <div class="col-1 col-lg-1"><span style="float:right">:</span></div>
               <div class="col-5 col-lg-5">
-                <a href='' class="fs-7" download>Bukti_Bayar.pdf</a>
+                <a :href='dataPembayaranJaminan?.file_bukti_jaminan?.url' class="fs-7" target="blank">{{dataPembayaranJaminan.file_bukti_jaminan?.file_name}}</a>
               </div>
             </div>
             <div class="row col-12 col-lg-12">
               <div class="col-6 col-lg-6">
-                  <label class=" text-dark">Tanggal Bayar</label>
+                  <label class=" text-dark">Tanggal Bukti Bayar</label>
               </div>
               <div class="col-1 col-lg-1"><span style="float:right">:</span></div>
               <div class="col-5 col-lg-5">
-                <span class="fs-7">2022-07-26</span>
+                <span class="fs-7">{{convertTime(dataPembayaranJaminan.tanggal_bayar)}}</span>
               </div>
             </div>
           </div>
@@ -1527,7 +1435,7 @@ Pengumuman Pemenang Pemilihan Mitra Sewa Titik Reklame sudah dapat diunduh.</lab
             </div>
             <div class="row col-12 col-lg-12">
               <div class="col-6 col-lg-6">
-                  <label class=" text-dark">Tanggal Bayar</label>
+                  <label class=" text-dark">Tanggal Bukti Bayar</label>
               </div>
               <div class="col-1 col-lg-1"><span style="float:right">:</span></div>
               <div class="col-5 col-lg-5">
@@ -1560,6 +1468,7 @@ import { ElNotification } from "element-plus";
 import { useRouter, useRoute } from 'vue-router';
 
 import ApiService from "@/core/services/ApiService";
+import moment from "moment";
 
 export default defineComponent({
   name: "status Item",
@@ -1620,7 +1529,11 @@ export default defineComponent({
     const showBAPenawaran = ref(false)
     const loadingDocument = ref(true)
     const loadingAanwijzing = ref(true)
+    const loadingKondisiExisting = ref(true)
+    const loadingPembayaranJaminan = ref(false)
     const infoAanwijzing = ref<any>()
+    const infoKondisiExisting = ref<any>()
+    const dataPembayaranJaminan = ref<any>()
     const disablePenawaran = ref(false)
     
     const formLabel = ref<any>()
@@ -1658,13 +1571,43 @@ export default defineComponent({
           cancelButtonText: 'Tidak, saya tidak yakin'
         }).then((result) => {
           if (result.isConfirmed) {
-            Swal.fire(
-              'Submitted!',
-              `Nominal yang anda ajukan ${nominalPenawaran.value.toLocaleString('id-ID')} telah disubmit`,
-              'success'
-            );
-            showBAPenawaran.value = true
-            disablePenawaran.value = true
+            setTimeout(() => {
+            ApiService.post('/mitra/dokumen-penawaran/submit',  {data:{paket_id:id.value,nominal_penawaran:numericString}} ).then((resp) => {
+              // console.log('test',resp.data)
+              let resApi = {};
+                if (resp.status === 200) {
+                  if(resp.data.success === false){
+                    resApi = {
+                      data: {},
+                      message: 'Data Tidak Ditemukan',
+                      status : resp.status
+                    }
+                  }
+                  else{
+                    resApi = {
+                      data: resp.data.data,
+                      message: 'Data Ditemukan',
+                      status : resp.status
+                    };  
+                    Swal.fire(
+                      'Submitted!',
+                      `Nominal yang anda ajukan ${nominalPenawaran.value.toLocaleString('id-ID')} telah disubmit`,
+                      'success'
+                    );
+                    showBAPenawaran.value = true
+                    disablePenawaran.value = true
+                    // console.log(resApi)
+                  }
+                } else {
+                  resApi = {
+                    data: {},
+                    message: 'Data Tidak Ditemukan',
+                    status : 404
+                  }
+                }
+            }).catch((err) => {
+            })
+          }, 500);
             // Perform the confirmed action here, such as form submission
           } else if (result.dismiss === Swal.DismissReason.cancel) {
             Swal.fire(
@@ -1698,27 +1641,37 @@ export default defineComponent({
               cancelButtonText: 'Tidak, saya tidak yakin'
           }).then((result) => {
             if (result.isConfirmed) {
+              let jaminan = props.batas_bawah_number ? props.batas_bawah_number * 20 / 100 : 0
               let files = {
-                dataBuktiJaminan:formUploadJaminan.value.fileBuktiJaminan,
-                dataSTS:formUploadJaminan.value.fileSTS,
+                upload_bukti_jaminan:formUploadJaminan.value.fileBuktiJaminan,
+                upload_sts:formUploadJaminan.value.fileSTS,
               }
-
-              Swal.fire(
-                'Sukses',
-                'Data yang anda ajukan telah disimpan.',
-                'success'
-              );
-              // ApiService.postFormData("referensi/test-file/upload", formUploadJaminan.value, files)
-              //     .then((response) => {
-              //         formUploadJaminan.value = response.data.data;
-              //         router.push({
-              //             path: `paket-reklame/show/${response.data.data.id}/`,
-              //         })
-              //         ElNotification({ title: 'Success', message: response.data.message, type: 'success', duration: 1500, })
-              //     }).catch((err) => {
-              //       console.log(err)
-              //         ElNotification({ title: 'Error', message: err.response.data.message, type: 'error', duration: 2500, })
-              // });
+              let data = {
+                  "paket_id": id.value,
+                  "nominal_jaminan": jaminan,
+                  "tanggal_bayar":formUploadJaminan.value.tanggal_bayar,
+                }
+              // console.log(files)
+              ApiService.postFormData("mitra/pembayaran-jaminan/submit", data, files)
+                  .then((response) => {
+                      // formUploadJaminan.value = response.data.data;
+                      // router.push({
+                      //     path: `paket-reklame/show/${response.data.data.id}/`,
+                      // })
+                      Swal.fire(
+                        'Sukses',
+                        'Data yang anda ajukan telah disimpan.',
+                        'success'
+                      );
+                      ElNotification({ title: 'Success', message: response.data.message, type: 'success', duration: 1500, })
+                      
+                      setTimeout(() => {
+                        window.location.reload()
+                      },2500);
+                  }).catch((err) => {
+                    console.log(err)
+                      ElNotification({ title: 'Error', message: err.response.data.message, type: 'error', duration: 2500, })
+              });
             }
             else{
               Swal.fire(
@@ -1873,6 +1826,42 @@ export default defineComponent({
           })
         }, 500);
     }
+    
+    const getKondisiExisting = async()=>{
+      setTimeout(() => {
+          ApiService.post('/paket-kondisi-existing/info',  {paket_id:id.value} ).then((resp) => {
+            // console.log('test',resp.data)
+            let resApi = {};
+              if (resp.status === 200) {
+                if(resp.data.success === false){
+                  resApi = {
+                    data: {},
+                    message: 'Data Tidak Ditemukan',
+                    status : resp.status
+                  }
+                }
+                else{
+                  infoKondisiExisting.value = resp.data.data
+                  resApi = {
+                    data: resp.data.data,
+                    message: 'Data Ditemukan',
+                    status : resp.status
+                  };  
+                  // console.log(resApi)
+                }
+              } else {
+                resApi = {
+                  data: {},
+                  message: 'Data Tidak Ditemukan',
+                  status : 404
+                }
+              }
+              loadingKondisiExisting.value = false
+          }).catch((err) => {
+            loadingKondisiExisting.value = false
+          })
+        }, 500);
+    }
     const truncatedWordsDoc = (val) => {
        const data = val.split('.').pop();
        let wordslength = val.split('.').slice(0, -1).join('.')
@@ -1889,6 +1878,7 @@ export default defineComponent({
         () => props.current_timeline,
         (nD, oD) => {
           // id.value = props.idPaket
+          // console.log(props.batas_bawah)
           nilaiBatasBawah.value = parserColumnValue('numberNoFractionCurrency', props.batas_bawah)
           let numberbatasbawah = props.batas_bawah_number ? props.batas_bawah_number * 20 / 100 : 0
           nilaiBatasBawah_number.value =parserColumnValue('numberNoFractionCurrency', numberbatasbawah) 
@@ -1902,9 +1892,11 @@ export default defineComponent({
             let kode = data.code ? data.code : data.kode ? data.kode : ''
             let statusTL = data.label_status ? data.label_status : data.status_mitra_timeline ? data.status_mitra_timeline : ''
             let start_date = data ? new Date(data.start_date) : null
-            if (start_date && start_date > today) {
-                status.value = false;
-            } else {
+            
+            if (statusTL === 'wait') {
+              status.value = false;
+            } 
+            else {
                 status.value = true;
             }
             if(statusTL === 'done'){
@@ -1983,6 +1975,7 @@ export default defineComponent({
               PKSStatus.value = false
               acceptedStatus.value = false
               rejectedStatus.value = false
+              getAanwijzingInfo()
             }
             else if(kode === 'aanwijzing' && statusTL !== 'fail' ){
               penyampaianDokumenStatus.value = false
@@ -2003,6 +1996,7 @@ export default defineComponent({
               acceptedStatus.value = false
               rejectedStatus.value = false
               getAanwijzingInfo()
+              getKondisiExisting()
             }
             else if(kode === 'tinjau-kondisi-existing' && statusTL !== 'fail' ){
               penyampaianDokumenStatus.value = false
@@ -2022,6 +2016,7 @@ export default defineComponent({
               PKSStatus.value = false
               acceptedStatus.value = false
               rejectedStatus.value = false
+              getKondisiExisting()
             }
             else if(kode === 'pembayaran-jaminan' && statusTL !== 'fail' ){
               penyampaianDokumenStatus.value = false
@@ -2300,14 +2295,49 @@ export default defineComponent({
         return time.getTime() > Date.now()
     }
     const convertTime = (date) => {
-      const year = new Date(date).getFullYear();
-      const month = ('0' + (new Date(date).getMonth() + 1)).slice(-2); 
-      const day = ('0' + new Date(date).getDate()).slice(-2);
-
-      const formattedDate = `${year}-${month}-${day}`;
-      return formattedDate
+      const formattedDate = moment(date).format('DD MMM YYYY');
+       return formattedDate
+    }
+    
+    const getDataJaminan = () => {
+      loadingPembayaranJaminan.value = true
+      setTimeout(() => {
+          ApiService.post('/mitra/pembayaran-jaminan/get-data',  {paket_id:id.value} ).then((resp) => {
+            // console.log('test',resp.data)
+            let resApi = {};
+              if (resp.status === 200) {
+                if(resp.data.success === false){
+                  resApi = {
+                    data: {},
+                    message: 'Data Tidak Ditemukan',
+                    status : resp.status
+                  }
+                }
+                else{
+                  popUpDialogPembayaranJaminan.value = true
+                  dataPembayaranJaminan.value = resp.data.data
+                  resApi = {
+                    data: resp.data.data,
+                    message: 'Data Ditemukan',
+                    status : resp.status
+                  };  
+                  // console.log(resApi)
+                }
+              } else {
+                resApi = {
+                  data: {},
+                  message: 'Data Tidak Ditemukan',
+                  status : 404
+                }
+              }
+              loadingPembayaranJaminan.value = false
+          }).catch((err) => {
+            loadingPembayaranJaminan.value = false
+          })
+        }, 500);
     }
 
+    
     return {
       getAssetPath,
       popUpDialogPembayaranJaminan,
@@ -2349,6 +2379,8 @@ export default defineComponent({
       formLabel ,
       popUpDialogCekDokumen,
       loadingAanwijzing,
+      loadingPembayaranJaminan,
+      dataPembayaranJaminan,
       submitPenawaran,
       getInitiateJaminan,
       parserColumnValue,
@@ -2358,8 +2390,10 @@ export default defineComponent({
       setUploadSTS,
       submitJaminan,
       submitPelunasan,
+      getDataJaminan,
       checkDataPelunasan,
       formUploadPelunasan,
+      loadingKondisiExisting,
       setUploadBuktiPelunasan,
       setUploadSTSPelunasan,
       convertTime,
@@ -2367,6 +2401,7 @@ export default defineComponent({
       truncatedWordsDoc,
       getAanwijzingInfo,
       infoAanwijzing,
+      infoKondisiExisting,
       disabledDate
     };
   },

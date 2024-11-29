@@ -9,19 +9,20 @@
                 {{ maxUploadHuman }} </i>
             </div>
         </div>
-        <div  class="flex-column flex-lg-row-auto w-100 w-lg-400px">
-            <el-upload v-loading="loadingUpload" class="elplus-file-uploader d-flex flex-row flex-wrap " :http-request="handleUpload" :show-file-list="false"
+        <div  class="flex-column flex-lg-row-auto w-100 w-lg-400px align-self-center">
+            <el-upload v-loading="loadingUpload" class="elplus-file-uploader d-flex flex-row flex-wrap justify-between gap-2 " :http-request="handleUpload" :show-file-list="false"
                 :accept="fileAcceptable">
-                <img v-if="imgTumbnailUrl" :src="imgTumbnailUrl" @error="setAltImg" class="elthumbail"/>
-                <el-icon v-else class="elplus-uploader-icon">
+                <!-- <img v-if="imgTumbnailUrl" :src="imgTumbnailUrl" @error="setAltImg" class="elthumbail"/> -->
+                <el-icon  class="elplus-uploader-icon">
                 <Plus />
                 </el-icon>
                 <template #tip>
-                    <div class="mt-3" style="margin-left: 10px;">
-                            <el-progress v-if="doingUpload && isSuccess" style="width:183px" :percentage="uploadPercentage"
-                            status="success" />
-                            <el-progress v-if="doingUpload && !isSuccess" style="width:183px" :percentage="100" status="exception" />
-                        <div class="el-upload__tip" v-if="fileName">{{ fileName }}</div>
+                    <img  :src="imgTumbnailUrl" @error="setAltImg" class="elthumbail"/>
+                    <div class="align-self-center">
+                        <el-progress v-if="doingUpload && isSuccess" style="width:183px" :percentage="uploadPercentage"
+                        status="success" />
+                        <el-progress v-if="doingUpload && !isSuccess" style="width:183px" :percentage="100" status="exception" />
+                        <a v-if="fileName" :href=fileUrl class="el-upload__tip" target="_blank">{{ truncatedWordsDoc(fileName) }}</a>
                     </div>
                 </template>
             </el-upload>
@@ -54,14 +55,16 @@ export default defineComponent({
             default: "image/jpg, image/jpeg, image/png, application/pdf"
         },
         label: { type: String, required: false },
+        urutan:{ type: Number , required: false },
     },
     emit: ['uploadSingleFile'],
     setup(props, { emit }) {
         // console.log(props.object)
         const fileName = ref();
+        const fileUrl = ref();
         const ext = ref<any>();
         const maxUpload = ref<any>(1024000);
-        const label = ref(props.label)
+        const label = ref(props.urutan?.toString() + '. ' + props.label)
         const k = 1024;
         const sizes = ['Bytes', 'KB', 'MB', 'GB', 'TB', 'PB', 'EB', 'ZB', 'YB']
         const i = Math.floor(Math.log(maxUpload.value) / Math.log(k))
@@ -73,38 +76,7 @@ export default defineComponent({
         const loadingUpload = ref(false)
         
         onMounted(() => {
-            loadingUpload.value = true
-            // if(props.labelValue != 'persyaratan_administrasi' && props.labelValue != 'pernyataan_peserta' ){
-                ApiService.post("mitra/penyampaian-dokumen/dataset",  {label:props.labelValue})
-                .then((response) => {
-                    if(response.data?.status_code === 200){
-                        const file = response.data?.data?.file
-                        const fileExt = file.url.substring(file.url.lastIndexOf(".")+1)
-                        if (fileExt === 'pdf') {
-                            imgTumbnailUrl.value = getAssetPath('media/svg/files/pdf.svg');
-                            fileName.value = file.file_name
-                        }
-                        else{
-                            imgTumbnailUrl.value = file.url
-                            // console.log(imgTumbnailUrl.value)
-                            fileName.value = file.file_name
-                        }
-                        emit("uploadSingleFile", file.url);
-                    }
-                    else{
-                        imgTumbnailUrl.value = ''
-                    }
-                    loadingUpload.value = false
-                }).catch((err) => {
-                    // console.log(err)
-                    imgTumbnailUrl.value = ''
-                    loadingUpload.value = false
-                })
-            // }
-            // else{
-            //     imgTumbnailUrl.value = ''
-            //     loadingUpload.value = false
-            // }
+            getFileDok()
         })
 
         watch(
@@ -112,18 +84,37 @@ export default defineComponent({
             (nD, oD) => {
                 if(props.object){
                     // console.log(props.labelValue)
-                    fileName.value = nD?.name!
-                    if(fileName.value){
-                    }
-                    else{
-                        doingUpload.value = false
-                        imgTumbnailUrl.value = ''
-                    }
+                    // getFileDok()
                 }
             },
             { deep: true } // Enable deep watch
         );
-
+        const getFileDok = () => {
+            loadingUpload.value = true
+            // console.log(props.label,props.object,props.objectValue ,props.labelValue)
+            const file = props.object
+            imgTumbnailUrl.value = ''
+            if(file?.url){
+                const fileExt = file.url.substring(file.url.lastIndexOf(".")+1)
+                if (fileExt === 'pdf') {
+                    imgTumbnailUrl.value = getAssetPath('media/svg/files/pdf.svg');
+                }
+                else{
+                    imgTumbnailUrl.value = file.url
+                }
+                fileName.value = file.file_name
+                fileUrl.value = file.url
+            }
+            loadingUpload.value = false
+        }
+        const truncatedWordsDoc = (val) => {
+            const data = val.split('.').pop();
+            let wordslength = val.split('.').slice(0, -1).join('.')
+            if ( wordslength.length > 15) {
+                return wordslength.substring(0, 15) + (wordslength.length > 15 ? '...' : '') + data;
+            }
+            return val;
+        }
         const handleUpload: UploadProps['onSuccess'] = (uploadFile) => {
             // doingUpload.value = true;
             uploadPercentage.value = 0;
@@ -140,21 +131,19 @@ export default defineComponent({
                         doingUpload.value = true;
                         if(response.data?.status_code === 200){
                             ElNotification({ title: 'Success', message: 'File berhasil disimpan', type: 'success', duration: 1500, })
-                            
-                            // uploadFile.file,uploadFile
-                            // emit("update:model-value", uploadFile.file);
-
                             if (uploadFile.file.type === 'application/pdf') {
                                 imgTumbnailUrl.value = getAssetPath("media/svg/files/pdf.svg");
                             }
                             else{
                                 reader.onload = function(e){
                                     imgTumbnailUrl.value = e.target?.result
+                                    fileUrl.value = e.target?.result
                                 }
                                 reader.readAsDataURL(uploadFile.file)
                             }
                             isSuccess.value = true
-
+                            doingUpload && isSuccess
+                            doingUpload && isSuccess
                             fileName.value = uploadFile.file.name;
                             loadingUpload.value = false
 
@@ -165,15 +154,17 @@ export default defineComponent({
                             isSuccess.value = false
                             ElNotification({ title: 'Fail', message: 'File tidak berhasil di upload', type: 'error', duration: 2500, })
                             loadingUpload.value = false
+                            emit("uploadSingleFile", null);
                         }
                     }).catch((err) => {
-
                         doingUpload.value = true;
                         isSuccess.value = false
                         ElNotification({ title: 'Error Time Out', message: 'File tidak berhasil di upload', type: 'error', duration: 2500, })
                         loadingUpload.value = false
 
                         imgTumbnailUrl.value=''
+
+                        emit("uploadSingleFile", null);
                 });
             }
             else{
@@ -183,6 +174,7 @@ export default defineComponent({
                 loadingUpload.value = false
 
                 imgTumbnailUrl.value=''
+                emit("uploadSingleFile", null);
             }
             
         }
@@ -201,7 +193,9 @@ export default defineComponent({
             setAltImg,
             getAssetPath,
             handleUpload,
-            loadingUpload
+            loadingUpload,
+            fileUrl,
+            truncatedWordsDoc
         };
     },
 });
@@ -209,9 +203,11 @@ export default defineComponent({
 
 <style scoped>
 .elplus-file-uploader .elthumbail {
-    width: 50px;
-    height: 50px;
+    width: 35px;
+    height: 35px;
     display: block;
+    margin-left: 10px;
+    border-radius: 5px;
 }
 </style>
 

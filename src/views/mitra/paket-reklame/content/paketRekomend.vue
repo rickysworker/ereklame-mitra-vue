@@ -58,17 +58,21 @@
                     <img :src="getAssetPath('media/illustrations/sigma-1/18.png')" class="w-25"
                     >
                 </div>
-                <div class="no-data-message">Paket tidak tersedia</div>
-                <div class="no-data-description">Silahkan kembali lagi nanti atau lakukan refresh pada halaman ini.</div>
+                <div class="no-data-message">"Oops, paket belum tersedia!" </div>
+                
+
+                <div class="no-data-description">"Mungkin karena belum ada paket baru atau paket saat ini masih berlangsung."</div>
+                <div class="no-data-description">"Jangan khawatir, coba cek kembali nanti atau hubungi kami untuk informasi lebih lanjut."</div>
               </div>
             </div>
-            <div v-else class="no-data-icon">
-              <div >
+            <div v-else class="no-data-container">
+              <div class="no-data-icon" >
                   <img :src="getAssetPath('media/illustrations/sigma-1/18-dark.png')" class="w-25"
                   >
               </div>
-              <div class="no-data-message fw-bold" style="color:black;">Paket tidak tersedia</div>
-              <div class="no-data-description" style="color:black;">Silahkan kembali lagi nanti atau lakukan refresh pada halaman ini.</div>
+                <div class="no-data-message" style="color: black;">"Oops, paket belum tersedia!" </div>
+                <div class="no-data-description"  style="color: black;">"Mungkin karena belum ada paket baru atau paket saat ini masih berlangsung."</div>
+                <div class="no-data-description"  style="color: black;">"Jangan khawatir, coba cek kembali nanti atau hubungi kami untuk informasi lebih lanjut."</div>
           </div>
           </div>
           <!-- <span v-else >test</span> -->

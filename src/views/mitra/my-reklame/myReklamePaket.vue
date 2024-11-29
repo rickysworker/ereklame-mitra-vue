@@ -1,18 +1,23 @@
 <template>
-    <div class="animated mb-5">
-        <div v-if="loadMenuConfig" class="d-flex flex-column flex-xl-row gap-2">
-            <div class="flex-column flex-lg-row-auto w-100 w-xl-350px">
-                <div class="card border border-gray-300">
+    <div class="animated mb-5" >
+        <div v-if="loadMenuConfig" class="card p-2 d-flex flex-column flex-lg-row gap-2">
+            <div class="d-flex flex-column flex-lg-row-auto w-100 w-lg-350px">
+                <div class="card border border-gray-300" >
                     <div class="card-body p-0">
-                        <div  class="mx-2 my-4 pt-2 position-relative z-index-1">
-                            <template v-for="(menu, i) in configMenu" :key="i">
+                        <div  class="mx-2 my-4 pt-2 position-relative z-index-1" >
+                            <template v-for="(menu, i) in configMenu" :key="i" >
                                 <div class="d-flex mb-2 p-2 align-items-top cursor-pointer bg-hover-light-primary"
                                     :class="[classMenu(menu), { 'border-bottom': (configMenu.length == i + 1) ? false : true }]"
                                     @click="switchConfigMenu(menu)">
                                     <!-- <pre>{{configMenus}}</pre> -->
                                     <div class="symbol symbol-40px me-6">
                                         <span class="symbol-label bg-light-primary">
-                                            <el-badge value="3" :max="99" type="danger" >
+                                            <el-badge v-if="menu.count_paket > 0" :value="checkCountPaket(menu.count_paket)" :max="99" type="danger" >
+                                                <span class="svg-icon svg-icon-2x">
+                                                    <i class="bi fs-2 text-dark bi-easel2" ></i>
+                                                </span>
+                                            </el-badge>
+                                            <el-badge v-else >
                                                 <span class="svg-icon svg-icon-2x">
                                                     <i class="bi fs-2 text-dark bi-easel2" ></i>
                                                 </span>
@@ -36,9 +41,9 @@
                 
             </div>
             
-            <div  class="d-flex flex-column flex-xl-row-fluid ">
-                <template v-if="activeConfigPage.kode ">
-                    <div class="animated card border border-gray-300 min-h-500px">
+            <div  class="card flex-column flex-lg-row-fluid flex-lg-row-auto w-100 " style="" >
+                <template v-if="activeConfigPage.kode " >
+                    <div class="animated card border border-gray-300 min-h-500px overflow-auto" style="background-color: lavender;position: sticky;top: 80px;max-height: 100vh;">
                         <div class="card-header p-5">
                             <div class="card-title fw-bold">
                                 {{ activeConfigPage.nama }}
@@ -46,17 +51,16 @@
                         </div>
                         <div class="card-body p-5">
                             <div class="d-flex gap-2 overflow-auto">
-                                <div class="d-flex align-items-center position-relative w-100">
+                                <div class="d-flex align-items-center position-relative w-100 ">
                                     <span class="svg-icon svg-icon-1 position-absolute ms-6">
                                         <i class="bi bi-search fs-2"></i>
                                     </span>
-                                    <input type="text"
-                                        class="form-control form-control-lg form-control-solid min-w-100px w-100 ps-15"
-                                        placeholder="Ketikan kata kunci pencarian, kemudian tekan 'enter' ..." />
+                                    <input type="text" v-model="searchQuery" @keyup.enter="doSearchTimeline()"
+                                        class="form-control w-100 ps-15" placeholder="Ketikan nama timeline kemudian tekan enter untuk pencarian" />
                                 </div>
                                 <div>
                                     <el-tooltip content="Filter Pencarian" placement="top">
-                                        <div class="btn btn-icon btn-light-info btn-lg">
+                                        <div class="btn btn-icon btn-light-info btn-lg" @click="popupDialogFilter = true">
                                             <i class="bi bi-funnel fs-3"></i>
                                         </div>
                                     </el-tooltip>
@@ -80,10 +84,10 @@
                                                             <div class="text-uppercase fs-5 fw-semibold">{{ item.nama_paket
                                                             }}</div>
                                                             <div class="badge badge-light-primary badge-sm">
-                                                                <span v-if="(item.status == 'open' || item.status == 'open') && new Date(item.start_date) >= new Date()" class="text-info"> Mendatang </span>
-                                                                <span v-if="item.status == 'open' && new Date(item.start_date) <= new Date()" > Berlangsung </span>
-                                                                <span v-if="item.status == 'done'" class="text-success"> Berakhir </span>
-                                                                <span v-if="item.status == 'fail'" class="text-danger"> Tidak Lolos </span>
+                                                                <span v-if="item.label == 'wait'" class="text-info"> Mendatang </span>
+                                                                <span v-if="item.label == 'open' " > Berlangsung </span>
+                                                                <span v-if="item.label == 'done'" class="text-success"> Berakhir </span>
+                                                                <span v-if="item.label == 'fail' || item.label == 'canceled'" class="text-danger"> Tidak Lolos </span>
                                                             </div>
                                                         </div>
                                                         <div>
@@ -142,8 +146,9 @@
                                             <!-- &#128577; -->
                                         </div>
                                         
-                                        <div class="no-data-message fw-bold" style="color:black;">Paket tidak tersedia</div>
-                                        <div class="no-data-description" style="color:black;">Silahkan kembali lagi nanti atau lakukan refresh pada halaman ini.</div>
+                                        <div class="no-data-message" style="color: black;">"Oops, paket belum tersedia!" </div>
+                                        <div class="no-data-description"  style="color: black;">"Mungkin karena belum ada paket baru atau paket saat ini masih berlangsung."</div>
+                                        <div class="no-data-description"  style="color: black;">"Jangan khawatir, coba cek kembali nanti atau hubungi kami untuk informasi lebih lanjut."</div>
                                     </div>
                                 </div>
                                 
@@ -167,6 +172,31 @@
             </div>
         </div>
     </div>
+    
+    <!-- Pop Up Filter -->
+    <el-dialog v-model="popupDialogFilter" title="Filter" class="fw-bolder" top="7vh" width="50%" :close-on-click-modal=true >
+      <div class="p-5 border-top border-bottom border-secondary">
+        <div>
+            <label class="col-3"> Status </label>
+            <label class="col-1"> : </label>
+            <el-radio-group v-model="statusRadio" class="col-3">
+                <el-radio label="1" size="small">Menunggu</el-radio>
+                <el-radio label="2" size="small">Berlangsung</el-radio>
+                <el-radio label="3" size="small">Tidak Lolos</el-radio>
+                <el-radio label="4" size="small">Berakhir</el-radio>
+            </el-radio-group>
+        </div>
+      </div>
+
+        <!-- <pre>{{ formLabel }} </pre> -->
+      <template #footer>
+        <div class="dialog-footer d-flex flex-lg-row justify-content-between" style="justify-content:right">
+          <el-button @click="closeFilter" class="badge badge-light-secondary text-dark" >Close & Reset</el-button>
+          <el-button @click="clickFilter" class="badge badge-light-info" >Apply</el-button>
+        </div>
+      </template>
+    </el-dialog>
+  <!-- end Popup -->
 </template>
 <script lang="ts">
 import dataTemplate from "@/core/data/paket";
@@ -203,6 +233,8 @@ export default defineComponent({
         const currentPage4 = ref(1)
         const pageSize4 = ref(5)
         const background = ref(true)
+        const popupDialogFilter = ref(false)
+        const statusRadio = ref<any>('0');
 
         const textpagination = ref()
         const totalPagination = ref<number>(0)
@@ -214,9 +246,10 @@ export default defineComponent({
             "page" : currentPage4.value,
             "filter_fields" : [
             ],
-            "sort_by" : "kode",
-            "sort" : "ASC"
+            "sort_by" : "created_at",
+            "sort" : "DESC"
         });
+        const searchQuery = ref('');
 
         onMounted(() => {
             ApiService.post('/config/timeline/dataset', { }).then((resp) => {
@@ -224,14 +257,24 @@ export default defineComponent({
                 if (resp.status === 200) {
                     configMenu.value = resp.data.data
                     configMenu.value.splice(0,1)
-                    activeConfigPage.value = configMenu.value[0]
+                    // console.log(configMenu.value)
+                    if(cfgMenus.value){
+                        let data = configMenu.value.find(menu => menu.kode === cfgMenus.value);
+                        // console.log(data)
+                        if(data){
+                            activeConfigPage.value = data
+                        }
+                        else{   
+                            activeConfigPage.value = configMenu.value[0]
+                        }
+                    }
                     loadMenuConfig.value = true
 
                     getTableData();
                 }
                 else {
                     ElNotification({ title: 'Error', message: resp.data.massage, type: 'error', duration: 1500, })
-                  }
+                }
             }).catch((error) => {
                 // console.log('Error:', error);
                   Swal.fire({
@@ -327,8 +370,8 @@ export default defineComponent({
                             }
                         }
                         else{
+                            // console.log(resp.data.data)
                             tableData.value = resp.data.data,
-                            // console.log(tableData.value)
 
                             textpagination.value = 'Menampilkan ' + resp.data.record_information.record_shown + ' dari ' + resp.data.record_information.record_total + ' total data'
                             totalPagination.value = resp.data.record_information.record_total
@@ -336,7 +379,7 @@ export default defineComponent({
                                 data: resp.data.data,
                                 message: 'Data Ditemukan',
                                 status : resp.status
-                            };  
+                            };
                         }
                     } else {
                         resApi = {
@@ -355,19 +398,14 @@ export default defineComponent({
         };
 
 
-        watch(
-            () => codeTL.value,
+        watch(() => codeTL.value,
             () => {
                 getTableData();
-                
             },
             { deep: true } // Enable deep watch
         );
 
      const handleSizeChange = async(val: number) => {
-        //  console.log(`${val} items per page`)
-        //  loading.value = true
-         // console.log(`current page: ${val}`)
          getTableData();
      }
  
@@ -375,21 +413,60 @@ export default defineComponent({
         getTableData();
      }
     const convertTime = (date) => {
-      // const year = new Date(date).getFullYear();
-      // const month = ('0' + (new Date(date).getMonth() + 1)).slice(-2); 
-      // const day = ('0' + new Date(date).getDate()).slice(-2);
       const formattedDate = moment(date).format('DD MMM YYYY');
       return formattedDate
     }
-
+    
+    const checkCountPaket = (data) => {
+      const item = data > 0 ? data : ''
+      return item
+    }
  
-      
+    const doSearchTimeline = () => {   
+        // if(searchQuery.value){
+            payloads.value.search = searchQuery.value
+            getTableData()
+        // }
+        // let data = tableData.value.filter(item => item?.nama_paket.toLowerCase().includes(searchQuery.value.toLowerCase()));
+    };
+    
+    const closeFilter = () => {
+        popupDialogFilter.value = false
+        statusRadio.value = ''
+            payloads.value.filter_fields = []
+
+        setTimeout(()=>{
+            getTableData()
+        },500)
+    }
+
+    const clickFilter = () => {
+        if( statusRadio.value === '3'){
+            payloads.value.filter_fields = [{
+                "field_name": "b.ref_status",
+                "operator": "in",
+                "value": ['3','5']
+            }]
+        }
+        else{
+            payloads.value.filter_fields = [{
+                "field_name": "b.ref_status",
+                "operator": "in",
+                "value": [statusRadio.value]
+            }]
+        }
+        getTableData()
+        popupDialogFilter.value = false
+
+    }
+    
         return {
             codeTL,
             route,
             configMenu,
             payloads,
             switchConfigMenu,
+            checkCountPaket,
             activeConfigPage,
             classMenu,
             getAssetPath,
@@ -405,7 +482,13 @@ export default defineComponent({
             themeMode,
             handleSizeChange,
             handleCurrentChange,
-            convertTime
+            convertTime,
+            searchQuery,
+            doSearchTimeline,
+            closeFilter,
+            popupDialogFilter,
+            statusRadio,
+            clickFilter
         }
     }
 })

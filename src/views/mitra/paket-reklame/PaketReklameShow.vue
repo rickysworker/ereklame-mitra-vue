@@ -67,6 +67,17 @@
               <div class="fs-6 fs-md-3 d-flex overflow-auto text-muted" style="max-height:200px">
               <p class="fs-7 fs-md-6">{{ dataShown.deskripsi_paket }}</p></div>
             </el-tab-pane>
+            <el-tab-pane v-if="loadRevisi" name="third" style="color: red !important;">
+              <template #label>
+                <span style="color:red">
+                  <span>Revisi</span>
+                </span>
+              </template>
+              <el-table :data="exFileRevisi" stripe style="width: 100%">
+                <el-table-column prop="file_revisi.file_name" label="File Name" width="180" />
+                <el-table-column prop="deskripsi_revisi" label="Deskripsi" />
+              </el-table>
+            </el-tab-pane>
           </el-tabs>
           <div class="card-footer w-100 " >
             <StatusItem :current_timeline="timelines_process ? timelines_process : timelineStore[0]" :batas_bawah="nilaiBatasBawah" :batas_bawah_number="nilaiBatasBawah_number" :id="idPaket" :formDataUser="formDataUser" ></StatusItem>
@@ -289,6 +300,7 @@ export default defineComponent({
     const activeName = ref('first')
     const loading = ref(true)
     const loadingObject = ref(true)
+    const loadRevisi = ref(false)
     const route = useRouter()
     const idPaket = ref<any>(route.currentRoute.value.params.id)
     const timelines_process = ref<any>({})
@@ -338,7 +350,9 @@ export default defineComponent({
 
     const nilaiBatasBawah = ref<any>('0')
     const nilaiBatasBawah_number = ref<any>(0)
-    
+    const exFileRevisi = ref({})
+
+
     onMounted(async() => {
       if(idPaket.value){
         const load = await loadDataList()
@@ -347,8 +361,6 @@ export default defineComponent({
         if(load){
           dataShown.value = load
           loading.value = false
-          nilaiBatasBawah_number.value = parseFloat(dataShown.value.nilai_batas_bawah)
-          nilaiBatasBawah.value = parserColumnValue('numberNoFractionCurrency', dataShown.value.nilai_batas_bawah)
           // let item = dataShown.value?.current_timeline[0]
           // timelines_process.value = item
           window.addEventListener('scroll', handleScroll)
@@ -362,6 +374,15 @@ export default defineComponent({
           timelineStore.value = tl
           // console.log(timelineStore.value)
           loading.value = false
+        }
+
+        const rev = await loadRevisiLog()
+        if(rev){
+          loadRevisi.value = true
+        }
+        else{
+
+          loadRevisi.value = false
         }
       }
     })
@@ -393,6 +414,10 @@ export default defineComponent({
                   }
                 }
                 else{
+                  let dataShown = resp.data.data
+                  // console.log(dataShown)
+                  nilaiBatasBawah_number.value = parseFloat(dataShown.nilai_batas_bawah)
+                  nilaiBatasBawah.value = parserColumnValue('numberNoFractionCurrency', dataShown.nilai_batas_bawah)
                   resApi = {
                     data: resp.data.data,
                     message: 'Data Ditemukan',
@@ -487,6 +512,59 @@ export default defineComponent({
         }, 500);
       });
     }
+    const loadRevisiLog = async () => {
+      return new Promise((resolve, reject) => {
+        setTimeout(() => {
+          ApiService.post('/paket-revisi/list', {
+            "search": null,
+            "search_by" : "",
+            "item_per_page": 3,
+            "page" : 1,
+            "filter_fields" : [
+              {
+                  "field_name": "paket_id",
+                  "operator": "=",
+                  "value": idPaket.value
+              }
+            ],
+            "sort_by" : "created_at",
+            "sort" : "ASC"
+          } ).then((resp) => {
+            // console.log('test',resp.data)
+            let resApi = {};
+              if (resp.status === 200) {
+                if(resp.data.success === false){
+                  resApi = {
+                    data: {},
+                    message: 'Data Tidak Ditemukan',
+                    status : resp.status
+                  }
+                }
+                else{
+                  resApi = {
+                    data: resp.data.data,
+                    message: 'Data Ditemukan',
+                    status : resp.status
+                  };  
+                  exFileRevisi.value = resp.data.data
+                  // console.log(timelines_process.value)
+                }
+              } else {
+                resApi = {
+                  data: {},
+                  message: 'Data Tidak Ditemukan',
+                  status : 404
+                }
+              }
+            resolve(resApi); 
+          }).catch((err) => {
+            
+                  // console.log(err)
+          })
+        }, 500);
+      });
+    }
+    
     const tableData = [
       {
         img: getAssetPath("media/stock/600x600/img-40.jpg"),
@@ -540,9 +618,8 @@ export default defineComponent({
 
     
     const setDataTLonclick = (data) => {
-      let tanggal_awal = data.start_date ? new Date(data.start_date) : new Date()
-      let today = new Date()
-        if (tanggal_awal < today) {
+      // console.log(data)
+        if (data.status_mitra_timeline != 'wait') {
         scroll_target.value.scrollIntoView({behavior:'smooth'})
         timelines_process.value = data
       }
@@ -682,7 +759,10 @@ export default defineComponent({
       pageSize4,
       background,
       totalPagination,
-      truncatedWordsDoc
+      truncatedWordsDoc,
+      exFileRevisi,
+      loadRevisi,
+      loadRevisiLog
       // dataRecomendChange
     };
   },

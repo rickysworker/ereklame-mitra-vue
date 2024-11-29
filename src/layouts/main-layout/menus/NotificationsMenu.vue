@@ -35,7 +35,7 @@
             class="nav-link text-white opacity-75 opacity-state-100 pb-4 active"
             data-bs-toggle="tab"
             href="#kt_topbar_notifications_2"
-            >Update Paket</a
+            >Revisi Paket</a
           >
         </li>
       </ul>

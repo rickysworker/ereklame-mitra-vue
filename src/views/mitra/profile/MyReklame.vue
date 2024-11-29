@@ -70,7 +70,7 @@
                   <th class="p-0 pb-3 min-w-100px text-end">JUMLAH OBJECT</th>
                   <th class="p-0 pb-3 min-w-100px text-end">MASA PAKET</th>
                   <th class="p-0 pb-3 min-w-100px text-end">NOMINAL BATAS BAWAH</th>
-                  <!-- <th class="p-0 pb-3 min-w-175px text-end pe-12">STATUS</th> -->
+                  <th class="p-0 pb-3 min-w-175px text-end pe-12">STATUS</th>
                   <th class="p-0 pb-3 w-50px text-end">VIEW</th>
                 </tr>
               </thead>
@@ -124,12 +124,11 @@
                       </span>
                       <!--end::Label-->
                     </td>
-                    <!-- <td class="text-end pe-12">
-                      <span
-                        class="badge badge-light-info"
-                        >{{checkStatus(row.status_paket) }}</span
+                    <td class="text-end pe-12">
+                      <span v-html="checkStatus(row.status_paket) "
+                        ></span
                       >
-                    </td> -->
+                    </td>
 
                     <td class="text-end">
                       <router-link :to="`/paket-reklame/show/${row.id}`">
@@ -173,16 +172,18 @@
                   <img :src="getAssetPath('media/illustrations/sigma-1/18.png')" class="w-25"
                   >
               </div>
-              <div class="no-data-message">Paket tidak tersedia</div>
-              <div class="no-data-description">Silahkan kembali lagi nanti atau lakukan refresh pada halaman ini.</div>
+                <div class="no-data-message">"Oops, paket belum tersedia!" </div>
+                <div class="no-data-description">"Mungkin karena belum ada paket baru atau paket saat ini masih berlangsung."</div>
+                <div class="no-data-description">"Jangan khawatir, coba cek kembali nanti atau hubungi kami untuk informasi lebih lanjut."</div>
           </div>
           <div v-else class="no-data-container">
               <div class="no-data-icon">
                   <img :src="getAssetPath('media/illustrations/sigma-1/18-dark.png')" class="w-25"
                   >
               </div>
-                <div class="no-data-message fw-bold" style="color:black;">Paket tidak tersedia</div>
-                <div class="no-data-description" style="color:black;">Silahkan kembali lagi nanti atau lakukan refresh pada halaman ini.</div>
+                <div class="no-data-message" style="color: black;">"Oops, paket belum tersedia!" </div>
+                <div class="no-data-description"  style="color: black;">"Mungkin karena belum ada paket baru atau paket saat ini masih berlangsung."</div>
+                <div class="no-data-description"  style="color: black;">"Jangan khawatir, coba cek kembali nanti atau hubungi kami untuk informasi lebih lanjut."</div>
           </div>
         </div>
       </div>
@@ -328,11 +329,11 @@
               "item_per_page": pageSize4.value,
               "page" : currentPage4.value,
               "filter_fields" : [
-                {
-                  "field_name" : "ref_status",
-                  "operator":"=",
-                  "value" : 2 // 1,2,3,4
-                },
+                // {
+                //   "field_name" : "ref_status",
+                //   "operator":"=",
+                //   "value" : 2 // 1,2,3,4
+                // },
               ],
               "sort_by" : "created_at",
               "sort" : 'DESC'
@@ -437,14 +438,19 @@
             }
         }
 
-        // const checkStatus = (val) => {
-        //   if(val === 'open'){
-        //     return 'Berlangsung'
-        //   }
-        //   if(val === 'fail'){
-        //     return 'Berlangsung'
-        //   }
-        // };
+        const checkStatus = (val) => {
+          var div = document.createElement(`div`);
+          if(val === 'Done'){
+              return div.innerHTML = `<a class="badge badge-light-success">Selesai</a>`;
+          }
+          if(val === 'Open'){
+              return div.innerHTML = `<a class="badge badge-light-primary">Berlangsung</a>`;
+              
+          }
+          else{
+              return div.innerHTML = `<a class="badge badge-light-danger">Gagal</a>`;
+          }
+        };
 
         
 
@@ -463,8 +469,8 @@
         handleEnterSearch,
         optionsSelectCari,
         dataPagin,
-        themeMode
-        // checkStatus
+        themeMode,
+        checkStatus
       };
     },
   });

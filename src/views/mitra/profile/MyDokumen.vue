@@ -37,19 +37,19 @@
                     <div class="d-flex justify-content-start flex-column">
                       <a
                         class="text-gray-800 text-hover-primary mb-1 fs-6"
-                        >{{ row.label }}</a
+                        >{{ row.urutan + '. ' + row.label }}</a
                       >
                     </div>
                   </div>
                 </td>
 
                 <td class="text-start pe-0" v-loading="loading">
-                  <a v-if="row.url" :href=row.url class="badge badge-light-primary fw-bold fs-6" > {{ row.file_name }}</a>
+                  <a v-if="row.file.url" :href=row.file.url class="badge badge-light-primary fw-bold fs-6" target="_blank"> {{ row.file.file_name }}</a>
                   <a v-else class="badge badge-light-warning text-danger fw-bold fs-6">Dokumen tidak ditemukan</a>
                 </td>
 
                 <td class="text-end">
-                  <el-button class='bg-secondary my-1' color="#1B84FF" :loading="false" @click="popUpDialogCekDokumen = true, uploadLabel = row.value, truncatedWordsDoc(row)" size="small" style="float: right;">
+                  <el-button class='bg-secondary my-1' color="#1B84FF" :loading="false" @click="popUpDialogCekDokumen = true, uploadLabel = row.kode, truncatedWordsDoc(row)" size="small" style="float: right;">
                     <a class="svg-icon svg-icon-5 svg-icon-gray-700 " >
                       <inline-svg
                         :src="
@@ -177,77 +177,32 @@
           const length = val.label.length ? val.label.length : 0
           const data = val.label.substring(2,length)
           // console.log(data)
-          nameLabel.value = data
-          requiredUpload.value = val.required
+          nameLabel.value = val.label
+          requiredUpload.value = val.acceptable_format
           // return data
           // return val;
         }
         
         onMounted(() => {
           loading.value = true
-            if(userdata){
-              if(userdata.jenis_penyelenggara === 'biro-reklame'){
-                formLabel.value = [
-                  {label: '1. Form Persyaratan Administrasi',value:'persyaratan_administrasi',upload:{},required:'image/jpg, image/jpeg, image/png, application/pdf'},
-                  {label: '2. Akta Pendirian',value:'no_akta_pendirian',upload:{},required:'image/jpg, image/jpeg, image/png, application/pdf'},
-                  {label: '3. Nomor Induk Berusaha (NIB)',value:'no_induk_usaha',upload:{},required:'image/jpg, image/jpeg, image/png, application/pdf'},
-                  {label: '4. Nomor Pokok Wajib Pajak (NPWP)',value:'no_npwp',upload:{},required:'image/jpg, image/jpeg, image/png, application/pdf'},
-                  {label: '5. Izin Pelaku Teknis Bangunan (IPTB) - Minimal gol. B',value:'IPTB',upload:{},required:'image/jpg, image/jpeg, image/png, application/pdf'},
-                  {label: '6. Surat Izin Usaha Jasa Konstruksi (SIUJK)',value:'SIUJK',upload:{},required:'image/jpg, image/jpeg, image/png, application/pdf'},
-                  {label: '7. Nomor Pokok Wajib Pajak Reklame Daerah (NPWPD)',value:'NPWPD',upload:{},required:'image/jpg, image/jpeg, image/png, application/pdf'},
-                  {label: '8. Rekening Atas Nama Perusahaan',value:'rekening_usaha',upload:{},required:'image/jpg, image/jpeg, image/png, application/pdf'},
-                  {label: '9. Surat Pernyataan Peserta',value:'pernyataan_peserta',upload:{},required:'image/jpg, image/jpeg, image/png, application/pdf'},
-                ]
-              }
-              else if (userdata.jenis_penyelenggara === 'pemilik-reklame' && userdata.jenis_entitas === 'corporate'){
-                formLabel.value = [
-                  {label: '1. Form Persyaratan Administrasi',value:'persyaratan_administrasi',upload:{},required:'image/jpg, image/jpeg, image/png, application/pdf'},
-                  {label: '2. Akta Pendirian',value:'no_akta_pendirian',upload:{},required:'image/jpg, image/jpeg, image/png, application/pdf'},
-                  {label: '3. Nomor Induk Berusaha (NIB)',value:'no_induk_usaha',upload:{},required:'image/jpg, image/jpeg, image/png, application/pdf'},
-                  {label: '4. Nomor Pokok Wajib Pajak (NPWP)',value:'no_npwp',upload:{},required:'image/jpg, image/jpeg, image/png, application/pdf'},
-                  {label: '5. Identitas diri Direksi (KTP/SIM/PASPOR) / yang dikuasakan',value:'ktp',upload:{},required:'image/jpg, image/jpeg, image/png, application/pdf'},
-                  {label: '6. Surat kuasa jika dikuasakan',value:'surat_kuasa',upload:{},required:'image/jpg, image/jpeg, image/png, application/pdf'},
-                  {label: '7. Surat Pernyataan Peserta',value:'pernyataan_peserta',upload:{},required:'image/jpg, image/jpeg, image/png, application/pdf'},
-                ]
-              }
-              else if (userdata.jenis_penyelenggara === 'pemilik-reklame' && userdata.jenis_entitas === 'personal'){
-                formLabel.value = [
-                  {label: '1. Form Persyaratan Administrasi',value:'persyaratan_administrasi',upload:{},required:'image/jpg, image/jpeg, image/png, application/pdf'},
-                  {label: '2. KTP/SIM/PASPOR atau yang dikuasakan',value:'ktp',upload:{},required:'image/jpg, image/jpeg, image/png, application/pdf'},
-                  {label: '3. Surat kuasa pengurusan - jika dikuasakan',value:'surat_kuasa',upload:{},required:'image/jpg, image/jpeg, image/png, application/pdf'},
-                  {label: '4. Izin Pelaku Teknis Bangunan (IPTB) - Minimal gol. B',value:'IPTB',upload:{},required:'image/jpg, image/jpeg, image/png, application/pdf'},
-                  {label: '5. Surat Izin Usaha Jasa Konstruksi (SIUJK)',value:'SIUJK',upload:{},required:'image/jpg, image/jpeg, image/png, application/pdf'},
-                  {label: '6. Surat Pernyataan Peserta',value:'pernyataan_peserta',upload:{},required:'image/jpg, image/jpeg, image/png, application/pdf'},
-                ]
-              }
-              setTimeout(() => {
-                ApiService.post("mitra/penyampaian-dokumen/dataset", {})
-                  .then((response) => {
-                    if(response.data.status_code == 200){
-                      const file = response.data?.data
-                      for(let data of file ){
-                        let item = formLabel.value.find(({ value }) => value === data.label);
-                        let index = formLabel.value.findIndex(({ value }) => value === data.label);
-                        if(item){
-                          formLabel.value[index].url = data.file.url 
-                          formLabel.value[index].file_name = data.file.file_name 
-                        }
-                      }
-                      loading.value = false
-                    }
-                    else{
-                      loading.value = false
-                      // return 'test'
-                    }
-                  }).catch((err) => {
-                      loading.value = false
-                  });
-                  // console.log(formUploadPersonal)
-                }
-              ,500)
-            }
-
+          getDokumen()
+          loading.value = false
         })
+
+        
+        const getDokumen = () => {
+          const param = {
+            jenis_penyelenggara:userdata.jenis_penyelenggara,
+            jenis_entitas:userdata.jenis_entitas
+          }
+          ApiService.post("mitra/get-info-file-upload", param)
+              .then((response) => {
+                // console.log(response)
+                formLabel.value = response.data.data
+              }).catch((err) => {
+                  ElNotification({ title: 'Error', message: err.response.data.message, type: 'error', duration: 2500, })
+          });
+        }
 
         const search = ref<string>("");
 
@@ -318,6 +273,7 @@
         const setAltImg = (event) => {
             event.target.src = getAssetPath('media/svg/files/blank-image.svg');
         }
+
       return {
         loading,
         formLabel,

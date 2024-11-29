@@ -27,7 +27,6 @@
               <div v-if='statusFinish && statusProcess && !statusReject' class="badge badge-light-success fw-bolder mb-2">Berakhir &nbsp;
                 <i class="bi bi-patch-check-fill text-success"></i>
               </div>
-              
               <div v-else-if='!statusFinish && statusProcess && !statusReject' class="badge badge-light-primary fw-bolder mb-2">Sedang Berlangsung &nbsp;
                 <i class="bi bi-hourglass-split text-primary" ></i>
               </div>
@@ -101,15 +100,10 @@ export default defineComponent({
     
     const goToDetail = () => {
       labelActive.value = ''
-      if(statusdata.value ){
+      if(statusdata.value != 'wait'){
         
-        let tanggal_awal = dateStartdata.value ? new Date(dateStartdata.value) : new Date()
-        let today = new Date()
-        // if(statusdata.value != 'wait'){
-          // console.log(tanggal_awal < today)
-        if (tanggal_awal < today) {
           labelActive.value = 'bg-light-warning p-3 fw-bolder'
-        }
+        // console.log()
         // }
         // labelActive.value = 'fw-bolder'
         emit("itemTimeline", datasets.value);
@@ -123,13 +117,6 @@ export default defineComponent({
           let today = new Date()
           labelHoverTL.value = ''
               // labelActive.value = 'bg-light-warning p-3 fw-bolder'
-          if (tanggal_awal && tanggal_awal > today) {
-            
-            // console.log(statusdata.value)
-            statusProcess.value = false
-            colorStatus.value = 'bg-secondary'
-          } 
-          else {
             // console.log(statusdata.value)
             if(statusdata.value === 'done'){
               labelActive.value = 'bg-light-warning p-3 fw-bolder'
@@ -154,14 +141,9 @@ export default defineComponent({
               labelHoverTL.value = 'text-hover-danger'
             }
             else {
-              labelActive.value = 'bg-light-warning p-3 fw-bolder'
-              statusFinish.value = false
-              colorStatus.value = 'bg-primary'
-              // labelActive.value = 'fw-bolder'
-              labelHoverTL.value = 'text-hover-primary'
-              statusProcess.value = true
+              statusProcess.value = false
+              colorStatus.value = 'bg-secondary'
             }
-          }
 
       })
 
