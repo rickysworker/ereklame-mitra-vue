@@ -70,7 +70,7 @@
                                 <div v-if="tableData.length > 0">
                                     <template v-for="(item, i) in tableData" :key="i">
                                         <!-- <pre>{{ item }}</pre> -->
-                                        <div class="animated card border border-gray-300 my-5">
+                                        <div v-if='item.label != "direct_procurement"' class="animated card border border-gray-300 my-5">
                                             <div class="card-body p-5">
                                                 <div class="row">
                                                     <div class="col-12 col-md-4">
@@ -87,6 +87,7 @@
                                                                 <span v-if="item.label == 'wait'" class="text-info"> Mendatang </span>
                                                                 <span v-if="item.label == 'open' " > Berlangsung </span>
                                                                 <span v-if="item.label == 'done'" class="text-success"> Berakhir </span>
+                                                                <span v-if="item.label == 'on_hold'" class="text-primary"> Menunggu</span>
                                                                 <span v-if="item.label == 'fail' || item.label == 'canceled'" class="text-danger"> Tidak Lolos </span>
                                                             </div>
                                                         </div>
@@ -113,9 +114,14 @@
                                                 </div>
                                             </div>
                                             <div class="card-footer p-4">
-                                                <router-link :to="`/paket-reklame/show/${item.paket_id}`">
-                                                    <button class="btn btn-sm btn-primary align-items-center fw-bold" style="float: right;"><i class="bi bi-eye-fill fs-3 me-1"></i>Lihat Detail</button>
-                                                </router-link>
+                                                <div class="d-flex flex-md-row justify-content-between">
+                                                    <div class="text-start">
+                                                        <span v-if="item.is_penunjukkan_langsung ==='1' "  class="badge badge-light-danger text-danger fs-7 mt-2">Penunjukan Langsung</span>
+                                                    </div>
+                                                    <router-link :to="`/paket-reklame/show/${item.paket_id}`">
+                                                        <button class="btn btn-sm btn-primary align-items-center fw-bold" style="float: right;"><i class="bi bi-eye-fill fs-3 me-1"></i>Lihat Detail</button>
+                                                    </router-link>
+                                                </div>
                                             </div>
                                         </div>
                                     </template>

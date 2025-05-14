@@ -8,7 +8,7 @@
           <h1 v-else style="color:black">{{ dataShown.nama_paket }}</h1>
         </div>
         <div class="flex-warp">
-              <StatusItem2 :current_timeline="timelines_process ? timelines_process : timelineStore[0]" :formUser="formDataUser" :id="idPaket" @statusItem="getStatusItemDaftar"></StatusItem2>
+              <StatusItem2 :current_timeline="currentTlData"  :id="idPaket" @statusItem2s="getStatusItemDaftar"/>
         </div>
       </div>
     </div>
@@ -20,7 +20,7 @@
             <div class="fs-1 fw-bolder animated"> <i class="fas fa-tag fs-1 text-primary"></i> {{ dataShown.nama_paket }}
             </div>
             <div class="card-toolbar ">
-              <StatusItem2 :current_timeline="timelines_process ? timelines_process : timelineStore[0]" :formUser="formDataUser" :id="idPaket" @statusItem="getStatusItemDaftar"></StatusItem2>
+              <StatusItem2 :current_timeline="currentTlData "  :id="idPaket" @statusItem2s="getStatusItemDaftar" />
             </div>
           </div>
           <el-tabs v-model="activeName" class="demo-tabs px-5 animated" @tab-click="handleClick">
@@ -109,7 +109,7 @@
             <h2 class="mb-5">
               <span class="fas fa-tag fs-1 text-primary"></span> Pengumuman 
             </h2>
-            <StatusItem :current_timeline="timelines_process ? timelines_process : timelineStore[0]" :batas_bawah="nilaiBatasBawah" :batas_bawah_number="nilaiBatasBawah_number" :id="idPaket" :formDataUser="formDataUser" ></StatusItem>
+            <StatusItem :current_timeline="currentTlData " :batas_bawah="nilaiBatasBawah" :batas_bawah_number="nilaiBatasBawah_number" :id="idPaket" :formUser="formDataUser" />
           </div>
         </div>
       </div>
@@ -122,12 +122,19 @@
             <h2 class="">
             <span class="fas fa-tag fs-1 text-primary"></span> Timeline Berlangsung </h2>
           </div>
-          <div class="col-md-6 mt-3 " style="justify-content: right;">
+          <div class="col-md-6 mt-3 px-5" >
             <button class="btn badge badge-primary" style="float:right;border: 0;" @click="drawerVisible = true">Lihat Seluruh Timeline &nbsp; <i class="fas fa-eye text-white"></i></button>
           </div>  
         </div> 
       </div>
-      <div class="content px-7 py-4">
+      <div class="px-7 py-4">
+        <div v-if="dataShown.is_penunjukkan_langsung === '1'" class="ribbon ribbon-end ribbon-clip" >
+            <div class="ribbon-label fs-7 text-dark" style="margin-top: 10px;" >
+              <i class="bi bi-fire fs-3 me-2 text-danger"></i>
+              <label class="fw-bolder">Penunjukan Langsung</label>
+              <span class="ribbon-inner bg-light-warning"></span>
+            </div>
+        </div>
         <div class="py-4 border" 
         :style="{ 'background-image': 'url(' + getAssetPath('media/bgp-1-test.jpg') + ')','background-size': 'cover',
                 'background-position': 'center',
@@ -137,12 +144,16 @@
                 'width': '100%',  /* Ensure it covers the full width */
                 'height': '100%' }">
           <div class="d-flex flex-column flex-lg-row justify-content-between w-100">
+            
             <img :src="getAssetPath('media/illustrations/sigma-1/17.png')" class="align-self-center" style="height: 140px;">
+            
             <div class="align-content-center " style="text-align: center;">
-              <span class="fs-3 fw-bolder hover-text"> {{timelines_process.name ? timelines_process.name : timelines_process.nama }} </span><br><br>
-              <span class="badge badge-light-primary fs-6 px-9 mb-5" >{{ convertTime(timelines_process.start_date) }} - {{ convertTime(timelines_process.end_date) }}</span><br>
               
-              <span class="fs-7 fw-bolder text-white"> "{{timelines_process.desc ? timelines_process.desc : timelines_process.deskripsi_timeline }}"</span><br><br>
+              <span class="fs-3 fw-bolder hover-text"> {{currentTlData?.name ? currentTlData?.name : currentTlData?.nama }}  </span><br><br>
+              
+              <span class="badge badge-light-primary fs-6 px-9 mb-5" >{{ convertTime(currentTlData?.start_date) }} - {{ convertTime(currentTlData?.end_date) }}</span><br>
+              
+              <span class="fs-7 fw-bolder text-white"> "{{currentTlData?.desc ? currentTlData.desc : currentTlData?.deskripsi_timeline }}"</span><br><br>
             </div>
             <img :src="getAssetPath('media/illustrations/sigma-1/10.png')"  class="align-self-center" style="height: 140px;">
           </div>
@@ -268,31 +279,11 @@
           </el-tab-pane>
         </el-tabs>
       </div>
-      <!-- Time Line -->
-      <!-- <div v-loading="loading" class="d-flex flex-column flex-lg-row-fluid " >
-        <div class="card "  >
-          <div class="card-header ">
-            <div class="fw-bolder fs-6 fs-md-3 text-success text-decoration-underline" style="place-content: center;">Timeline</div>
-          </div>
-          <div class="card-body overflow-auto" style="max-height: 1050px;">
-          <div class="tab-content">
-            <div id="kt_activity_today" class="card-body p-0 tab-pane fade show active" role="tabpanel"
-              aria-labelledby="kt_activity_today_tab">
-              <div class="timeline" >
-                <div class="timeline-item" v-for="item in timelineStore">
-                    <KTActivityItem1 v-if='item.is_display_mitra' :dataset="item" :label="item.nama" :status="item.status_mitra_timeline" :dateStart="convertTime(item.start_date)" :dateEnd="convertTime(item.end_date)" :icon='item.icons' :current_timeline="timelines_process" @itemTimeline="setDataTLonclick"></KTActivityItem1>
-                  </div>
-              </div>
-            </div>
-          </div>
-          </div>
-        </div>
-      </div> -->
     </div>
 
     <template v-if="idPaket">
         <TimelineDrawer :paket-data="dataShown" :visible="Boolean(drawerVisible)" :timeline="timelineStore"
-            @drawer-close="drawerVisible = false" @current-tl="getCurrentTL" :current-set="timelines_process"/>
+            @drawer-close="drawerVisible = false" @current-tl="getCurrentTL" :current-set="currentTlData"/>
     </template>
     <div v-loading="loading" class="card">
       <paketRekomendReklame :id="idPaket" >
@@ -376,7 +367,7 @@ export default defineComponent({
     const loadRevisi = ref(false)
     const route = useRouter()
     const idPaket = ref<any>(route.currentRoute.value.params.id)
-    const timelines_process = ref<any>({})
+    const currentTlData = ref<any>({})
 
     const dialogFormUpload = ref(false)
     const formLabelWidth = '140px'
@@ -423,6 +414,9 @@ export default defineComponent({
       // console.log(tab, event)
     }
 
+    const formDataUser =  ref<any>(localStorage.getItem("data_user") !== 'undefined'
+      ? JSON.parse((localStorage.getItem("data_user") as string))
+      : {})
     const nilaiBatasBawah = ref<any>('0')
     const nilaiBatasBawah_number = ref<any>(0)
     const exFileRevisi = ref({})
@@ -437,7 +431,6 @@ export default defineComponent({
           dataShown.value = load
           loading.value = false
           // let item = dataShown.value?.current_timeline[0]
-          // timelines_process.value = item
           window.addEventListener('scroll', handleScroll)
         }
         if(loadObject){
@@ -486,7 +479,7 @@ export default defineComponent({
     const loadDataList = async () => {
       return new Promise((resolve, reject) => {
         setTimeout(() => {
-          ApiService.post('/paket/show',  {id:idPaket.value} ).then((resp) => {
+          ApiService.post('/paket/show-paket-mitra',  {guid_paket:idPaket.value} ).then((resp) => {
             // console.log(resp.data)
             let resApi = {};
               if (resp.status === 200) {
@@ -579,13 +572,12 @@ export default defineComponent({
                   }
                 }
                 else{
+                  currentTlData.value  = resp.data.current_timeline
                   resApi = {
                     data: resp.data.data,
                     message: 'Data Ditemukan',
                     status : resp.status
                   };  
-                  timelines_process.value = resp.data.current_timeline
-                  // console.log(timelines_process.value)
                 }
               } else {
                 resApi = {
@@ -603,6 +595,7 @@ export default defineComponent({
         }, 500);
       });
     }
+    
     const loadRevisiLog = async () => {
       return new Promise((resolve, reject) => {
         setTimeout(() => {
@@ -643,7 +636,7 @@ export default defineComponent({
                     status : resp.status
                   };  
                   exFileRevisi.value = resp.data.data
-                  // console.log(timelines_process.value)
+                  // console.log(currentTlData.value)
                 }
               } else {
                 resApi = {
@@ -708,19 +701,16 @@ export default defineComponent({
       }
     }
     
-    const formDataUser =  localStorage.getItem("data_user") !== 'undefined'
-      ? JSON.parse((localStorage.getItem("data_user") as string))
-      : {};
 
     
     const setDataTLonclick = (data) => {
       // console.log(data)
         if (data.status_mitra_timeline != 'wait') {
         scroll_target.value.scrollIntoView({behavior:'smooth'})
-        timelines_process.value = data
+        currentTlData.value = data
       }
-      // console.log(timelines_process.value)
-      // console.log(timelines_process.value)
+      // console.log(currentTlData.value)
+      // console.log(currentTlData.value)
     };
     
     const convertTime = (date) => {
@@ -771,7 +761,7 @@ export default defineComponent({
 
     // const dataRecomendChange = async(data) => {
     //   console.log(data)
-    //   // console.log(timelines_process.value)
+    //   // console.log(currentTlData.value)
     //   scroll_target.value.scrollIntoView({behavior:'smooth'})
 
     //   loading.value = true
@@ -785,7 +775,7 @@ export default defineComponent({
     //     nilaiBatasBawah_number.value = parseFloat(dataShown.value.nilai_batas_bawah)
     //     nilaiBatasBawah.value = parserColumnValue('numberNoFractionCurrency', dataShown.value.nilai_batas_bawah)
     //     let item = dataShown.value?.current_timeline[0]
-    //     timelines_process.value = item
+    //     currentTlData.value = item
     //     window.addEventListener('scroll', handleScroll)
     //   }
     //   if(loadObject){
@@ -793,7 +783,7 @@ export default defineComponent({
     //     console.log(dataObject.value)
     //     loadingObject.value = false
     //   }
-    //   // console.log(timelines_process.value)
+    //   // console.log(currentTlData.value)
     // };
 
     const truncatedWordsDoc = (val) => {
@@ -815,11 +805,11 @@ export default defineComponent({
 
     const getStatusItemDaftar = (item) => {
       // console.log(item)
-      timelines_process.value.ref_status = '4'
-      timelines_process.value.status_mitra_timeline = item
+      currentTlData.value.ref_status = '4'
+      currentTlData.value.status_mitra_timeline = item
     }
     const getCurrentTL = (item) =>  {
-      timelines_process.value = item
+      currentTlData.value = item
       // console.log(item)
     }
     return {
@@ -839,7 +829,7 @@ export default defineComponent({
       formLabelWidth,
       formDataUser,
       CircleCheck,
-      timelines_process,
+      currentTlData,
       dataStore,
       penyampaianDokumenStatus,
       pengumumanVerifikasiStatus,

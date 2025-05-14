@@ -26,8 +26,8 @@
     <div v-loading='loading' 
       element-loading-text="Sedang Memuat..."
       class="pt-5  mt-2 animated ">
-      <div v-if="dataList.data.length > 0" class="row g-5">
-        <template v-for="(item, index) in dataList.data" :key="item">
+      <div v-if="dataList.length > 0" class="row g-5">
+        <template v-for="(item, index) in dataList" :key="item">
           <div class="col-12 col-md-4">
             <div class="card card-rounded-top shadow-sm h-100 hover-elevate-up">
               <div class="p-0 overlay overflow-hidden ">
@@ -36,7 +36,7 @@
                 </div>
                 <div class="overlay-layer bg-dark bg-opacity-25 align-items-center justify-content-center">
                   <div class="d-flex flex-grow-1 flex-center py-5">
-                    <router-link :to="`/public/paket-reklame/show/${item.id}`">
+                    <router-link :to="`/public/paket-reklame/show/${item.guid_paket}`">
                       <span class="btn btn-light-primary btn-shadow ms-2">Detail Paket</span>
                     </router-link>
                   </div>
@@ -54,8 +54,8 @@
               </div>
               <div class="d-flex justify-content-end px-5">
                 <div class="d-flex badge badge-light-warning text-dark">
-                  <i class="bi bi-stopwatch-fill fs-3 me-2 text-danger"></i>Periode :
-                  {{ convertTime(item.all_timeline[0].start_date) }} - {{ convertTime(item.all_timeline[0].end_date) }}
+                  <i class="bi bi-stopwatch-fill fs-3 me-2 text-danger"></i>Pembukaan :
+                  {{ convertTime(item.start_date) }} - {{ convertTime(item.end_date) }}
                 </div>
               </div>
               <div class="card-footer p-5 d-flex flex-column gap-2">
@@ -77,7 +77,7 @@
                     <label class="col-md-7 col-7 fs-7 w-lg-200px">
                     <i class='bi bi-projector-fill text-info fs-7'></i> &nbsp;Jumlah Objek</label>
                     <span class="col-1 col-md-1 fs-7" style="text-align: right;">:</span>
-                    <span class="col-md-4 col-4 fs-7 badge badge-light-info fw-bold">{{ item.total_objek }} </span>
+                    <span class="col-md-4 col-4 fs-7 badge badge-light-info fw-bold">{{ item.jml_objek }} </span>
                   </dd>
                   <dd class="row col-12 col-lg-12">
                     <label class="col-md-7 col-7 fs-7 w-lg-200px "> 
@@ -221,7 +221,6 @@ export default defineComponent({
     onMounted(async() => {
         const load = await loadDataList()
         if(load){
-          dataList.value = load
           loading.value = false
         }
         
@@ -229,7 +228,7 @@ export default defineComponent({
     const loadDataList = async () => {
       return new Promise((resolve, reject) => {
         setTimeout(() => {
-          ApiService.post('/paket-reklame/list',  sendData.value ).then((resp) => {
+          ApiService.post('/paket-reklame/list-published',  sendData.value ).then((resp) => {
             // console.log(resp.data)
             let resApi = {};
               if (resp.status === 200) {
@@ -243,6 +242,7 @@ export default defineComponent({
                 else{
                   textpagination.value = 'Menampilkan ' + resp.data.record_information.record_shown + ' dari ' + resp.data.record_information.record_total + ' total data'
                   totalPagination.value = resp.data.record_information.record_total
+                  dataList.value = resp.data.data
                   resApi = {
                     data: resp.data.data,
                     message: 'Data Ditemukan',
@@ -266,7 +266,7 @@ export default defineComponent({
     const limitbatas = ref<any>(parserColumnValue('numberNoFractionCurrency', 1000000000))
     const truncatedWords = (val) => {
       const words = val
-      if (words.length > 100) {
+      if (words?.length > 100) {
         return words.substring(0, 100) + (words.length > 100 ? '...' : '');
       }
       return val;
@@ -274,7 +274,7 @@ export default defineComponent({
 
     const truncatedWordsDoc = (val) => {
       const words = val
-      if (words.length > 15) {
+      if (words?.length > 15) {
         return words.substring(0, 15) + (words.length > 15 ? '...' : '');
       }
       return val;
@@ -282,7 +282,7 @@ export default defineComponent({
 
     const checkCover = (val) =>{
       if(val){
-        return val.url
+        return val
       }
       return getAssetPath('media/landing/Image_not_available.png')
     }

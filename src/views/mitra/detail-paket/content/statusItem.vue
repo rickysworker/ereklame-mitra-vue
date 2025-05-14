@@ -415,6 +415,7 @@
                               v-bind="field"
                               :model-value="value"
                               type="date"
+                              value-format="YYYY-MM-DD"
                               placeholder="Pick a date"
                               size="small" 
                               :disabled-date="disabledDate"
@@ -842,15 +843,23 @@
               />
             </span>
             <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
-              <div class="mb-3 mb-md-0 fw-semobold text-wrap">
+              <div v-if="statusTimeline !== 'on_hold'" class="mb-3 mb-md-0 fw-semobold text-wrap">
                 <h6 class="text-dark fw-bold">
                   Halo <span class="text-decoration-underline">{{ dataUser.nama_perusahaan }}</span>,
                 </h6>
-                <label class="text-dark ">Selamat, Anda dinyatakan sebagai Pemenang Pemilihan Mitra Sewa Titik Reklame
+                <label class="text-dark">Selamat, Anda dinyatakan sebagai Pemenang Pemilihan Mitra Sewa Titik Reklame
 Pengumuman Pemenang Pemilihan Mitra Sewa Titik Reklame sudah dapat diunduh.</label><br>
                 <label class="text-dark ">SK Kepala BPAD : </label>
                 <a :href=dataSKPenetapan?.file_penetapan_pemenang?.url class="badge badge-light-primary" target="blank" download>{{dataSKPenetapan?.file_penetapan_pemenang.file_name}}</a>, 
                 <label class="text-dark mt-2">Mohon menunggu tahap selanjutnya.</label>
+              </div>
+              <div v-else class="mb-3 mb-md-0 fw-semobold text-wrap">
+                <h6 class="text-dark fw-bold">
+                  Halo <span class="text-decoration-underline">{{ dataUser.nama_perusahaan }}</span>,
+                </h6>
+                <label class="text-dark">Kami informasikan bahwa Anda merupakan peserta dengan nilai penawaran tertinggi kedua pada Pemilihan Mitra Sewa Titik Reklame. Sebagaimana Kepkaban No. 52/2024 bahwa apabila Peserta dengan nilai penawaran tertinggi pertama tidak melunasi kewajiban pembayaran pelunasan sewa titik reklame sesuai dengan jangka waktu yang telah ditentukan maka Saudara akan ditetapkan sebagai Pemenang Pemilihan Mitra Sewa Titik Reklame.</label><br>
+                
+                <label class="text-dark"> Mohon untuk menunggu informasi selanjutnya dan tetap memantau sistem *e-Reklame*, </label><br>
               </div>
             </div>
           </div>
@@ -988,7 +997,8 @@ Pengumuman Pemenang Pemilihan Mitra Sewa Titik Reklame sudah dapat diunduh.</lab
                   Halo <span class="text-decoration-underline">{{ dataUser.nama_perusahaan }}</span>, 
                 </h6>
                 <label class="text-dark">Tahap pelunasan akan di lakukan pada periode : 
-                  <span class="text-info pe-7 text-decoration-underline">{{ convertTime(timelines_process.start_date) }}  - {{ convertTime(timelines_process.end_date) }} </span>
+                  <span v-if="timelines_process.start_date" class="text-info pe-7 text-decoration-underline">{{ convertTime(timelines_process.start_date) }}  - {{ convertTime(timelines_process.end_date) }} </span>
+                  <span v-else class="text-danger">Mohon menunggu periode di tetapkan</span>
                 </label>
               </div>
             </div>
@@ -1158,7 +1168,8 @@ Pengumuman Pemenang Pemilihan Mitra Sewa Titik Reklame sudah dapat diunduh.</lab
                   Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>, 
                 </h6>
                 <label class="text-dark ">Tahap akan berlangsung pada periode : 
-                  <span class="text-info pe-7 text-decoration-underline">{{ convertTime(timelines_process.start_date) }}  - {{ convertTime(timelines_process.end_date) }} </span>
+                  <span v-if="timelines_process.start_date" class="text-info pe-7 text-decoration-underline">{{ convertTime(timelines_process.start_date) }}  - {{ convertTime(timelines_process.end_date) }} </span>
+                  <span v-else class="text-danger">Mohon menunggu periode di tetapkan</span>
                 </label>
               </div>
             </div>
@@ -1212,7 +1223,8 @@ Pengumuman Pemenang Pemilihan Mitra Sewa Titik Reklame sudah dapat diunduh.</lab
                    Halo <span class="text-decoration-underline">{{ dataUser.nama_perusahaan }}</span>,
                 </h6>
                 <label class="text-dark ">Penandatanganan PKS akan dilaksanakan pada periode : 
-                  <span class="text-info  pe-7 text-decoration-underline">{{ convertTime(timelines_process.start_date) }}  - {{ convertTime(timelines_process.end_date) }} </span>
+                  <span v-if="timelines_process.start_date" class="text-info pe-7 text-decoration-underline">{{ convertTime(timelines_process?.start_date) }}  - {{ convertTime(timelines_process?.end_date) }} </span>
+                  <span v-else class="text-danger">Mohon menunggu periode di tetapkan</span>
                 </label>
               </div>
             </div>
@@ -1508,7 +1520,7 @@ import ApiService from "@/core/services/ApiService";
 import moment from "moment";
 
 export default defineComponent({
-  name: "status Item",
+  name: "status-Item",
   components: {
     uploadFileMini,
     Field,
@@ -1517,21 +1529,21 @@ export default defineComponent({
   },
   props: {
         objectValue: String,
-        current_timeline: { type: Object || {}, required: false },
+        current_timeline: { type: Object || null, required: false },
         batas_bawah_number: { type: Number, required: false },
         batas_bawah: { type: String, required: false },
         id: { type: String || null, required: false },
-        formDataUser: { type: Object || {}, required: false },
-        timeline_config:{ type: Object || {}, required: false },
+        timeline_config:{ type: Object, required: false },
     },
-    emit: ['statusItem'],
-  setup(props, { emit }) {
+  emits: ['statusItem'],
+  inheritAttrs: false, // Prevent automatic inheritance of listeners
+
+  setup(props,{ emit }) {
     const popUpDialogCekDokumen = ref(false)
     const popUpDialogPembayaranJaminan = ref(false)
     const popUpDialogPembayaranPelunasan = ref(false)
     
     let timelines_process = ref<any>()
-    const router = useRouter();
     const id = ref<any>(props.id)
     const refFormJaminan = ref<any>()
     const refFormPelunasan = ref<any>()
@@ -1561,7 +1573,7 @@ export default defineComponent({
     
     const userdata =  ref<any>(window.localStorage.getItem("data_user") !== 'undefined'
       ? JSON.parse((window.localStorage.getItem("data_user") as string))
-      : {})
+    : {})
       
     const loadTemplateSTS = ref(false)
     const loadPKSData = ref(false)
@@ -1569,7 +1581,9 @@ export default defineComponent({
     const PKSStatus = ref(false)
     const acceptedStatus = ref(false)
     const rejectedStatus = ref(false)
-    const dataUser = ref<any>(props.formDataUser)
+    const dataUser =  ref<any>(localStorage.getItem("data_user") !== 'undefined'
+      ? JSON.parse((localStorage.getItem("data_user") as string))
+      : {})
     const timeline_configs = ref<any>(props.timeline_config)
     const showBAPenawaran = ref(false)
     const loadingDocument = ref(true)
@@ -1585,8 +1599,7 @@ export default defineComponent({
     const dataSKPenetapan = ref<any>()
     const disablePenawaran = ref(false)
     const formLabel = ref<any>()
-    
-    // const urlSTS = ref<any>(`https://jakaset.jakarta.go.id/reklame-api/st//api/mitra/getSTSfile?paket_id=${props.id}&mitra_id=${userdata.value.id}&type=`)
+    const statusTimeline = ref<any>('')
     const urlSTS = ref<any>(`https://jakaset.jakarta.go.id/reklame-api/st/api/mitra`)
 
     const checkDataPenawaran = Yup.object().shape({
@@ -1812,427 +1825,427 @@ export default defineComponent({
 
 
     onMounted(() => {
-      })
+    
+    })
 
     watch(
         () => props.current_timeline,
         (nD, oD) => {
-          // id.value = props.idPaket
-          // console.log(props.batas_bawah)
-          nilaiBatasBawah.value = parserColumnValue('numberNoFractionCurrency', props.batas_bawah)
-          let numberbatasbawah = props.batas_bawah_number ? props.batas_bawah_number * 20 / 100 : 0
-          nilaiBatasBawah_number.value =parserColumnValue('numberNoFractionCurrency', numberbatasbawah) 
-          let data = props.current_timeline ? props.current_timeline : {}
-          // console.log(data)
-          if(data){
-            status.value = false
-            statusDone.value = false
-            timelines_process.value = data
-            let today = new Date()
-            let kode = data.code ? data.code : data.kode ? data.kode : ''
-            let statusTL = data.label_status ? data.label_status : data.status_mitra_timeline ? data.status_mitra_timeline : ''
-            statusTL = statusTL === 'canceled' ? 'fail' : statusTL
-            let start_date = data ? new Date(data.start_date) : null
-            // console.log(statusTL)
-            if (statusTL === 'wait') {
-              status.value = false;
-            } 
-            else {
-                status.value = true;
+          if(props.current_timeline){
+            nilaiBatasBawah.value = parserColumnValue('numberNoFractionCurrency', props.batas_bawah)
+            let numberbatasbawah = props.batas_bawah_number ? props.batas_bawah_number * 20 / 100 : 0
+            nilaiBatasBawah_number.value =parserColumnValue('numberNoFractionCurrency', numberbatasbawah) 
+            let data = props.current_timeline ? props.current_timeline : {}
+            if(data){
+              status.value = false
+              statusDone.value = false
+              timelines_process.value = data
+              let today = new Date()
+              let kode = data.code ? data.code : data.kode ? data.kode : ''
+              let statusTL = data.label_status ? data.label_status : data.status_mitra_timeline ? data.status_mitra_timeline : ''
+              statusTL = statusTL === 'canceled' ? 'fail' : statusTL
+              statusTimeline.value = statusTL
+              let start_date = data ? new Date(data.start_date) : null
+              // console.log(statusTL)
+              if (statusTL === 'wait') {
+                status.value = false;
+              } 
+              else {
+                  status.value = true;
+              }
+              if(statusTL === 'done'){
+                statusDone.value = true
+              }
+              if(statusTL === 'fail' ){
+                rejectedStatus.value = true
+                penyampaianDokumenStatus.value = false
+                verifDokKualifStatus.value = false
+                pengumumanVerifikasiStatus.value = false
+                AanWijzingStatus.value = false
+                peninjauanKondisiStatus.value = false
+                jaminanPenawaranStatus.value = false
+                pengumumanPenawaranStatus.value = false
+                penawaranStatus.value = false
+                verifPenawaranStatus.value = false
+                pengumumanPemenangStatus.value = false
+                pengembalianUangJaminanStatus.value =false
+                pelunasanStatus.value = false
+                verifPelunasanStatus.value = false
+                PKSStatus.value = false
+              }
+              if(kode === 'penyampaian-dok-persyaratan' && statusTL !== 'fail' ){
+                penyampaianDokumenStatus.value = true
+                pengumumanVerifikasiStatus.value = false
+                verifDokKualifStatus.value = false
+                AanWijzingStatus.value = false
+                peninjauanKondisiStatus.value = false
+                jaminanPenawaranStatus.value = false
+                verifPembayaranJaminanStatus.value = false
+                pengumumanPenawaranStatus.value = false
+                penawaranStatus.value = false
+                verifPenawaranStatus.value = false
+                pengumumanPemenangStatus.value = false
+                pengembalianUangJaminanStatus.value =false
+                pelunasanStatus.value = false
+                verifPelunasanStatus.value = false
+                PKSStatus.value = false
+                acceptedStatus.value = false
+                rejectedStatus.value = false
+              }
+              else if(kode === 'verif-dok-persyaratan' && statusTL !== 'fail'  ){
+                penyampaianDokumenStatus.value = false
+                verifDokKualifStatus.value = true
+                pengumumanVerifikasiStatus.value = false
+                AanWijzingStatus.value = false
+                peninjauanKondisiStatus.value = false
+                jaminanPenawaranStatus.value = false
+                verifPembayaranJaminanStatus.value = false
+                pengumumanPenawaranStatus.value = false
+                penawaranStatus.value = false
+                verifPenawaranStatus.value = false
+                pengumumanPemenangStatus.value = false
+                pengembalianUangJaminanStatus.value =false
+                pelunasanStatus.value = false
+                verifPelunasanStatus.value = false
+                PKSStatus.value = false
+                acceptedStatus.value = false
+                rejectedStatus.value = false
+              }
+              else if(kode === 'pengumuman-dok-persyaratan' && statusTL !== 'fail'  ){
+                penyampaianDokumenStatus.value = false
+                verifDokKualifStatus.value = false
+                pengumumanVerifikasiStatus.value = true
+                AanWijzingStatus.value = false
+                peninjauanKondisiStatus.value = false
+                jaminanPenawaranStatus.value = false
+                verifPembayaranJaminanStatus.value = false
+                pengumumanPenawaranStatus.value = false
+                penawaranStatus.value = false
+                verifPenawaranStatus.value = false
+                pengumumanPemenangStatus.value = false
+                pengembalianUangJaminanStatus.value =false
+                pelunasanStatus.value = false
+                verifPelunasanStatus.value = false
+                PKSStatus.value = false
+                acceptedStatus.value = false
+                rejectedStatus.value = false
+                getAanwijzingInfo()
+              }
+              else if(kode === 'aanwijzing' && statusTL !== 'fail'  ){
+                penyampaianDokumenStatus.value = false
+                pengumumanVerifikasiStatus.value = false
+                verifDokKualifStatus.value = false
+                AanWijzingStatus.value = true
+                peninjauanKondisiStatus.value = false
+                jaminanPenawaranStatus.value = false
+                verifPembayaranJaminanStatus.value = false
+                pengumumanPenawaranStatus.value = false
+                penawaranStatus.value = false
+                verifPenawaranStatus.value = false
+                pengumumanPemenangStatus.value = false
+                pengembalianUangJaminanStatus.value =false
+                pelunasanStatus.value = false
+                verifPelunasanStatus.value = false
+                PKSStatus.value = false
+                acceptedStatus.value = false
+                rejectedStatus.value = false
+                getAanwijzingInfo()
+                getKondisiExisting()
+              }
+              else if(kode === 'tinjau-kondisi-existing' && statusTL !== 'fail'  ){
+                penyampaianDokumenStatus.value = false
+                verifDokKualifStatus.value = false
+                pengumumanVerifikasiStatus.value = false
+                AanWijzingStatus.value = false
+                peninjauanKondisiStatus.value = true
+                jaminanPenawaranStatus.value = false
+                verifPembayaranJaminanStatus.value = false
+                pengumumanPenawaranStatus.value = false
+                penawaranStatus.value = false
+                verifPenawaranStatus.value = false
+                pengumumanPemenangStatus.value = false
+                pengembalianUangJaminanStatus.value =false
+                pelunasanStatus.value = false
+                verifPelunasanStatus.value = false
+                PKSStatus.value = false
+                acceptedStatus.value = false
+                rejectedStatus.value = false
+                getKondisiExisting()
+              }
+              else if(kode === 'pembayaran-jaminan' && statusTL !== 'fail'  ){
+                penyampaianDokumenStatus.value = false
+                verifDokKualifStatus.value = false
+                pengumumanVerifikasiStatus.value = false
+                AanWijzingStatus.value = false
+                peninjauanKondisiStatus.value = false
+                jaminanPenawaranStatus.value = true
+                verifPembayaranJaminanStatus.value = false
+                pengumumanPenawaranStatus.value = false
+                penawaranStatus.value = false
+                verifPenawaranStatus.value = false
+                pengumumanPemenangStatus.value = false
+                pengembalianUangJaminanStatus.value =false
+                pelunasanStatus.value = false
+                verifPelunasanStatus.value = false
+                PKSStatus.value = false
+                acceptedStatus.value = false
+                rejectedStatus.value = false
+              }
+              else if(kode === 'verif-pembayaran-jaminan' && statusTL !== 'fail'  ){
+                penyampaianDokumenStatus.value = false
+                verifDokKualifStatus.value = false
+                pengumumanVerifikasiStatus.value = false
+                AanWijzingStatus.value = false
+                peninjauanKondisiStatus.value = false
+                jaminanPenawaranStatus.value = false
+                verifPembayaranJaminanStatus.value = true
+                pengumumanPenawaranStatus.value = false
+                penawaranStatus.value = false
+                verifPenawaranStatus.value = false
+                pengumumanPemenangStatus.value = false
+                pengembalianUangJaminanStatus.value =false
+                pelunasanStatus.value = false
+                verifPelunasanStatus.value = false
+                PKSStatus.value = false
+                acceptedStatus.value = false
+                rejectedStatus.value = false
+              }
+              else if(kode === 'pengumuman-mitra-tahap-penawaran' && statusTL !== 'fail'  ){
+                penyampaianDokumenStatus.value = false
+                verifDokKualifStatus.value = false
+                pengumumanVerifikasiStatus.value = false
+                AanWijzingStatus.value = false
+                peninjauanKondisiStatus.value = false
+                jaminanPenawaranStatus.value = false
+                verifPembayaranJaminanStatus.value = false
+                pengumumanPenawaranStatus.value = true
+                penawaranStatus.value = false
+                verifPenawaranStatus.value = false
+                pengumumanPemenangStatus.value = false
+                pengembalianUangJaminanStatus.value =false
+                pelunasanStatus.value = false
+                verifPelunasanStatus.value = false
+                PKSStatus.value = false
+                acceptedStatus.value = false
+                rejectedStatus.value = false
+              }
+              else if(kode === 'pengembalian-jaminan' && statusTL !== 'fail'  ){
+                penyampaianDokumenStatus.value = false
+                verifDokKualifStatus.value = false
+                pengumumanVerifikasiStatus.value = false
+                AanWijzingStatus.value = false
+                peninjauanKondisiStatus.value = false
+                jaminanPenawaranStatus.value = false
+                verifPembayaranJaminanStatus.value = false
+                pengumumanPenawaranStatus.value = false
+                pengembalianUangJaminanPenawaranStatus.value = true
+                penawaranStatus.value = false
+                verifPenawaranStatus.value = false
+                pengumumanPemenangStatus.value = false
+                pengembalianUangJaminanStatus.value =false
+                pelunasanStatus.value = false
+                verifPelunasanStatus.value = false
+                PKSStatus.value = false
+                acceptedStatus.value = false
+                rejectedStatus.value = false
+              }
+              else if(kode === 'submit-dokumen-penawaran' && statusTL !== 'fail'  ){
+                penyampaianDokumenStatus.value = false
+                verifDokKualifStatus.value = false
+                pengumumanVerifikasiStatus.value = false
+                AanWijzingStatus.value = false
+                peninjauanKondisiStatus.value = false
+                jaminanPenawaranStatus.value = false
+                verifPembayaranJaminanStatus.value = false
+                pengumumanPenawaranStatus.value = false
+                penawaranStatus.value = true
+                verifPenawaranStatus.value = false
+                pengumumanPemenangStatus.value = false
+                pengembalianUangJaminanStatus.value =false
+                pelunasanStatus.value = false
+                verifPelunasanStatus.value = false
+                PKSStatus.value = false
+                acceptedStatus.value = false
+                rejectedStatus.value = false
+              }
+              else if(kode === 'open-dokumen-penawaran' && statusTL !== 'fail'  ){
+                penyampaianDokumenStatus.value = false
+                verifDokKualifStatus.value = false
+                pengumumanVerifikasiStatus.value = false
+                AanWijzingStatus.value = false
+                peninjauanKondisiStatus.value = false
+                jaminanPenawaranStatus.value = false
+                verifPembayaranJaminanStatus.value = false
+                pengumumanPenawaranStatus.value = false
+                penawaranStatus.value = false
+                verifPenawaranStatus.value = true
+                pengumumanPemenangStatus.value = false
+                pengembalianUangJaminanStatus.value =false
+                pelunasanStatus.value = false
+                verifPelunasanStatus.value = false
+                PKSStatus.value = false
+                acceptedStatus.value = false
+                rejectedStatus.value = false
+              }
+              else if(kode === 'penetapan-mitra-pemenang' && statusTL !== 'fail'  ){
+                penyampaianDokumenStatus.value = false
+                verifDokKualifStatus.value = false
+                pengumumanVerifikasiStatus.value = false
+                AanWijzingStatus.value = false
+                peninjauanKondisiStatus.value = false
+                jaminanPenawaranStatus.value = false
+                verifPembayaranJaminanStatus.value = false
+                pengumumanPenawaranStatus.value = false
+                penawaranStatus.value = false
+                verifPenawaranStatus.value = false
+                pengumumanPemenangStatus.value = true
+                pengembalianUangJaminanStatus.value =false
+                pelunasanStatus.value = false
+                PKSStatus.value = false
+                acceptedStatus.value = false
+                rejectedStatus.value = false
+                getSKPenetapan()
+              }
+              else if(kode === 'pengembalian-jaminan-penawaran' && statusTL !== 'fail'  ){
+                penyampaianDokumenStatus.value = false
+                verifDokKualifStatus.value = false
+                pengumumanVerifikasiStatus.value = false
+                AanWijzingStatus.value = false
+                peninjauanKondisiStatus.value = false
+                jaminanPenawaranStatus.value = false
+                verifPembayaranJaminanStatus.value = false
+                pengumumanPenawaranStatus.value = false
+                penawaranStatus.value = false
+                verifPenawaranStatus.value = false
+                pengumumanPemenangStatus.value = false
+                pengembalianUangJaminanStatus.value =true
+                pelunasanStatus.value = false
+                PKSStatus.value = false
+                acceptedStatus.value = false
+                rejectedStatus.value = false
+              }
+              else if(kode === 'pelunasan' && statusTL !== 'fail' ){
+                penyampaianDokumenStatus.value = false
+                verifDokKualifStatus.value = false
+                pengumumanVerifikasiStatus.value = false
+                AanWijzingStatus.value = false
+                peninjauanKondisiStatus.value = false
+                jaminanPenawaranStatus.value = false
+                verifPembayaranJaminanStatus.value = false
+                pengumumanPenawaranStatus.value = false
+                penawaranStatus.value = false
+                verifPenawaranStatus.value = false
+                pengumumanPemenangStatus.value = false
+                pengembalianUangJaminanStatus.value =false
+                pelunasanStatus.value = true
+                verifPelunasanStatus.value = false
+                PKSStatus.value = false
+                acceptedStatus.value = false
+                rejectedStatus.value = false
+                getDataPenawaran()
+              }
+              else if(kode === 'verif-pelunasan' && statusTL !== 'fail' ){
+                penyampaianDokumenStatus.value = false
+                verifDokKualifStatus.value = false
+                pengumumanVerifikasiStatus.value = false
+                AanWijzingStatus.value = false
+                peninjauanKondisiStatus.value = false
+                jaminanPenawaranStatus.value = false
+                verifPembayaranJaminanStatus.value = false
+                pengumumanPenawaranStatus.value = false
+                penawaranStatus.value = false
+                verifPenawaranStatus.value = false
+                pengumumanPemenangStatus.value = false
+                pengembalianUangJaminanStatus.value =false
+                pelunasanStatus.value = false
+                verifPelunasanStatus.value = true
+                PKSStatus.value = false
+                acceptedStatus.value = false
+                rejectedStatus.value = false
+              }
+              else if(kode === 'pembahasan-pks' && statusTL !== 'fail'  ){
+                penyampaianDokumenStatus.value = false
+                verifDokKualifStatus.value = false
+                pengumumanVerifikasiStatus.value = false
+                AanWijzingStatus.value = false
+                peninjauanKondisiStatus.value = false
+                jaminanPenawaranStatus.value = false
+                verifPembayaranJaminanStatus.value = false
+                pengumumanPenawaranStatus.value = false
+                penawaranStatus.value = false
+                verifPenawaranStatus.value = false
+                pengumumanPemenangStatus.value = false
+                pengembalianUangJaminanStatus.value =false
+                pelunasanStatus.value = false
+                verifPelunasanStatus.value = false
+                PKSStatus.value = true
+                acceptedStatus.value = false
+                rejectedStatus.value = false
+                getPembahasanPKS()
+              }
             }
-            if(statusTL === 'done'){
-              statusDone.value = true
-            }
-            if(statusTL === 'fail' ){
-              rejectedStatus.value = true
-              penyampaianDokumenStatus.value = false
-              verifDokKualifStatus.value = false
-              pengumumanVerifikasiStatus.value = false
-              AanWijzingStatus.value = false
-              peninjauanKondisiStatus.value = false
-              jaminanPenawaranStatus.value = false
-              pengumumanPenawaranStatus.value = false
-              penawaranStatus.value = false
-              verifPenawaranStatus.value = false
-              pengumumanPemenangStatus.value = false
-              pengembalianUangJaminanStatus.value =false
-              pelunasanStatus.value = false
-              verifPelunasanStatus.value = false
-              PKSStatus.value = false
-            }
-            if(kode === 'penyampaian-dok-persyaratan' && statusTL !== 'fail' ){
-              penyampaianDokumenStatus.value = true
-              pengumumanVerifikasiStatus.value = false
-              verifDokKualifStatus.value = false
-              AanWijzingStatus.value = false
-              peninjauanKondisiStatus.value = false
-              jaminanPenawaranStatus.value = false
-              verifPembayaranJaminanStatus.value = false
-              pengumumanPenawaranStatus.value = false
-              penawaranStatus.value = false
-              verifPenawaranStatus.value = false
-              pengumumanPemenangStatus.value = false
-              pengembalianUangJaminanStatus.value =false
-              pelunasanStatus.value = false
-              verifPelunasanStatus.value = false
-              PKSStatus.value = false
-              acceptedStatus.value = false
-              rejectedStatus.value = false
-            }
-            else if(kode === 'verif-dok-persyaratan' && statusTL !== 'fail'  ){
-              penyampaianDokumenStatus.value = false
-              verifDokKualifStatus.value = true
-              pengumumanVerifikasiStatus.value = false
-              AanWijzingStatus.value = false
-              peninjauanKondisiStatus.value = false
-              jaminanPenawaranStatus.value = false
-              verifPembayaranJaminanStatus.value = false
-              pengumumanPenawaranStatus.value = false
-              penawaranStatus.value = false
-              verifPenawaranStatus.value = false
-              pengumumanPemenangStatus.value = false
-              pengembalianUangJaminanStatus.value =false
-              pelunasanStatus.value = false
-              verifPelunasanStatus.value = false
-              PKSStatus.value = false
-              acceptedStatus.value = false
-              rejectedStatus.value = false
-            }
-            else if(kode === 'pengumuman-dok-persyaratan' && statusTL !== 'fail'  ){
-              penyampaianDokumenStatus.value = false
-              verifDokKualifStatus.value = false
-              pengumumanVerifikasiStatus.value = true
-              AanWijzingStatus.value = false
-              peninjauanKondisiStatus.value = false
-              jaminanPenawaranStatus.value = false
-              verifPembayaranJaminanStatus.value = false
-              pengumumanPenawaranStatus.value = false
-              penawaranStatus.value = false
-              verifPenawaranStatus.value = false
-              pengumumanPemenangStatus.value = false
-              pengembalianUangJaminanStatus.value =false
-              pelunasanStatus.value = false
-              verifPelunasanStatus.value = false
-              PKSStatus.value = false
-              acceptedStatus.value = false
-              rejectedStatus.value = false
-              getAanwijzingInfo()
-            }
-            else if(kode === 'aanwijzing' && statusTL !== 'fail'  ){
-              penyampaianDokumenStatus.value = false
-              pengumumanVerifikasiStatus.value = false
-              verifDokKualifStatus.value = false
-              AanWijzingStatus.value = true
-              peninjauanKondisiStatus.value = false
-              jaminanPenawaranStatus.value = false
-              verifPembayaranJaminanStatus.value = false
-              pengumumanPenawaranStatus.value = false
-              penawaranStatus.value = false
-              verifPenawaranStatus.value = false
-              pengumumanPemenangStatus.value = false
-              pengembalianUangJaminanStatus.value =false
-              pelunasanStatus.value = false
-              verifPelunasanStatus.value = false
-              PKSStatus.value = false
-              acceptedStatus.value = false
-              rejectedStatus.value = false
-              getAanwijzingInfo()
-              getKondisiExisting()
-            }
-            else if(kode === 'tinjau-kondisi-existing' && statusTL !== 'fail'  ){
-              penyampaianDokumenStatus.value = false
-              verifDokKualifStatus.value = false
-              pengumumanVerifikasiStatus.value = false
-              AanWijzingStatus.value = false
-              peninjauanKondisiStatus.value = true
-              jaminanPenawaranStatus.value = false
-              verifPembayaranJaminanStatus.value = false
-              pengumumanPenawaranStatus.value = false
-              penawaranStatus.value = false
-              verifPenawaranStatus.value = false
-              pengumumanPemenangStatus.value = false
-              pengembalianUangJaminanStatus.value =false
-              pelunasanStatus.value = false
-              verifPelunasanStatus.value = false
-              PKSStatus.value = false
-              acceptedStatus.value = false
-              rejectedStatus.value = false
-              getKondisiExisting()
-            }
-            else if(kode === 'pembayaran-jaminan' && statusTL !== 'fail'  ){
-              penyampaianDokumenStatus.value = false
-              verifDokKualifStatus.value = false
-              pengumumanVerifikasiStatus.value = false
-              AanWijzingStatus.value = false
-              peninjauanKondisiStatus.value = false
-              jaminanPenawaranStatus.value = true
-              verifPembayaranJaminanStatus.value = false
-              pengumumanPenawaranStatus.value = false
-              penawaranStatus.value = false
-              verifPenawaranStatus.value = false
-              pengumumanPemenangStatus.value = false
-              pengembalianUangJaminanStatus.value =false
-              pelunasanStatus.value = false
-              verifPelunasanStatus.value = false
-              PKSStatus.value = false
-              acceptedStatus.value = false
-              rejectedStatus.value = false
-            }
-            else if(kode === 'verif-pembayaran-jaminan' && statusTL !== 'fail'  ){
-              penyampaianDokumenStatus.value = false
-              verifDokKualifStatus.value = false
-              pengumumanVerifikasiStatus.value = false
-              AanWijzingStatus.value = false
-              peninjauanKondisiStatus.value = false
-              jaminanPenawaranStatus.value = false
-              verifPembayaranJaminanStatus.value = true
-              pengumumanPenawaranStatus.value = false
-              penawaranStatus.value = false
-              verifPenawaranStatus.value = false
-              pengumumanPemenangStatus.value = false
-              pengembalianUangJaminanStatus.value =false
-              pelunasanStatus.value = false
-              verifPelunasanStatus.value = false
-              PKSStatus.value = false
-              acceptedStatus.value = false
-              rejectedStatus.value = false
-            }
-            else if(kode === 'pengumuman-mitra-tahap-penawaran' && statusTL !== 'fail'  ){
-              penyampaianDokumenStatus.value = false
-              verifDokKualifStatus.value = false
-              pengumumanVerifikasiStatus.value = false
-              AanWijzingStatus.value = false
-              peninjauanKondisiStatus.value = false
-              jaminanPenawaranStatus.value = false
-              verifPembayaranJaminanStatus.value = false
-              pengumumanPenawaranStatus.value = true
-              penawaranStatus.value = false
-              verifPenawaranStatus.value = false
-              pengumumanPemenangStatus.value = false
-              pengembalianUangJaminanStatus.value =false
-              pelunasanStatus.value = false
-              verifPelunasanStatus.value = false
-              PKSStatus.value = false
-              acceptedStatus.value = false
-              rejectedStatus.value = false
-            }
-            else if(kode === 'pengembalian-jaminan' && statusTL !== 'fail'  ){
-              penyampaianDokumenStatus.value = false
-              verifDokKualifStatus.value = false
-              pengumumanVerifikasiStatus.value = false
-              AanWijzingStatus.value = false
-              peninjauanKondisiStatus.value = false
-              jaminanPenawaranStatus.value = false
-              verifPembayaranJaminanStatus.value = false
-              pengumumanPenawaranStatus.value = false
-              pengembalianUangJaminanPenawaranStatus.value = true
-              penawaranStatus.value = false
-              verifPenawaranStatus.value = false
-              pengumumanPemenangStatus.value = false
-              pengembalianUangJaminanStatus.value =false
-              pelunasanStatus.value = false
-              verifPelunasanStatus.value = false
-              PKSStatus.value = false
-              acceptedStatus.value = false
-              rejectedStatus.value = false
-            }
-            else if(kode === 'submit-dokumen-penawaran' && statusTL !== 'fail'  ){
-              penyampaianDokumenStatus.value = false
-              verifDokKualifStatus.value = false
-              pengumumanVerifikasiStatus.value = false
-              AanWijzingStatus.value = false
-              peninjauanKondisiStatus.value = false
-              jaminanPenawaranStatus.value = false
-              verifPembayaranJaminanStatus.value = false
-              pengumumanPenawaranStatus.value = false
-              penawaranStatus.value = true
-              verifPenawaranStatus.value = false
-              pengumumanPemenangStatus.value = false
-              pengembalianUangJaminanStatus.value =false
-              pelunasanStatus.value = false
-              verifPelunasanStatus.value = false
-              PKSStatus.value = false
-              acceptedStatus.value = false
-              rejectedStatus.value = false
-            }
-            else if(kode === 'open-dokumen-penawaran' && statusTL !== 'fail'  ){
-              penyampaianDokumenStatus.value = false
-              verifDokKualifStatus.value = false
-              pengumumanVerifikasiStatus.value = false
-              AanWijzingStatus.value = false
-              peninjauanKondisiStatus.value = false
-              jaminanPenawaranStatus.value = false
-              verifPembayaranJaminanStatus.value = false
-              pengumumanPenawaranStatus.value = false
-              penawaranStatus.value = false
-              verifPenawaranStatus.value = true
-              pengumumanPemenangStatus.value = false
-              pengembalianUangJaminanStatus.value =false
-              pelunasanStatus.value = false
-              verifPelunasanStatus.value = false
-              PKSStatus.value = false
-              acceptedStatus.value = false
-              rejectedStatus.value = false
-            }
-            else if(kode === 'penetapan-mitra-pemenang' && statusTL !== 'fail'  ){
-              penyampaianDokumenStatus.value = false
-              verifDokKualifStatus.value = false
-              pengumumanVerifikasiStatus.value = false
-              AanWijzingStatus.value = false
-              peninjauanKondisiStatus.value = false
-              jaminanPenawaranStatus.value = false
-              verifPembayaranJaminanStatus.value = false
-              pengumumanPenawaranStatus.value = false
-              penawaranStatus.value = false
-              verifPenawaranStatus.value = false
-              pengumumanPemenangStatus.value = true
-              pengembalianUangJaminanStatus.value =false
-              pelunasanStatus.value = false
-              PKSStatus.value = false
-              acceptedStatus.value = false
-              rejectedStatus.value = false
-              getSKPenetapan()
-            }
-            else if(kode === 'pengembalian-jaminan-penawaran' && statusTL !== 'fail'  ){
-              penyampaianDokumenStatus.value = false
-              verifDokKualifStatus.value = false
-              pengumumanVerifikasiStatus.value = false
-              AanWijzingStatus.value = false
-              peninjauanKondisiStatus.value = false
-              jaminanPenawaranStatus.value = false
-              verifPembayaranJaminanStatus.value = false
-              pengumumanPenawaranStatus.value = false
-              penawaranStatus.value = false
-              verifPenawaranStatus.value = false
-              pengumumanPemenangStatus.value = false
-              pengembalianUangJaminanStatus.value =true
-              pelunasanStatus.value = false
-              PKSStatus.value = false
-              acceptedStatus.value = false
-              rejectedStatus.value = false
-            }
-            else if(kode === 'pelunasan' && statusTL !== 'fail' ){
-              penyampaianDokumenStatus.value = false
-              verifDokKualifStatus.value = false
-              pengumumanVerifikasiStatus.value = false
-              AanWijzingStatus.value = false
-              peninjauanKondisiStatus.value = false
-              jaminanPenawaranStatus.value = false
-              verifPembayaranJaminanStatus.value = false
-              pengumumanPenawaranStatus.value = false
-              penawaranStatus.value = false
-              verifPenawaranStatus.value = false
-              pengumumanPemenangStatus.value = false
-              pengembalianUangJaminanStatus.value =false
-              pelunasanStatus.value = true
-              verifPelunasanStatus.value = false
-              PKSStatus.value = false
-              acceptedStatus.value = false
-              rejectedStatus.value = false
-              getDataPenawaran()
-            }
-            else if(kode === 'verif-pelunasan' && statusTL !== 'fail' ){
-              penyampaianDokumenStatus.value = false
-              verifDokKualifStatus.value = false
-              pengumumanVerifikasiStatus.value = false
-              AanWijzingStatus.value = false
-              peninjauanKondisiStatus.value = false
-              jaminanPenawaranStatus.value = false
-              verifPembayaranJaminanStatus.value = false
-              pengumumanPenawaranStatus.value = false
-              penawaranStatus.value = false
-              verifPenawaranStatus.value = false
-              pengumumanPemenangStatus.value = false
-              pengembalianUangJaminanStatus.value =false
-              pelunasanStatus.value = false
-              verifPelunasanStatus.value = true
-              PKSStatus.value = false
-              acceptedStatus.value = false
-              rejectedStatus.value = false
-            }
-            else if(kode === 'pembahasan-pks' && statusTL !== 'fail'  ){
-              penyampaianDokumenStatus.value = false
-              verifDokKualifStatus.value = false
-              pengumumanVerifikasiStatus.value = false
-              AanWijzingStatus.value = false
-              peninjauanKondisiStatus.value = false
-              jaminanPenawaranStatus.value = false
-              verifPembayaranJaminanStatus.value = false
-              pengumumanPenawaranStatus.value = false
-              penawaranStatus.value = false
-              verifPenawaranStatus.value = false
-              pengumumanPemenangStatus.value = false
-              pengembalianUangJaminanStatus.value =false
-              pelunasanStatus.value = false
-              verifPelunasanStatus.value = false
-              PKSStatus.value = true
-              acceptedStatus.value = false
-              rejectedStatus.value = false
-              getPembahasanPKS()
-            }
-          }
-          if(dataUser.value.jenis_penyelenggara === 'biro-reklame'){
-            formLabel.value = [
-              {label: '1. Form Pernyataan Administrasi',value:'persyaratan_administrasi'},
-              {label: '2. Akta Pendirian', value:'no_akta_pendirian'},
-              {label: '3. Nomor Induk Berusaha (NIB)', value:'no_induk_usaha'},
-              {label: '4. Nomor Pokok Wajib Pajak (NPWP)', value:'no_npwp'},
-              {label: '5. Izin Pelaku Teknis Bangunan (IPTB) - Minimal gol. B', value:'IPTB'},
-              {label: '6. Surat Izin Usaha Jasa Konstruksi (SIUJK)', value:'SIUJK'},
-              {label: '7. Nomor Pokok Wajib Pajak Reklame Daerah (NPWPD)', value:'NPWPD'},
-              {label: '8. Rekening Atas Nama Perusahaan', value:'rekening_usaha'},
-              {label: '9. Surat Pernyataan Peserta', value:'pernyataan_peserta'},
-          ]
-          }
-          else if (dataUser.value.jenis_penyelenggara === 'pemilik-reklame' && dataUser.value.jenis_entitas === 'corporate'){
-            formLabel.value = [
-              {label: '1. Form Pernyataan Administrasi',value:'persyaratan_administrasi'},
-              {label: '2. Akta Pendirian',value:'no_akta_pendirian'},
-              {label: '3. Nomor Induk Berusaha (NIB)',value:'no_induk_usaha'},
-              {label: '4. Nomor Pokok Wajib Pajak (NPWP)',value:'no_npwp'},
-              {label: '5. Identitas diri Direksi (KTP/SIM/PASPOR) / yang dikuasakan',value:'ktp'},
-              {label: '6. Surat kuasa jika dikuasakan',value:'surat_kuasa'},
-              {label: '7. Surat Pernyataan Peserta',value:'pernyataan_peserta'},
+            if(dataUser.value.jenis_penyelenggara === 'biro-reklame'){
+              formLabel.value = [
+                {label: '1. Form Pernyataan Administrasi',value:'persyaratan_administrasi'},
+                {label: '2. Akta Pendirian', value:'no_akta_pendirian'},
+                {label: '3. Nomor Induk Berusaha (NIB)', value:'no_induk_usaha'},
+                {label: '4. Nomor Pokok Wajib Pajak (NPWP)', value:'no_npwp'},
+                {label: '5. Izin Pelaku Teknis Bangunan (IPTB) - Minimal gol. B', value:'IPTB'},
+                {label: '6. Surat Izin Usaha Jasa Konstruksi (SIUJK)', value:'SIUJK'},
+                {label: '7. Nomor Pokok Wajib Pajak Reklame Daerah (NPWPD)', value:'NPWPD'},
+                {label: '8. Rekening Atas Nama Perusahaan', value:'rekening_usaha'},
+                {label: '9. Surat Pernyataan Peserta', value:'pernyataan_peserta'},
             ]
-          }
-          else if (dataUser.value.jenis_penyelenggara === 'pemilik-reklame' && dataUser.value.jenis_entitas === 'personal'){
-            formLabel.value = [
-              {label: '1. Form Pernyataan Administrasi',value:'persyaratan_administrasi'},
-              {label: '2. KTP/SIM/PASPOR atau yang dikuasakan',value:'ktp'},
-              {label: '3. Surat kuasa pengurusan - jika dikuasakan',value:'surat_kuasa'},
-              {label: '4. Izin Pelaku Teknis Bangunan (IPTB) - Minimal gol. B',value:'IPTB'},
-              {label: '5. Surat Izin Usaha Jasa Konstruksi (SIUJK)',value:'SIUJK'},
-              {label: '6. Surat Pernyataan Peserta',value:'pernyataan_peserta'},
-          ]
-          }
-          loadingDocument.value = true
-          setTimeout(() => {
-                ApiService.post("mitra/penyampaian-dokumen/dataset", {})
-                  .then((response) => {
-                    if(response.data.status_code == 200){
-                      const file = response.data?.data
-                      for(let data of file ){
-                        let item = formLabel.value.find(({ value }) => value === data.label);
-                        let index = formLabel.value.findIndex(({ value }) => value === data.label);
-                        if(item){
-                          formLabel.value[index].url = data.file.url 
-                          formLabel.value[index].file_name = data.file.file_name 
+            }
+            else if (dataUser.value.jenis_penyelenggara === 'pemilik-reklame' && dataUser.value.jenis_entitas === 'corporate'){
+              formLabel.value = [
+                {label: '1. Form Pernyataan Administrasi',value:'persyaratan_administrasi'},
+                {label: '2. Akta Pendirian',value:'no_akta_pendirian'},
+                {label: '3. Nomor Induk Berusaha (NIB)',value:'no_induk_usaha'},
+                {label: '4. Nomor Pokok Wajib Pajak (NPWP)',value:'no_npwp'},
+                {label: '5. Identitas diri Direksi (KTP/SIM/PASPOR) / yang dikuasakan',value:'ktp'},
+                {label: '6. Surat kuasa jika dikuasakan',value:'surat_kuasa'},
+                {label: '7. Surat Pernyataan Peserta',value:'pernyataan_peserta'},
+              ]
+            }
+            else if (dataUser.value.jenis_penyelenggara === 'pemilik-reklame' && dataUser.value.jenis_entitas === 'personal'){
+              formLabel.value = [
+                {label: '1. Form Pernyataan Administrasi',value:'persyaratan_administrasi'},
+                {label: '2. KTP/SIM/PASPOR atau yang dikuasakan',value:'ktp'},
+                {label: '3. Surat kuasa pengurusan - jika dikuasakan',value:'surat_kuasa'},
+                {label: '4. Izin Pelaku Teknis Bangunan (IPTB) - Minimal gol. B',value:'IPTB'},
+                {label: '5. Surat Izin Usaha Jasa Konstruksi (SIUJK)',value:'SIUJK'},
+                {label: '6. Surat Pernyataan Peserta',value:'pernyataan_peserta'},
+            ]
+            }
+            loadingDocument.value = true
+            setTimeout(() => {
+                  ApiService.post("mitra/penyampaian-dokumen/dataset", {})
+                    .then((response) => {
+                      if(response.data.status_code == 200){
+                        const file = response.data?.data
+                        for(let data of file ){
+                          let item = formLabel.value.find(({ value }) => value === data.label);
+                          let index = formLabel.value.findIndex(({ value }) => value === data.label);
+                          if(item){
+                            formLabel.value[index].url = data.file.url 
+                            formLabel.value[index].file_name = data.file.file_name 
+                          }
                         }
+                        loadingDocument.value = false
                       }
+                      else{
+                        loadingDocument.value = false
+                        // return 'test'
+                      }
+                    }).catch((err) => {
                       loadingDocument.value = false
-                    }
-                    else{
-                      loadingDocument.value = false
-                      // return 'test'
-                    }
-                  }).catch((err) => {
-                    loadingDocument.value = false
-                  });
-                  // console.log(formUploadPersonal)
-                }
-          ,500)
-        },
-        { deep: true } // Enable deep watch
+                    });
+                    // console.log(formUploadPersonal)
+                  }
+            ,500)
+          }
+        }
     );
 
     const disabledDate = (time: Date) => {
@@ -2611,7 +2624,8 @@ export default defineComponent({
       getPembahasanPKS,
       loadPKSData,
       PKSData,
-      loadTemplateSTS
+      loadTemplateSTS,
+      statusTimeline
     };
   },
 });

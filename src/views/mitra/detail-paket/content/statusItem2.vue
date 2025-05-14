@@ -335,24 +335,27 @@ import { useRouter, useRoute } from 'vue-router';
 import Swal from "sweetalert2";
 
 export default defineComponent({
-  name: "status Item",
+  name: "status-Item-2",
   components: {
     UploadSingleFile,
     Field,
     Form
   },
   props: {
-        objectValue: String,
-        current_timeline: { type: Object || null, required: false },
-        formUser :  { type: Object || null, required: false },
-        id :  { type: String , required: false },
-    },
-    emit: ['statusItem'],
+      objectValue: String,
+      current_timeline: { type: Object || null, required: true },
+      id :  { type: String , required: false },
+  },
+  emit: ['statusItem2s'],
+  inheritAttrs: false, // Prevent automatic inheritance of listeners
   setup(props, { emit }) {
     let timelines_process = ref<any>()
     const router = useRouter();
     const idPaket = ref<any>(router.currentRoute.value.params.id)
-    const formDataUser = ref<any>(props.formUser)
+
+    const formDataUser =  ref<any>(localStorage.getItem("data_user") !== 'undefined'
+      ? JSON.parse((localStorage.getItem("data_user") as string))
+      : {})
     const dialogFormUpload = ref(false)
     const status = ref<any>()
     const statusDone = ref<any>()
@@ -510,7 +513,6 @@ export default defineComponent({
       () => props.current_timeline,
       (nD, oD) => {
         let data = props.current_timeline ? props.current_timeline : {}
-        formDataUser.value = props.formUser ? props.formUser : {}
         if(data){
           status.value = false
           statusDone.value = false

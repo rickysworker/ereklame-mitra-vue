@@ -69,7 +69,7 @@ import { parserColumnValue } from "@/core/helpers/parser";
 
 
 export default defineComponent({
-  name: "PaketReklameList",
+  name: "contentTimeline",
   components: {
     ErrorMessage,
     Field,

@@ -62,13 +62,13 @@
     </div>
     <div class="separator mb-2" style="border: groove;"></div>
     <div v-loading="loading" >
-      <div v-if="dataList.data.length > 0" class="pt-5 row g-5 ">
-        <template v-for="(item, index) in dataList.data" :key="item">
+      <div v-if="dataList.length > 0" class="pt-5 row g-5 ">
+        <template v-for="(item, index) in dataList" :key="item">
           <div class=" col-12 col-md-4">                
             <div class="ribbon ribbon-end ribbon-clip " >
               <div class="ribbon-label fs-7 text-dark" style="margin-top: 15px;" >
                 <i class="bi bi-stopwatch-fill fs-3 me-2 text-danger"></i>
-                {{ convertTime(item.all_timeline[0].start_date) }} - {{ convertTime(item.all_timeline[0].end_date) }}
+                {{ convertTime(item.start_date) }} - {{ convertTime(item.end_date) }}
                 <span class="ribbon-inner bg-light-warning"></span>
               </div>
             </div>
@@ -79,7 +79,7 @@
                 </div>
                 <div class="overlay-layer bg-dark bg-opacity-25 align-items-center justify-content-center">
                   <div class="d-flex flex-grow-1 flex-center py-5">
-                    <router-link :to="`/paket-reklame/show/${item.id}`">
+                    <router-link :to="`/paket-reklame/show/${item.guid_paket}`">
                       <span class="btn btn-light-primary btn-shadow ms-2">Detail Paket</span>
                     </router-link>
                   </div>
@@ -109,7 +109,7 @@
                     <label class="col-md-7 col-7 fs-7 w-lg-200px">
                     <i class='bi bi-projector-fill text-info fs-7'></i> &nbsp;Jumlah Objek</label>
                     <span class="col-1 col-md-1 fs-7" style="text-align: right;">:</span>
-                    <span class="col-md-4 col-4 fs-7 badge badge-light-info fw-bold">{{ item.total_objek }} </span>
+                    <span class="col-md-4 col-4 fs-7 badge badge-light-info fw-bold">{{ item.jml_objek }} </span>
                   </dd>
                   <dd class="row col-12 col-lg-12">
                     <label class="col-md-7 col-7 fs-7 w-lg-200px "> 
@@ -177,9 +177,7 @@ export default defineComponent({
   const recordInfo = ref<any>()
   const showFilterConst = ref<Boolean>(false)
  
-  const dataList = ref<any>({
-      data:[]
-    });
+  const dataList = ref<any>([]);
   const sendData = ref<any>(
     {
         "search": null,
@@ -198,76 +196,16 @@ export default defineComponent({
       }
   );
 
-
-    // const dataList = ref<any>({
-    //   data: [
-    //     {
-    //       "id":'1', // String
-    //       "nama_paket": 'Reklame Jalan Sudirman', // String
-    //       "paket_desc": 'Justo pulvinar cubilia ac hac curabitur pellentesque nunc lobortis class accumsan, ridiculus phasellus massa pretium a suscipit ultrices tincidunt euismod habitant, sed platea sollicitudin sem tristique dis', // String
-    //       "nilai_batas_bawah": 2500000000, // Number
-    //       "masa_sewa_tahun": 1, // Number
-    //       "masa_sewa_bulan": 2,// Number
-    //       "masa_sewa_hari": 3,// Number
-    //       "jumlah_objek": 3,// Number
-    //       "file_pengumuman_paket": {'nama_file':'test1.pdf','url':'#'},// Object
-    //       "data_cover": [],// Array
-    //       "status_paket": 'open' ,// String
-    //       "start_date": "2024-05-01", //StartDate Timeline Penyampaian Dokumen
-    //       "end_date": "2024-06-01" //EndDate Timeline Penyampaian Dokumen
-    //     },
-    //     {
-    //       "id":'2', // String
-    //       "nama_paket": 'Reklame Gatot Subroto', // String
-    //       "paket_desc": 'Lorem ipsum dolor sit amet consectetur adipiscing elit, laoreet faucibus vitae ultricies eget morbi eleifend quam, sapien platea lacus', // String
-    //       "nilai_batas_bawah": 3500000000, // Number
-    //       "masa_sewa_tahun": 2, // Number
-    //       "masa_sewa_bulan": 1,// Number
-    //       "masa_sewa_hari": 20,// Number
-    //       "jumlah_objek": 3,// Number
-    //       "file_pengumuman_paket": {'nama_file':'test2.pdf','url':'#'},// Object
-    //       "data_cover": [],// Array
-    //       "status_paket": 'open' ,// String
-    //       "start_date": "2024-05-01", //StartDate Timeline Penyampaian Dokumen
-    //       "end_date": "2024-06-01" //EndDate Timeline Penyampaian Dokumen
-    //     },
-    //     {
-    //       "id":'3', // String
-    //       "nama_paket": 'Reklame Sarinah', // String
-    //       "paket_desc": 'Justo pulvinar cubilia ac hac curabitur pellentesque nunc lobortis class accumsan, ridiculus phasellus massa pretium a suscipit ultrices tincidunt euismod habitant, sed platea sollicitudin sem tristique dis', // String
-    //       "nilai_batas_bawah": 1500000000, // Number
-    //       "masa_sewa_tahun": 1, // Number
-    //       "masa_sewa_bulan": 5,// Number
-    //       "masa_sewa_hari": 1,// Number
-    //       "jumlah_objek": 3,// Number
-    //       "file_pengumuman_paket": {'nama_file':'test3.pdf','url':'#'},// Object
-    //       "data_cover": [],// Array
-    //       "status_paket": 'open' ,// String
-    //       "start_date": "2024-05-01", //StartDate Timeline Penyampaian Dokumen
-    //       "end_date": "2024-06-01" //EndDate Timeline Penyampaian Dokumen
-    //     },
-    //   ],
-    //   meta: {
-    //     record_shown: 10,
-    //     record_total: 100,
-    //     item_per_page: 10,
-    //     page: 1,
-    //     page_total: 10
-    //   }
-    // });
-    onMounted(async() => {
+   onMounted(async() => {
       const load = await loadDataList()
-      if(load){
-        dataList.value = load
-        loading.value = false
-      }
+     
       
   })
 
   const loadDataList = async () => {
       return new Promise((resolve, reject) => {
         setTimeout(() => {
-          ApiService.post('/paket-reklame/list',  sendData.value ).then((resp) => {
+          ApiService.post('/paket-reklame/list-published',  sendData.value ).then((resp) => {
             // console.log(resp.data)
             let resApi = {};
               if (resp.status === 200) {
@@ -279,6 +217,8 @@ export default defineComponent({
                   }
                 }
                 else{
+
+                  dataList.value = resp.data.data
                   recordInfo.value = resp.data.record_information
                   resApi = {
                     data: resp.data.data,
@@ -293,6 +233,8 @@ export default defineComponent({
                   status : 404
                 }
               }
+                  console.log(dataList.value)
+            loading.value = false
             resolve(resApi); 
           }).catch((err) => {
             
@@ -324,7 +266,7 @@ export default defineComponent({
     const truncatedWordsDoc = (val) => {
       const words = val
       if(val){
-        if (words.length > 15) {
+        if (words?.length > 15) {
           return words.substring(0, 15) + (words.length > 15 ? '...' : '');
         }
         return val;
@@ -334,7 +276,7 @@ export default defineComponent({
 
     const checkCover = (val) =>{
       if(val){
-        return val.url
+        return val
       }
       return getAssetPath('media/landing/Image_not_available.png')
     }

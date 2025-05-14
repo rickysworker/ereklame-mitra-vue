@@ -1,6 +1,6 @@
 <template>
     <div class="animated mb-5">
-        <div v-loading="loadMenuConfig" class="d-flex flex-column gap-2">
+        <div  class="d-flex flex-column gap-2">
             <div class="card border border-gray-300">
                 <div class="card-body p-0" style="background-color: whitesmoke;">
                     <div class="mx-2 my-4 pt-2 position-relative z-index-1">
@@ -28,76 +28,78 @@
                                 placeholder="Tentukan pencarian berdasarkan nama atau deskripsi lalu ketik kata kunci pencarian, dan tekan 'enter' ..." style='background-color: white;' clearable/>
                             </div>
                             <div >
-                                    <el-tooltip content="Filter Pencarian" placement="top">
-                                        <div class="btn btn-icon btn-light-info btn-lg" style="background-color:azure;">
-                                            <i class="bi bi-funnel fs-3"></i>
-                                        </div>
-                                    </el-tooltip>
-                                </div>
+                                <el-tooltip content="Filter Pencarian" placement="top">
+                                    <div class="btn btn-icon btn-light-info btn-lg" style="background-color:azure;">
+                                        <i class="bi bi-funnel fs-3"></i>
+                                    </div>
+                                </el-tooltip>
+                            </div>
                         </div>
                         <div class="separator my-2 border-secondary"></div>
-                        <div  v-if="loadingDataPaket">
-                            <template v-for="(menu, i) in configMenu" :key="i">
-                                <div class="animated card border border-gray-300 my-4">
-                                    <div class="d-flex mb-2 p-2 align-items-top">
-                                        <!-- <pre>{{configMenus}}</pre> -->
-                                        
-                                        <div class="d-flex w-150px">
-                                            <img :src="menu.cover?.[0].url" class="w-100 position-center">
-                                        </div>
-                                        <div class="d-flex flex-lg-row justify-content-between w-100">
-                                            <div class="d-flex flex-column w-100 mx-2">
-                                                <div class="d-flex flex-lg-row justify-content-between">
-                                                    <div class="mt-3">
-                                                        <h2 class="fw-bolder">{{ menu.nama_paket }}</h2>
-                                                        <span class="fs-8 badge badge-light-danger">{{ menu.masa_sewa }}</span>
-                                                    </div>
-                                                    <div class="mt-3">  
-                                                    </div>
-                                                    <div class="mt-3">
-                                                        <span v-html="changeStatus(menu.status)" style="margin-right: 5px;">
-                                                        </span>
-                                                    </div>
-                                                </div>
-                                                <div class="separator my-2 border-secondary"></div>
-                                                <span class="fs-8 text-muted text-truncated">Deskripsi</span>
-                                                <div>  
-                                                    <span class="fs-8 ">{{ menu.deskripsi_paket }}</span>
-                                                </div>
+                        <div v-if="tableData.length != 0">
+                            <div v-loading="loadingDataPaket">
+                                <template v-for="(menu, i) in tableData" :key="i">
+                                    <div class="animated card border border-gray-300 my-4">
+                                        <div class="d-flex p-2 align-items-top h-125px">
+                                            <div class="d-flex w-150px">
+                                                <img :src="menu.cover?.[0].url" class="w-100 position-center max-height: 125px object-fit: contain">
                                             </div>
-                                            <div class="d-flex flex-column border border-left-2 border-top-0 border-right-0 border-bottom-0 border-color-black gap-1 w-lg-300px" >
-                                                <div class="mt-5 w-100">
-                                                    <div class="text-center w-100">Nominal Pengembalian</div>
-                                                    <div class="text-center w-100 my-1"><span class="fw-bolder fs-5 text-danger">{{ parserColumnValue('numberNoFractionCurrency', menu.nilai_batas_bawah) }}</span></div>
-
-                                                    <div class="text-center w-100"><span class="text-muted fs-8">Periode Pengembalian</span></div>
-                                                    <div class="text-center w-100 my-1 "><span class="fw-bolder fs-7 badge badge-light-danger">{{ convertTime(menu.timeline_start_date) }} - {{ convertTime(menu.timeline_end_date) }}</span></div>
-                                                    <div class="text-center w-100 my-2" >
-                                                        
-                                                            <span v-html="changeStatusButton(menu.status)" style="margin-right: 5px;">
+                                            <div class="d-flex flex-lg-row justify-content-between w-100">
+                                                <div class="d-flex flex-column w-100 mx-2">
+                                                    <div class="d-flex flex-lg-row justify-content-between">
+                                                        <!-- <router-link :to="`/paket-reklame/show/${menu.paket_id}`"> -->
+                                                            <div class="d-flex flex-md-row gap-2 mt-3">
+                                                                <a class="fw-bolder fs-5 hover-effect" :href="getAssetPath(`#/paket-reklame/show/${menu.paket_id}`)">{{ menu.nama_paket }} 
+                                                                <i class="fas fa-eye"></i></a>
+                                                            </div>
+                                                        <!-- </router-link> -->
+                                                        <div class="mt-3">  
+                                                        </div>
+                                                        <div class="mt-3">
+                                                            <span v-html="changeStatusButton(menu)" style="margin-right: 5px;">
                                                             </span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="separator my-2 border-secondary"></div>
+                                                    <span class="fs-8 text-muted text-truncated ">Deskripsi</span>
+                                                    <div>  
+                                                        <el-tooltip class="item" effect="dark" :content="menu.deskripsi_paket" placement="bottom">
+                                                            <span class="ellipsis-text">{{ menu.deskripsi_paket }}</span>
+                                                        </el-tooltip>
+                                                    </div>
+                                                </div>
+                                                <div class="d-flex flex-column border border-left-2 border-top-0 border-right-0 border-bottom-0 border-color-black gap-1 w-lg-300px" >
+                                                    <div class="m-2 w-100">
+                                                        <div class="text-center w-100">Nominal Pengembalian</div>
+                                                        <div class="text-center w-100 my-1"><span class="fw-bolder fs-5 text-danger">{{ parserColumnValue('numberNoFractionCurrency', menu.nominal_pengembalian) }}</span></div>
+
+                                                        <div class="text-center w-100"><span class="text-muted fs-8">Status Pengembalian</span></div>
+                                                        <div class="text-center w-100 mt-1" >
+                                                            <div v-html="changeStatus(menu)" style="margin-right: 5px;"  @click="showPopupDlg(menu)">
+                                                            </div>
+                                                        </div>
                                                     </div>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
-                                </div>
-                            </template>
-                            <div class="separator my-2 mb-2 border-secondary"></div>
-                            <div class="px-1 my-2">
-                                <div class="d-flex align-items-center position-relative w-100 gap-4">
-                                    <span>{{textpagination}}</span>
-                                    <el-pagination
-                                    size="small"
-                                    v-model:current-page="currentPage4"
-                                    v-model:page-size="pageSize4"
-                                    :page-sizes="[5, 10, 15, 20]"
-                                    :background="background"
-                                    layout=" sizes, prev, pager, next, jumper"
-                                    :total="totalPagination"
-                                    @size-change="handleSizeChange"
-                                    @current-change="handleCurrentChange"
-                                    />
+                                </template>
+                                <div class="separator my-2 mb-2 border-secondary"></div>
+                                <div class="px-1 my-2">
+                                    <div class="d-flex align-items-center position-relative w-100 gap-4">
+                                        <span>{{textpagination}}</span>
+                                        <el-pagination
+                                        size="small"
+                                        v-model:current-page="currentPage4"
+                                        v-model:page-size="pageSize4"
+                                        :page-sizes="[5, 10, 15, 20]"
+                                        :background="background"
+                                        layout=" sizes, prev, pager, next, jumper"
+                                        :total="totalPagination"
+                                        @size-change="handleSizeChange"
+                                        @current-change="handleCurrentChange"
+                                        />
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -108,7 +110,6 @@
                                         >
                                         <img v-else :src="getAssetPath('media/illustrations/sigma-1/18-dark.png')" class="w-50"
                                         >
-                                        <!-- &#128577; -->
                                     </div>
                                     <div class="card badge badge-light-primary">
                                         <div class="no-data-message mb-2" >"Oops, paket belum tersedia!" </div>
@@ -122,7 +123,127 @@
             </div>
         </div>
     </div>
+
+<!-- Pop Up cek Data Lunas & Keterangan -->
+<el-dialog v-model="popUpDlgDok" :title='titleDlg' class="fw-bolder" top="5vh" width="50%" :close-on-click-modal=false >
+    <div class="p-5 border-top border-bottom border-secondary">
+        <div class="card">
+            <div  v-if='dataChoice.status_pengembalian === "pengembalian"' class="card-body py-3 px-5 ">
+                <div class="row col-12 col-lg-12 mb-3">
+                    <div class="col-6 col-lg-6">
+                        <label class=" text-dark">Nominal Pengembalian </label>
+                    </div>
+                    <div class="col-1 col-lg-1"><span style="float:right">:</span></div>
+                    <div class="col-5 col-lg-5">
+                    <span class=" text-info text-decoration-underline"> {{parserColumnValue('numberNoFractionCurrency',dataChoice.nominal_pengembalian)}} </span>
+                    </div>
+                </div>
+                <div class="row col-12 col-lg-12 mb-2">
+                    <div class="col-6 col-lg-6">
+                    <label class=" text-dark">File STS Jaminan</label>
+                    </div>
+                    <div class="col-1 col-lg-1"><span style="float:right">:</span></div>
+                    <div class="col-5 col-lg-5">
+                    <a :href='dataChoice?.file_sts_jaminan?.url' class="fs-7" target="blank">{{dataChoice.file_sts_jaminan?.file_name}}</a>
+                    </div>
+                </div>
+                <div class="row col-12 col-lg-12 mb-2">
+                    <div class="col-6 col-lg-6">
+                    <label class=" text-dark">File Bukti Bayar Jaminan </label> 
+                    </div>
+                    <div class="col-1 col-lg-1"><span style="float:right">:</span></div>
+                    <div class="col-5 col-lg-5">
+                    <a :href='dataChoice?.file_bukti_bayar_jaminan?.url' class="fs-7" target="blank">{{dataChoice.file_bukti_bayar_jaminan?.file_name}}</a>
+                    </div>
+                </div>
+                <div class="separator my-2 border-secondary"></div>
+                <div class="row col-12 col-lg-12 mb-2">
+                    <div class="col-6 col-lg-6">
+                    <label class=" text-muted">File Bukti Pengembalian Jaminan </label> 
+                    </div>
+                    <div class="col-1 col-lg-1"><span style="float:right">:</span></div>
+                    <div class="col-5 col-lg-5">
+                    <a :href='dataChoice?.file_bukti_pengembalian_jaminan?.url' class="fs-7" target="blank">{{dataChoice.file_bukti_pengembalian_jaminan?.file_name}}</a>
+                    </div>
+                </div>
+                <div class="row col-12 col-lg-12">
+                    <div class="col-6 col-lg-6">
+                        <label class=" text-muted">Tanggal Proses Verifikasi</label>
+                    </div>
+                    <div class="col-1 col-lg-1"><span style="float:right">:</span></div>
+                    <div class="col-5 col-lg-5">
+                    <span class="fs-7">{{moment(dataChoice.dana_dikembalikan_pada).format('DD MMM YYYY HH:MM:SS')}}</span>
+                    </div>
+                </div>
+                <div class="mt-5" >
+                    <span class="fs-7 text-muted text-wrap text-start" style="font-weight: normal;">Dana anda telah selesai dilakukan pengembalian, mohon untuk mengecek kembali data anda dan jika ada kesalahan silahkan hubungi kami langsung. terima kasih.</span><br>
+                </div>
+            </div>
+            <div v-else-if='dataChoice.status_pengembalian === "tanpa_pengembalian"'  class="card-body py-3 px-5 ">
+                <div class="row col-12 col-lg-12 mb-3">
+                    <div class="col-4 col-md-4">
+                        <label class=" text-dark">Nominal Pengembalian </label>
+                    </div>
+                    <div class="col-1 col-md-1"><span style="float:right">:</span></div>
+                    <div class="col-7 col-md-7">
+                    <span class=" text-info text-decoration-underline"> {{parserColumnValue('numberNoFractionCurrency',dataChoice.nominal_pengembalian)}} </span>
+                    </div>
+                </div>
+                <div class="row col-12 col-lg-12 mb-2">
+                    <div class="col-4 col-md-4">
+                    <label class=" text-dark">File STS Jaminan</label>
+                    </div>
+                    <div class="col-1 col-md-1"><span style="float:right">:</span></div>
+                    <div class="col-7 col-md-7">
+                    <a :href='dataChoice?.file_sts_jaminan?.url' class="fs-7" target="blank">{{dataChoice.file_sts_jaminan?.file_name}}</a>
+                    </div>
+                </div>
+                <div class="row col-12 col-lg-12 mb-2">
+                    <div class="col-4 col-md-4">
+                    <label class=" text-dark">File Bukti Bayar Jaminan </label> 
+                    </div>
+                    <div class="col-1 col-md-1"><span style="float:right">:</span></div>
+                    <div class="col-7 col-md-7">
+                    <a :href='dataChoice?.file_bukti_bayar_jaminan?.url' class="fs-7" target="blank">{{dataChoice.file_bukti_bayar_jaminan?.file_name}}</a>
+                    </div>
+                </div>
+                <div class="separator my-2 border-secondary"></div>
+                <div class="row col-12 col-lg-12 mb-2">
+                    <div class="col-4 col-md-4">
+                    <label class="text-danger">Catatan Keterangan Pengembalian</label> 
+                    </div>
+                    <div class="col-1 col-md-1"><span style="float:right">:</span></div>
+                    <div class="col-7 col-md-7"><span>{{ dataChoice.keterangan_pengembalian }}
+                        
+                    </span>
+                    </div>
+                </div>
+                <div class="row col-12 col-lg-12">
+                    <div class="col-4 col-md-4">
+                        <label class="text-danger">Tanggal Proses Verifikasi</label>
+                    </div>
+                    <div class="col-1 col-md-1"><span style="float:right">:</span></div>
+                    <div class="col-7 col-md-7">
+                    <span class="fs-7">{{moment(dataChoice.dana_dikembalikan_pada).format('DD MMM YYYY HH:MM:SS')}}</span>
+                    </div>
+                </div>
+                <div class="mt-5">
+                    <span class="fs-8 text-muted" style="font-weight: normal;">Mohon untuk mengecek kembali data anda, jika ada kesalahan silahkan hubungi kami langsung. terima kasih</span><br>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- <pre>{{ formLabel }} </pre> -->
+    <template #footer>
+    <div class="dialog-footer d-flex flex-lg-row" style="justify-content:right">
+        <el-button @click="popUpDlgDok = false" >Close</el-button>
+    </div>
+    </template>
+</el-dialog>
+<!-- end Popup -->
 </template>
+
 <script lang="ts">
 import dataTemplate from "@/core/data/paket";
 import { getAssetPath } from "@/core/helpers/assets";
@@ -143,13 +264,12 @@ export default defineComponent({
     setup() {
         const route = useRoute();
         const router = useRouter();
-        const cfgMenus = ref<any>(router.currentRoute.value.query.cfgMenu)
-        const configMenu = ref<any>()
+        const tableData = ref<any>([])
+        const dataChoice= ref<any>()
         const activeConfigPage = ref<any>()
+        const popUpDlgDok = ref<any>(false)
+        const titleDlg = ref<any>('')
         const loadingDataPaket = ref<Boolean>(true)
-        const loadMenuConfig = ref<Boolean>(false)
-        const codeTL = ref(cfgMenus.value ? cfgMenus.value : '')
-        // const tableData = ref<any>([{}])
         const loadingTable = ref<Boolean>(false);
 
         const searchBy = ref<any>({
@@ -163,15 +283,10 @@ export default defineComponent({
         const textpagination = ref()
         const totalPagination = ref<number>(0)
         const payloads = ref<any>({
-            "kode": codeTL.value,
-            "search": null,
-            "search_by" : "nama_paket",
-            "item_per_page": pageSize4.value,
-            "page" : currentPage4.value,
             "filter_fields" : [
             ],
-            "sort_by" : "kode",
-            "sort" : "ASC"
+            search_by:'',
+            serach:''
         });
 
         const optionsSelectCari = ref<any>(
@@ -186,124 +301,23 @@ export default defineComponent({
             },
           ]
         )
-        const tableData = ref<any>([
-            {
-                id: 1,
-                nama_paket: "Paket Reklame",
-                nilai_batas_bawah: 10000000,
-                masa_sewa: "1 Tahun 2 Bulan 40 Hari",
-                deskripsi_paket: "Lorem ipsum dolor sit amet consectetur adipiscing elit fusce eu, himenaeos enim ac maecenas ultrices orci mauris gravida posuere, dictumst taciti varius eros volutpat cursus ridiculus primis. Morbi porttitor condimentum at himenaeos leo neque eu, id dis maecenas vel taciti",
-                status: "Proses",
-                timeline: "verifikasi-dokumen-kualifikasi",
-                timeline_start_date: "2024-09-01",
-                timeline_end_date: "2024-10-20",
-                cover:[{
-                    url:getAssetPath('/media/illustrations/sigma-1/2.png')
-                }]
-            },
-            {
-                id: 1,
-                nama_paket: "Paket Testing ",
-                nilai_batas_bawah: 32000000,
-                masa_sewa: "1 Tahun 2 Bulan 40 Hari",
-                deskripsi_paket: "Lorem ipsum dolor sit amet consectetur adipiscing elit fusce eu, himenaeos enim ac maecenas ultrices orci mauris gravida posuere, dictumst taciti varius eros volutpat cursus ridiculus primis. Morbi porttitor condimentum at himenaeos leo neque eu, id dis maecenas vel taciti",
-                status: "done",
-                timeline: "verifikasi-dokumen-kualifikasi",
-                timeline_start_date: "2024-09-30",
-                timeline_end_date: "2024-10-20",
-                cover:[{
-                    url:getAssetPath('/media/illustrations/sigma-1/3.png')
-                }]
-            },
-            {
-                id: 1,
-                nama_paket: "Paket Jalan Soedrajat",
-                nilai_batas_bawah: 20400000,
-                masa_sewa: "1 Tahun 2 Bulan 40 Hari",
-                deskripsi_paket: "Lorem ipsum dolor sit amet consectetur adipiscing elit fusce eu, himenaeos enim ac maecenas ultrices orci mauris gravida posuere, dictumst taciti varius eros volutpat cursus ridiculus primis. Morbi porttitor condimentum at himenaeos leo neque eu, id dis maecenas vel taciti",
-                status: "wait",
-                timeline: "verifikasi-dokumen-kualifikasi",
-                timeline_start_date: "2024-09-30",
-                timeline_end_date: "2024-10-21",
-                cover:[{
-                    url:getAssetPath('/media/illustrations/sigma-1/1.png')
-                }]
-            },
-            {
-                id: 1,
-                nama_paket: "Paket Teuku Umar",
-                nilai_batas_bawah: 12000000,
-                masa_sewa: "1 Tahun 2 Bulan 40 Hari",
-                deskripsi_paket: "Lorem ipsum dolor sit amet consectetur adipiscing elit fusce eu, himenaeos enim ac maecenas ultrices orci mauris gravida posuere, dictumst taciti varius eros volutpat cursus ridiculus primis. Morbi porttitor condimentum at himenaeos leo neque eu, id dis maecenas vel taciti",
-                status: "Proses",
-                timeline: "verifikasi-dokumen-kualifikasi",
-                timeline_start_date: "2024-09-30",
-                timeline_end_date: "2024-10-11",
-                cover:[{
-                    url:getAssetPath('/media/illustrations/sigma-1/6.png')
-                }]
-            }
-        ]);
+      
         onMounted(() => {
-
-            // ApiService.post('/config/timeline/dataset', { }).then((resp) => {
-            //     // console.log('timeline',resp.data.data)
-            //     if (resp.status === 200) {
-            //         configMenu.value = resp.data.data
-            //         configMenu.value.splice(0,1)
-            //         // console.log(configMenu.value)
-            //         if(cfgMenus.value){
-            //             let data = configMenu.value.find(menu => menu.kode === cfgMenus.value);
-            //             // console.log(data)
-            //             if(data){
-            //                 activeConfigPage.value = data
-            //             }
-            //             else{   
-            //                 activeConfigPage.value = configMenu.value[0]
-            //             }
-            //         }
-            //         loadMenuConfig.value = true
-
-            //         getTableData();
-            //     }
-            //     else {
-            //         ElNotification({ title: 'Error', message: resp.data.massage, type: 'error', duration: 1500, })
-            //         loadMenuConfig.value = true
-            //     }
-            // }).catch((error) => {
-            //         loadMenuConfig.value = true
-            //     // console.log('Error:', error);
-            //       Swal.fire({
-            //         title: "<strong><u>Error Message</u></strong>",
-            //         icon: "error",
-            //         html: `
-            //          <label>`+ error.response.data.message+`</label>
-            //          <a>`+ error.response.data.message+`</a>
-            //         `,
-            //        });
-            // })
-
-            if(tableData.value.length > 0){
-                loadingDataPaket.value = true
-                console.log(loadMenuConfig.value)
-            }
-            else{
-                loadingDataPaket.value = false
-            }
-            
-            configMenu.value = tableData.value
+            // getTableData()
+            // if(tableData.value.length > 0){
+            loadingDataPaket.value = false
+            // }
         });
         
 
         /* Get Data */
         
         const getTableData = () => {
-            // tableData.value = [];
             let data = payloads.value
-            loadingTable.value = true;
             setTimeout(() => {
                 // console.log(payloads.value)
-                ApiService.post('/mitra/getPaketByKdTimeline', data ).then((resp) => {
+                ApiService.post('/mitra/pengembalian-dana/get-data', data ).
+                then((resp) => {
                     // console.log('test',resp.data)
                     let resApi = {};
                     if (resp.status === 200) {
@@ -316,7 +330,6 @@ export default defineComponent({
                         }
                         else{
                             tableData.value = resp.data.data,
-                            // console.log(tableData.value)
 
                             textpagination.value = 'Menampilkan ' + resp.data.record_information.record_shown + ' dari ' + resp.data.record_information.record_total + ' total data'
                             totalPagination.value = resp.data.record_information.record_total
@@ -326,28 +339,26 @@ export default defineComponent({
                                 status : resp.status
                             };  
                         }
-                    } else {
+                    } 
+                    else {
                         resApi = {
                             data: {},
                             message: 'Data Tidak Ditemukan',
                             status : 404
                         }
                     }
-
-                    loadingTable.value = false;
                 }).catch((err) => {
-
-                    loadingTable.value = false;
                 })
             }, 500);
         };
 
 
         watch(
-            () => codeTL.value,
+            () => loadingDataPaket.value,
             () => {
+                console.log(tableData.value)
                 getTableData();
-                
+                // console.log(loadingDataPaket.value)
             },
             { deep: true } // Enable deep watch
         );
@@ -363,7 +374,22 @@ export default defineComponent({
         getTableData();
      }
      const handleEnterSearch = async() => {
-        getTableData();
+        loadingDataPaket.value = true
+        loadingTable.value = false
+       if(searchBy.value.label){
+         payloads.value.search = searchBy.value.value
+         payloads.value.search_by = searchBy.value.label
+ 
+         getTableData();
+         loadingDataPaket.value = false
+       }
+       else{
+         // document.getElementById('myInput').focus();
+         loadingDataPaket.value = false
+         ElNotification({ title: 'Attention', message: 'Silahkan pilih pencarian', type: 'warning', duration: 1500, })
+         
+       }
+        
      }
      
     const convertTime = (date) => {
@@ -373,40 +399,61 @@ export default defineComponent({
 
     const changeStatus = (val) => {
         var div = document.createElement(`div`);
-        if(val === 'done'){
-            return div.innerHTML = `<a class="badge badge-light-success">Berakhir</a>`;
-             
+        // console.log(val)
+        if(val.status_pengembalian === 'tanpa_pengembalian'){
+            // return div.innerHTML = `<button class="btn btn-success btn-sm">Selesai Proses Pengembalian </button>`;
+            return div.innerHTML = `<button class="btn btn-sm btn-danger btn-group text-nowrap" ><i class="bi bi-eye"></i>Lihat Keterangan</button><br>`;
         }
-        if(val === 'wait'){
-            return div.innerHTML = `<a class="badge badge-light-info">Menunggu</a>`;
-             
+        else if(val.status_pengembalian === 'pengembalian'){
+            return div.innerHTML = `<button class="btn btn-sm btn-success btn-group text-nowrap" '><i class="bi bi-folder"></i>Lihat Dokumen </button><br>`;
+        }
+        else if(val.status_pengembalian === 'draft'){
+            return div.innerHTML = `<a class="badge badge-light-info">-</a>`;
+        }
+        else if(val.status_pengembalian === 'on_hold'){
+            return div.innerHTML = `<a class="badge badge-light-primary">Menunggu</a>`;
         }
         else{
-            return div.innerHTML = `<a class="badge badge-light-primary">Berlangsung</a>`;
+
         }
     }
+    const showPopupDlg= (val) => {
+        // console.log(val)
+
+        if(val.status_pengembalian === 'pengembalian'){
+            titleDlg.value = 'Dokumen Pengembalian'
+        }
+        else if(val.status_pengembalian === 'tanpa_pengembalian'){
+            titleDlg.value = 'Data Keterangan Tanpa Pengembalian'
+        }
+        dataChoice.value = val
+        popUpDlgDok.value = true
+    }
+
     const changeStatusButton = (val) => {
         var div = document.createElement(`div`);
-        if(val === 'done'){
-            return div.innerHTML = `<button class="btn btn-success btn-sm">
-                                    <i class="bi fs-3 me-3  bi-wallet2" ></i>Dokumen Pengembalian </button>`;
+        if(val.status_pengembalian === 'pengembalian'){
+            return div.innerHTML = `<a class="badge badge-light-success text-warp">Selesai Proses Pengembalian</a>`;
+            // return div.innerHTML = `<button class="btn btn-success btn-sm">Selesai Proses Pengembalian`;
              
         }
-        if(val === 'wait'){
-            return div.innerHTML = `<a class="badge badge-light-info text-warp">-</a>`;
+        else if(val.status_pengembalian === 'tanpa_pengembalian'){
+            return div.innerHTML = `<a class="badge badge-light-danger text-warp">Tanpa Pengembalian</a>`;
              
         }
-        else{
-            return div.innerHTML = `<a class="badge badge-light-primary">Sedang dalam proses</a>`;
+        else if(val.status_pengembalian === 'draft'){
+            return div.innerHTML = `<a class="badge badge-light-info">Menunggu Proses Pengembalian</a>`;
+        }
+        else if(val.status_pengembalian === 'on_hold'){
+            return div.innerHTML = `<a class="badge badge-light-primary">Menunggu Pemenang Pertama Batal</a>`;
         }
     }
     
  
       
-        return {
-            codeTL,
+    return {
             route,
-            configMenu,
+            tableData,
             payloads,
             activeConfigPage,
             getAssetPath,
@@ -414,8 +461,6 @@ export default defineComponent({
             changeStatus,
             loadingTable,
             loadingDataPaket,
-            tableData,
-            loadMenuConfig,
             pageSize4,
             currentPage4,
             textpagination,
@@ -428,7 +473,12 @@ export default defineComponent({
             searchBy,
             handleEnterSearch,
             optionsSelectCari,
-            changeStatusButton
+            changeStatusButton,
+            popUpDlgDok,
+            dataChoice,
+            moment,
+            titleDlg,
+            showPopupDlg
         }
     }
 })
@@ -508,6 +558,31 @@ export default defineComponent({
             margin-top: 10px;
         }
 
+        .d-flex {
+            align-items: stretch; /* Stretch content to fit the height of the parent */
+        }
 
+        /* Remove fixed height for auto-adjustment */
+        .h-auto {
+            height: auto !important; /* Let the content determine the height */
+        }
 
+        .ellipsis-text {
+            cursor: pointer;
+            display: -webkit-box; /* Required for line clamping */
+            -webkit-line-clamp: 2; /* Number of lines to show */
+            -webkit-box-orient: vertical; /* Orientation of the box */
+            overflow: hidden; /* Hide overflowing text */
+            text-overflow: ellipsis; /* Add ellipsis */
+            min-width: 300px; /* Set a fixed width */
+        }
+        .hover-effect {
+            text-decoration: none;
+            color: inherit;
+            transition: color 0.3s ease, text-decoration 0.3s ease;
+        }
+        .hover-effect:hover {
+            color: #007BFF; /* Change the color on hover */
+            text-decoration: underline; /* Add underline on hover */
+        }
 </style>

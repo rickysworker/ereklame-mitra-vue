@@ -17,11 +17,11 @@
         </template>
         <div class="mt-0">
             <div class="timeline">           
-                <template v-for="(item, index) in dsTimeline" :key="item.code">
-                    <div class="timeline-item" :class='hideshow(item,index)' :id="`timelineItem-${index}`">
+                <template v-for="(item, index) in dsTimeline" :key="item?.code">
+                    <div v-if="item.is_display_mitra === '1'" class="timeline-item" :class='hideshow(item,index)' :id="`timelineItem-${index}`">
                         <div class="timeline-line w-20px"></div>
                         <div class="timeline-icon symbol symbol-circle symbol-20px me-4">
-                            <div class="symbol-label" :class="bgIconColor(item.ref_status)">
+                            <div class="symbol-label" :class="bgIconColor(item.ref_status,item)">
                                 <span class="pulse-ring"></span>
                             </div>
                         </div>
@@ -42,7 +42,7 @@
                                 </template>
                                 <div class="badge badge-sm border border-gray-300 p-2 text-capitalize"
                                     :class="parserBadgeClass('refStatusMitraTimeline', item.ref_status)">{{
-                                        item.status_mitra_timeline }}</div>
+                                        item.status_mitra_timeline == 'on_hold' ?  'On hold' : item.status_mitra_timeline }}</div>
                             </div>
                             <div class="">
                                 <p class="text-gray-700 fs-8" style="text-align:justify;">{{
@@ -118,6 +118,7 @@ export default defineComponent({
             // Check if route is the same path, but only query parameters change
             if (newRoute.path === oldRoute.path && newRoute.query !== oldRoute.query) {
                 drawerVisible.value = false;
+                
             }
         });
         const handleClose = () => {
@@ -131,21 +132,27 @@ export default defineComponent({
             dsTimeline.value = data
         };
 
-        const bgIconColor = (status: any) => {
+        const bgIconColor = (status: any,item:any) => {
             let clsBg = '';
-            if (status == 4) {
+            // console.log(item)
+            if (status == 4 || status == '6') {
                 clsBg = 'bg-success';
             } else if (status == 3 || status == 5) {
                 clsBg = 'bg-danger';
             } else if (status == 2 ) {
-                clsBg = 'bg-primary';
+                if(item.nama.includes('Pengumuman')){
+                    clsBg = 'bg-success';
+                }
+                else{
+                    clsBg = 'bg-primary';
+                }
             }
             return clsBg;
         }
 
         const checkindex = ()=>{
             let data = props.currentSet
-            let item = props.paketData.timeline.findIndex(item => item.code === data.code );
+            let item = props.paketData.timeline.findIndex(item => item?.code === data?.code );
             
             scrollToItem(item-1);
             
@@ -182,7 +189,7 @@ export default defineComponent({
 
         const hideshow = (item:any,index)=>{
             setTimeout(() => {
-                if(item.status_mitra_timeline === 'fail' || item.status_mitra_timeline === 'canceled'){
+                if(['fail','canceled','direct_procurement'].includes(item.status_mitra_timeline)){
                     // console.log(props.currentSet)
                     if(item.kode !== props.currentSet.code){
                         const target = document.getElementById(`timelineItem-${index}`);

@@ -77,8 +77,10 @@ export const parserBadgeClass = (fname: fnameBadge, value: any, param: any = nul
                 toReturn = 'badge-light-primary';
             } else if (value == 3 || value == 5) {
                 toReturn = 'badge-light-danger';
-            } else if (value == 4) {
+            } else if (value == 4 || value == 6) {
                 toReturn = 'badge-light-success';
+            }else if ( value == 6) {
+                toReturn = 'badge-light-primary';
             }
             break
         case 'refStatusPaket':

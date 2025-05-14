@@ -3,9 +3,10 @@
     <div v-loading=loading class="flex-column flex-lg-row-auto w-100 w-lg-500px">
       <div class="card" style="height: 50vh;">
         <el-carousel class="h-100" height="50vh" :interval='5000'>
-          <el-carousel-item v-for="(item, index) in dataShown.data.data_cover" :key="index">
+          <el-carousel-item v-for="(item, index) in dataShown.data_cover" :key="index">
+            <!-- {{ item?.url }} -->
             <div class="h-100 w-100 bgi-no-repeat bgi-size-cover bgi-position-center"
-              :style="{ backgroundImage: `url(${item.url})` }" style="object-fit: cover;">
+              :style="{ backgroundImage: `url(${item?.url})` }" style="object-fit: cover;">
               <div class="hover-scale p-5" style="position: fixed; top:0; right: 0;">
               </div>
             </div>
@@ -17,7 +18,7 @@
       <div class="card" style="height: 50vh;">
         <div class="d-flex flex-column flex-md-row justify-content-between align-items-center p-5 gap-4 border-bottom">
           <div class="fs-1 fw-bolder">
-            {{ dataShown.data.nama_paket }}
+          {{ dataShown.nama_paket }}
           </div>
           <div class="card-toolbar">
             <el-button color="#1B84FF" :loading="false" size="large" @click="goToSignIn()">
@@ -30,7 +31,7 @@
             <!-- <div v-for="(value, name) in dataShown.details" :key="name">
               <i :class="`bi ${value.icon} fs-3 me-2 text-${value.color}`"></i>{{ name }} : <span class="fw-bold">{{ value.text }}</span>
             </div> -->
-            <div class="row col-12 col-md-12">
+            <div class="col col-12 col-md-12">
               <div class="col-8 col-md-8" >
                   <div class="col-12 col-md-12">
                   <i class='bi bi-cash fs-3 me-2 text-primary'></i>
@@ -40,21 +41,21 @@
                 <div class="col-12 col-md-12">
                   <i class='bi bi-hourglass-split fs-3 me-2 text-danger'></i>
                     Masa Sewa : 
-                  <span class="fw-bold">{{dataShown.data.masa_sewa_tahun}} Tahun {{dataShown.data.masa_sewa_hari}} Hari</span>
+                  <span class="fw-bold">{{dataShown.masa_sewa_tahun}} Tahun {{dataShown.masa_sewa_hari}} Hari</span>
                 </div>
               </div>
               <div class="col-4 col-md-4" >
                 <div class="col-12 col-md-12">
                   <i class='bi bi-projector-fill fs-3 me-2 text-info'></i>
                     Jumlah Object : 
-                  <span class="fw-bold">{{dataShown.data.total_objek }}</span>
+                  <span class="fw-bold">{{dataShown.total_objek }}</span>
                 </div>
               </div>
 
               <div class="col-12 col-md-12">
                   <i class='bi bi-cloud-download-fill fs-3 me-2 text-primary'></i>
-                    Surat Pengumuman Paket : 
-                  <a :href='dataShown.data.file_pengumuman_paket.url' target="_blank" class="fw-bold">{{dataShown.data.file_pengumuman_paket.file_name}}</a>
+                  Surat Pengumuman Paket :
+                  <a :href='dataShown.file_pengumuman_paket?.url' target="_blank" class="fw-bold">{{dataShown.file_pengumuman_paket?.file_name}}</a>
                 </div>
             </div>
           </div>
@@ -66,7 +67,7 @@
         <div class="separator border-secondary my-2"></div>
         <div class="card-body pt-4 overflow-auto">
           <div class="fs-6 fs-md-3 text-success fw-bolder mb-4">Deskripsi</div>
-          <p class="fs-7 fs-md-6">{{ dataShown.data.deskripsi_paket }}</p>
+          <div class="fs-7 fs-md-6" v-html="dataShown.deskripsi"></div>
         </div>
       </div>
     </div>
@@ -74,7 +75,7 @@
   <div class="card mb-5">
     <div v-loading="loadingObject" class="card-body">
       <div class="fw-bolder fs-6 fs-md-3 text-success mb-4">Daftar Objek Reklame</div>
-      <el-table :data="dataObject.data" header-cell-class-name="bg-light-primary fs-6 text-uppercase" style="width: 100%" 
+      <el-table :data="dataObject" header-cell-class-name="bg-light-primary fs-6 text-uppercase" style="width: 100%" 
         size="large" scrollbar-always-on>
         <el-table-column prop="lokasi" label="Lokasi" width="350">
           <template #default="scope">
@@ -86,7 +87,7 @@
                   popper-style="box-shadow: rgb(14 18 22 / 35%) 0px 10px 38px -10px, rgb(14 18 22 / 20%) 0px 10px 20px -15px; padding: 20px; "
                 >
                   <template #reference>
-                    <el-avatar :src=scope.row.file_foto_objek.url />
+                    <el-avatar :src=scope.row.foto_url />
                     <!-- <pre>{{scope.row.file_foto_objek}}</pre> -->
                   </template>
                   <template #default>
@@ -96,7 +97,7 @@
                     >
                       <el-avatar
                         :size="300"
-                        :src="scope.row.file_foto_objek.url"
+                        :src="scope.row.foto_url"
                         style="margin-bottom: 8px;margin-left:25px"
                       />
                     </div>
@@ -110,9 +111,9 @@
                   >{{ scope.row.nama_objek }}</a
                 >
                 <a class="text-info cursor-pointer text-hover-primary"
-                  :href="`http://maps.google.com?q=${scope.row.latitude},${scope.row.longitude}`" target="_blank">Lihat
+                  :href="`http://maps.google.com?q=${scope.row.lat},${scope.row.lon}`" target="_blank">Lihat
                   Map</a>
-                <a :href='scope.row.file_foto_objek.url' target="_blank" >Download Image</a>
+                <!-- <a :href='scope.row.file_foto_objek.url' target="_blank" >Download Image</a> -->
               </div>
             </div>
           </template>
@@ -150,10 +151,20 @@
   <div class="card">
     <div v-loading="loadingObject" class="card-body">
       <div class="fw-bolder fs-6 fs-md-3 text-success mb-4">Sebaran Objek Reklame</div>
-      <GoogleMap api-key="AIzaSyARtCME4w3a-tCO65Ic-4HPY2lEy-LBVnY" style="width: 100%; height: 500px" :center="checkCenterMap"
+      <GoogleMap
+        ref="mapRef"
+        api-key="AIzaSyARtCME4w3a-tCO65Ic-4HPY2lEy-LBVnY"
+        :center="checkCenterMap"
+        :zoom="11"
+        style="width: 100%; height: 500px"
+        map-id="3edbd4be83b51a8cad3150dc" 
+        :libraries="['marker']"
+      />
+
+      <!-- <GoogleMap api-key="AIzaSyARtCME4w3a-tCO65Ic-4HPY2lEy-LBVnY" style="width: 100%; height: 500px" :center="checkCenterMap"
         :zoom="13">
         <MarkerCluster>
-          <Marker v-for="(item, i) in dataObject.data" :key="i" :options="{ position: { lat: parseFloat(item.latitude), lng:parseFloat(item.longitude)} }">
+          <Marker v-for="(item, i) in dataObject" :key="i" :options="{ position: { lat: parseFloat(item.lat), lng:parseFloat(item.lon)} }">
             <InfoWindow>
               <div id="content">
                 <div id="siteNotice"></div>
@@ -172,14 +183,14 @@
             </InfoWindow>
           </Marker>
         </MarkerCluster>
-      </GoogleMap>
+      </GoogleMap> -->
     </div>
   </div>
 </template>
         
 <script lang="ts">
 import { getAssetPath } from "@/core/helpers/assets";
-import { defineComponent, ref,onMounted ,computed} from "vue";
+import { defineComponent, ref,onMounted ,computed,watch} from "vue";
 import { v4 as uuidv4 } from "uuid";
 import { parserColumnValue } from "@/core/helpers/parser";
 
@@ -203,7 +214,9 @@ export default defineComponent({
       let number = Math.floor(Math.random() * 85) + 1;
       return number
     };
+    const mapRef = ref<InstanceType<typeof GoogleMap> | null>(null);
 
+// Center of the map
     const loading = ref(true)
     const loadingObject = ref(true)
     const textpagination = ref()
@@ -215,11 +228,7 @@ export default defineComponent({
 
     const router = useRouter();
     const idPaket = ref<any>(router.currentRoute.value.params.id)
-    const dataShown = ref<any>({data:
-      {
-        file_pengumuman_paket:{}
-      }
-    })
+    const dataShown = ref<any>([])
     const searchDataObject = ref<any>({
         "search": null,
         "filter_fields" : [
@@ -234,37 +243,8 @@ export default defineComponent({
         "page" : 1,
         "item_per_page" : 5
     })
-    const dataObject = ref<any>({})
 
-    // const dataShown = ref<any>({
-    //   uuid: uuidv4(),
-    //   nama_paket: 'Reklame Jalan Sudirman',
-    //   masa_sewa: '0 Tahun 90 Hari',
-    //   deskripsi: `A laoreet condimentum accumsan litora justo egestas dignissim et sem commodo, volutpat dui pellentesque aliquet arcu euismod sagittis sodales sociosqu, nisl dapibus mollis id porttitor tempus eget cum est. Pretium mollis turpis nulla proin arcu vestibulum facilisis fringilla, curae ac blandit eget gravida volutpat eros penatibus, faucibus natoque semper libero porta luctus taciti.Nullam cras euismod. Lorem ipsum dolor sit amet consectetur adipiscing elit tellus tempor curae, pulvinar hendrerit parturient ornare eu porttitor habitant dictumst. Magnis enim hac tempus per lacinia fusce eget venenatis libero suscipit aliquet blandit, tellus eleifend commodo dictum sollicitudin netus semper mauris natoque facilisis. A laoreet condimentum accumsan litora justo egestas dignissim et sem commodo, volutpat dui pellentesque aliquet arcu euismod sagittis sodales sociosqu, nisl dapibus mollis id porttitor tempus eget cum est. Pretium mollis turpis nulla proin arcu vestibulum facilisis fringilla, curae ac blandit eget gravida volutpat eros penatibus, faucibus natoque semper libero porta luctus taciti.Nullam cras euismod A laoreet condimentum accumsan litora justo egestas dignissim et sem commodo, volutpat dui pellentesque aliquet arcu euismod sagittis sodales sociosqu, nisl dapibus mollis id porttitor tempus eget cum est. Pretium mollis turpis nulla proin arcu vestibulum facilisis fringilla, curae ac blandit eget gravida volutpat eros penatibus, faucibus natoque semper libero porta luctus taciti.Nullam cras euismod. Lorem ipsum dolor sit amet consectetur adipiscing elit tellus tempor curae, pulvinar hendrerit parturient ornare  eu porttitor habitant dictumst. Magnis enim hac tempus per lacinia fusce eget venenatis libero suscipit aliquet blandit, tellus eleifend commodo dictum sollicitudin netus semper mauris natoque facilisis. A laoreet condimentum accumsan litora justo egestas dignissim et sem commodo, volutpat dui pellentesque aliquet arcu euismod sagittis sodales sociosqu, nisl dapibus mollis id porttitor tempus eget cum est. Pretium mollis turpis nulla proin arcu vestibulum facilisis fringilla, curae ac blandit eget gravida volutpat eros penatibus, faucibus natoque semper libero porta luctus taciti.Nullam cras euismod`,
-    //   nilai_batas_bawah: 1500000,
-    //   jumlah_objek: 23,
-    //   pic: "Nyoman Darma",
-    //   carousel_img: [
-    //     {
-    //       path: getAssetPath(`media/stock/900x600/${rndNumber()}.jpg`)
-    //     },
-    //     {
-    //       path: getAssetPath(`media/stock/900x600/${rndNumber()}.jpg`)
-    //     },
-    //     {
-    //       path: getAssetPath(`media/stock/900x600/${rndNumber()}.jpg`)
-    //     },
-    //     {
-    //       path: getAssetPath(`media/stock/900x600/${rndNumber()}.jpg`)
-    //     },
-    //   ],
-    //   details: {
-    //     'Nilai Batas Bawah': { text: parserColumnValue('numberNoFractionCurrency', 1000), icon: 'bi-cash', color: 'primary' },
-    //     'Masa Sewa': { text: '0 Tahun 20 Hari', icon: 'bi-hourglass-split', color: 'danger' },
-    //     'PIC': { text: 'Nyoman', icon: 'bi-whatsapp', color: 'success' },
-    //     'Jumlah Objek': { text: 90, icon: 'bi-projector-fill', color: 'info' },
-    //   }
-    // });
+    const dataObject = ref<any>([])
 
     const tableData = [
       {
@@ -307,19 +287,64 @@ export default defineComponent({
     onMounted(async() => {
         const load = await loadDataList()
         const loadObject = await loadDataObject()
-        if(load){
-          console.log(load)
-          dataShown.value = load
-          loading.value = false
-        }
-        if(loadObject){
-          dataObject.value = loadObject
-          console.log(dataObject.value)
-          loadingObject.value = false
-        }
-        
     })
 
+
+    // watch(
+    // () => mapRef.value?.map,
+    // (map) => {
+    //   loadMap(map)
+    // })
+
+    const loadMap = async (map) => {
+          const AdvancedMarkerElement = (google.maps as any).marker?.AdvancedMarkerElement;
+
+          // console.log('test',dataObject.value)
+          if (!map || !AdvancedMarkerElement) return;
+
+          const markers: any[] = [];
+
+          // setTimeout(() => {console.log('test',mapRef.value.map)},3000)
+         const getmap =  await dataObject.value.forEach((item, i) => {
+            const position = {
+              lat: parseFloat(item.lat),
+              lng: parseFloat(item.lon)
+            };
+
+            const marker = new AdvancedMarkerElement({
+              map,
+              position,
+              title: `Objek ${i + 1}`
+            });
+
+            const infoWindow = new google.maps.InfoWindow({
+              content: `
+                <div id="content">
+                  <div id="siteNotice"></div>
+                  <h1 id="firstHeading" class="ps-2 fs-4">Objek ${i+1}</h1>
+                  <div class="separator border-secondary my-2"></div>
+                  <div id="bodyContent" class="ps-2 pe-5 pb-5">
+                    <div class="d-flex flex-column gap-2">
+                      <div>Lokasi :${item.alamat} </div>
+                      <div>Jenis Sarpras : ${item.nama_jenis_sarpras }</div>
+                      <div>Jenis Reklame : ${item.nama_jenis_reklame }</div>
+                      <div>Jumlah Titik : ${item.jumlah_slot }</div>
+                      <div>Spesifikasi : ${item.spesifikasi_teknis }</div>
+                    </div>
+                  </div>
+                </div>
+              `
+            });
+            marker.addEventListener('click', () => {
+              // console.log('marker diklik:', marker);
+              infoWindow.open(map, marker);
+            });
+            markers.push(marker);
+            // console.log(marker)
+          });
+          // console.log(markers)
+        
+    }
 
     const loadDataList = async () => {
       return new Promise((resolve, reject) => {
@@ -336,6 +361,8 @@ export default defineComponent({
                   }
                 }
                 else{
+
+                  dataShown.value = resp.data.data
                   resApi = {
                     data: resp.data.data,
                     message: 'Data Ditemukan',
@@ -349,6 +376,8 @@ export default defineComponent({
                   status : 404
                 }
               }
+
+            loading.value = false
             resolve(resApi); 
           }).catch((err) => {
             
@@ -374,11 +403,13 @@ export default defineComponent({
                 else{
                   textpagination.value = 'Menampilkan ' + resp.data.record_information.record_shown + ' dari ' + resp.data.record_information.record_total + ' total data'
                   totalPagination.value = resp.data.record_information.record_total
+                  dataObject.value = resp.data.data
                   resApi = {
                     data: resp.data.data,
                     message: 'Data Ditemukan',
                     status : resp.status
                   };
+                  loadMap(mapRef.value?.map)
                 }
               } else {
                 resApi = {
@@ -387,6 +418,8 @@ export default defineComponent({
                   status : 404
                 }
               }
+          // console.log(dataObject.value)
+            loadingObject.value = false
             resolve(resApi); 
           }).catch((err) => {
           })
@@ -403,16 +436,17 @@ export default defineComponent({
     };
 
     const checkCenterMap = computed(() => {
-      if(dataObject.value.data){
+      // console.log(dataObject.value.lat)
+      if(dataObject.value){
         return {
-          lat:parseFloat(dataObject.value.data[0].latitude) || 0,
-          lng:parseFloat(dataObject.value.data[0].longitude) || 0
+          lat:parseFloat(dataObject.value.lat) || -6.200000,
+          lng:parseFloat(dataObject.value.lon) || 106.816666
         }
       }
       else{
         return {
-          lat:0,
-          lng:0
+          lat:-6.200000,
+          lng:106.816666
         }
       }
     })
@@ -445,6 +479,7 @@ export default defineComponent({
     return {
       getAssetPath,
       parserColumnValue,
+      mapRef,
       dataShown,
       dataObject,
       loading,

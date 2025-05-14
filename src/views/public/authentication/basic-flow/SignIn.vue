@@ -83,13 +83,13 @@ export default defineComponent({
     const refVFormData = ref<HTMLElement | any>();
     const loadingOnSubmit = ref<Boolean>(false);
     const formData = ref<any>({
-      npwp: '8765432187654321',
-      password: 'Admin@2024',
+      npwp: '590943825412000',
+      password: '54puJ@gat_pusdatin%',
     });
 
     const formDataVal = ref<any>({
-      npwp: '8765432187654321',
-      password: 'Admin@2024',
+      npwp: '590943825412000',
+      password: '54puJ@gat_pusdatin%',
       email_verified: false
     });
 
