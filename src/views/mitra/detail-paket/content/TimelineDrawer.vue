@@ -17,18 +17,19 @@
         </template>
         <div class="mt-0">
             <div class="timeline">           
-                <template v-for="(item, index) in dsTimeline" :key="item?.code">
-                    <div v-if="item.is_display_mitra === '1'" class="timeline-item" :class='hideshow(item,index)' :id="`timelineItem-${index}`">
+                <!-- {{ dsTimeline }} -->
+                <template v-for="(item, index) in dsTimeline" :key="item?.kode_timeline">
+                    <div class="timeline-item" :class='hideshow(item,index)' :id="`timelineItem-${index}`">
                         <div class="timeline-line w-20px"></div>
                         <div class="timeline-icon symbol symbol-circle symbol-20px me-4">
-                            <div class="symbol-label" :class="bgIconColor(item.ref_status,item)">
+                            <div class="symbol-label" :class="bgIconColor(item.status_paket_timeline,item)">
                                 <span class="pulse-ring"></span>
                             </div>
                         </div>
                         <div class="timeline-content mt-n4" :class="setClassTlContent(item)" @click="clickCurrentContent(item)" style="cursor: pointer;">
                             <div class="d-flex flex-wrap justify-content-between align-items-center">
                                 <div class="d-flex align-items-center">
-                                    <span class="fw-bold fs-7 text-capitalize">{{ item.nama ? item.nama : item.name
+                                    <span class="fw-bold fs-7 text-capitalize">{{ item.nama_timeline
                                     }}</span>
                                 </div>
                             </div>
@@ -41,12 +42,12 @@
                                     </div>
                                 </template>
                                 <div class="badge badge-sm border border-gray-300 p-2 text-capitalize"
-                                    :class="parserBadgeClass('refStatusMitraTimeline', item.ref_status)">{{
-                                        item.status_mitra_timeline == 'on_hold' ?  'On hold' : item.status_mitra_timeline }}</div>
+                                :class="parserBadgeClass('refStatusMitraTimeline', item.status_paket_timeline   )">{{
+                                        item.status_mitra_timeline == 'on_hold' ?  'On hold' : item.status_paket_timeline }}</div>
                             </div>
                             <div class="">
                                 <p class="text-gray-700 fs-8" style="text-align:justify;">{{
-                                    item.deskripsi_timeline }}</p>
+                                    item.deskripsi }}</p>
                             </div>
                         </div>
                     </div>
@@ -128,31 +129,30 @@ export default defineComponent({
         const scrollTarget = ref<HTMLElement | any>();
         const searchQuery = ref('');
         const doSearchTimeline = () => {
-            let data = props.timeline.filter(item => item.nama.toLowerCase().includes(searchQuery.value.toLowerCase()));
+            let data = props.timeline.filter(item => item.nama_timeline.toLowerCase().includes(searchQuery.value.toLowerCase()));
             dsTimeline.value = data
         };
 
         const bgIconColor = (status: any,item:any) => {
             let clsBg = '';
             // console.log(item)
-            if (status == 4 || status == '6') {
+            if (status == 'DONE') {
                 clsBg = 'bg-success';
-            } else if (status == 3 || status == 5) {
+            } else if (status == 'FAIL' ) {
                 clsBg = 'bg-danger';
-            } else if (status == 2 ) {
-                if(item.nama.includes('Pengumuman')){
-                    clsBg = 'bg-success';
-                }
-                else{
-                    clsBg = 'bg-primary';
-                }
+            } else if (status == 'OPEN' ) {
+                clsBg = 'bg-primary';
+            }
+            else if (status == 'WAIT' ) {
+                clsBg = 'bg-secondary';
             }
             return clsBg;
         }
 
         const checkindex = ()=>{
             let data = props.currentSet
-            let item = props.paketData.timeline.findIndex(item => item?.code === data?.code );
+            let item = props.timeline.findIndex(item => item?.kode_timeline === data?.kode_timeline );
+            // console.log(item)
             
             scrollToItem(item-1);
             
@@ -169,13 +169,13 @@ export default defineComponent({
         const setClassTlContent = (item: any) => {
             let cls = '';
             /* Check Router */
-            if (route.query.tlc == item.code) {
+            if (route.query.tlc == item.kode_timeline) {
                 if (item.ref_status > 1 ) {
                     cls += 'bg-light-warning';
                 }
             }
             /* Check Status */
-            if (['1', '11'].includes(item.ref_status)) {
+            if (['WAIT'].includes(item.status_paket_timeline)) {
                 cls += ' opacity-50';
             }else{
                 cls += ' hover-elevate-up';
@@ -189,9 +189,9 @@ export default defineComponent({
 
         const hideshow = (item:any,index)=>{
             setTimeout(() => {
-                if(['fail','canceled','direct_procurement'].includes(item.status_mitra_timeline)){
+                if(['FAIL'].includes(item.status_paket_timeline)){
                     // console.log(props.currentSet)
-                    if(item.kode !== props.currentSet.code){
+                    if(item.kode_timeline !== props.currentSet.kode_timeline){
                         const target = document.getElementById(`timelineItem-${index}`);
                         // console.log(document.getElementById(`timelineItem-${index}`))
                         if (target) {

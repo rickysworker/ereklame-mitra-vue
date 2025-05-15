@@ -55,21 +55,8 @@
                 <div class="container text-center col-5">
                       <el-carousel :interval="4000" height="150px" type='card'>
                         <el-carousel-item v-for="(item, index) in dataShown.data_cover" :key="index" style="height: 150px;border-radius: 10px;" >
-                          <!-- <div
-                              class="h-100 w-100 bgi-no-repeat bgi-size-cover bgi-position-center"
-                              :style="{ backgroundImage: `url(${item.url})` }"
-                              style="border-radius: 10px; position: relative;"
-                            >
-                                  <button
-                                    class="badge badge-light-primary btn-shadow ms-2 border-0"
-                                    style="margin-top: 120px;"
-                                    @click="viewMore()"
-                                  >
-                                    Perbesar Gambar &nbsp;<i class="fas fa-search-plus text-primary"></i>
-                                  </button>
-                            </div> -->
                             <ImageViewer
-                                                :image-src="item.url || getAssetPath(`media/cms-base/no-image.png`)" />
+                                :image-src="item.foto || getAssetPath(`media/cms-base/no-image.png`)" />
                         </el-carousel-item>
                       </el-carousel>
                 </div>
@@ -152,11 +139,11 @@
             
             <div class="align-content-center " style="text-align: center;">
               
-              <span class="fs-3 fw-bolder hover-text"> {{currentTlData?.name ? currentTlData?.name : currentTlData?.nama }}  </span><br><br>
+              <span class="fs-3 fw-bolder hover-text"> {{currentTlData?.nama_timeline }}  </span><br><br>
               
               <span class="badge badge-light-primary fs-6 px-9 mb-5" >{{ convertTime(currentTlData?.start_date) }} - {{ convertTime(currentTlData?.end_date) }}</span><br>
               
-              <span class="fs-7 fw-bolder text-white"> "{{currentTlData?.desc ? currentTlData.desc : currentTlData?.deskripsi_timeline }}"</span><br><br>
+              <span class="fs-7 fw-bolder text-white"> "{{currentTlData.deskripsi}}"</span><br><br>
             </div>
             <img :src="getAssetPath('media/illustrations/sigma-1/10.png')"  class="align-self-center" style="height: 140px;">
           </div>
@@ -177,8 +164,7 @@
           <el-tab-pane label="Object Reklame" name="first" >
             <div class="card mb-5">
               <div class="card-body">
-                
-                <el-table :data="dataObject.data" header-cell-class-name="bg-light-primary fs-6 text-uppercase" style="width: 100%"
+                <el-table :data="dataObject" header-cell-class-name="bg-light-primary fs-6 text-uppercase" style="width: 100%"
                   size="large" scrollbar-always-on>
                   <el-table-column prop="lokasi" label="Lokasi" width="250">
                     <template #default="scope">
@@ -190,7 +176,7 @@
                             popper-style="box-shadow: rgb(14 18 22 / 35%) 0px 10px 38px -10px, rgb(14 18 22 / 20%) 0px 10px 20px -15px; padding: 20px;"
                           >
                             <template #reference>
-                              <el-avatar :src="scope.row.file_foto_objek.url" style="border-radius: 0%;"/>
+                              <el-avatar :src="scope.row.foto_url" style="border-radius: 0%;"/>
                             </template>
                             <template #default>
                               <div
@@ -199,7 +185,7 @@
                               >
                                 <el-avatar
                                   :size="300"
-                                  :src="scope.row.file_foto_objek.url"
+                                  :src="scope.row.foto_url"
                                   style="margin-bottom: 8px;margin-left:25px;border-radius: 0%;"
                                 />
                               </div>
@@ -213,9 +199,9 @@
                             >{{ scope.row.nama_objek }}</a
                           >
                           <a class="text-info cursor-pointer text-hover-primary"
-                            :href="`http://maps.google.com?q=${parseFloat(scope.row.latitude)},${parseFloat(scope.row.longitude)}`" target="_blank">Lihat
+                            :href="`http://maps.google.com?q=${parseFloat(scope.row.lat)},${parseFloat(scope.row.lon)}`" target="_blank">Lihat
                             Map</a>
-                          <a :href='scope.row.file_foto_objek.url' download>Download Image</a>
+                          <a :href='scope.row.foto_url' download target="_blank">Download Image</a>
                         </div>
                       </div>
                     </template>
@@ -412,7 +398,7 @@ export default defineComponent({
         "item_per_page" : 5
     })
 
-    const dataObject = ref<any>({})
+    const dataObject = ref<any>([])
     const handleClick = (tab: TabsPaneContext, event: Event) => {
       // console.log(tab, event)
     }
@@ -430,18 +416,6 @@ export default defineComponent({
         const load = await loadDataList()
         const loadObject = await loadDataObject()
         let tl = await loadDataTimeLine()
-        if(load){
-        }
-        if(loadObject){
-          dataObject.value = loadObject
-          // console.log(dataObject.value)
-          loadingObject.value = false
-        }
-        if(tl){
-          timelineStore.value = tl
-          // console.log(timelineStore.value)
-          loading.value = false
-        }
         const revs = await loadRevisiLog()
       }
     })
@@ -540,6 +514,9 @@ export default defineComponent({
                   }
                 }
                 else{
+
+                  dataObject.value =  resp.data.data,
+                  // console.log(dataObject.value)
                   textpagination.value = 'Menampilkan ' + resp.data.record_information.record_shown + ' dari ' + resp.data.record_information.record_total + ' total data'
                   totalPagination.value = resp.data.record_information.record_total
                   resApi = {
@@ -555,6 +532,7 @@ export default defineComponent({
                   status : 404
                 }
               }
+              loadingObject.value = false
             resolve(resApi); 
           }).catch((err) => {
           })
@@ -583,7 +561,9 @@ export default defineComponent({
                     message: 'Data Ditemukan',
                     status : resp.status
                   };  
+                  timelineStore.value = resp.data.data
                 }
+          
               } else {
                 resApi = {
                   data: {},
@@ -591,6 +571,7 @@ export default defineComponent({
                   status : 404
                 }
               }
+              loading.value = false
               // console.log(currentTlData.value)
             resolve(resApi); 
           }).catch((err) => {

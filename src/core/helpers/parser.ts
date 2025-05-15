@@ -71,16 +71,16 @@ export const parserBadgeClass = (fname: fnameBadge, value: any, param: any = nul
     switch (fname) {
         
         case 'refStatusMitraTimeline':
-            if (value == 1) {
+            if (value == 'WAIT') {
                 toReturn = 'badge-secondary';
-            } else if (value == 2) {
+            } else if (value == 'OPEN') {
                 toReturn = 'badge-light-primary';
-            } else if (value == 3 || value == 5) {
+            } else if (value == 'FAIL' ) {
                 toReturn = 'badge-light-danger';
-            } else if (value == 4 || value == 6) {
+            } else if (value == 'DONE' ) {
                 toReturn = 'badge-light-success';
-            }else if ( value == 6) {
-                toReturn = 'badge-light-primary';
+            }else if ( value == 'SKIP') {
+                toReturn = 'badge-light-danger';
             }
             break
         case 'refStatusPaket':
