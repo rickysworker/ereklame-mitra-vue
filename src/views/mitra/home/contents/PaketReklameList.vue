@@ -44,7 +44,7 @@
                 </div>
                 <div class="overlay-layer bg-dark bg-opacity-25 align-items-center justify-content-center">
                   <div class="d-flex flex-grow-1 flex-center py-5">
-                    <router-link :to="`/paket-reklame/show/${item.id}`">
+                    <router-link :to="`/paket-reklame/show/${item.guid_paket}`">
                       <span class="btn btn-light-primary btn-shadow ms-2">Detail Paket</span>
                     </router-link>
                   </div>
