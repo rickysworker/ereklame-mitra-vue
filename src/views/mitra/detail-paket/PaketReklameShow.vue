@@ -285,7 +285,7 @@
         <TimelineDrawer :paket-data="dataShown" :visible="Boolean(drawerVisible)" :timeline="timelineStore"
             @drawer-close="drawerVisible = false" @current-tl="getCurrentTL" :current-set="currentTlData"/>
     </template>
-    <div v-loading="loading" class="card">
+    <div  class="card">
       <paketRekomendReklame :id="idPaket" >
 
       </paketRekomendReklame>

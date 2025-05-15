@@ -23,18 +23,18 @@
                 <div class="ribbon ribbon-end ribbon-clip " >
                   <div class="ribbon-label fs-7 text-dark" style="margin-top: 15px;" >
                     <i class="bi bi-stopwatch-fill fs-3 me-2 text-danger"></i>
-                    {{ convertTime(item.all_timeline[0].start_date) }} - {{ convertTime(item.all_timeline[0].end_date) }}
+                    {{ convertTime(item.start_date) }} - {{ convertTime(item.end_date) }}
                     <span class="ribbon-inner bg-light-warning"></span>
                   </div>
                 </div>
                 <div class="card card-rounded-top shadow-sm h-100 hover-elevate-up">
                   <div class="p-0 overlay overflow-hidden">
                     <div class="overlay-wrapper">
-                      <img :src="item.cover.url" alt="" class="w-100 rounded h-200px" style="object-fit: cover;" />
+                      <img :src="item.cover" alt="" class="w-100 rounded h-200px" style="object-fit: cover;" />
                     </div>
                     <div class="overlay-layer bg-dark bg-opacity-25 align-items-center justify-content-center">
                       <div class="d-flex flex-grow-1 flex-center py-5">
-                        <router-link :to="`/paket-reklame/show/${item.id}`" @click.native="refreshRoute(item.id)" >
+                        <router-link :to="`/paket-reklame/show/${item.guid_paket}`" @click.native="refreshRoute(item.guid_paket)" >
                           <span class="btn btn-light-primary btn-shadow ms-2" >Detail Paket</span>
                         </router-link>
                       </div>
@@ -42,7 +42,7 @@
                   </div>
                   <div class="card-body p-5 d-flex flex-column" >
                     <div class="text-truncate mb-5">
-                      <label class="fs-7 fs-lg-2 fw-bolder text-dark">{{ truncatedWords(item.nama_paket) }}</label>
+                      <label class="fs-7 fs-lg-2 fw-bolder text-dark">{{ item.nama_paket }}</label>
                     </div>
                     <!-- <div class="fs-6">
                         {{ truncatedWords(item.deskripsi_paket)}}
@@ -116,12 +116,12 @@ export default defineComponent({
            "page" : 1,
            "filter_fields" : [
              {
-               "field_name" : "ref_status",
+               "field_name" : "status",
                "operator":"=",
-               "value" : 2 // 1,2,3,4
+               "value" : 'OPEN' // 1,2,3,4
              },
              {
-               "field_name" : "id",
+               "field_name" : "guid_paket",
                "operator":"<>",
                "value" : props?.id // 1,2,3,4
              },
@@ -137,17 +137,6 @@ export default defineComponent({
       let dataLoad 
       // loadRecomend.value = true
       dataLoad = await loadDataReklame()
-      if(dataLoad?.data.length > 0){
-        items.value = dataLoad.data
-        loadRecomend.value = false
-        statusexistrec.value = true
-        // console.log(dataLoad?.data)
-        // console.log(items.value)
-      }
-      else{
-        loadRecomend.value = false
-        statusexistrec.value = false
-      }
       // console.log(loadRecomend.value)
 
     })
@@ -160,7 +149,7 @@ export default defineComponent({
     const loadDataReklame = async () => {
       return new Promise((resolve, reject) => {
         setTimeout(() => {
-          ApiService.post('/paket-reklame/list', sendData.value   ).then((resp) => {
+          ApiService.post('/paket-reklame/list-published', sendData.value   ).then((resp) => {
             // console.log('bmd',resp.data)
             let resApi = {};
               if (resp.status === 200) {
@@ -172,12 +161,16 @@ export default defineComponent({
                   }
                 }
                 else{
+                  items.value = resp.data.data
                   resApi = {
                     data: resp.data.data,
                     message: 'Data Ditemukan',
                     status : resp.status
                   };
                 }
+                
+                loadRecomend.value = false
+                statusexistrec.value = true
               } else {
                 resApi = {
                   data: {},
