@@ -1,6 +1,6 @@
 <template >
   <div ref="scroll_target">
-    <!-- <pre>{{ dataShown.data }}</pre> -->
+    <!-- <pre>{{ currentTlData }}</pre> -->
     <div :class="['header', { 'header--sticky': isSticky }]" :hidden="hideSticky" >
       <div class="d-flex flex-row justify-content-between">
         <div class="flex-warp">
@@ -77,7 +77,10 @@
             </el-tab-pane>
             <el-tab-pane label="Deskripsi" name="second">
               <div class="container fs-6 overflow-auto text-muted my-2 mx-2 p-2" >
-              <p class="fs-6 fs-md-6">{{ dataShown.deskripsi_paket }}</p></div>
+
+                <div class="fs-7 fs-md-6" v-html="dataShown.deskripsi"></div>
+              <!-- <p class="fs-6 fs-md-6">{{ dataShown.deskripsi_paket }}</p> -->
+            </div>
             </el-tab-pane>
             <el-tab-pane v-if="loadRevisi" name="third" style="color: red !important;">
               <template #label>
@@ -285,7 +288,7 @@
         <TimelineDrawer :paket-data="dataShown" :visible="Boolean(drawerVisible)" :timeline="timelineStore"
             @drawer-close="drawerVisible = false" @current-tl="getCurrentTL" :current-set="currentTlData"/>
     </template>
-    <div  class="card">
+    <div v-loading="loading" class="card">
       <paketRekomendReklame :id="idPaket" >
 
       </paketRekomendReklame>
@@ -428,10 +431,6 @@ export default defineComponent({
         const loadObject = await loadDataObject()
         let tl = await loadDataTimeLine()
         if(load){
-          dataShown.value = load
-          loading.value = false
-          // let item = dataShown.value?.current_timeline[0]
-          window.addEventListener('scroll', handleScroll)
         }
         if(loadObject){
           dataObject.value = loadObject
@@ -491,15 +490,17 @@ export default defineComponent({
                   }
                 }
                 else{
-                  let dataShown = resp.data.data
+                  let dataShowns = resp.data.data
                   // console.log(dataShown)
-                  nilaiBatasBawah_number.value = parseFloat(dataShown.nilai_batas_bawah)
-                  nilaiBatasBawah.value = parserColumnValue('numberNoFractionCurrency', dataShown.nilai_batas_bawah)
+                  nilaiBatasBawah_number.value = parseFloat(dataShowns.nilai_batas_bawah)
+                  nilaiBatasBawah.value = parserColumnValue('numberNoFractionCurrency', dataShowns.nilai_batas_bawah)
                   resApi = {
                     data: resp.data.data,
                     message: 'Data Ditemukan',
                     status : resp.status
                   };
+
+                  dataShown.value = resp.data.data
                 }
               } 
               else {
@@ -512,6 +513,10 @@ export default defineComponent({
                 
                 route.push("reklame-list")
               }
+              loading.value = false
+              // console.log(dataShown.value)
+              // let item = dataShown.value?.current_timeline[0]
+              window.addEventListener('scroll', handleScroll)
               resolve(resp.data.data); 
           }).catch((err) => {
             
@@ -586,6 +591,7 @@ export default defineComponent({
                   status : 404
                 }
               }
+              // console.log(currentTlData.value)
             resolve(resApi); 
           }).catch((err) => {
             ElNotification({ title: 'Error', message: err.response.data.message, type: 'error', duration: 2500, })
@@ -805,8 +811,7 @@ export default defineComponent({
 
     const getStatusItemDaftar = (item) => {
       // console.log(item)
-      currentTlData.value.ref_status = '4'
-      currentTlData.value.status_mitra_timeline = item
+      currentTlData.value.status_paket_timeline = 'FAIL'
     }
     const getCurrentTL = (item) =>  {
       currentTlData.value = item

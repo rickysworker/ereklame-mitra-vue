@@ -2,7 +2,7 @@
   <!--begin::Timeline item-->
       <div v-if="penyampaianDokumenStatus">
         <div class="overflow-auto">
-          <div v-if="(!status && !statusDone ) || (!status && statusDone )" class="notice d-flex bg-light-info rounded border-secondary border w-100 flex-shrink-0 p-2"  >
+          <div v-if="!status && !statusDone " class="notice d-flex bg-light-info rounded border-secondary border w-100 flex-shrink-0 p-2"  >
             <span class="svg-icon svg-icon-2tx svg-icon-danger me-4">
               <inline-svg
                 :src="getAssetPath('media/icons/duotune/arrows/arr011.svg')"
@@ -1836,21 +1836,22 @@ export default defineComponent({
             let numberbatasbawah = props.batas_bawah_number ? props.batas_bawah_number * 20 / 100 : 0
             nilaiBatasBawah_number.value =parserColumnValue('numberNoFractionCurrency', numberbatasbawah) 
             let data = props.current_timeline ? props.current_timeline : {}
-            if(data){
+            
               status.value = false
               statusDone.value = false
               timelines_process.value = data
               let today = new Date()
-              let kode = data.code ? data.code : data.kode ? data.kode : ''
-              let statusTL = data.label_status ? data.label_status : data.status_mitra_timeline ? data.status_mitra_timeline : ''
+              let kode = data.kode_timeline
+              let statusTL = data.status_paket_timeline
               statusTL = statusTL === 'canceled' ? 'fail' : statusTL
               statusTimeline.value = statusTL
               let start_date = data ? new Date(data.start_date) : null
-              // console.log(statusTL)
+              // console.log(status.value,statusDone.value)
+              penyampaianDokumenStatus.value = true
               if (statusTL === 'wait') {
                 status.value = false;
               } 
-              else {
+              else if(kode) {
                   status.value = true;
               }
               if(statusTL === 'done'){
@@ -2183,7 +2184,7 @@ export default defineComponent({
                 rejectedStatus.value = false
                 getPembahasanPKS()
               }
-            }
+            
             if(dataUser.value.jenis_penyelenggara === 'biro-reklame'){
               formLabel.value = [
                 {label: '1. Form Pernyataan Administrasi',value:'persyaratan_administrasi'},

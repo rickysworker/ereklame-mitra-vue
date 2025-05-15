@@ -519,9 +519,9 @@ export default defineComponent({
           timelines_process.value = data
           let today = new Date()
           let tanggal_awal = data ? new Date(data.start_date) : null
-          let kode = data.code ? data.code : data.kode ? data.kode : ''
+          let kode = data.kode_timeline
           
-          let statusTL = data.label_status ? data.label_status : data.status_mitra_timeline ? data.status_mitra_timeline : ''
+          let statusTL = data.status_paket_timeline
           
           statusTL = statusTL === 'canceled' ? 'fail' : statusTL
           if (statusTL === 'wait') {
