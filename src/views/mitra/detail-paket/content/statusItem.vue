@@ -1842,22 +1842,22 @@ export default defineComponent({
               timelines_process.value = data
               let today = new Date()
               let kode = data.kode_timeline
-              let statusTL = data.status_paket_timeline
-              statusTL = statusTL === 'canceled' ? 'fail' : statusTL
+              let statusTL = data.status_paket_mitra_timeline
+              statusTL = statusTL === 'canceled' ? 'FAIL' : statusTL
               statusTimeline.value = statusTL
               let start_date = data ? new Date(data.start_date) : null
               // console.log(status.value,statusDone.value)
               penyampaianDokumenStatus.value = true
-              if (statusTL === 'wait') {
+              if (statusTL === 'WAIT') {
                 status.value = false;
               } 
               else if(kode) {
                   status.value = true;
               }
-              if(statusTL === 'done'){
+              if(statusTL === 'DONE'){
                 statusDone.value = true
               }
-              if(statusTL === 'fail' ){
+              if(statusTL === 'FAIL' ){
                 rejectedStatus.value = true
                 penyampaianDokumenStatus.value = false
                 verifDokKualifStatus.value = false
@@ -1874,7 +1874,7 @@ export default defineComponent({
                 verifPelunasanStatus.value = false
                 PKSStatus.value = false
               }
-              if(kode === 'penyampaian-dok-persyaratan' && statusTL !== 'fail' ){
+              if(kode === 'penyampaian-dok-persyaratan' && statusTL !== 'FAIL' ){
                 penyampaianDokumenStatus.value = true
                 pengumumanVerifikasiStatus.value = false
                 verifDokKualifStatus.value = false
@@ -1893,7 +1893,7 @@ export default defineComponent({
                 acceptedStatus.value = false
                 rejectedStatus.value = false
               }
-              else if(kode === 'verif-dok-persyaratan' && statusTL !== 'fail'  ){
+              else if(kode === 'verif-dok-persyaratan' && statusTL !== 'FAIL'  ){
                 penyampaianDokumenStatus.value = false
                 verifDokKualifStatus.value = true
                 pengumumanVerifikasiStatus.value = false
@@ -1912,7 +1912,7 @@ export default defineComponent({
                 acceptedStatus.value = false
                 rejectedStatus.value = false
               }
-              else if(kode === 'pengumuman-dok-persyaratan' && statusTL !== 'fail'  ){
+              else if(kode === 'pengumuman-dok-persyaratan' && statusTL !== 'FAIL'  ){
                 penyampaianDokumenStatus.value = false
                 verifDokKualifStatus.value = false
                 pengumumanVerifikasiStatus.value = true
@@ -1932,7 +1932,7 @@ export default defineComponent({
                 rejectedStatus.value = false
                 getAanwijzingInfo()
               }
-              else if(kode === 'aanwijzing' && statusTL !== 'fail'  ){
+              else if(kode === 'aanwijzing' && statusTL !== 'FAIL'  ){
                 penyampaianDokumenStatus.value = false
                 pengumumanVerifikasiStatus.value = false
                 verifDokKualifStatus.value = false
@@ -1953,7 +1953,7 @@ export default defineComponent({
                 getAanwijzingInfo()
                 getKondisiExisting()
               }
-              else if(kode === 'tinjau-kondisi-existing' && statusTL !== 'fail'  ){
+              else if(kode === 'tinjau-kondisi-existing' && statusTL !== 'FAIL'  ){
                 penyampaianDokumenStatus.value = false
                 verifDokKualifStatus.value = false
                 pengumumanVerifikasiStatus.value = false
@@ -1973,7 +1973,7 @@ export default defineComponent({
                 rejectedStatus.value = false
                 getKondisiExisting()
               }
-              else if(kode === 'pembayaran-jaminan' && statusTL !== 'fail'  ){
+              else if(kode === 'pembayaran-jaminan' && statusTL !== 'FAIL'  ){
                 penyampaianDokumenStatus.value = false
                 verifDokKualifStatus.value = false
                 pengumumanVerifikasiStatus.value = false
@@ -1992,7 +1992,7 @@ export default defineComponent({
                 acceptedStatus.value = false
                 rejectedStatus.value = false
               }
-              else if(kode === 'verif-pembayaran-jaminan' && statusTL !== 'fail'  ){
+              else if(kode === 'verif-pembayaran-jaminan' && statusTL !== 'FAIL'  ){
                 penyampaianDokumenStatus.value = false
                 verifDokKualifStatus.value = false
                 pengumumanVerifikasiStatus.value = false
@@ -2011,7 +2011,7 @@ export default defineComponent({
                 acceptedStatus.value = false
                 rejectedStatus.value = false
               }
-              else if(kode === 'pengumuman-mitra-tahap-penawaran' && statusTL !== 'fail'  ){
+              else if(kode === 'pengumuman-mitra-tahap-penawaran' && statusTL !== 'FAIL'  ){
                 penyampaianDokumenStatus.value = false
                 verifDokKualifStatus.value = false
                 pengumumanVerifikasiStatus.value = false
@@ -2030,7 +2030,7 @@ export default defineComponent({
                 acceptedStatus.value = false
                 rejectedStatus.value = false
               }
-              else if(kode === 'pengembalian-jaminan' && statusTL !== 'fail'  ){
+              else if(kode === 'pengembalian-jaminan' && statusTL !== 'FAIL'  ){
                 penyampaianDokumenStatus.value = false
                 verifDokKualifStatus.value = false
                 pengumumanVerifikasiStatus.value = false
@@ -2050,7 +2050,7 @@ export default defineComponent({
                 acceptedStatus.value = false
                 rejectedStatus.value = false
               }
-              else if(kode === 'submit-dokumen-penawaran' && statusTL !== 'fail'  ){
+              else if(kode === 'submit-dokumen-penawaran' && statusTL !== 'FAIL'  ){
                 penyampaianDokumenStatus.value = false
                 verifDokKualifStatus.value = false
                 pengumumanVerifikasiStatus.value = false
@@ -2069,7 +2069,7 @@ export default defineComponent({
                 acceptedStatus.value = false
                 rejectedStatus.value = false
               }
-              else if(kode === 'open-dokumen-penawaran' && statusTL !== 'fail'  ){
+              else if(kode === 'open-dokumen-penawaran' && statusTL !== 'FAIL'  ){
                 penyampaianDokumenStatus.value = false
                 verifDokKualifStatus.value = false
                 pengumumanVerifikasiStatus.value = false
@@ -2088,7 +2088,7 @@ export default defineComponent({
                 acceptedStatus.value = false
                 rejectedStatus.value = false
               }
-              else if(kode === 'penetapan-mitra-pemenang' && statusTL !== 'fail'  ){
+              else if(kode === 'penetapan-mitra-pemenang' && statusTL !== 'FAIL'  ){
                 penyampaianDokumenStatus.value = false
                 verifDokKualifStatus.value = false
                 pengumumanVerifikasiStatus.value = false
@@ -2107,7 +2107,7 @@ export default defineComponent({
                 rejectedStatus.value = false
                 getSKPenetapan()
               }
-              else if(kode === 'pengembalian-jaminan-penawaran' && statusTL !== 'fail'  ){
+              else if(kode === 'pengembalian-jaminan-penawaran' && statusTL !== 'FAIL'  ){
                 penyampaianDokumenStatus.value = false
                 verifDokKualifStatus.value = false
                 pengumumanVerifikasiStatus.value = false
@@ -2125,7 +2125,7 @@ export default defineComponent({
                 acceptedStatus.value = false
                 rejectedStatus.value = false
               }
-              else if(kode === 'pelunasan' && statusTL !== 'fail' ){
+              else if(kode === 'pelunasan' && statusTL !== 'FAIL' ){
                 penyampaianDokumenStatus.value = false
                 verifDokKualifStatus.value = false
                 pengumumanVerifikasiStatus.value = false
@@ -2145,7 +2145,7 @@ export default defineComponent({
                 rejectedStatus.value = false
                 getDataPenawaran()
               }
-              else if(kode === 'verif-pelunasan' && statusTL !== 'fail' ){
+              else if(kode === 'verif-pelunasan' && statusTL !== 'FAIL' ){
                 penyampaianDokumenStatus.value = false
                 verifDokKualifStatus.value = false
                 pengumumanVerifikasiStatus.value = false
@@ -2164,7 +2164,7 @@ export default defineComponent({
                 acceptedStatus.value = false
                 rejectedStatus.value = false
               }
-              else if(kode === 'pembahasan-pks' && statusTL !== 'fail'  ){
+              else if(kode === 'pembahasan-pks' && statusTL !== 'FAIL'  ){
                 penyampaianDokumenStatus.value = false
                 verifDokKualifStatus.value = false
                 pengumumanVerifikasiStatus.value = false

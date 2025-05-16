@@ -712,20 +712,20 @@ export default defineComponent({
           let tanggal_awal = data ? new Date(data.start_date) : null;
           let kode = data.kode_timeline;
 
-          let statusTL = data.status_paket_timeline;
+          let statusTL = data.status_paket_mitra_timeline;
 
-          statusTL = statusTL === "canceled" ? "fail" : statusTL;
-          if (statusTL === "wait") {
+          statusTL = statusTL === "canceled" ? "FAIL" : statusTL;
+          if (statusTL === "WAIT") {
             status.value = false;
           } else {
             status.value = true;
           }
-          if (statusTL === "done") {
+          if (statusTL === "DONE") {
             statusDone.value = true;
           } else {
             statusDone.value = false;
           }
-          if (statusTL === "fail") {
+          if (statusTL === "FAIL") {
             penyampaianDokumenStatus.value = false;
             pengumumanVerifikasiStatus.value = false;
             verifDokKualifStatus.value = false;
@@ -745,7 +745,7 @@ export default defineComponent({
             acceptedStatus.value = false;
             rejectedStatus.value = true;
           }
-          if (kode === "penyampaian-dok-persyaratan" && statusTL !== "fail") {
+          if (kode === "penyampaian-dok-persyaratan" && statusTL !== "FAIL") {
             penyampaianDokumenStatus.value = true;
             pengumumanVerifikasiStatus.value = false;
             verifDokKualifStatus.value = false;
@@ -763,7 +763,7 @@ export default defineComponent({
             PKSStatus.value = false;
             acceptedStatus.value = false;
             rejectedStatus.value = false;
-          } else if (kode === "verif-dok-persyaratan" && statusTL !== "fail") {
+          } else if (kode === "verif-dok-persyaratan" && statusTL !== "FAIL") {
             penyampaianDokumenStatus.value = false;
             verifDokKualifStatus.value = true;
             pengumumanVerifikasiStatus.value = false;
@@ -784,7 +784,7 @@ export default defineComponent({
             rejectedStatus.value = false;
           } else if (
             kode === "pengumuman-dok-persyaratan" &&
-            statusTL !== "fail"
+            statusTL !== "FAIL"
           ) {
             penyampaianDokumenStatus.value = false;
             verifDokKualifStatus.value = false;
@@ -804,7 +804,7 @@ export default defineComponent({
             PKSStatus.value = false;
             acceptedStatus.value = false;
             rejectedStatus.value = false;
-          } else if (kode === "aanwijzing" && statusTL !== "fail") {
+          } else if (kode === "aanwijzing" && statusTL !== "FAIL") {
             penyampaianDokumenStatus.value = false;
             pengumumanVerifikasiStatus.value = false;
             verifDokKualifStatus.value = false;
@@ -825,7 +825,7 @@ export default defineComponent({
             rejectedStatus.value = false;
           } else if (
             kode === "tinjau-kondisi-existing" &&
-            statusTL !== "fail"
+            statusTL !== "FAIL"
           ) {
             penyampaianDokumenStatus.value = false;
             verifDokKualifStatus.value = false;
@@ -845,7 +845,7 @@ export default defineComponent({
             PKSStatus.value = false;
             acceptedStatus.value = false;
             rejectedStatus.value = false;
-          } else if (kode === "pembayaran-jaminan" && statusTL !== "fail") {
+          } else if (kode === "pembayaran-jaminan" && statusTL !== "FAIL") {
             penyampaianDokumenStatus.value = false;
             verifDokKualifStatus.value = false;
             pengumumanVerifikasiStatus.value = false;
@@ -866,7 +866,7 @@ export default defineComponent({
             rejectedStatus.value = false;
           } else if (
             kode === "verif-pembayaran-jaminan" &&
-            statusTL !== "fail"
+            statusTL !== "FAIL"
           ) {
             penyampaianDokumenStatus.value = false;
             verifDokKualifStatus.value = false;
@@ -888,7 +888,7 @@ export default defineComponent({
             rejectedStatus.value = false;
           } else if (
             kode === "pengumuman-mitra-tahap-penawaran" &&
-            statusTL !== "fail"
+            statusTL !== "FAIL"
           ) {
             penyampaianDokumenStatus.value = false;
             verifDokKualifStatus.value = false;
@@ -908,7 +908,7 @@ export default defineComponent({
             PKSStatus.value = false;
             acceptedStatus.value = false;
             rejectedStatus.value = false;
-          } else if (kode === "pengembalian-jaminan" && statusTL !== "fail") {
+          } else if (kode === "pengembalian-jaminan" && statusTL !== "FAIL") {
             penyampaianDokumenStatus.value = false;
             verifDokKualifStatus.value = false;
             pengumumanVerifikasiStatus.value = false;
@@ -929,7 +929,7 @@ export default defineComponent({
             rejectedStatus.value = false;
           } else if (
             kode === "submit-dokumen-penawaran" &&
-            statusTL !== "fail"
+            statusTL !== "FAIL"
           ) {
             penyampaianDokumenStatus.value = false;
             verifDokKualifStatus.value = false;
@@ -949,7 +949,7 @@ export default defineComponent({
             PKSStatus.value = false;
             acceptedStatus.value = false;
             rejectedStatus.value = false;
-          } else if (kode === "open-dokumen-penawaran" && statusTL !== "fail") {
+          } else if (kode === "open-dokumen-penawaran" && statusTL !== "FAIL") {
             penyampaianDokumenStatus.value = false;
             verifDokKualifStatus.value = false;
             pengumumanVerifikasiStatus.value = false;
@@ -970,7 +970,7 @@ export default defineComponent({
             rejectedStatus.value = false;
           } else if (
             kode === "pengembalian-jaminan-penawaran" &&
-            statusTL !== "fail"
+            statusTL !== "FAIL"
           ) {
             penyampaianDokumenStatus.value = false;
             verifDokKualifStatus.value = false;
@@ -991,7 +991,7 @@ export default defineComponent({
             rejectedStatus.value = false;
           } else if (
             kode === "penetapan-mitra-pemenang" &&
-            statusTL !== "fail"
+            statusTL !== "FAIL"
           ) {
             penyampaianDokumenStatus.value = false;
             verifDokKualifStatus.value = false;
@@ -1011,7 +1011,7 @@ export default defineComponent({
             PKSStatus.value = false;
             acceptedStatus.value = false;
             rejectedStatus.value = false;
-          } else if (kode === "pelunasan" && statusTL !== "fail") {
+          } else if (kode === "pelunasan" && statusTL !== "FAIL") {
             penyampaianDokumenStatus.value = false;
             verifDokKualifStatus.value = false;
             pengumumanVerifikasiStatus.value = false;
@@ -1030,7 +1030,7 @@ export default defineComponent({
             PKSStatus.value = false;
             acceptedStatus.value = false;
             rejectedStatus.value = false;
-          } else if (kode === "verif-pelunasan" && statusTL !== "fail") {
+          } else if (kode === "verif-pelunasan" && statusTL !== "FAIL") {
             penyampaianDokumenStatus.value = false;
             verifDokKualifStatus.value = false;
             pengumumanVerifikasiStatus.value = false;
@@ -1049,7 +1049,7 @@ export default defineComponent({
             PKSStatus.value = false;
             acceptedStatus.value = false;
             rejectedStatus.value = false;
-          } else if (kode === "pembahasan-pks" && statusTL !== "fail") {
+          } else if (kode === "pembahasan-pks" && statusTL !== "FAIL") {
             penyampaianDokumenStatus.value = false;
             verifDokKualifStatus.value = false;
             pengumumanVerifikasiStatus.value = false;

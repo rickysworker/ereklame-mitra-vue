@@ -980,7 +980,7 @@ export default defineComponent({
 
     const getStatusItemDaftar = (item) => {
       // console.log(item)
-      currentTlData.value.status_paket_timeline = "FAIL";
+      currentTlData.value.status_paket_mitra_timeline = "FAIL";
     };
     const getCurrentTL = (item) => {
       currentTlData.value = item;

@@ -22,7 +22,7 @@
                     <div class="timeline-item" :class='hideshow(item,index)' :id="`timelineItem-${index}`">
                         <div class="timeline-line w-20px"></div>
                         <div class="timeline-icon symbol symbol-circle symbol-20px me-4">
-                            <div class="symbol-label" :class="bgIconColor(item.status_paket_timeline,item)">
+                            <div class="symbol-label" :class="bgIconColor(item.status_paket_mitra_timeline,item)">
                                 <span class="pulse-ring"></span>
                             </div>
                         </div>
@@ -42,8 +42,8 @@
                                     </div>
                                 </template>
                                 <div class="badge badge-sm border border-gray-300 p-2 text-capitalize"
-                                :class="parserBadgeClass('refStatusMitraTimeline', item.status_paket_timeline   )">{{
-                                        item.status_mitra_timeline == 'on_hold' ?  'On hold' : item.status_paket_timeline }}</div>
+                                :class="parserBadgeClass('refStatusMitraTimeline', item.status_paket_mitra_timeline   )">{{
+                                        item.status_mitra_timeline == 'on_hold' ?  'On hold' : item.status_paket_mitra_timeline }}</div>
                             </div>
                             <div class="">
                                 <p class="text-gray-700 fs-8" style="text-align:justify;">{{
@@ -175,7 +175,7 @@ export default defineComponent({
                 }
             }
             /* Check Status */
-            if (['WAIT'].includes(item.status_paket_timeline)) {
+            if (['WAIT'].includes(item.status_paket_mitra_timeline)) {
                 cls += ' opacity-50';
             }else{
                 cls += ' hover-elevate-up';
@@ -189,7 +189,7 @@ export default defineComponent({
 
         const hideshow = (item:any,index)=>{
             setTimeout(() => {
-                if(['FAIL'].includes(item.status_paket_timeline)){
+                if(['FAIL'].includes(item.status_paket_mitra_timeline)){
                     // console.log(props.currentSet)
                     if(item.kode_timeline !== props.currentSet.kode_timeline){
                         const target = document.getElementById(`timelineItem-${index}`);
