@@ -590,7 +590,7 @@ export default defineComponent({
         let tl = await loadDataTimeLine();
 
         // revisi ga kepake/belum di komponen ini
-        // const revs = await loadRevisiLog();
+        const revs = await loadRevisiLog();
       }
     });
 
