@@ -1339,14 +1339,17 @@ Pengumuman Pemenang Pemilihan Mitra Sewa Titik Reklame sudah dapat diunduh.</lab
     <el-dialog v-model="popUpDialogCekDokumen" title="Dokumen Penyampaian" class="fw-bolder" top="7vh" width="80%" :close-on-click-modal=false >
       <div class="p-5 border-top border-bottom border-secondary">
         <div v-for="(item, i) in formLabel" class="d-flex flex-column flex-lg-row">
+          <div class="my-5">
+            <span class="fw-bolder" > {{ i + 1 }}.</span>
+          </div>
           <div class="my-5 w-100 w-lg-500px">
-            <span class="fw-bolder" > {{ item.label }} </span>
+              <span class="fw-bolder " > {{ item.title }} </span>
           </div>
           <div class="my-5">
             <span class="fw-bolder" > : </span>
           </div>
           <div v-loading='loadingDocument' class="my-5">
-            <a v-if="item.file_name" :href="item.url" download> &nbsp; {{ truncatedWordsDoc(item.file_name) }} </a>
+            <a v-if="item.file.file_name" :href="item.file.url" download> &nbsp; {{ truncatedWordsDoc(item.file.file_name) }} </a>
             <a v-else class="badge badge-light-warning text-danger fw-bold fs-6">Dokumen tidak ditemukan</a>
             <!-- <pre>{{ formLabel }}</pre> -->
           </div>
@@ -2185,54 +2188,55 @@ export default defineComponent({
                 getPembahasanPKS()
               }
             
-            if(dataUser.value.jenis_penyelenggara === 'biro-reklame'){
-              formLabel.value = [
-                {label: '1. Form Pernyataan Administrasi',value:'persyaratan_administrasi'},
-                {label: '2. Akta Pendirian', value:'no_akta_pendirian'},
-                {label: '3. Nomor Induk Berusaha (NIB)', value:'no_induk_usaha'},
-                {label: '4. Nomor Pokok Wajib Pajak (NPWP)', value:'no_npwp'},
-                {label: '5. Izin Pelaku Teknis Bangunan (IPTB) - Minimal gol. B', value:'IPTB'},
-                {label: '6. Surat Izin Usaha Jasa Konstruksi (SIUJK)', value:'SIUJK'},
-                {label: '7. Nomor Pokok Wajib Pajak Reklame Daerah (NPWPD)', value:'NPWPD'},
-                {label: '8. Rekening Atas Nama Perusahaan', value:'rekening_usaha'},
-                {label: '9. Surat Pernyataan Peserta', value:'pernyataan_peserta'},
-            ]
-            }
-            else if (dataUser.value.jenis_penyelenggara === 'pemilik-reklame' && dataUser.value.jenis_entitas === 'corporate'){
-              formLabel.value = [
-                {label: '1. Form Pernyataan Administrasi',value:'persyaratan_administrasi'},
-                {label: '2. Akta Pendirian',value:'no_akta_pendirian'},
-                {label: '3. Nomor Induk Berusaha (NIB)',value:'no_induk_usaha'},
-                {label: '4. Nomor Pokok Wajib Pajak (NPWP)',value:'no_npwp'},
-                {label: '5. Identitas diri Direksi (KTP/SIM/PASPOR) / yang dikuasakan',value:'ktp'},
-                {label: '6. Surat kuasa jika dikuasakan',value:'surat_kuasa'},
-                {label: '7. Surat Pernyataan Peserta',value:'pernyataan_peserta'},
-              ]
-            }
-            else if (dataUser.value.jenis_penyelenggara === 'pemilik-reklame' && dataUser.value.jenis_entitas === 'personal'){
-              formLabel.value = [
-                {label: '1. Form Pernyataan Administrasi',value:'persyaratan_administrasi'},
-                {label: '2. KTP/SIM/PASPOR atau yang dikuasakan',value:'ktp'},
-                {label: '3. Surat kuasa pengurusan - jika dikuasakan',value:'surat_kuasa'},
-                {label: '4. Izin Pelaku Teknis Bangunan (IPTB) - Minimal gol. B',value:'IPTB'},
-                {label: '5. Surat Izin Usaha Jasa Konstruksi (SIUJK)',value:'SIUJK'},
-                {label: '6. Surat Pernyataan Peserta',value:'pernyataan_peserta'},
-            ]
-            }
+            // if(dataUser.value.jenis_penyelenggara === 'biro-reklame'){
+            //   formLabel.value = [
+            //     {label: '1. Form Pernyataan Administrasi',value:'persyaratan_administrasi'},
+            //     {label: '2. Akta Pendirian', value:'no_akta_pendirian'},
+            //     {label: '3. Nomor Induk Berusaha (NIB)', value:'no_induk_usaha'},
+            //     {label: '4. Nomor Pokok Wajib Pajak (NPWP)', value:'no_npwp'},
+            //     {label: '5. Izin Pelaku Teknis Bangunan (IPTB) - Minimal gol. B', value:'IPTB'},
+            //     {label: '6. Surat Izin Usaha Jasa Konstruksi (SIUJK)', value:'SIUJK'},
+            //     {label: '7. Nomor Pokok Wajib Pajak Reklame Daerah (NPWPD)', value:'NPWPD'},
+            //     {label: '8. Rekening Atas Nama Perusahaan', value:'rekening_usaha'},
+            //     {label: '9. Surat Pernyataan Peserta', value:'pernyataan_peserta'},
+            // ]
+            // }
+            // else if (dataUser.value.jenis_penyelenggara === 'pemilik-reklame' && dataUser.value.jenis_entitas === 'corporate'){
+            //   formLabel.value = [
+            //     {label: '1. Form Pernyataan Administrasi',value:'persyaratan_administrasi'},
+            //     {label: '2. Akta Pendirian',value:'no_akta_pendirian'},
+            //     {label: '3. Nomor Induk Berusaha (NIB)',value:'no_induk_usaha'},
+            //     {label: '4. Nomor Pokok Wajib Pajak (NPWP)',value:'no_npwp'},
+            //     {label: '5. Identitas diri Direksi (KTP/SIM/PASPOR) / yang dikuasakan',value:'ktp'},
+            //     {label: '6. Surat kuasa jika dikuasakan',value:'surat_kuasa'},
+            //     {label: '7. Surat Pernyataan Peserta',value:'pernyataan_peserta'},
+            //   ]
+            // }
+            // else if (dataUser.value.jenis_penyelenggara === 'pemilik-reklame' && dataUser.value.jenis_entitas === 'personal'){
+            //   formLabel.value = [
+            //     {label: '1. Form Pernyataan Administrasi',value:'persyaratan_administrasi'},
+            //     {label: '2. KTP/SIM/PASPOR atau yang dikuasakan',value:'ktp'},
+            //     {label: '3. Surat kuasa pengurusan - jika dikuasakan',value:'surat_kuasa'},
+            //     {label: '4. Izin Pelaku Teknis Bangunan (IPTB) - Minimal gol. B',value:'IPTB'},
+            //     {label: '5. Surat Izin Usaha Jasa Konstruksi (SIUJK)',value:'SIUJK'},
+            //     {label: '6. Surat Pernyataan Peserta',value:'pernyataan_peserta'},
+            // ]
+            // }
             loadingDocument.value = true
             setTimeout(() => {
-                  ApiService.post("mitra/penyampaian-dokumen/dataset", {})
+                  ApiService.post("mitra/penyampaian-dokumen/dataset", {guid_paket:props.id})
                     .then((response) => {
                       if(response.data.status_code == 200){
                         const file = response.data?.data
-                        for(let data of file ){
-                          let item = formLabel.value.find(({ value }) => value === data.label);
-                          let index = formLabel.value.findIndex(({ value }) => value === data.label);
-                          if(item){
-                            formLabel.value[index].url = data.file.url 
-                            formLabel.value[index].file_name = data.file.file_name 
-                          }
-                        }
+                        formLabel.value = file
+                        // for(let data of file ){
+                        //   let item = formLabel.value.find(({ value }) => value === data.label);
+                        //   let index = formLabel.value.findIndex(({ value }) => value === data.label);
+                        //   if(item){
+                        //     formLabel.value[index].url = data.file.url 
+                        //     formLabel.value[index].file_name = data.file.file_name 
+                        //   }
+                        // }
                         loadingDocument.value = false
                       }
                       else{
