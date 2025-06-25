@@ -83,13 +83,13 @@
                     <td>
                       <div class="d-flex align-items-center">
                         <div class="symbol symbol-50px me-3">
-                          <img :src="row.cover?.url" class="" alt="" />
+                          <img :src="row.cover" class="" alt="" />
                         </div>
 
                         <div class="d-flex justify-content-start flex-column">
-                          <router-link :to="`/paket-reklame/show/${row.id}`">
+                          <router-link :to="`/paket-reklame/show/${row.guid_paket}`">
                             <a
-                              :href="`/paket-reklame/show/${row.id}`"
+                              :href="`/paket-reklame/show/${row.guid_paket}`"
                               class="text-gray-800 fw-bold text-hover-primary mb-1 fs-6"
                               >{{ row.nama_paket }}</a
                             >
@@ -125,7 +125,7 @@
                       <!--end::Label-->
                     </td>
                     <td class="text-end pe-12">
-                      <span v-html="checkStatus(row.status_paket) "
+                      <span v-html="checkStatus(row.current_timeline[0].status_paket_timeline) "
                         ></span
                       >
                     </td>
@@ -440,10 +440,14 @@
 
         const checkStatus = (val) => {
           var div = document.createElement(`div`);
-          if(val === 'Done'){
+          if(val === 'DONE'){
               return div.innerHTML = `<a class="badge badge-light-success">Selesai</a>`;
           }
-          if(val === 'Open'){
+          if(val === 'WAIT'){
+              return div.innerHTML = `<a class="badge badge-light-secondary">Menunggu</a>`;
+              
+          }
+          if(val === 'OPEN'){
               return div.innerHTML = `<a class="badge badge-light-primary">Berlangsung</a>`;
               
           }

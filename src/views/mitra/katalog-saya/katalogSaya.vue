@@ -33,7 +33,7 @@
             <div class="ribbon ribbon-end ribbon-clip " >
               <div class="ribbon-label fs-7 text-dark" style="margin-top: 15px;" >
                 <i class="bi bi-stopwatch-fill fs-3 me-2 text-danger"></i>
-                {{ convertTime(item.all_timeline[0].start_date) }} - {{ convertTime(item.all_timeline[0].end_date) }}
+                {{ convertTime(item?.current_timeline[0].start_date) }} - {{ convertTime(item?.current_timeline[0].end_date) }}
                 <span class="ribbon-inner bg-light-warning"></span>
               </div>
             </div>
@@ -44,7 +44,7 @@
                 </div>
                 <div class="overlay-layer bg-dark bg-opacity-25 align-items-center justify-content-center">
                   <div class="d-flex flex-grow-1 flex-center py-5">
-                    <router-link :to="`/paket-reklame/show/${item.id}`">
+                    <router-link :to="`/paket-reklame/show/${item.guid_paket}`">
                       <span class="btn btn-light-primary btn-shadow ms-2">Detail Paket</span>
                     </router-link>
                   </div>
@@ -280,7 +280,7 @@ import moment from "moment";
  
      const checkCover = (val) =>{
        if(val){
-         return val.url
+         return val
        }
        return getAssetPath('media/landing/Image_not_available.png')
      }

@@ -82,6 +82,9 @@ export const parserBadgeClass = (fname: fnameBadge, value: any, param: any = nul
             }else if ( value == 'SKIP') {
                 toReturn = 'badge-light-danger';
             }
+            else if ( value == 'ONHOLD') {
+                toReturn = 'badge-light-info';
+            }
             break
         case 'refStatusPaket':
             if (value == 1) {

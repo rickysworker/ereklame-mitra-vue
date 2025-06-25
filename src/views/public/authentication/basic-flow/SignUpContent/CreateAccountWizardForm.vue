@@ -42,7 +42,7 @@
         <!-- Popup content -->
         <div class="popup-scroll">
 
-          <p style="border-bottom: inset">Dengan mengakses dan menggunakan website <a href="http://localhost:8081/ereklame-mitra/development/ereklame-mitra/st/#/">eReklame.go.id</a>, Pengguna secara tidak langsung telah setuju untuk mematuhi ketentuan layanan berikut. Untuk mempelajari lebih lanjut, silakan baca syarat dan ketentuan berikut ini.</p><br>
+          <p style="border-bottom: inset">Dengan mengakses dan menggunakan website <a href="https://jakaset.jakarta.go.id/ereklame-mitra/st/">eReklame</a>, Pengguna secara tidak langsung telah setuju untuk mematuhi ketentuan layanan berikut. Untuk mempelajari lebih lanjut, silakan baca syarat dan ketentuan berikut ini.</p><br>
           <h2 style="border-bottom: double">I. UMUM</h2>
           
           <p class="m-3">Selamat datang di layanan yang dioperasikan oleh Unit Pengelola Jakarta Asset Management Centre BPAD DKI Jakarta. Pengguna diberikan akses ke situs website untuk dapat menggunakan layanan yang ditawarkan. Akses penggunaan layanan diatur oleh ketentuan layanan. Persyaratan layanan berlaku baik pengguna yang mendaftarkan akun dengan layanan e-Reklame atau pengguna yang tidak terdaftar. Pengguna setuju bahwa dengan mendaftar, mengakses, dan menggunakan layanan e-Reklame, anda telah menandatangani perjanjian secara hukum terkait penggunaan anda. Pengguna mengakui telah membaca, memahami, dan setuju untuk terikat dengan ketentuan layanan ini.</p><br>

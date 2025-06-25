@@ -1,453 +1,457 @@
 <template>
-  <!--begin::Timeline item-->
-  <div v-if="penyampaianDokumenStatus">
-    <div v-if="status && !statusDone" class="flex-warp">
-      <el-button color="#1B84FF" :loading="false" @click="getDokumen()">
-        <span class="fw-bolder me-2">Ikuti Paket</span
-        ><i class="bi bi-bookmark-plus-fill fs-4 text-white"></i>
-      </el-button>
-    </div>
-    <div v-if="(!status && !statusDone) || (!status && statusDone)">
-      <span class="badge badge-light-info fs-7 p-2"
-        >Menunggu Pembukaan Paket &nbsp;<i
-          class="bi bi-hourglass-split fs-8 text-info"
-        ></i>
-      </span>
-    </div>
-    <div v-if="status && statusDone">
-      <span class="badge badge-light-success fs-7 p-2"
-        >Paket Telah Di ikuti &nbsp;<i
-          class="bi bi-patch-check-fill fs-8 text-success"
-        ></i>
-      </span>
-    </div>
-  </div>
-  <div v-if="verifDokKualifStatus">
-    <div v-if="status && !statusDone">
-      <span class="badge badge-light-primary fs-7 p-2"
-        >Verifikasi Dokumen berlangsung &nbsp;<i
-          class="bi bi-hourglass-split fs-8 text-primary"
-        ></i>
-      </span>
-    </div>
-    <div v-if="(!status && !statusDone) || (!status && statusDone)">
-      <span class="badge badge-light-info fs-7 p-2"
-        >Menunggu Verifikasi Dokumen &nbsp;<i
-          class="bi bi-hourglass-split fs-8 text-info"
-        ></i>
-      </span>
-    </div>
-    <div v-if="status && statusDone">
-      <span class="badge badge-light-success fs-7 p-2"
-        >Verifikasi Dokumen Selesai &nbsp;<i
-          class="bi bi-patch-check-fill fs-8 text-success"
-        ></i>
-      </span>
-    </div>
-  </div>
-  <div v-else-if="pengumumanVerifikasiStatus">
-    <div v-if="(!status && !statusDone) || (!status && statusDone)">
-      <span class="badge badge-light-info fs-7 p-2"
-        >Menunggu Periode Pengumuman &nbsp;<i
-          class="bi bi-hourglass-split fs-8 text-info"
-        ></i>
-      </span>
-    </div>
-    <!-- <div v-if="status  && !statusDone">
-      <span class="badge badge-light-primary fs-7 p-2 "> Pengumuman Sedang Berlangsung
-      &nbsp;<i class="bi bi-hourglass-split fs-8 text-primary"></i>
-      </span>
-    </div> -->
-    <div v-if="(status && statusDone) || (status && !statusDone)">
-      <span class="badge badge-light-success fs-7 p-2"
-        >Pengumuman Hasil Verifikasi Selesai &nbsp;<i
-          class="bi bi-envelope fs-8 text-success"
-        ></i>
-      </span>
-    </div>
-  </div>
-  <div v-else-if="AanWijzingStatus">
-    <div v-if="(!status && !statusDone) || (!status && statusDone)">
-      <span class="badge badge-light-info fs-7 p-2"
-        >Menunggu Tahap Aanwijzing &nbsp;<i
-          class="bi bi-hourglass-split fs-8 text-info"
-        ></i>
-      </span>
-    </div>
-    <div v-if="status && !statusDone">
-      <span class="badge badge-light-primary fs-7 p-2"
-        >Informasi Aanwijzing &nbsp;<i
-          class="bi bi-hourglass-split fs-8 text-primary"
-        ></i>
-      </span>
-    </div>
-    <div v-if="status && statusDone">
-      <span class="badge badge-light-success fs-7 p-2"
-        >Aanwijzing Selesai &nbsp;<i
-          class="bi bi-envelope fs-8 text-success"
-        ></i>
-      </span>
-    </div>
-  </div>
-  <div v-else-if="peninjauanKondisiStatus">
-    <div v-if="(!status && !statusDone) || (!status && statusDone)">
-      <span class="badge badge-light-info fs-7 p-2"
-        >Menunggu Tahap Peninjauan Kondisi &nbsp;<i
-          class="bi bi-hourglass-split fs-8 text-info"
-        ></i>
-      </span>
-    </div>
-    <div v-if="status && !statusDone">
-      <span class="badge badge-light-primary fs-7 p-2"
-        >Peninjauan Kondisi Berlangsung &nbsp;<i
-          class="bi bi-hourglass-split fs-8 text-primary"
-        ></i>
-      </span>
-    </div>
-    <div v-if="status && statusDone">
-      <span class="badge badge-light-success fs-7 p-2"
-        >Peninjauan Kondisi Selesai &nbsp;<i
-          class="bi bi-envelope fs-8 text-success"
-        ></i>
-      </span>
-    </div>
-  </div>
-  <div v-else-if="jaminanPenawaranStatus">
-    <div v-if="(!status && !statusDone) || (!status && statusDone)">
-      <span class="badge badge-light-info fs-7 p-2"
-        >Menunggu Tahap Pembayaran Uang Jaminan &nbsp;<i
-          class="bi bi-hourglass-split fs-8 text-info"
-        ></i>
-      </span>
-    </div>
-    <div v-if="status && !statusDone">
-      <span class="badge badge-light-primary fs-7 p-2"
-        >Tahap Pembayaran Uang Jaminan Berlangsung &nbsp;<i
-          class="bi bi-hourglass-split fs-8 text-primary"
-        ></i>
-      </span>
-    </div>
-    <div v-if="status && statusDone">
-      <span class="badge badge-light-success fs-7 p-2"
-        >Tahap Pembayaran Uang Jaminan Selesai &nbsp;<i
-          class="bi bi-envelope fs-8 text-success"
-        ></i>
-      </span>
-    </div>
-  </div>
-  <div v-if="verifPembayaranJaminanStatus">
-    <div v-if="(!status && !statusDone) || (!status && statusDone)">
-      <span class="badge badge-light-info fs-7 p-2"
-        >Menunggu Tahap Verifikasi Uang Jaminan &nbsp;<i
-          class="bi bi-hourglass-split fs-8 text-info"
-        ></i>
-      </span>
-    </div>
-    <div v-if="status && !statusDone">
-      <span class="badge badge-light-primary fs-7 p-2"
-        >Tahap Verifikasi Uang Jaminan berlangsung &nbsp;<i
-          class="bi bi-hourglass-split fs-8 text-primary"
-        ></i>
-      </span>
-    </div>
-    <div v-if="status && statusDone">
-      <span class="badge badge-light-success fs-7 p-2"
-        >Tahap Verifikasi Uang Jaminan Selesai &nbsp;<i
-          class="bi bi-patch-check-fill fs-8 text-success"
-        ></i>
-      </span>
-    </div>
-  </div>
-  <div v-else-if="pengumumanPenawaranStatus">
-    <div v-if="(!status && !statusDone) || (!status && statusDone)">
-      <span class="badge badge-light-info fs-7 p-2"
-        >Menunggu Tahap Pengumuman Penawaran &nbsp;<i
-          class="bi bi-hourglass-split fs-8 text-info"
-        ></i>
-      </span>
-    </div>
-    <!-- <div v-if="status  && !statusDone">
-      <span class="badge badge-light-primary fs-7 p-2 ">Tahap Pengumuman Penawaran Berlangsung
-      &nbsp;<i class="bi bi-info-circle-split fs-8 text-primary"></i>
-      </span>
-    </div> -->
-    <div v-if="(status && statusDone) || (status && !statusDone)">
-      <span class="badge badge-light-success fs-7 p-2"
-        >Tahap Pengumuman Penawaran Selesai &nbsp;<i
-          class="bi bi-envelope fs-8 text-success"
-        ></i>
-      </span>
-    </div>
-  </div>
-  <div v-else-if="pengembalianUangJaminanPenawaranStatus">
-    <div v-if="(!status && !statusDone) || (!status && statusDone)">
-      <span class="badge badge-light-info fs-7 p-2"
-        >Menunggu Tahap Pengembalian Uang Jaminan &nbsp;<i
-          class="bi bi-hourglass-split fs-8 text-info"
-        ></i>
-      </span>
-    </div>
-    <div v-if="status && !statusDone">
-      <span class="badge badge-light-primary fs-7 p-2">
-        Tahap Pengembalian Uang Jaminan Berlangsung &nbsp;<i
-          class="bi bi-info-circle-split fs-8 text-primary"
-        ></i>
-      </span>
-    </div>
-    <div v-if="status && statusDone">
-      <span class="badge badge-light-success fs-7 p-2">
-        Tahap Pengembalian Uang Jaminan Selesai &nbsp;<i
-          class="bi bi-envelope fs-8 text-success"
-        ></i>
-      </span>
-    </div>
-  </div>
-  <div v-else-if="penawaranStatus">
-    <div v-if="(!status && !statusDone) || (!status && statusDone)">
-      <span class="badge badge-light-info fs-7 p-2"
-        >Menunggu Tahap Dokumen Penawaran &nbsp;<i
-          class="bi bi-hourglass-split fs-8 text-info"
-        ></i>
-      </span>
-    </div>
-    <div v-if="status && !statusDone">
-      <span class="badge badge-light-primary fs-7 p-2"
-        >Tahap Dokumen Penawaran Berlangsung &nbsp;<i
-          class="bi bi-send-fill fs-8 text-primary"
-        ></i>
-      </span>
-    </div>
-    <div v-if="status && statusDone">
-      <span class="badge badge-light-success fs-7 p-2"
-        >Tahap Dokumen Penawaran Selesai &nbsp;<i
-          class="bi bi-envelope fs-8 text-success"
-        ></i>
-      </span>
-    </div>
-  </div>
-  <div v-if="verifPenawaranStatus">
-    <div v-if="(!status && !statusDone) || (!status && statusDone)">
-      <span class="badge badge-light-info fs-7 p-2"
-        >Menunggu Tahap Verifikasi Dokumen Penawaran &nbsp;<i
-          class="bi bi-hourglass-split fs-8 text-info"
-        ></i>
-      </span>
-    </div>
-    <div v-if="status && !statusDone">
-      <span class="badge badge-light-primary fs-7 p-2"
-        >Tahap Verifikasi Dokumen Penawaran berlangsung &nbsp;<i
-          class="bi bi-hourglass-split fs-8 text-primary"
-        ></i>
-      </span>
-    </div>
-    <div v-if="status && statusDone">
-      <span class="badge badge-light-success fs-7 p-2"
-        >Tahap Verifikasi Dokumen Penawaran Selesai &nbsp;<i
-          class="bi bi-patch-check-fill fs-8 text-success"
-        ></i>
-      </span>
-    </div>
-  </div>
-  <div v-else-if="pengumumanPemenangStatus">
-    <div v-if="(!status && !statusDone) || (!status && statusDone)">
-      <span class="badge badge-light-info fs-7 p-2"
-        >Menunggu Pengumuman & Penetapan Pemenang &nbsp;<i
-          class="bi bi-hourglass-split fs-8 text-info"
-        ></i>
-      </span>
-    </div>
-    <!-- <div v-if="status  && !statusDone">
-        <span class="badge badge-light-primary fs-7 p-2 ">Pengumuman & Penetapan Pemenang Berlangsung
-          &nbsp;<i class="bi bi-send-fill fs-8 text-primary"></i>
+    <div v-loading="!loadall"  :class="{ 'loading-margin': !loadall }">
+      <!--begin::Timeline item-->
+      <div v-if="penyampaianDokumenStatus">
+        <div v-if="status && !statusDone" class="flex-warp">
+          <el-button color="#1B84FF" :loading="false" @click="getDokumen()">
+            <span class="fw-bolder me-2">Ikuti Paket</span
+            ><i class="bi bi-bookmark-plus-fill fs-4 text-white"></i>
+          </el-button>
+        </div>
+        <div v-if="(!status && !statusDone) || (!status && statusDone)">
+          <span class="badge badge-light-info fs-7 p-2"
+            >Menunggu Pembukaan Paket &nbsp;<i
+              class="bi bi-hourglass-split fs-8 text-info"
+            ></i>
+          </span>
+        </div>
+        <div v-if="status && statusDone">
+          <span class="badge badge-light-success fs-7 p-2"
+            >Paket Telah Di ikuti &nbsp;<i
+              class="bi bi-patch-check-fill fs-8 text-success"
+            ></i>
+          </span>
+        </div>
+      </div>
+      <div v-if="verifDokKualifStatus">
+        <div v-if="status && !statusDone">
+          <span class="badge badge-light-primary fs-7 p-2"
+            >Verifikasi Dokumen berlangsung &nbsp;<i
+              class="bi bi-hourglass-split fs-8 text-primary"
+            ></i>
+          </span>
+        </div>
+        <div v-if="(!status && !statusDone) || (!status && statusDone)">
+          <span class="badge badge-light-info fs-7 p-2"
+            >Menunggu Verifikasi Dokumen &nbsp;<i
+              class="bi bi-hourglass-split fs-8 text-info"
+            ></i>
+          </span>
+        </div>
+        <div v-if="status && statusDone">
+          <span class="badge badge-light-success fs-7 p-2"
+            >Verifikasi Dokumen Selesai &nbsp;<i
+              class="bi bi-patch-check-fill fs-8 text-success"
+            ></i>
+          </span>
+        </div>
+      </div>
+      <div v-else-if="pengumumanVerifikasiStatus">
+        <div v-if="(!status && !statusDone) || (!status && statusDone)">
+          <span class="badge badge-light-info fs-7 p-2"
+            >Menunggu Periode Pengumuman &nbsp;<i
+              class="bi bi-hourglass-split fs-8 text-info"
+            ></i>
+          </span>
+        </div>
+        <!-- <div v-if="status  && !statusDone">
+          <span class="badge badge-light-primary fs-7 p-2 "> Pengumuman Sedang Berlangsung
+          &nbsp;<i class="bi bi-hourglass-split fs-8 text-primary"></i>
+          </span>
+        </div> -->
+        <div v-if="(status && statusDone) || (status && !statusDone)">
+          <span class="badge badge-light-success fs-7 p-2"
+            >Pengumuman Hasil Verifikasi Selesai &nbsp;<i
+              class="bi bi-envelope fs-8 text-success"
+            ></i>
+          </span>
+        </div>
+      </div>
+      <div v-else-if="AanWijzingStatus">
+        <div v-if="(!status && !statusDone) || (!status && statusDone)">
+          <span class="badge badge-light-info fs-7 p-2"
+            >Menunggu Tahap Aanwijzing &nbsp;<i
+              class="bi bi-hourglass-split fs-8 text-info"
+            ></i>
+          </span>
+        </div>
+        <div v-if="status && !statusDone">
+          <span class="badge badge-light-primary fs-7 p-2"
+            >Informasi Aanwijzing &nbsp;<i
+              class="bi bi-hourglass-split fs-8 text-primary"
+            ></i>
+          </span>
+        </div>
+        <div v-if="status && statusDone">
+          <span class="badge badge-light-success fs-7 p-2"
+            >Aanwijzing Selesai &nbsp;<i
+              class="bi bi-envelope fs-8 text-success"
+            ></i>
+          </span>
+        </div>
+      </div>
+      <div v-else-if="peninjauanKondisiStatus">
+        <div v-if="(!status && !statusDone) || (!status && statusDone)">
+          <span class="badge badge-light-info fs-7 p-2"
+            >Menunggu Tahap Peninjauan Kondisi &nbsp;<i
+              class="bi bi-hourglass-split fs-8 text-info"
+            ></i>
+          </span>
+        </div>
+        <div v-if="status && !statusDone">
+          <span class="badge badge-light-primary fs-7 p-2"
+            >Peninjauan Kondisi Berlangsung &nbsp;<i
+              class="bi bi-hourglass-split fs-8 text-primary"
+            ></i>
+          </span>
+        </div>
+        <div v-if="status && statusDone">
+          <span class="badge badge-light-success fs-7 p-2"
+            >Peninjauan Kondisi Selesai &nbsp;<i
+              class="bi bi-envelope fs-8 text-success"
+            ></i>
+          </span>
+        </div>
+      </div>
+      <div v-else-if="jaminanPenawaranStatus">
+        <div v-if="(!status && !statusDone) || (!status && statusDone)">
+          <span class="badge badge-light-info fs-7 p-2"
+            >Menunggu Tahap Pembayaran Uang Jaminan &nbsp;<i
+              class="bi bi-hourglass-split fs-8 text-info"
+            ></i>
+          </span>
+        </div>
+        <div v-if="status && !statusDone">
+          <span class="badge badge-light-primary fs-7 p-2"
+            >Tahap Pembayaran Uang Jaminan Berlangsung &nbsp;<i
+              class="bi bi-hourglass-split fs-8 text-primary"
+            ></i>
+          </span>
+        </div>
+        <div v-if="status && statusDone">
+          <span class="badge badge-light-success fs-7 p-2"
+            >Tahap Pembayaran Uang Jaminan Selesai &nbsp;<i
+              class="bi bi-envelope fs-8 text-success"
+            ></i>
+          </span>
+        </div>
+      </div>
+      <div v-if="verifPembayaranJaminanStatus">
+        <div v-if="(!status && !statusDone) || (!status && statusDone)">
+          <span class="badge badge-light-info fs-7 p-2"
+            >Menunggu Tahap Verifikasi Uang Jaminan &nbsp;<i
+              class="bi bi-hourglass-split fs-8 text-info"
+            ></i>
+          </span>
+        </div>
+        <div v-if="status && !statusDone">
+          <span class="badge badge-light-primary fs-7 p-2"
+            >Tahap Verifikasi Uang Jaminan berlangsung &nbsp;<i
+              class="bi bi-hourglass-split fs-8 text-primary"
+            ></i>
+          </span>
+        </div>
+        <div v-if="status && statusDone">
+          <span class="badge badge-light-success fs-7 p-2"
+            >Tahap Verifikasi Uang Jaminan Selesai &nbsp;<i
+              class="bi bi-patch-check-fill fs-8 text-success"
+            ></i>
+          </span>
+        </div>
+      </div>
+      <div v-else-if="pengumumanPenawaranStatus">
+        <div v-if="(!status && !statusDone) || (!status && statusDone)">
+          <span class="badge badge-light-info fs-7 p-2"
+            >Menunggu Tahap Pengumuman Penawaran &nbsp;<i
+              class="bi bi-hourglass-split fs-8 text-info"
+            ></i>
+          </span>
+        </div>
+        <!-- <div v-if="status  && !statusDone">
+          <span class="badge badge-light-primary fs-7 p-2 ">Tahap Pengumuman Penawaran Berlangsung
+          &nbsp;<i class="bi bi-info-circle-split fs-8 text-primary"></i>
+          </span>
+        </div> -->
+        <div v-if="(status && statusDone) || (status && !statusDone)">
+          <span class="badge badge-light-success fs-7 p-2"
+            >Tahap Pengumuman Penawaran Selesai &nbsp;<i
+              class="bi bi-envelope fs-8 text-success"
+            ></i>
+          </span>
+        </div>
+      </div>
+      <div v-else-if="pengembalianUangJaminanPenawaranStatus">
+        <div v-if="(!status && !statusDone) || (!status && statusDone)">
+          <span class="badge badge-light-info fs-7 p-2"
+            >Menunggu Tahap Pengembalian Uang Jaminan &nbsp;<i
+              class="bi bi-hourglass-split fs-8 text-info"
+            ></i>
+          </span>
+        </div>
+        <div v-if="status && !statusDone">
+          <span class="badge badge-light-primary fs-7 p-2">
+            Tahap Pengembalian Uang Jaminan Berlangsung &nbsp;<i
+              class="bi bi-info-circle-split fs-8 text-primary"
+            ></i>
+          </span>
+        </div>
+        <div v-if="status && statusDone">
+          <span class="badge badge-light-success fs-7 p-2">
+            Tahap Pengembalian Uang Jaminan Selesai &nbsp;<i
+              class="bi bi-envelope fs-8 text-success"
+            ></i>
+          </span>
+        </div>
+      </div>
+      <div v-else-if="penawaranStatus">
+        <div v-if="(!status && !statusDone) || (!status && statusDone)">
+          <span class="badge badge-light-info fs-7 p-2"
+            >Menunggu Tahap Dokumen Penawaran &nbsp;<i
+              class="bi bi-hourglass-split fs-8 text-info"
+            ></i>
+          </span>
+        </div>
+        <div v-if="status && !statusDone">
+          <span class="badge badge-light-primary fs-7 p-2"
+            >Tahap Dokumen Penawaran Berlangsung &nbsp;<i
+              class="bi bi-send-fill fs-8 text-primary"
+            ></i>
+          </span>
+        </div>
+        <div v-if="status && statusDone">
+          <span class="badge badge-light-success fs-7 p-2"
+            >Tahap Dokumen Penawaran Selesai &nbsp;<i
+              class="bi bi-envelope fs-8 text-success"
+            ></i>
+          </span>
+        </div>
+      </div>
+      <div v-if="verifPenawaranStatus">
+        <div v-if="(!status && !statusDone) || (!status && statusDone)">
+          <span class="badge badge-light-info fs-7 p-2"
+            >Menunggu Tahap Verifikasi Dokumen Penawaran &nbsp;<i
+              class="bi bi-hourglass-split fs-8 text-info"
+            ></i>
+          </span>
+        </div>
+        <div v-if="status && !statusDone">
+          <span class="badge badge-light-primary fs-7 p-2"
+            >Tahap Verifikasi Dokumen Penawaran berlangsung &nbsp;<i
+              class="bi bi-hourglass-split fs-8 text-primary"
+            ></i>
+          </span>
+        </div>
+        <div v-if="status && statusDone">
+          <span class="badge badge-light-success fs-7 p-2"
+            >Tahap Verifikasi Dokumen Penawaran Selesai &nbsp;<i
+              class="bi bi-patch-check-fill fs-8 text-success"
+            ></i>
+          </span>
+        </div>
+      </div>
+      <div v-else-if="pengumumanPemenangStatus">
+        <div v-if="(!status && !statusDone) || (!status && statusDone)">
+          <span class="badge badge-light-info fs-7 p-2"
+            >Menunggu Pengumuman & Penetapan Pemenang &nbsp;<i
+              class="bi bi-hourglass-split fs-8 text-info"
+            ></i>
+          </span>
+        </div>
+        <!-- <div v-if="status  && !statusDone">
+            <span class="badge badge-light-primary fs-7 p-2 ">Pengumuman & Penetapan Pemenang Berlangsung
+              &nbsp;<i class="bi bi-send-fill fs-8 text-primary"></i>
+            </span>
+        </div> -->
+        <div v-if="(status && statusDone) || (status && !statusDone)">
+          <span class="badge badge-light-success fs-7 p-2"
+            >Pengumuman & Penetapan Pemenang Selesai &nbsp;<i
+              class="bi bi-envelope fs-8 text-success"
+            ></i>
+          </span>
+        </div>
+      </div>
+      <div v-else-if="pengembalianUangJaminanStatus">
+        <div v-if="(!status && !statusDone) || (!status && statusDone)">
+          <span class="badge badge-light-info fs-7 p-2"
+            >Menunggu Tahap Pengembalian Uang Jaminan &nbsp;<i
+              class="bi bi-hourglass-split fs-8 text-info"
+            ></i>
+          </span>
+        </div>
+        <div v-if="status && !statusDone">
+          <span class="badge badge-light-primary fs-7 p-2">
+            Tahap Pengembalian Uang Jaminan Berlangsung &nbsp;<i
+              class="bi bi-info-circle-split fs-8 text-primary"
+            ></i>
+          </span>
+        </div>
+        <div v-if="status && statusDone">
+          <span class="badge badge-light-success fs-7 p-2">
+            Tahap Pengembalian Uang Jaminan Selesai &nbsp;<i
+              class="bi bi-envelope fs-8 text-success"
+            ></i>
+          </span>
+        </div>
+      </div>
+      <div v-else-if="pelunasanStatus">
+        <div v-if="(!status && !statusDone) || (!status && statusDone)">
+          <span class="badge badge-light-info fs-7 p-2"
+            >Menunggu Tahap Pembayaran Uang Pelunasan &nbsp;<i
+              class="bi bi-hourglass-split fs-8 text-info"
+            ></i>
+          </span>
+        </div>
+        <div v-if="status && !statusDone">
+          <span class="badge badge-light-primary fs-7 p-2"
+            >Tahap Pembayaran Uang Pelunasan Berlangsung &nbsp;<i
+              class="bi bi-hourglass-split fs-8 text-primary"
+            ></i>
+          </span>
+        </div>
+        <div v-if="status && statusDone">
+          <span class="badge badge-light-success fs-7 p-2"
+            >Tahap Pembayaran Uang Pelunasan Telah Selesai &nbsp;<i
+              class="bi bi-envelope fs-8 text-success"
+            ></i>
+          </span>
+        </div>
+      </div>
+      <div v-if="verifPelunasanStatus">
+        <div v-if="(!status && !statusDone) || (!status && statusDone)">
+          <span class="badge badge-light-info fs-7 p-2"
+            >Menunggu Tahap Verifikasi Uang Pelunasan &nbsp;<i
+              class="bi bi-hourglass-split fs-8 text-info"
+            ></i>
+          </span>
+        </div>
+        <div v-if="status && !statusDone">
+          <span class="badge badge-light-primary fs-7 p-2"
+            >Tahap Verifikasi Uang Pelunasan berlangsung &nbsp;<i
+              class="bi bi-hourglass-split fs-8 text-primary"
+            ></i>
+          </span>
+        </div>
+        <div v-if="status && statusDone">
+          <span class="badge badge-light-success fs-7 p-2"
+            >Tahap Verifikasi Uang Pelunasan Selesai &nbsp;<i
+              class="bi bi-patch-check-fill fs-8 text-success"
+            ></i>
+          </span>
+        </div>
+      </div>
+      <div v-else-if="PKSStatus">
+        <div v-if="(!status && !statusDone) || (!status && statusDone)">
+          <span class="badge badge-light-info fs-7 p-2"
+            >Menunggu Penandatanganan PKS &nbsp;<i
+              class="bi bi-hourglass-split fs-8 text-info"
+            ></i>
+          </span>
+        </div>
+        <div v-if="status && !statusDone" class="d-flex flex-warp">
+          <span class="badge badge-light-primary fs-7 p-2"
+            >Penandatanganan PKS berlangsung &nbsp;<i
+              class="bi bi-hourglass-split fs-8 text-primary"
+            ></i>
+          </span>
+        </div>
+        <div v-if="status && statusDone">
+          <span class="badge badge-light-success fs-7 p-2"
+            >Penandatanganan PKS Selesai &nbsp;<i
+              class="bi bi-envelope fs-8 text-success"
+            ></i>
+          </span>
+        </div>
+      </div>
+      <div v-else-if="rejectedStatus">
+        <span class="badge badge-light-danger fs-7 p-2"
+          >Tidak Lolos &nbsp;<i class="bi bi-x-circle-fill fs-8 text-danger"></i>
         </span>
-    </div> -->
-    <div v-if="(status && statusDone) || (status && !statusDone)">
-      <span class="badge badge-light-success fs-7 p-2"
-        >Pengumuman & Penetapan Pemenang Selesai &nbsp;<i
-          class="bi bi-envelope fs-8 text-success"
-        ></i>
-      </span>
-    </div>
-  </div>
-  <div v-else-if="pengembalianUangJaminanStatus">
-    <div v-if="(!status && !statusDone) || (!status && statusDone)">
-      <span class="badge badge-light-info fs-7 p-2"
-        >Menunggu Tahap Pengembalian Uang Jaminan &nbsp;<i
-          class="bi bi-hourglass-split fs-8 text-info"
-        ></i>
-      </span>
-    </div>
-    <div v-if="status && !statusDone">
-      <span class="badge badge-light-primary fs-7 p-2">
-        Tahap Pengembalian Uang Jaminan Berlangsung &nbsp;<i
-          class="bi bi-info-circle-split fs-8 text-primary"
-        ></i>
-      </span>
-    </div>
-    <div v-if="status && statusDone">
-      <span class="badge badge-light-success fs-7 p-2">
-        Tahap Pengembalian Uang Jaminan Selesai &nbsp;<i
-          class="bi bi-envelope fs-8 text-success"
-        ></i>
-      </span>
-    </div>
-  </div>
-  <div v-else-if="pelunasanStatus">
-    <div v-if="(!status && !statusDone) || (!status && statusDone)">
-      <span class="badge badge-light-info fs-7 p-2"
-        >Menunggu Tahap Pembayaran Uang Pelunasan &nbsp;<i
-          class="bi bi-hourglass-split fs-8 text-info"
-        ></i>
-      </span>
-    </div>
-    <div v-if="status && !statusDone">
-      <span class="badge badge-light-primary fs-7 p-2"
-        >Tahap Pembayaran Uang Pelunasan Berlangsung &nbsp;<i
-          class="bi bi-hourglass-split fs-8 text-primary"
-        ></i>
-      </span>
-    </div>
-    <div v-if="status && statusDone">
-      <span class="badge badge-light-success fs-7 p-2"
-        >Tahap Pembayaran Uang Pelunasan Telah Selesai &nbsp;<i
-          class="bi bi-envelope fs-8 text-success"
-        ></i>
-      </span>
-    </div>
-  </div>
-  <div v-if="verifPelunasanStatus">
-    <div v-if="(!status && !statusDone) || (!status && statusDone)">
-      <span class="badge badge-light-info fs-7 p-2"
-        >Menunggu Tahap Verifikasi Uang Pelunasan &nbsp;<i
-          class="bi bi-hourglass-split fs-8 text-info"
-        ></i>
-      </span>
-    </div>
-    <div v-if="status && !statusDone">
-      <span class="badge badge-light-primary fs-7 p-2"
-        >Tahap Verifikasi Uang Pelunasan berlangsung &nbsp;<i
-          class="bi bi-hourglass-split fs-8 text-primary"
-        ></i>
-      </span>
-    </div>
-    <div v-if="status && statusDone">
-      <span class="badge badge-light-success fs-7 p-2"
-        >Tahap Verifikasi Uang Pelunasan Selesai &nbsp;<i
-          class="bi bi-patch-check-fill fs-8 text-success"
-        ></i>
-      </span>
-    </div>
-  </div>
-  <div v-else-if="PKSStatus">
-    <div v-if="(!status && !statusDone) || (!status && statusDone)">
-      <span class="badge badge-light-info fs-7 p-2"
-        >Menunggu Penandatanganan PKS &nbsp;<i
-          class="bi bi-hourglass-split fs-8 text-info"
-        ></i>
-      </span>
-    </div>
-    <div v-if="status && !statusDone" class="d-flex flex-warp">
-      <span class="badge badge-light-primary fs-7 p-2"
-        >Penandatanganan PKS berlangsung &nbsp;<i
-          class="bi bi-hourglass-split fs-8 text-primary"
-        ></i>
-      </span>
-    </div>
-    <div v-if="status && statusDone">
-      <span class="badge badge-light-success fs-7 p-2"
-        >Penandatanganan PKS Selesai &nbsp;<i
-          class="bi bi-envelope fs-8 text-success"
-        ></i>
-      </span>
-    </div>
-  </div>
-  <div v-else-if="rejectedStatus">
-    <span class="badge badge-light-danger fs-7 p-2"
-      >Tidak Lolos &nbsp;<i class="bi bi-x-circle-fill fs-8 text-danger"></i>
-    </span>
-  </div>
+      </div>
 
-  <!-- Modal Penyampaian Dokumen -->
-  <el-dialog
-    v-model="dialogFormUpload"
-    title="Formulir Persyaratan Dokumen"
-    class="fw-bolder"
-    top="7vh"
-    width="80%"
-    :close-on-click-modal="false"
-  >
-    <div class="mb-2">
-      <span>Download Formulir : </span>
-    </div>
-    <div
-      class="d-flex flex-row flex-wrap justify-content-between overflow-auto mb-5"
-    >
-      <div>
-        <a
-          :href="
-            getAssetPath(
-              'media/file/FORMULIR PERSYARATAN ADMINISTRASI PESERTA.docx'
-            )
-          "
-          class="text-primary"
-          :loading="false"
-          size="large"
-          style="text-decoration: underline"
-          download
-          >Formulir Persyaratan Administrasi &nbsp;<i
-            class="bi bi-download fs-4 text-primary"
-          ></i>
-        </a>
-      </div>
-      <div>
-        <a
-          :href="getAssetPath('media/file/SURAT PERNYATAAN PESERTA.docx')"
-          class="text-primary"
-          :loading="false"
-          size="large"
-          style="text-decoration: underline"
-          >Formulir Pernyataan Peserta &nbsp;<i
-            class="bi bi-download fs-4 text-primary"
-          ></i>
-        </a>
-      </div>
-    </div>
-    <div class="separator border-dark mb-5"></div>
-    <div class="mb-2">
-      <span>Upload Dokumen : </span>
-    </div>
-    <template v-for="(item, index) in dokMitra" :key="item.code">
-      <Field
-        v-model="item.file"
-        :name="item.kode"
-        v-slot="{ value, field, errorMessage }"
+      <!-- Modal Penyampaian Dokumen -->
+      <el-dialog
+        v-model="dialogFormUpload"
+        title="Formulir Persyaratan Dokumen"
+        class="fw-bolder"
+        top="7vh"
+        width="80%"
+        :close-on-click-modal="false"
       >
-        <UploadSingleFile
-          v-bind="field"
-          :model-value="value"
-          :object="item.file"
-          :label="item.label"
-          :labelValue="item.kode"
-          :urutan="item.urutan"
-          :file-acceptable="item.acceptable_format"
-          @uploadSingleFile="onFileSelected(index, $event)"
+        <div class="mb-2">
+          <span>Download Formulir : </span>
+        </div>
+        <div
+          class="d-flex flex-row flex-wrap justify-content-between overflow-auto mb-5"
         >
-        </UploadSingleFile>
-        <p class="text-danger">{{ errorMessage }}</p>
-      </Field>
-      <div class="separator border-secondary my-2"></div>
-    </template>
-    <template #footer>
-      <div class="dialog-footer">
-        <el-button @click="dialogFormUpload = false">Cancel</el-button>
-        <el-button type="primary" @click="submitFormUpload">
-          Confirm
-        </el-button>
-      </div>
-    </template>
-  </el-dialog>
-  <!-- End Modal Penyampaian Dokumen -->
-  <!--end::Timeline item-->
+          <div>
+            <a
+              :href="
+                getAssetPath(
+                  'media/file/FORMULIR PERSYARATAN ADMINISTRASI PESERTA.docx'
+                )
+              "
+              class="text-primary"
+              :loading="false"
+              size="large"
+              style="text-decoration: underline"
+              download
+              >Formulir Persyaratan Administrasi &nbsp;<i
+                class="bi bi-download fs-4 text-primary"
+              ></i>
+            </a>
+          </div>
+          <div>
+            <a
+              :href="getAssetPath('media/file/SURAT PERNYATAAN PESERTA.docx')"
+              class="text-primary"
+              :loading="false"
+              size="large"
+              style="text-decoration: underline"
+              >Formulir Pernyataan Peserta &nbsp;<i
+                class="bi bi-download fs-4 text-primary"
+              ></i>
+            </a>
+          </div>
+        </div>
+        <div class="separator border-dark mb-5"></div>
+        <div class="mb-2">
+          <span>Upload Dokumen : </span>
+        </div>
+        <div v-loading="!loadDok">
+          <template v-for="(item, index) in dokMitra" :key="item.code">
+            <Field
+              v-model="item.file"
+              :name="item.kode"
+              v-slot="{ value, field, errorMessage }"
+            >
+              <UploadSingleFile
+                v-bind="field"
+                :model-value="value"
+                :object="item.file"
+                :label="item.label"
+                :labelValue="item.kode"
+                :urutan="item.urutan"
+                :file-acceptable="item.acceptable_format"
+                @uploadSingleFile="onFileSelected(index, $event)"
+              >
+              </UploadSingleFile>
+              <p class="text-danger">{{ errorMessage }}</p>
+            </Field>
+            <div class="separator border-secondary my-2"></div>
+          </template>
+        </div>
+        <template #footer>
+          <div class="dialog-footer">
+            <el-button @click="dialogFormUpload = false">Cancel</el-button>
+            <el-button type="primary" @click="submitFormUpload">
+              Confirm
+            </el-button>
+          </div>
+        </template>
+      </el-dialog>
+      <!-- End Modal Penyampaian Dokumen -->
+      <!--end::Timeline item-->
+    </div>
 </template>
 
 <script lang="ts">
@@ -478,6 +482,10 @@ export default defineComponent({
   setup(props, { emit }) {
     let timelines_process = ref<any>();
     const router = useRouter();
+    
+    const loadall = ref(false);
+    const loadDok = ref(false);
+    
     const idPaket = ref<any>(router.currentRoute.value.params.id);
 
     const formDataUser = ref<any>(
@@ -600,10 +608,13 @@ export default defineComponent({
         jenis_penyelenggara: formDataUser.value.jenis_penyelenggara,
         jenis_entitas: formDataUser.value.jenis_entitas,
       };
+      // loadDok.value = true
       ApiService.post("mitra/get-info-file-upload", param)
         .then((response) => {
           // console.log(response)
           dokMitra.value = response.data.data;
+          
+          loadDok.value = true
         })
         .catch((err) => {
           ElNotification({
@@ -711,7 +722,7 @@ export default defineComponent({
           let today = new Date();
           let tanggal_awal = data ? new Date(data.start_date) : null;
           let kode = data.kode_timeline;
-
+          loadall.value = true
           let statusTL = data.status_paket_mitra_timeline;
 
           statusTL = statusTL === "canceled" ? "FAIL" : statusTL;
@@ -763,7 +774,8 @@ export default defineComponent({
             PKSStatus.value = false;
             acceptedStatus.value = false;
             rejectedStatus.value = false;
-          } else if (kode === "verif-dok-persyaratan" && statusTL !== "FAIL") {
+          } 
+          else if (kode === "verif-dok-persyaratan" && statusTL !== "FAIL") {
             penyampaianDokumenStatus.value = false;
             verifDokKualifStatus.value = true;
             pengumumanVerifikasiStatus.value = false;
@@ -782,7 +794,8 @@ export default defineComponent({
             PKSStatus.value = false;
             acceptedStatus.value = false;
             rejectedStatus.value = false;
-          } else if (
+          } 
+          else if (
             kode === "pengumuman-dok-persyaratan" &&
             statusTL !== "FAIL"
           ) {
@@ -1069,6 +1082,8 @@ export default defineComponent({
             acceptedStatus.value = false;
             rejectedStatus.value = false;
           }
+          
+          loadall.value = true
         }
       },
       { deep: true } // Enable deep watch
@@ -1107,6 +1122,8 @@ export default defineComponent({
       dokMitra,
       getDokumen,
       onFileSelected,
+      loadall,
+      loadDok
     };
   },
 });
@@ -1114,5 +1131,8 @@ export default defineComponent({
 <style>
 .swal2-container {
   z-index: 20000 !important;
+}
+.loading-margin {
+  margin-right: 30px;
 }
 </style>

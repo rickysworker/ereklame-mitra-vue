@@ -1,4 +1,6 @@
-<template>
+<template >
+
+  <div v-loading="!loadall" style="min-height: 20px;" >
   <!--begin::Timeline item-->
       <div v-if="penyampaianDokumenStatus">
         <div class="overflow-auto">
@@ -227,7 +229,7 @@
                   <div v-html="infoKondisiExisting?.content"></div>
                 </div>
                 <div>
-                  <label>Berikut rundown peninjauan kondisi existing : <a :href='infoKondisiExisting?.file_rundown.url' class="badge badge-light-primary">{{ infoKondisiExisting?.file_rundown.file_name }}</a></label>
+                  <label>Berikut rundown peninjauan kondisi existing : <a :href='infoKondisiExisting?.file_rundown?.url' class="badge badge-light-primary">{{ infoKondisiExisting?.file_rundown?.file_name }}</a></label>
                 </div>
               </div>
               <div v-else class="mb-3 mb-md-0 fw-semibold text-wrap w-100">
@@ -1333,177 +1335,178 @@ Pengumuman Pemenang Pemilihan Mitra Sewa Titik Reklame sudah dapat diunduh.</lab
           </div>
         </div>
       </div>
-  <!--end::Timeline item-->
+      <!--end::Timeline item-->
 
-  <!-- Pop Up cek Dokumen -->
-    <el-dialog v-model="popUpDialogCekDokumen" title="Dokumen Penyampaian" class="fw-bolder" top="7vh" width="80%" :close-on-click-modal=false >
-      <div class="p-5 border-top border-bottom border-secondary">
-        <div v-for="(item, i) in formLabel" class="d-flex flex-column flex-lg-row">
-          <div class="my-5">
-            <span class="fw-bolder" > {{ i + 1 }}.</span>
-          </div>
-          <div class="my-5 w-100 w-lg-500px">
-              <span class="fw-bolder " > {{ item.title }} </span>
-          </div>
-          <div class="my-5">
-            <span class="fw-bolder" > : </span>
-          </div>
-          <div v-loading='loadingDocument' class="my-5">
-            <a v-if="item.file.file_name" :href="item.file.url" download> &nbsp; {{ truncatedWordsDoc(item.file.file_name) }} </a>
-            <a v-else class="badge badge-light-warning text-danger fw-bold fs-6">Dokumen tidak ditemukan</a>
-            <!-- <pre>{{ formLabel }}</pre> -->
-          </div>
-        </div>
-      </div>
-
-        <!-- <pre>{{ formLabel }} </pre> -->
-      <template #footer>
-        <div class="dialog-footer d-flex flex-lg-row" style="justify-content:right">
-          <el-button @click="popUpDialogCekDokumen = false" >Close</el-button>
-        </div>
-      </template>
-    </el-dialog>
-  <!-- end Popup -->
-
-  <!-- Pop Up cek Data Pembayaran Jaminan -->
-  <el-dialog v-model="popUpDialogPembayaranJaminan" title="Data Pembayaran Uang Jaminan" class="fw-bolder" top="5vh" width="50%" :close-on-click-modal=false >
-      <div class="p-5 border-top border-bottom border-secondary">
-        <div class="card">
-          <div class="card-body py-3 px-5 border rounded border-dashed border-primary">
-            <div class="row col-12 col-lg-12">
-              <div class="col-6 col-lg-6">
-                  <label class=" text-dark">Nominal Batas Bawah </label>
-              </div>
-              <div class="col-1 col-lg-1"><span style="float:right">:</span></div>
-              <div class="col-5 col-lg-5">
-                <span class=" text-info text-decoration-underline"> {{nilaiBatasBawah}} </span>
-              </div>
+      <!-- Pop Up cek Dokumen -->
+      <el-dialog v-model="popUpDialogCekDokumen" title="Dokumen Penyampaian" class="fw-bolder" top="7vh" width="80%" :close-on-click-modal=false >
+        <div class="p-5 border-top border-bottom border-secondary">
+          <div v-for="(item, i) in formLabel" class="d-flex flex-column flex-lg-row">
+            <div class="my-5">
+              <span class="fw-bolder" > {{ i + 1 }}.</span>
             </div>
-            <div class="row col-12 col-lg-12 mt-2">
-              <div class="col-6 col-lg-6">
-                  <label class=" text-dark">Nominal Jaminan (20%) &nbsp;</label>
-              </div>
-              <div class="col-1 col-lg-1"><span style="float:right">:</span></div>
-              <div class="col-5 col-lg-5">
-                <span class=" text-info text-decoration-underline"> {{nilaiBatasBawah_number}} </span>
-                <!-- <el-input :model-value="value" v-bind="field" :validate-event="false" placeholder="Isikan Email" clearable size="large" disabled/> -->
-              </div>
+            <div class="my-5 w-100 w-lg-500px">
+                <span class="fw-bolder " > {{ item.title }} </span>
             </div>
-            <div class="separator my-2 border-secondary"></div>
-            <div class="row col-12 col-lg-12 mb-2">
-              <div class="col-6 col-lg-6">
-                <label class=" text-dark">File STS Jaminan</label>
-              </div>
-              <div class="col-1 col-lg-1"><span style="float:right">:</span></div>
-              <div class="col-5 col-lg-5">
-                <a :href='dataPembayaranJaminan?.file_sts?.url' class="fs-7" target="blank">{{dataPembayaranJaminan.file_sts?.file_name}}</a>
-              </div>
+            <div class="my-5">
+              <span class="fw-bolder" > : </span>
             </div>
-            <div class="row col-12 col-lg-12 mb-2">
-              <div class="col-6 col-lg-6">
-                <label class=" text-dark">File Bukti Jaminan </label> 
-              </div>
-              <div class="col-1 col-lg-1"><span style="float:right">:</span></div>
-              <div class="col-5 col-lg-5">
-                <a :href='dataPembayaranJaminan?.file_bukti_jaminan?.url' class="fs-7" target="blank">{{dataPembayaranJaminan.file_bukti_jaminan?.file_name}}</a>
-              </div>
-            </div>
-            <div class="row col-12 col-lg-12">
-              <div class="col-6 col-lg-6">
-                  <label class=" text-dark">Tanggal Bukti Bayar</label>
-              </div>
-              <div class="col-1 col-lg-1"><span style="float:right">:</span></div>
-              <div class="col-5 col-lg-5">
-                <span class="fs-7">{{convertTime(dataPembayaranJaminan.tanggal_bayar)}}</span>
-              </div>
+            <div v-loading='loadingDocument' class="my-5">
+              <a v-if="item.file.file_name" :href="item.file.url" download> &nbsp; {{ truncatedWordsDoc(item.file.file_name) }} </a>
+              <a v-else class="badge badge-light-warning text-danger fw-bold fs-6">Dokumen tidak ditemukan</a>
+              <!-- <pre>{{ formLabel }}</pre> -->
             </div>
           </div>
         </div>
-      </div>
 
-        <!-- <pre>{{ formLabel }} </pre> -->
-      <template #footer>
-        <div class="dialog-footer d-flex flex-lg-row" style="justify-content:right">
-          <el-button @click="popUpDialogPembayaranJaminan = false" >Close</el-button>
-        </div>
-      </template>
-    </el-dialog>
-  <!-- end Popup -->
+          <!-- <pre>{{ formLabel }} </pre> -->
+        <template #footer>
+          <div class="dialog-footer d-flex flex-lg-row" style="justify-content:right">
+            <el-button @click="popUpDialogCekDokumen = false" >Close</el-button>
+          </div>
+        </template>
+      </el-dialog>
+      <!-- end Popup -->
 
-  
-  <!-- Pop Up cek Data Pembayaran Uang Pelunasan -->
-  <el-dialog v-model="popUpDialogPembayaranPelunasan" title="Data Pembayaran Uang Pelunasan" class="fw-bolder" top="5vh" width="50%" :close-on-click-modal=false >
-      <div class="p-5 border-top border-bottom border-secondary">
-        <div class="card">
-          <div class="card-body py-3 px-5 border rounded border-dashed border-primary">
-            <div class="row col-12 col-lg-12">
-              <div class="col-6 col-lg-6">
-                  <label class=" text-dark">Nilai Penawaran </label>
-              </div>
-              <div class="col-1 col-lg-1"><span style="float:right">:</span></div>
-              <div class="col-5 col-lg-5">
-                <span class=" text-info text-decoration-underline"> {{ parserColumnValue('numberNoFractionCurrency', infoPelunasan?.nominal_penawaran)}}</span>
-              </div>
-            </div>
-            <div class="row col-12 col-lg-12 mt-2">
-              <div class="col-6 col-lg-6">
-                  <label class=" text-dark">Nilai Jaminan (20%) &nbsp;</label>
-              </div>
-              <div class="col-1 col-lg-1"><span style="float:right">:</span></div>
-              <div class="col-5 col-lg-5">
-                <span class=" text-info text-decoration-underline"> {{ parserColumnValue('numberNoFractionCurrency', infoPelunasan?.nominal_jaminan)}} </span>
-                <!-- <el-input :model-value="value" v-bind="field" :validate-event="false" placeholder="Isikan Email" clearable size="large" disabled/> -->
-              </div>
-            </div>
-            <div class="row col-12 col-lg-12 mt-2">
-              <div class="col-6 col-lg-6">
-                  <label class=" text-dark">Nilai Pelunasan &nbsp;</label>
-              </div>
-              <div class="col-1 col-lg-1"><span style="float:right">:</span></div>
-              <div class="col-5 col-lg-5">
-                <span class=" text-info text-decoration-underline">{{ parserColumnValue('numberNoFractionCurrency', infoPelunasan?.nominal_pelunasan)}} </span>
-                <!-- <el-input :model-value="value" v-bind="field" :validate-event="false" placeholder="Isikan Email" clearable size="large" disabled/> -->
-              </div>
-            </div>
-            <div class="separator my-2 border-secondary"></div>
-            <div class="row col-12 col-lg-12 mb-2">
-              <div class="col-6 col-lg-6">
-                <label class=" text-dark">File STS Pelunasan</label>
-              </div>
-              <div class="col-1 col-lg-1"><span style="float:right">:</span></div>
-              <div class="col-5 col-lg-5">
-                <a :href='infoPelunasan?.file_sts?.url' class="fs-7" target="blank">{{infoPelunasan.file_sts?.file_name}}</a>
-              </div>
-            </div>
-            <div class="row col-12 col-lg-12 mb-2">
-              <div class="col-6 col-lg-6">
-                <label class=" text-dark">Bukti Bayar Pelunasan </label> 
-              </div>
-              <div class="col-1 col-lg-1"><span style="float:right">:</span></div>
-              <div class="col-5 col-lg-5">
-                <a :href='infoPelunasan?.file_bukti_pelunasan?.url' class="fs-7" target="blank">{{infoPelunasan.file_bukti_pelunasan?.file_name}}</a>
-              </div>
-            </div>
-            <div class="row col-12 col-lg-12">
-              <div class="col-6 col-lg-6">
-                  <label class=" text-dark">Tanggal Pelunasan</label>
-              </div>
-              <div class="col-1 col-lg-1"><span style="float:right">:</span></div>
-              <div class="col-5 col-lg-5">
-                <span class="fs-7">{{convertTime(infoPelunasan.tanggal_bayar)}}</span>
+      <!-- Pop Up cek Data Pembayaran Jaminan -->
+      <el-dialog v-model="popUpDialogPembayaranJaminan" title="Data Pembayaran Uang Jaminan" class="fw-bolder" top="5vh" width="50%" :close-on-click-modal=false >
+          <div class="p-5 border-top border-bottom border-secondary">
+            <div class="card">
+              <div class="card-body py-3 px-5 border rounded border-dashed border-primary">
+                <div class="row col-12 col-lg-12">
+                  <div class="col-6 col-lg-6">
+                      <label class=" text-dark">Nominal Batas Bawah </label>
+                  </div>
+                  <div class="col-1 col-lg-1"><span style="float:right">:</span></div>
+                  <div class="col-5 col-lg-5">
+                    <span class=" text-info text-decoration-underline"> {{nilaiBatasBawah}} </span>
+                  </div>
+                </div>
+                <div class="row col-12 col-lg-12 mt-2">
+                  <div class="col-6 col-lg-6">
+                      <label class=" text-dark">Nominal Jaminan (20%) &nbsp;</label>
+                  </div>
+                  <div class="col-1 col-lg-1"><span style="float:right">:</span></div>
+                  <div class="col-5 col-lg-5">
+                    <span class=" text-info text-decoration-underline"> {{nilaiBatasBawah_number}} </span>
+                    <!-- <el-input :model-value="value" v-bind="field" :validate-event="false" placeholder="Isikan Email" clearable size="large" disabled/> -->
+                  </div>
+                </div>
+                <div class="separator my-2 border-secondary"></div>
+                <div class="row col-12 col-lg-12 mb-2">
+                  <div class="col-6 col-lg-6">
+                    <label class=" text-dark">File STS Jaminan</label>
+                  </div>
+                  <div class="col-1 col-lg-1"><span style="float:right">:</span></div>
+                  <div class="col-5 col-lg-5">
+                    <a :href='dataPembayaranJaminan?.file_sts?.url' class="fs-7" target="blank">{{dataPembayaranJaminan.file_sts?.file_name}}</a>
+                  </div>
+                </div>
+                <div class="row col-12 col-lg-12 mb-2">
+                  <div class="col-6 col-lg-6">
+                    <label class=" text-dark">File Bukti Jaminan </label> 
+                  </div>
+                  <div class="col-1 col-lg-1"><span style="float:right">:</span></div>
+                  <div class="col-5 col-lg-5">
+                    <a :href='dataPembayaranJaminan?.file_bukti_jaminan?.url' class="fs-7" target="blank">{{dataPembayaranJaminan.file_bukti_jaminan?.file_name}}</a>
+                  </div>
+                </div>
+                <div class="row col-12 col-lg-12">
+                  <div class="col-6 col-lg-6">
+                      <label class=" text-dark">Tanggal Bukti Bayar</label>
+                  </div>
+                  <div class="col-1 col-lg-1"><span style="float:right">:</span></div>
+                  <div class="col-5 col-lg-5">
+                    <span class="fs-7">{{convertTime(dataPembayaranJaminan.tanggal_bayar)}}</span>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
-        </div>
-      </div>
 
-        <!-- <pre>{{ formLabel }} </pre> -->
-      <template #footer>
-        <div class="dialog-footer d-flex flex-lg-row" style="justify-content:right">
-          <el-button @click="popUpDialogPembayaranPelunasan = false" >Close</el-button>
-        </div>
-      </template>
-    </el-dialog>
+            <!-- <pre>{{ formLabel }} </pre> -->
+          <template #footer>
+            <div class="dialog-footer d-flex flex-lg-row" style="justify-content:right">
+              <el-button @click="popUpDialogPembayaranJaminan = false" >Close</el-button>
+            </div>
+          </template>
+        </el-dialog>
+      <!-- end Popup -->
+
+      
+      <!-- Pop Up cek Data Pembayaran Uang Pelunasan -->
+      <el-dialog v-model="popUpDialogPembayaranPelunasan" title="Data Pembayaran Uang Pelunasan" class="fw-bolder" top="5vh" width="50%" :close-on-click-modal=false >
+          <div class="p-5 border-top border-bottom border-secondary">
+            <div class="card">
+              <div class="card-body py-3 px-5 border rounded border-dashed border-primary">
+                <div class="row col-12 col-lg-12">
+                  <div class="col-6 col-lg-6">
+                      <label class=" text-dark">Nilai Penawaran </label>
+                  </div>
+                  <div class="col-1 col-lg-1"><span style="float:right">:</span></div>
+                  <div class="col-5 col-lg-5">
+                    <span class=" text-info text-decoration-underline"> {{ parserColumnValue('numberNoFractionCurrency', infoPelunasan?.nominal_penawaran)}}</span>
+                  </div>
+                </div>
+                <div class="row col-12 col-lg-12 mt-2">
+                  <div class="col-6 col-lg-6">
+                      <label class=" text-dark">Nilai Jaminan (20%) &nbsp;</label>
+                  </div>
+                  <div class="col-1 col-lg-1"><span style="float:right">:</span></div>
+                  <div class="col-5 col-lg-5">
+                    <span class=" text-info text-decoration-underline"> {{ parserColumnValue('numberNoFractionCurrency', infoPelunasan?.nominal_jaminan)}} </span>
+                    <!-- <el-input :model-value="value" v-bind="field" :validate-event="false" placeholder="Isikan Email" clearable size="large" disabled/> -->
+                  </div>
+                </div>
+                <div class="row col-12 col-lg-12 mt-2">
+                  <div class="col-6 col-lg-6">
+                      <label class=" text-dark">Nilai Pelunasan &nbsp;</label>
+                  </div>
+                  <div class="col-1 col-lg-1"><span style="float:right">:</span></div>
+                  <div class="col-5 col-lg-5">
+                    <span class=" text-info text-decoration-underline">{{ parserColumnValue('numberNoFractionCurrency', infoPelunasan?.nominal_pelunasan)}} </span>
+                    <!-- <el-input :model-value="value" v-bind="field" :validate-event="false" placeholder="Isikan Email" clearable size="large" disabled/> -->
+                  </div>
+                </div>
+                <div class="separator my-2 border-secondary"></div>
+                <div class="row col-12 col-lg-12 mb-2">
+                  <div class="col-6 col-lg-6">
+                    <label class=" text-dark">File STS Pelunasan</label>
+                  </div>
+                  <div class="col-1 col-lg-1"><span style="float:right">:</span></div>
+                  <div class="col-5 col-lg-5">
+                    <a :href='infoPelunasan?.file_sts?.url' class="fs-7" target="blank">{{infoPelunasan.file_sts?.file_name}}</a>
+                  </div>
+                </div>
+                <div class="row col-12 col-lg-12 mb-2">
+                  <div class="col-6 col-lg-6">
+                    <label class=" text-dark">Bukti Bayar Pelunasan </label> 
+                  </div>
+                  <div class="col-1 col-lg-1"><span style="float:right">:</span></div>
+                  <div class="col-5 col-lg-5">
+                    <a :href='infoPelunasan?.file_bukti_pelunasan?.url' class="fs-7" target="blank">{{infoPelunasan.file_bukti_pelunasan?.file_name}}</a>
+                  </div>
+                </div>
+                <div class="row col-12 col-lg-12">
+                  <div class="col-6 col-lg-6">
+                      <label class=" text-dark">Tanggal Pelunasan</label>
+                  </div>
+                  <div class="col-1 col-lg-1"><span style="float:right">:</span></div>
+                  <div class="col-5 col-lg-5">
+                    <span class="fs-7">{{convertTime(infoPelunasan.tanggal_bayar)}}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+            <!-- <pre>{{ formLabel }} </pre> -->
+          <template #footer>
+            <div class="dialog-footer d-flex flex-lg-row" style="justify-content:right">
+              <el-button @click="popUpDialogPembayaranPelunasan = false" >Close</el-button>
+            </div>
+          </template>
+      </el-dialog>
+  </div>
   <!-- end Popup -->
 </template>
 
@@ -1545,7 +1548,7 @@ export default defineComponent({
     const popUpDialogCekDokumen = ref(false)
     const popUpDialogPembayaranJaminan = ref(false)
     const popUpDialogPembayaranPelunasan = ref(false)
-    
+    const loadall = ref(false)
     let timelines_process = ref<any>()
     const id = ref<any>(props.id)
     const refFormJaminan = ref<any>()
@@ -1643,7 +1646,7 @@ export default defineComponent({
           }).then((result) => {
             if (result.isConfirmed) {
               setTimeout(() => {
-              ApiService.post('/mitra/dokumen-penawaran/submit',  {data:{paket_id:id.value,nominal_penawaran:numericString}} ).then((resp) => {
+              ApiService.post('/mitra/dokumen-penawaran/submit',  {data:{guid_paket:id.value,nominal_penawaran:numericString}} ).then((resp) => {
                 // console.log('test',resp.data)
                 let resApi = {};
                   if (resp.status === 200) {
@@ -1732,7 +1735,7 @@ export default defineComponent({
                 upload_sts:formUploadJaminan.value.fileSTS,
               }
               let data = {
-                  "paket_id": id.value,
+                  "guid_paket": id.value,
                   "nominal_jaminan": jaminan,
                   "tanggal_bayar":formUploadJaminan.value.tanggal_bayar,
                 }
@@ -1851,6 +1854,7 @@ export default defineComponent({
               let start_date = data ? new Date(data.start_date) : null
               // console.log(status.value,statusDone.value)
               penyampaianDokumenStatus.value = true
+              loadall.value = true
               if (statusTL === 'WAIT') {
                 status.value = false;
               } 
@@ -2249,6 +2253,8 @@ export default defineComponent({
                     // console.log(formUploadPersonal)
                   }
             ,500)
+            
+            loadall.value = true
           }
         }
     );
@@ -2264,7 +2270,7 @@ export default defineComponent({
     const getDataJaminan = () => {
       loadingPembayaranJaminan.value = true
       setTimeout(() => {
-          ApiService.post('/mitra/pembayaran-jaminan/get-data',  {paket_id:id.value} ).then((resp) => {
+          ApiService.post('/mitra/pembayaran-jaminan/get-data',  {guid_paket:id.value} ).then((resp) => {
             // console.log('test',resp.data)
             let resApi = {};
               if (resp.status === 200) {
@@ -2300,7 +2306,7 @@ export default defineComponent({
     }
 
     const getDataPenawaran = () =>{
-      ApiService.post('mitra/pelunasan/get-data',  {paket_id:id.value} ).then((resp) => {
+      ApiService.post('mitra/pelunasan/get-data',  {guid_paket:id.value} ).then((resp) => {
             // console.log('test',resp.data)
             let resApi = {};
               if (resp.status === 200) {
@@ -2330,7 +2336,7 @@ export default defineComponent({
     }
 
     const getDataPelunasan = () =>{
-      ApiService.post('mitra/pelunasan/get-data',  {paket_id:id.value} ).then((resp) => {
+      ApiService.post('mitra/pelunasan/get-data',  {guid_paket:id.value} ).then((resp) => {
             // console.log('test',resp.data)
             let resApi = {};
               if (resp.status === 200) {
@@ -2360,7 +2366,7 @@ export default defineComponent({
     }
 
     const getSKPenetapan = () =>{
-      ApiService.post('mitra/pelunasan/get-sk-penetapan',  {paket_id:id.value} ).then((resp) => {
+      ApiService.post('mitra/pelunasan/get-sk-penetapan',  {guid_paket:id.value} ).then((resp) => {
             // console.log('test',resp.data)
             let resApi = {};
               if (resp.status === 200) {
@@ -2404,7 +2410,7 @@ export default defineComponent({
               }
 
               let data = {
-                  "paket_id": id.value,
+                  "guid_paket": id.value,
                   "nominal_penawaran": infoPenawaran.value.nominal_penawaran,
                   "nominal_jaminan": infoPenawaran.value.nominal_jaminan,
                   "nominal_pelunasan": numberPelunasan.value,
@@ -2448,7 +2454,7 @@ export default defineComponent({
     }
     const getAanwijzingInfo = async()=>{
       setTimeout(() => {
-          ApiService.post('/paket-aanwijzing/info',  {paket_id:id.value} ).then((resp) => {
+          ApiService.post('/paket-aanwijzing/info',  {guid_paket:id.value} ).then((resp) => {
             // console.log('test',resp.data)
             let resApi = {};
               if (resp.status === 200) {
@@ -2484,7 +2490,7 @@ export default defineComponent({
     
     const getKondisiExisting = async()=>{
       setTimeout(() => {
-          ApiService.post('/paket-kondisi-existing/info',  {paket_id:id.value} ).then((resp) => {
+          ApiService.post('/paket-kondisi-existing/info',  {guid_paket:id.value} ).then((resp) => {
             // console.log('test',resp.data)
             let resApi = {};
               if (resp.status === 200) {
@@ -2527,7 +2533,7 @@ export default defineComponent({
     }
     const  getSTS= (val) => {
       loadTemplateSTS.value = true
-      const params = `getSTSfile?paket_id=${props.id}&mitra_id=${userdata.value.id}&type=${val}`
+      const params = `getSTSfile?guid_paket=${props.id}&mitra_id=${userdata.value.id}&type=${val}`
       // console.log(val)
       ApiService.get(urlSTS.value , params ).then((resp) => {
         // console.log(resp)
@@ -2545,7 +2551,7 @@ export default defineComponent({
     const  getPembahasanPKS= () => {
       loadPKSData.value = true
       // console.log(val)
-      ApiService.post('/mitra/pembahasan-pks/get-data' , {paket_id:id.value}).then((resp) => {
+      ApiService.post('/mitra/pembahasan-pks/get-data' , {guid_paket:id.value}).then((resp) => {
         // console.log(resp)
         if(resp.data.data){
           PKSData.value = resp.data.data
@@ -2630,7 +2636,8 @@ export default defineComponent({
       loadPKSData,
       PKSData,
       loadTemplateSTS,
-      statusTimeline
+      statusTimeline,
+      loadall
     };
   },
 });
