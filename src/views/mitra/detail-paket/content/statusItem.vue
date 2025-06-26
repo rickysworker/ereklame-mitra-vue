@@ -845,7 +845,7 @@
               />
             </span>
             <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
-              <div v-if="statusTimeline !== 'on_hold'" class="mb-3 mb-md-0 fw-semobold text-wrap">
+              <div v-if="statusTimeline !== 'ONHOLD'" class="mb-3 mb-md-0 fw-semobold text-wrap">
                 <h6 class="text-dark fw-bold">
                   Halo <span class="text-decoration-underline">{{ dataUser.nama_perusahaan }}</span>,
                 </h6>

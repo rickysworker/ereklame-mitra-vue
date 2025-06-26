@@ -33,7 +33,7 @@
             <div class="ribbon ribbon-end ribbon-clip " >
               <div class="ribbon-label fs-7 text-dark" style="margin-top: 15px;" >
                 <i class="bi bi-stopwatch-fill fs-3 me-2 text-danger"></i>
-                {{ convertTime(item?.current_timeline[0].start_date) }} - {{ convertTime(item?.current_timeline[0].end_date) }}
+                {{ convertTime(item?.current_timeline[0]?.start_date) }} - {{ convertTime(item?.current_timeline[0]?.end_date) }}
                 <span class="ribbon-inner bg-light-warning"></span>
               </div>
             </div>
