@@ -48,7 +48,7 @@
                 </div>
                 <div class="fs-5">
 
-                  <div class="fs-7 fs-md-6" v-html="item.deskripsi"></div>
+                  <div class="fs-7 fs-md-6" v-html="truncatedWords(item.deskripsi)"></div>
                   <!-- {{ truncatedWords(item.deskripsi)}} -->
                   <!-- {{  }} -->
                 </div>

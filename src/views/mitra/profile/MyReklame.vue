@@ -125,16 +125,16 @@
                       <!--end::Label-->
                     </td>
                     <td class="text-end pe-12">
-                      <span v-html="checkStatus(row.current_timeline[0].status_paket_timeline) "
+                      <span v-html="checkStatus(row.status_paket) "
                         ></span
                       >
                     </td>
 
                     <td class="text-end">
-                      <router-link :to="`/paket-reklame/show/${row.id}`">
+                      <router-link :to="`/paket-reklame/show/${row.guid_paket}`" target="_blank">
                         <a
-                          :href="`/paket-reklame/show/${row.id}`"
                           class="btn btn-sm btn-icon btn-bg-light btn-active-color-primary w-30px h-30px"
+                         
                         > 
                           <span class="svg-icon svg-icon-5 svg-icon-gray-700">
                             <inline-svg
@@ -450,6 +450,9 @@
           if(val === 'OPEN'){
               return div.innerHTML = `<a class="badge badge-light-primary">Berlangsung</a>`;
               
+          }
+          if(val === 'PKS'){
+              return div.innerHTML = `<a class="badge badge-light-success">Selesai</a>`;
           }
           else{
               return div.innerHTML = `<a class="badge badge-light-danger">Gagal</a>`;

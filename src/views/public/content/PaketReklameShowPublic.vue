@@ -96,7 +96,7 @@
         <div class="separator border-secondary my-2"></div>
         <div class="card-body pt-4 overflow-auto">
           <div class="fs-6 fs-md-3 text-success fw-bolder mb-4">Deskripsi</div>
-          <div class="fs-7 fs-md-6" v-html="dataShown.deskripsi"></div>
+          <div class="fs-7 fs-md-6" v-html="dataShown.deskripsi > 100 ? dataShown.deskripsi.substring(0, 100) + '...' : dataShown.deskripsi"></div>
         </div>
       </div>
     </div>

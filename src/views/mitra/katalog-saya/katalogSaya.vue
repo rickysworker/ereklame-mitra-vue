@@ -55,8 +55,9 @@
                   <span class="fs-4 fs-lg-2 fw-bolder">{{ item.nama_paket }}</span>
                 </div>
                 <div class="fs-5">
+                  <div class="fs-7 fs-md-6" v-html="truncatedWords(item.deskripsi)"></div>
   
-                  {{ truncatedWords(item.deskripsi_paket)}}
+                  <!-- {{ truncatedWords(item.deskripsi)}} -->
                   <!-- {{  }} -->
                 </div>
               </div>

@@ -39,7 +39,7 @@
                         <div v-if="tableData.length != 0">
                             <div v-loading="loadingDataPaket">
                                 <template v-for="(menu, i) in tableData" :key="i">
-                                    <div class="animated card border border-gray-300 my-4">
+                                    <div class="animated card border border-gray-300 my-4 mb-4">
                                         <div class="d-flex p-2 align-items-top h-125px">
                                             <div class="d-flex w-150px">
                                                 <img :src="menu.cover?.[0].url" class="w-100 position-center max-height: 125px object-fit: contain">
@@ -63,8 +63,9 @@
                                                     <div class="separator my-2 border-secondary"></div>
                                                     <span class="fs-8 text-muted text-truncated ">Deskripsi</span>
                                                     <div>  
-                                                        <el-tooltip class="item" effect="dark" :content="menu.deskripsi_paket" placement="bottom">
-                                                            <span class="ellipsis-text">{{ menu.deskripsi_paket }}</span>
+                                                        <el-tooltip class="item" effect="dark" :content="menu.deskripsi" placement="bottom">
+
+                                                            <span v-html="menu.deskripsi" class="mt-2 fs-8" style="margin-right: 5px;color: grey;"></span>
                                                         </el-tooltip>
                                                     </div>
                                                 </div>
@@ -128,7 +129,7 @@
 <el-dialog v-model="popUpDlgDok" :title='titleDlg' class="fw-bolder" top="5vh" width="50%" :close-on-click-modal=false >
     <div class="p-5 border-top border-bottom border-secondary">
         <div class="card">
-            <div  v-if='dataChoice.status_pengembalian === "pengembalian"' class="card-body py-3 px-5 ">
+            <div  v-if='dataChoice.status_pengembalian === "PAID"' class="card-body py-3 px-5 ">
                 <div class="row col-12 col-lg-12 mb-3">
                     <div class="col-6 col-lg-6">
                         <label class=" text-dark">Nominal Pengembalian </label>
@@ -144,7 +145,7 @@
                     </div>
                     <div class="col-1 col-lg-1"><span style="float:right">:</span></div>
                     <div class="col-5 col-lg-5">
-                    <a :href='dataChoice?.file_sts_jaminan?.url' class="fs-7" target="blank">{{dataChoice.file_sts_jaminan?.file_name}}</a>
+                    <a :href='dataChoice?.file_sts_jaminan' class="fs-7" target="blank">DOKUMEN_STS_JAMINAN.pdf</a>
                     </div>
                 </div>
                 <div class="row col-12 col-lg-12 mb-2">
@@ -153,7 +154,7 @@
                     </div>
                     <div class="col-1 col-lg-1"><span style="float:right">:</span></div>
                     <div class="col-5 col-lg-5">
-                    <a :href='dataChoice?.file_bukti_bayar_jaminan?.url' class="fs-7" target="blank">{{dataChoice.file_bukti_bayar_jaminan?.file_name}}</a>
+                    <a :href='dataChoice?.file_bukti_bayar_jaminan' class="fs-7" target="blank">BUKTI_BAYAR_JAMINAN.pdf</a>
                     </div>
                 </div>
                 <div class="separator my-2 border-secondary"></div>
@@ -163,7 +164,7 @@
                     </div>
                     <div class="col-1 col-lg-1"><span style="float:right">:</span></div>
                     <div class="col-5 col-lg-5">
-                    <a :href='dataChoice?.file_bukti_pengembalian_jaminan?.url' class="fs-7" target="blank">{{dataChoice.file_bukti_pengembalian_jaminan?.file_name}}</a>
+                    <a :href='dataChoice?.file_bukti_pengembalian_jaminan?.url' class="fs-7" target="blank">BUKTI_PENGEMBALIAN_JAMINAN.pdf</a>
                     </div>
                 </div>
                 <div class="row col-12 col-lg-12">
@@ -172,14 +173,14 @@
                     </div>
                     <div class="col-1 col-lg-1"><span style="float:right">:</span></div>
                     <div class="col-5 col-lg-5">
-                    <span class="fs-7">{{moment(dataChoice.dana_dikembalikan_pada).format('DD MMM YYYY HH:MM:SS')}}</span>
+                    <span class="fs-7">{{moment(dataChoice.tanggal_pengembalian_jaminan).format('DD MMM YYYY HH:MM:SS')}}</span>
                     </div>
                 </div>
                 <div class="mt-5" >
                     <span class="fs-7 text-muted text-wrap text-start" style="font-weight: normal;">Dana anda telah selesai dilakukan pengembalian, mohon untuk mengecek kembali data anda dan jika ada kesalahan silahkan hubungi kami langsung. terima kasih.</span><br>
                 </div>
             </div>
-            <div v-else-if='dataChoice.status_pengembalian === "tanpa_pengembalian"'  class="card-body py-3 px-5 ">
+            <div v-else-if='dataChoice.status_pengembalian === "REJECTED"'  class="card-body py-3 px-5 ">
                 <div class="row col-12 col-lg-12 mb-3">
                     <div class="col-4 col-md-4">
                         <label class=" text-dark">Nominal Pengembalian </label>
@@ -195,7 +196,7 @@
                     </div>
                     <div class="col-1 col-md-1"><span style="float:right">:</span></div>
                     <div class="col-7 col-md-7">
-                    <a :href='dataChoice?.file_sts_jaminan?.url' class="fs-7" target="blank">{{dataChoice.file_sts_jaminan?.file_name}}</a>
+                    <a :href='dataChoice?.file_sts_jaminan' class="fs-7" target="blank">DOKUMEN_STS_JAMINAN.pdf</a>
                     </div>
                 </div>
                 <div class="row col-12 col-lg-12 mb-2">
@@ -204,7 +205,7 @@
                     </div>
                     <div class="col-1 col-md-1"><span style="float:right">:</span></div>
                     <div class="col-7 col-md-7">
-                    <a :href='dataChoice?.file_bukti_bayar_jaminan?.url' class="fs-7" target="blank">{{dataChoice.file_bukti_bayar_jaminan?.file_name}}</a>
+                    <a :href='dataChoice?.file_bukti_bayar_jaminan' class="fs-7" target="blank">BUKTI_BAYAR_JAMINAN.pdf</a>
                     </div>
                 </div>
                 <div class="separator my-2 border-secondary"></div>
@@ -214,7 +215,6 @@
                     </div>
                     <div class="col-1 col-md-1"><span style="float:right">:</span></div>
                     <div class="col-7 col-md-7"><span>{{ dataChoice.keterangan_pengembalian }}
-                        
                     </span>
                     </div>
                 </div>
@@ -224,7 +224,7 @@
                     </div>
                     <div class="col-1 col-md-1"><span style="float:right">:</span></div>
                     <div class="col-7 col-md-7">
-                    <span class="fs-7">{{moment(dataChoice.dana_dikembalikan_pada).format('DD MMM YYYY HH:MM:SS')}}</span>
+                    <span class="fs-7">{{moment(dataChoice.tanggal_pengembalian_jaminan).format('DD MMM YYYY HH:MM:SS')}}</span>
                     </div>
                 </div>
                 <div class="mt-5">
@@ -296,7 +296,7 @@ export default defineComponent({
               label: 'Nama Paket',
             },
             {
-              value: 'deskripsi_paket',
+              value: 'deskripsi',
               label: 'Deskripsi',
             },
           ]
@@ -400,17 +400,17 @@ export default defineComponent({
     const changeStatus = (val) => {
         var div = document.createElement(`div`);
         // console.log(val)
-        if(val.status_pengembalian === 'tanpa_pengembalian'){
+        if(val.status_pengembalian === 'REJECTED'){
             // return div.innerHTML = `<button class="btn btn-success btn-sm">Selesai Proses Pengembalian </button>`;
             return div.innerHTML = `<button class="btn btn-sm btn-danger btn-group text-nowrap" ><i class="bi bi-eye"></i>Lihat Keterangan</button><br>`;
         }
-        else if(val.status_pengembalian === 'pengembalian'){
+        else if(val.status_pengembalian === 'PAID'){
             return div.innerHTML = `<button class="btn btn-sm btn-success btn-group text-nowrap" '><i class="bi bi-folder"></i>Lihat Dokumen </button><br>`;
         }
-        else if(val.status_pengembalian === 'draft'){
+        else if(val.status_pengembalian === 'PENDING'){
             return div.innerHTML = `<a class="badge badge-light-info">-</a>`;
         }
-        else if(val.status_pengembalian === 'on_hold'){
+        else if(val.status_pengembalian === 'PENDING'){
             return div.innerHTML = `<a class="badge badge-light-primary">Menunggu</a>`;
         }
         else{
@@ -432,19 +432,19 @@ export default defineComponent({
 
     const changeStatusButton = (val) => {
         var div = document.createElement(`div`);
-        if(val.status_pengembalian === 'pengembalian'){
+        if(val.status_pengembalian === 'PAID'){
             return div.innerHTML = `<a class="badge badge-light-success text-warp">Selesai Proses Pengembalian</a>`;
             // return div.innerHTML = `<button class="btn btn-success btn-sm">Selesai Proses Pengembalian`;
              
         }
-        else if(val.status_pengembalian === 'tanpa_pengembalian'){
+        else if(val.status_pengembalian === 'REJECTED'){
             return div.innerHTML = `<a class="badge badge-light-danger text-warp">Tanpa Pengembalian</a>`;
              
         }
-        else if(val.status_pengembalian === 'draft'){
+        else if(val.status_pengembalian === 'PENDING'){
             return div.innerHTML = `<a class="badge badge-light-info">Menunggu Proses Pengembalian</a>`;
         }
-        else if(val.status_pengembalian === 'on_hold'){
+        else if(val.status_pengembalian === 'PENDING'){
             return div.innerHTML = `<a class="badge badge-light-primary">Menunggu Pemenang Pertama Batal</a>`;
         }
     }

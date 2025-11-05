@@ -10,6 +10,7 @@
             <!--begin::Title-->
             <div class="d-flex justify-content-between align-items-start flex-wrap mb-2">
               <!--begin::User-->
+              
               <div class="d-flex flex-column">
                 <!--begin::Name-->
                 <div class="d-flex align-items-center mb-5">
@@ -95,6 +96,7 @@
                 <div class="d-flex flex-wrap">
 
                   <!--begin::Stat-->
+                  <!-- {{ dataDash }} -->
                   <div class="border border-gray-300 border-dashed rounded min-w-125px py-3 px-4 me-6 mb-3" 
                   style="background-color:rgb(241, 239, 232)" >
                     <!--begin::Number-->
@@ -105,9 +107,9 @@
                       <div
                         class="fs-2 fw-bold"
                         data-kt-countup="true"
-                        data-kt-countup-value="75"
+                        :data-kt-countup-value="dataDash?.mengikuti_lelang"
                       >
-                        75
+                        {{ dataDash?.mengikuti_lelang }}
                       </div>
                     </div>
                     <!--end::Number-->
@@ -133,9 +135,9 @@
                       <div
                         class="fs-2 fw-bold"
                         data-kt-countup="true"
-                        data-kt-countup-value="4500"
+                        :data-kt-countup-value="dataDash?.menang_lelang"
                       >
-                        45
+                        {{ dataDash?.menang_lelang }}
                       </div>
                     </div>
                     <!--end::Number-->
@@ -158,9 +160,9 @@
                       <div
                         class="fs-2 fw-bold"
                         data-kt-countup="true"
-                        data-kt-countup-value="25"
+                        :data-kt-countup-value="dataDash?.kalah_lelang"
                       >
-                        20
+                        {{dataDash?.kalah_lelang}}
                       </div>
                     </div>
                     <!--end::Number-->
@@ -187,9 +189,9 @@
                       <div
                         class="fs-2 fw-bold"
                         data-kt-countup="true"
-                        data-kt-countup-value="4500"
+                        :data-kt-countup-value="dataDash?.lelang_berlangsung"
                       >
-                        5
+                        {{ dataDash?.lelang_berlangsung }}
                       </div>
                     </div>
                     <!--end::Number-->
@@ -211,10 +213,10 @@
                       <div
                         class="fs-2 fw-bold "
                         data-kt-countup="true"
-                        data-kt-countup-value="60"
+                        :data-kt-countup-value="dataDash?.success_rate"
                         data-kt-countup-prefix="%"
                       >
-                        60%
+                        {{dataDash?.success_rate}} %
                       </div>
                     </div>
                     <!--end::Number-->
@@ -263,8 +265,9 @@
   
 <script lang="ts">
 import { getAssetPath } from "@/core/helpers/assets";
-import { defineComponent } from "vue";
+import { defineComponent,onMounted,ref} from "vue";
 import Dropdown5 from "@/components/dropdown/Dropdown5.vue";
+import ApiService from "@/core/services/ApiService";
 
 export default defineComponent({
   name: "profile-mitra",
@@ -276,10 +279,30 @@ export default defineComponent({
     const userdata =  localStorage.getItem("data_user")
       ? JSON.parse((localStorage.getItem("data_user") as string))
       : "";
+    const dataDash = ref()
+    // const dataDashDet =  computed(() => dataDash?.value ?? {})
+
+    onMounted(() => {
+      getData()
+    })
+    const getData = () => {
+        const param = {
+          jenis_penyelenggara:userdata.jenis_penyelenggara,
+          jenis_entitas:userdata.jenis_entitas
+        }
+        ApiService.post("dashboard-mitra/summary",{})
+            .then((response) => {
+              // console.log(response)
+              dataDash.value = response.data.data.summary
+            }).catch((err) => {
+                // ElNotification({ title: 'Error', message: err.response.data.message, type: 'error', duration: 2500, })
+        });
+      }
 
     return {
       getAssetPath,
-      userdata
+      userdata,
+      dataDash
     };
   },
 });

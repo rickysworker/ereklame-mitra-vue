@@ -75,7 +75,7 @@
                                                 <div class="row">
                                                     <div class="col-12 col-md-4">
                                                         <div class="mb-5 h-100 w-100 bgi-no-repeat bgi-size-cover bgi-position-x-center bgi-position-y-bottom"
-                                                            :style="{ 'background-image': 'url(' + item.cover?.[0].url + ')', 'background-size': 'cover', 'background-repeat': 'no-repeat', 'border-radius': '10px' }">
+                                                            :style="{ 'background-image': 'url(' + item.cover + ')', 'background-size': 'cover', 'background-repeat': 'no-repeat', 'border-radius': '10px' }">
                                                             &nbsp;
                                                         </div>
                                                     </div>
@@ -84,11 +84,11 @@
                                                             <div class="text-uppercase fs-5 fw-semibold">{{ item.nama_paket
                                                             }}</div>
                                                             <div class="badge badge-light-primary badge-sm">
-                                                                <span v-if="item.label == 'wait'" class="text-info"> Mendatang </span>
-                                                                <span v-if="item.label == 'open' " > Berlangsung </span>
-                                                                <span v-if="item.label == 'done'" class="text-success"> Berakhir </span>
-                                                                <span v-if="item.label == 'on_hold'" class="text-primary"> Menunggu</span>
-                                                                <span v-if="item.label == 'fail' || item.label == 'canceled'" class="text-danger"> Tidak Lolos </span>
+                                                                <span v-if="item.status_timeline == 'WAIT'" class="text-info"> Mendatang </span>
+                                                                <span v-if="item.status_timeline == 'OPEN' " > Berlangsung </span>
+                                                                <span v-if="item.status_timeline == 'DONE'" class="text-success"> Berakhir </span>
+                                                                <span v-if="item.status_timeline == 'ONHOLD'" class="text-primary"> Menunggu</span>
+                                                                <span v-if="item.status_timeline == 'FAIL' || item.status_timeline == 'CANCELD'" class="text-danger"> Tidak Lolos </span>
                                                             </div>
                                                         </div>
                                                         <div>
@@ -118,7 +118,7 @@
                                                     <div class="text-start">
                                                         <span v-if="item.is_penunjukkan_langsung ==='1' "  class="badge badge-light-danger text-danger fs-7 mt-2">Penunjukan Langsung</span>
                                                     </div>
-                                                    <router-link :to="`/paket-reklame/show/${item.paket_id}`">
+                                                    <router-link :to="`/paket-reklame/show/${item.guid_paket}`">
                                                         <button class="btn btn-sm btn-primary align-items-center fw-bold" style="float: right;"><i class="bi bi-eye-fill fs-3 me-1"></i>Lihat Detail</button>
                                                     </router-link>
                                                 </div>
@@ -186,10 +186,11 @@
             <label class="col-3"> Status </label>
             <label class="col-1"> : </label>
             <el-radio-group v-model="statusRadio" class="col-3">
-                <el-radio label="1" size="small">Menunggu</el-radio>
-                <el-radio label="2" size="small">Berlangsung</el-radio>
-                <el-radio label="3" size="small">Tidak Lolos</el-radio>
-                <el-radio label="4" size="small">Berakhir</el-radio>
+                <el-radio label="WAIT" size="small">Menunggu</el-radio>
+                <el-radio label="OPEN" size="small">Berlangsung</el-radio>
+                <el-radio label="FAIL" size="small">Tidak Lolos</el-radio>
+                <el-radio label="SKIP" size="small">Di Lewati</el-radio>
+                <el-radio label="ONHOLD" size="small">Di Tangguhkan</el-radio>
             </el-radio-group>
         </div>
       </div>
@@ -447,20 +448,21 @@ export default defineComponent({
     }
 
     const clickFilter = () => {
-        if( statusRadio.value === '3'){
+        // if( statusRadio.value === '3'){
+        //     payloads.value.filter_fields = [{
+        //         "field_name": "b.ref_status",
+        //         "operator": "in",
+        //         "value": ['3','5']
+        //     }]
+        // }
+        // else{
             payloads.value.filter_fields = [{
                 "field_name": "b.ref_status",
-                "operator": "in",
-                "value": ['3','5']
+                "operator": "=",
+                "value": statusRadio.value
             }]
-        }
-        else{
-            payloads.value.filter_fields = [{
-                "field_name": "b.ref_status",
-                "operator": "in",
-                "value": [statusRadio.value]
-            }]
-        }
+            console.log(payloads.value.filter_fields)
+        // }
         getTableData()
         popupDialogFilter.value = false
 

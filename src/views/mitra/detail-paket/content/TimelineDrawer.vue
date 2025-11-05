@@ -43,7 +43,7 @@
                                 </template>
                                 <div class="badge badge-sm border border-gray-300 p-2 text-capitalize"
                                 :class="parserBadgeClass('refStatusMitraTimeline', item.status_paket_mitra_timeline   )">{{
-                                        item.status_mitra_timeline == 'on_hold' ?  'On hold' : item.status_paket_mitra_timeline }}</div>
+                                        item.status_paket_mitra_timeline == 'ONHOLD' ?  'On hold' : item.status_paket_mitra_timeline }}</div>
                             </div>
                             <div class="">
                                 <p class="text-gray-700 fs-8" style="text-align:justify;">{{

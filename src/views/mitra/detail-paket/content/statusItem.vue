@@ -229,7 +229,7 @@
                   <div v-html="infoKondisiExisting?.content"></div>
                 </div>
                 <div>
-                  <label>Berikut rundown peninjauan kondisi existing : <a :href='infoKondisiExisting?.file_rundown?.url' class="badge badge-light-primary">{{ infoKondisiExisting?.file_rundown?.file_name }}</a></label>
+                  <label>Berikut rundown peninjauan kondisi existing : <a :href='infoKondisiExisting?.file_url' class="badge badge-light-primary">{{ infoKondisiExisting?.filename }}</a></label>
                 </div>
               </div>
               <div v-else class="mb-3 mb-md-0 fw-semibold text-wrap w-100">
@@ -256,7 +256,7 @@
                   <div v-html="infoKondisiExisting?.content"></div>
                 </div>
                 <div>
-                  <label>Berikut rundown peninjauan kondisi existing : <a :href='infoKondisiExisting?.file_rundown.url' class="badge badge-light-primary" target="_blank">{{ infoKondisiExisting?.file_rundown.file_name }} </a></label>
+                  <label>Berikut rundown peninjauan kondisi existing : <a :href='infoKondisiExisting?.file_url' class="badge badge-light-primary" target="_blank">{{ infoKondisiExisting?.filename }} </a></label>
                 </div>
               </div>
               <div v-else class="mb-3 mb-md-0 fw-semibold text-wrap w-100">
@@ -279,7 +279,7 @@
                   <div v-html="infoKondisiExisting?.content"></div>
                 </div>
                 <div>
-                  <label>Berikut rundown peninjauan kondisi existing : <a :href='infoKondisiExisting?.file_rundown.url' class="badge badge-light-primary">{{ infoKondisiExisting?.file_rundown.file_name }} </a></label>
+                  <label>Berikut rundown peninjauan kondisi existing : <a :href='infoKondisiExisting?.file_url' class="badge badge-light-primary">{{ infoKondisiExisting?.filename }} </a></label>
                 </div>
                 <span>Kegiatan ini akan segera berlangsung, dan mohon menunggu.</span>
               </div>
@@ -367,6 +367,9 @@
                             <li class="fs-9 text-muted">
                               Download Template STS ( <a v-loading='loadTemplateSTS' class="badge badge-light" type="button"
                               @click="getSTS('jaminan')">template_sts.pdf</a>)
+                            </li>
+                            <li class="fs-9 text-muted">
+                              Max File Size ( 500 KB )
                             </li>
                             <li class="fs-9 text-muted">
                               File Extension  (
@@ -1065,6 +1068,9 @@ Pengumuman Pemenang Pemilihan Mitra Sewa Titik Reklame sudah dapat diunduh.</lab
                               <span class="badge badge-light">.pdf</span>)
                             </li>
                             <li class="fs-9 text-muted">
+                              Max File Size ( 500 KB )
+                            </li>
+                            <li class="fs-9 text-muted">
                               Aspect Ratio ( 1 : 1 )
                             </li>
                           </ul>
@@ -1398,7 +1404,7 @@ Pengumuman Pemenang Pemilihan Mitra Sewa Titik Reklame sudah dapat diunduh.</lab
                   </div>
                   <div class="col-1 col-lg-1"><span style="float:right">:</span></div>
                   <div class="col-5 col-lg-5">
-                    <a :href='dataPembayaranJaminan?.file_sts?.url' class="fs-7" target="blank">{{dataPembayaranJaminan.file_sts?.file_name}}</a>
+                    <a :href='dataPembayaranJaminan?.file_sts_jaminan?.url' class="fs-7" target="blank">{{dataPembayaranJaminan.file_sts_jaminan?.file_name}}</a>
                   </div>
                 </div>
                 <div class="row col-12 col-lg-12 mb-2">
@@ -1474,7 +1480,7 @@ Pengumuman Pemenang Pemilihan Mitra Sewa Titik Reklame sudah dapat diunduh.</lab
                   </div>
                   <div class="col-1 col-lg-1"><span style="float:right">:</span></div>
                   <div class="col-5 col-lg-5">
-                    <a :href='infoPelunasan?.file_sts?.url' class="fs-7" target="blank">{{infoPelunasan.file_sts?.file_name}}</a>
+                    <a :href='infoPelunasan?.file_sts_pelunasan' class="fs-7" target="blank">Lihat Dokumen STS Pelunasan</a>
                   </div>
                 </div>
                 <div class="row col-12 col-lg-12 mb-2">
@@ -1483,7 +1489,7 @@ Pengumuman Pemenang Pemilihan Mitra Sewa Titik Reklame sudah dapat diunduh.</lab
                   </div>
                   <div class="col-1 col-lg-1"><span style="float:right">:</span></div>
                   <div class="col-5 col-lg-5">
-                    <a :href='infoPelunasan?.file_bukti_pelunasan?.url' class="fs-7" target="blank">{{infoPelunasan.file_bukti_pelunasan?.file_name}}</a>
+                    <a :href='infoPelunasan?.file_bukti_pelunasan' class="fs-7" target="blank">Lihat Bukti Pelunasan</a>
                   </div>
                 </div>
                 <div class="row col-12 col-lg-12">
@@ -1492,7 +1498,7 @@ Pengumuman Pemenang Pemilihan Mitra Sewa Titik Reklame sudah dapat diunduh.</lab
                   </div>
                   <div class="col-1 col-lg-1"><span style="float:right">:</span></div>
                   <div class="col-5 col-lg-5">
-                    <span class="fs-7">{{convertTime(infoPelunasan.tanggal_bayar)}}</span>
+                    <span class="fs-7">{{convertTime(infoPelunasan.tanggal_bayar_pelunasan)}}</span>
                   </div>
                 </div>
               </div>
@@ -1515,7 +1521,6 @@ import { getAssetPath } from "@/core/helpers/assets";
 import { defineComponent, ref, onMounted, watch } from "vue";
 import { ErrorMessage, Field, Form as VForm } from "vee-validate";
 import { parserColumnValue } from "@/core/helpers/parser";
-import uploadFileMini from "@/views/mitra/paket-reklame/content/uploadFileMini.vue";
 import * as Yup from "yup";
 import Swal from "sweetalert2";
 import axios from "axios";
@@ -1524,11 +1529,12 @@ import { useRouter, useRoute } from 'vue-router';
 
 import ApiService from "@/core/services/ApiService";
 import moment from "moment";
+import UploadFileMini from "./uploadFileMini.vue";
 
 export default defineComponent({
   name: "status-Item",
   components: {
-    uploadFileMini,
+    UploadFileMini,
     Field,
     VForm,
     ErrorMessage

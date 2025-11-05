@@ -46,7 +46,14 @@
             Masuk
           </el-button>
         </div>
-        <div class="text-center text-muted text-uppercase fw-bold mb-5">or</div>
+        <a
+          href="https://jakaset.jakarta.go.id/reklame-api/st/api/auth/google"
+          class="btn-google"
+        >
+          <img :src="getAssetPath('media/svg/social-logos/google.svg')" alt="google icon" />
+          <span>Masuk dengan Google</span>
+        </a>
+        <div class="text-center text-muted text-uppercase fw-bold mb-5 mt-5">Atau</div>
         Kembali ke
         <router-link to="/public/landing" class="link-primary fs-6">
           halaman beranda
@@ -55,6 +62,7 @@
     </VForm>
   </div>
 </template>
+<!-- https://jakaset.jakarta.go.id/reklame-api/st/api/auth/google -->
 
 <script lang="ts">
 import { getAssetPath } from "@/core/helpers/assets";
@@ -196,3 +204,27 @@ export default defineComponent({
   },
 });
 </script>
+<style>
+.btn-google {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  height: 45px;
+  border: 1px solid #dcdcdc;
+  border-radius: 8px;
+  cursor: pointer;
+  background: white;
+  transition: 0.2s;
+  text-decoration: none;
+  color: #333;
+}
+.btn-google img {
+  height: 20px;
+  width: 20px;
+}
+.btn-google:hover {
+  background: #f7f7f7;
+}
+</style>

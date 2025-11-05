@@ -99,7 +99,7 @@ export default defineComponent({
 
                 imgTumbnailUrl.value = ''
                 // doingUpload.value = false
-                ElNotification({ title: 'Error', message: "File yang di upload melebihi ketentuan", type: 'error', duration: 2500, })
+                ElNotification({ title: 'Error', message: "File yang di upload melebihi ketentuan 500 Kb", type: 'error', duration: 2500, })
                 return false;
             }
             
