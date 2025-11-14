@@ -28,6 +28,7 @@
   <!--end::App-->
 
   <!-- <KTDrawers /> -->
+  <KTRealtime :serverNowMs="serverNow" timeZone="Asia/Jakarta" />
   <KTScrollTop />
   <KTModals />
 </template>
@@ -38,6 +39,7 @@ import {
   nextTick,
   onBeforeMount,
   onMounted,
+  ref,
   watch,
 } from "vue";
 import KTHeader from "@/layouts/main-layout/header/Header.vue";
@@ -51,6 +53,7 @@ import KTScrollTop from "@/layouts/main-layout/extras/ScrollTop.vue";
 import { useRoute } from "vue-router";
 import { reinitializeComponents } from "@/core/plugins/keenthemes";
 import LayoutService from "@/core/services/LayoutService";
+import KTRealtime from "@/layouts/main-layout/extras/realTimeClock.vue";
 
 export default defineComponent({
   name: "default-layout",
@@ -63,9 +66,11 @@ export default defineComponent({
     KTDrawers,
     KTScrollTop,
     KTModals,
-  },
+    KTRealtime,
+},
   setup() {
     const route = useRoute();
+    const serverNow = ref<number>(Date.now()) 
 
     onBeforeMount(() => {
       LayoutService.init();
@@ -85,6 +90,9 @@ export default defineComponent({
         });
       }
     );
+    return{
+      serverNow
+    }
   },
 });
 </script>

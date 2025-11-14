@@ -253,7 +253,7 @@
                 <h5 class="text-dark fw-bold mb-3 mt-3">Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>,</h5>
                 
                 <div class="card-body border rounded border-warning mb-5 mt-2" style="background-color: white;">
-                  <div v-html="infoKondisiExisting?.content"></div>
+                  <div v-html="infoKondisiExisting?.content"></div>{{ infoKondisiExisting }}
                 </div>
                 <div>
                   <label>Berikut rundown peninjauan kondisi existing : <a :href='infoKondisiExisting?.file_url' class="badge badge-light-primary" target="_blank">{{ infoKondisiExisting?.filename }} </a></label>
@@ -2539,7 +2539,7 @@ export default defineComponent({
     }
     const  getSTS= (val) => {
       loadTemplateSTS.value = true
-      const params = `getSTSfile?guid_paket=${props.id}&mitra_id=${userdata.value.id}&type=${val}`
+      const params = `getSTSfile?guid_paket=${props.id}&guid_mitra=${userdata.value.id}&type=${val}`
       // console.log(val)
       ApiService.get(urlSTS.value , params ).then((resp) => {
         // console.log(resp)
@@ -2551,7 +2551,10 @@ export default defineComponent({
           ElNotification({ title: 'Error', message: 'Template STS tidak bisa di download!', type: 'error', duration: 2500, })
         }
         loadTemplateSTS.value = false
-      })
+      }).catch(err => {
+      console.error("🔥 AXIOS ERROR:", err.message);
+      console.error("📌 DETAILS:", err);
+    });
     } 
 
     const  getPembahasanPKS= () => {

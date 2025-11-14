@@ -22,7 +22,7 @@ const MainMenuConfig: Array<MenuItem> = [
       },
       {
         heading: "Paket Reklame",
-        route: "/reklame-list",
+        route: "/reklame-list/penyampaian_dok_persyaratan",
         svgIcon: getAssetPath("media/icons/duotune/general/gen017.svg"),
         fontIcon: "bi-app-indicator",
       },
@@ -42,16 +42,7 @@ const MainMenuConfig: Array<MenuItem> = [
             route: "/my-reklame?cfgMenu=verif-dok-persyaratan",
             svgIcon: getAssetPath("media/icons/duotune/finance/fin001.svg"),
           },
-          {
-            heading: "Anwijzing",
-            route: "/my-reklame?cfgMenu=verif-dok-persyaratan",
-            svgIcon: getAssetPath("media/icons/duotune/technology/teh008.svg"),
-          },
-          {
-            heading: "Peninjauan Existing",
-            route: "/my-reklame?cfgMenu=verif-dok-persyaratan",
-            svgIcon: getAssetPath("media/icons/duotune/technology/teh009.svg"),
-          },
+          
           {
             heading: "Pengembalian Dana",
             route: "/pengembalian-dana",

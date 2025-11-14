@@ -11,6 +11,15 @@
     </div>
 
     <DiscoverPaketReklame />
+    <PaketSedangTayang @lihat-semua="goToReklameList"/>
+    <PaketPeninjauan @lihat-semua="goToReklameList"/>
+    <PaketAnwijzing @lihat-semua="goToReklameList"/>
+    <PaketSegeraTayang @lihat-semua="goToReklameList"/>
+    <div class="mt-10 text-center">
+      <el-button tabindex="3" color="#e9f3ff" :loading="false" size="large" @click="goToReklameList('penyampaian_dok_persyaratan')" id="kt_sign_in_submit_1">
+        Tampilkan lebih banyak
+      </el-button>
+    </div>
   </div>
 </template>
       
@@ -20,17 +29,29 @@ import { defineComponent, ref,onMounted } from "vue";
 
 import DiscoverPaketReklame from "./contents/DiscoverPaketReklame.vue";
 import ApiService from "@/core/services/ApiService";
+import PaketSegeraTayang from "./contents/PaketSegeraTayang.vue";
+import PaketAnwijzing from "./contents/PaketAnwijzing.vue";
+import PaketPeninjauan from "./contents/PaketPeninjauan.vue";
+import PaketSedangTayang from "./contents/PaketSedangTayang.vue";
+
+import { useRouter } from "vue-router";
 
 export default defineComponent({
   name: "mitra-homepage",
   components: {
-    DiscoverPaketReklame
-  },
+    DiscoverPaketReklame,
+    PaketSegeraTayang,
+    PaketAnwijzing,
+    PaketPeninjauan,
+    PaketSedangTayang
+},
   setup() {
     const rndNumber = () => {
       let number = Math.floor(Math.random() * 85) + 1;
       return number
     };
+
+    const route = useRouter();
     const loading = ref(false)
     const carouselDatas = ref([
       {
@@ -92,11 +113,18 @@ export default defineComponent({
           })
         }, 500);
       });
+      
     }
+
+    const goToReklameList = (payload) => {
+      // console.log(payload)
+      route.push(`reklame-list/${payload}`);
+    };
     return {
       getAssetPath,
       carouselData,
-      loading
+      loading,
+      goToReklameList
     };
   },
 });

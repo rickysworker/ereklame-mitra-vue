@@ -52,7 +52,7 @@
           </div>
         </div>
     </div>
-    <div class="d-flex flex-column flex-md-row justify-content-between mt-10 gap-2">
+    <!-- <div class="d-flex flex-column flex-md-row justify-content-between mt-10 gap-2">
       <div class="flex-column flex-lg-row-auto fs-3x fw-bold w-100 w-lg-500px" style="font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;">
         Pilihan Paket Reklame
       </div>
@@ -60,8 +60,8 @@
         <span class="text-gray-700 fs-5" style="float:right;margin-top: 20px;">{{ recordInfo?.record_total }} paket reklame tersedia</span>
       </div>
     </div>
-    <div class="separator mb-2" style="border: groove;"></div>
-    <div v-loading="loading" >
+    <div class="separator mb-2" style="border: groove;"></div> -->
+    <!-- <div v-loading="loading" >
       <div v-if="dataList.length > 0" class="pt-5 row g-5 ">
         <template v-for="(item, index) in dataList" :key="item">
           <div class=" col-12 col-md-4">                
@@ -148,7 +148,7 @@
         Tampilkan lebih banyak
       </el-button>
     </div>
-    </div>
+    </div> -->
 </template>
 
 <script lang="ts">
@@ -192,12 +192,12 @@ export default defineComponent({
           },
         ],
         "sort_by" : "created_at",
-        "sort" : 'DESC'
+        "sort" : 'DESC',
       }
   );
 
    onMounted(async() => {
-      const load = await loadDataList()
+      // const load = await loadDataList()
      
       
   })
@@ -233,7 +233,7 @@ export default defineComponent({
                   status : 404
                 }
               }
-                  console.log(dataList.value)
+                  // console.log(dataList.value)
             loading.value = false
             resolve(resApi); 
           }).catch((err) => {

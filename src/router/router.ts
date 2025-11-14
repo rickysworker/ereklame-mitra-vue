@@ -77,9 +77,9 @@ const routes: Array<RouteRecordRaw> = [
         },
       },
       {
-        path: "/reklame-list",
+        path: "/reklame-list/:payload",
         name: "reklame",
-        component: () => import("@/views/mitra/home/contents/PaketReklameList.vue"),
+        component: () => import("@/views/mitra/paket-reklame/PaketReklameList.vue"),
         meta: {
           pageTitle: "Paket Reklame",
           breadcrumbs: ["Paket Reklame"],
