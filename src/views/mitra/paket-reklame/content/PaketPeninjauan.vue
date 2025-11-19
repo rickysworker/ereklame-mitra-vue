@@ -98,13 +98,13 @@
                 <div class="d-flex justify-content-end mt-3 gap-2">
                   <button v-if=!item.user_is_minat class="btn btn-danger btn-sm fw-bold" @click="handleMinat(item)">
                     Tertarik 
-                    <el-icon  class="elplus-uploader-icon-2">
+                    <el-icon  class="elplus-uploader-icon-2 text-white">
                       <QuestionFilled />
                     </el-icon>
                   </button>
                   <span v-if=item.user_is_minat class="d-flex justify-content-between gap-1 badge badge-success btn-sm fw-semibold p-2">
                     Tertarik
-                    <el-icon  class="elplus-uploader-icon">
+                    <el-icon  class="elplus-uploader-icon text-white">
                       <CircleCheckFilled />
                     </el-icon>
                   </span>

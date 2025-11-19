@@ -86,25 +86,19 @@
                 </p>
 
                 <div class="d-flex align-items-center justify-content-between text-muted ">
-                <span class="small">{{ statusLabel(item.peninjauan_kondisi_existing) }}</span>
-                <span class="fw-bold tabular-nums text-success">
-                  {{ moment(item.peninjauan_kondisi_existing.start_date).format('DD MMM YYYY') }}
-                </span>
-              </div>
-              <div class="d-flex justify-content-end mt-3 gap-2">
-                <button v-if=!item.user_is_minat class="btn btn-danger btn-sm fw-bold" @click="handleMinat(item)">
-                  Tertarik 
-                  <el-icon  class="elplus-uploader-icon-2">
-                    <QuestionFilled />
-                  </el-icon>
-                </button>
-                <span v-if=item.user_is_minat class="d-flex justify-content-between gap-1 badge badge-success btn-sm fw-semibold p-2">
-                  Tertarik
-                  <el-icon  class="elplus-uploader-icon">
-                    <CircleCheckFilled />
-                  </el-icon>
-                </span>
-              </div>
+                  <span class="small">{{ statusLabel(item.peninjauan_kondisi_existing) }}</span>
+                  <span class="fw-bold tabular-nums text-success">
+                    {{ moment(item.peninjauan_kondisi_existing.start_date).format('DD MMM YYYY') }}
+                  </span>
+                </div>
+                <div class="d-flex justify-content-end mt-3 gap-2">
+                  <span class="d-flex justify-content-between gap-1 badge badge-danger btn-sm fw-semibold p-2">
+                    Coming Soon
+                    <el-icon  class="elplus-uploader-icon">
+                      <AlarmClock />
+                    </el-icon>
+                  </span>
+                </div>
               </div>
 
             </div>
@@ -167,7 +161,7 @@
 import { defineComponent, ref, onMounted,watch} from 'vue'
 import { ElNotification } from 'element-plus'
 import moment from 'moment'
-import { CircleCheckFilled, Plus, QuestionFilled } from '@element-plus/icons-vue'
+import { CircleCheckFilled, Plus, QuestionFilled,AlarmClock } from '@element-plus/icons-vue'
 
 import { getAssetPath } from '@/core/helpers/assets'
 import { parserColumnValue } from '@/core/helpers/parser'
@@ -183,7 +177,8 @@ export default defineComponent({
   name: 'PaketReklameList',
   components: {
     CircleCheckFilled,
-    QuestionFilled
+    QuestionFilled,
+    AlarmClock
   },
   setup() {
     // ===========================

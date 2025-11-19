@@ -101,16 +101,16 @@
                 </span>
               </div>
               <div class="d-flex justify-content-end mt-3 gap-2">
-                <button v-if=!item.user_is_minat class="btn btn-danger btn-sm fw-bold" @click="handleMinat(item)">
+                <!-- <button v-if=!item.user_is_minat class="btn btn-danger btn-sm fw-bold" @click="handleMinat(item)">
                   Tertarik 
                   <el-icon  class="elplus-uploader-icon-2">
                     <QuestionFilled />
                   </el-icon>
-                </button>
-                <span v-if=item.user_is_minat class="d-flex justify-content-between gap-1 badge badge-success btn-sm fw-semibold p-2">
-                  Tertarik
+                </button> -->
+                <span class="d-flex justify-content-between gap-1 badge badge-danger btn-sm fw-semibold p-2">
+                  Coming Soon
                   <el-icon  class="elplus-uploader-icon">
-                    <CircleCheckFilled />
+                    <AlarmClock />
                   </el-icon>
                 </span>
               </div>
@@ -125,7 +125,7 @@
   import { ref, onMounted } from 'vue'
   import ApiService from '@/core/services/ApiService'
   import moment from 'moment'
-  import { CircleCheckFilled, Plus, QuestionFilled } from '@element-plus/icons-vue'
+  import { AlarmClock, CircleCheckFilled, Clock, Plus, QuestionFilled } from '@element-plus/icons-vue'
   import { ElNotification } from 'element-plus'
   
   type Card = {

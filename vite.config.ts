@@ -32,7 +32,6 @@ export default defineConfig(({ mode }) => {
         host: true,
         port: 8081,
         proxy: {
-          
           '/api': "https://jakaset.jakarta.go.id/reklame-api/st/"
           // '/api': "https://jakaset.jakarta.go.id/reklame-api/st"
           // "/api": "http://localhost:8080/",
@@ -49,6 +48,7 @@ export default defineConfig(({ mode }) => {
   } else {
     return {
       ...baseConfig,
+      base: `/ereklame-mitra/pr/`,
     }
   }
 });
