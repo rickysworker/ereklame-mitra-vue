@@ -336,7 +336,7 @@
                 <h6 class="text-dark fw-bold mb-3 mt-3">
                   Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>,
                 </h6>
-                <p> Tahap pembayaran uang jaminan sedang berlangsung silakan isi form dibawah ini.</p>
+                <!-- <p> Tahap pembayaran uang jaminan sedang berlangsung silakan isi form dibawah ini.</p> -->
                 <div class="card mb-3">
                   <div class="card-body py-3 px-5 border rounded border-dashed border-primary">
                     <VForm ref="refFormJaminan" :model="formUploadJaminan" :validation-schema="checkdataJaminan">
@@ -1512,6 +1512,10 @@ Pengumuman Pemenang Pemilihan Mitra Sewa Titik Reklame sudah dapat diunduh.</lab
             </div>
           </template>
       </el-dialog>
+
+      <penawaran>
+
+      </penawaran>
   </div>
   <!-- end Popup -->
 </template>
@@ -1529,6 +1533,7 @@ import { useRouter, useRoute } from 'vue-router';
 
 import ApiService from "@/core/services/ApiService";
 import moment from "moment";
+import penawaran from "./components/penawaran.vue";
 import UploadFileMini from "./uploadFileMini.vue";
 
 export default defineComponent({
@@ -1537,6 +1542,7 @@ export default defineComponent({
     UploadFileMini,
     Field,
     VForm,
+    penawaran,
     ErrorMessage
   },
   props: {
@@ -1618,15 +1624,15 @@ export default defineComponent({
       nominalPenaran: Yup.string().nullable().required('Nominal Penawaran Harap di isi'),
     });
 
-    const formatCurrency = (value) => {
-      if (!value) return '';
-      const numericValue = parseFloat(value.replace(/[^\d]/g, ''));
-      return numericValue.toLocaleString('id-ID', {
-        style: 'currency',
-        currency: 'IDR',
-        minimumFractionDigits: 0
-      });
-    };
+      const formatCurrency = (value) => {
+        if (!value) return '';
+        const numericValue = parseFloat(value.replace(/[^\d]/g, ''));
+        return numericValue.toLocaleString('id-ID', {
+          style: 'currency',
+          currency: 'IDR',
+          minimumFractionDigits: 0
+        });
+      };
 
     const checkdataJaminan = Yup.object().shape({
       tanggal_bayar: Yup.string().required('Tanggal bayar harap di isi'),

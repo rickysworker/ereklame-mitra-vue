@@ -40,7 +40,7 @@ export default defineConfig(({ mode }) => {
       },
     };
   } else if (mode === 'staging') {
-    console.log(mode)
+    // console.log(mode)
     return {
       ...baseConfig,
       base: `/ereklame-mitra/st/`,

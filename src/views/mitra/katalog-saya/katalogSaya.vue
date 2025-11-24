@@ -1,4 +1,4 @@
-<template>
+<!-- <template>
   <div class="d-flex gap-2 overflow-auto animated mb-5">
        <el-select 
          placeholder="Cari Berdasarkan"
@@ -57,8 +57,6 @@
                 <div class="fs-5">
                   <div class="fs-7 fs-md-6" v-html="truncatedWords(item.deskripsi)"></div>
   
-                  <!-- {{ truncatedWords(item.deskripsi)}} -->
-                  <!-- {{  }} -->
                 </div>
               </div>
               <div class="card-footer p-5 d-flex flex-column gap-2">
@@ -136,8 +134,176 @@
      </div>
    </div>
    
- </template>
-   
+</template> -->
+<template>
+  <div class=" p-5 bg-gradient-reklame rounded-4">
+    <div class="d-flex gap-2 overflow-auto">
+      <el-select
+        v-model="searchBy.label"
+        placeholder="Cari berdasarkan"
+        size="large"
+        class="min-w-240px"
+        id="searchByCari3"
+        style="width: 240px"
+      >
+        <el-option
+          v-for="opt in optionsSelectCari"
+          :key="opt.value"
+          :label="opt.label"
+          :value="opt.value"
+        />
+      </el-select>
+
+      <div class="d-flex align-items-center position-relative w-100">
+        <span class="position-absolute ms-6">
+          <i class="bi bi-search fs-2"></i>
+        </span>
+        <input
+          v-model="searchBy.value"
+          type="text"
+          class="form-control ps-15 w-100 h-40px"
+          placeholder="Tentukan & ketik kata kunci, lalu tekan Enter…"
+          @keyup.enter="handleEnterSearch"
+        />
+      </div>
+    </div>
+
+
+    <!-- DAFTAR KARTU -->
+    <div class="card-body">
+      <div
+        v-loading="loading"
+        element-loading-text="Sedang Memuat..."
+        class="mt-2"
+      >
+        <div v-if="dataList.data.length" class="p-5 row g-5 gap-5">
+          <div class="row row-cols-1 row-cols-md-4 g-4">
+            <article
+              v-for="item in dataList.data"
+              :key="item.guid_paket"
+              class="col"
+            >
+              <div class="card h-100 shadow-sm border-0 rounded-4 overflow-hidden">
+
+                <!-- Media -->
+                <div class="position-relative card-hover" style="height: 14rem; overflow: hidden;">
+                  <img
+                    :src="item.cover"
+                    :alt="item.nama_paket"
+                    class="w-100 h-100 object-cover"
+                  />
+
+                  <!-- Lot / Sapras -->
+                  <span
+                    class="position-absolute top-0 start-0 m-2 px-3 py-1 rounded-pill bg-white bg-opacity-90
+                           fw-bold small shadow-sm"
+                          :class="item.current_timeline.length > 0 ? 'text-success bg-hover-success text-hover-white' : 'text-danger bg-hover-danger text-hover-white' "
+                  >
+                    {{ item.current_timeline.length > 0 ? item.current_timeline[0].nama_timeline : 'Timeline Bermasalah' }}
+                  </span>
+
+                  <!-- Hover overlay -->
+                  <div class="overlay-layer d-flex align-items-center justify-content-center">
+                    <router-link
+                      :to="`/paket-reklame/show/${item.guid_paket}`"
+                      class="text-decoration-none"
+                    >
+                      <span class="btn btn-light fw-semibold px-4 py-2 shadow-sm">Detail Paket</span>
+                    </router-link>
+                  </div>
+                </div>
+
+                <!-- Body -->
+                <div class="card-body p-3">
+                  <h3 class="fw-bold fs-6 d-flex align-items-center " style="height:30px;">
+                    {{ item.nama_paket }}
+                  </h3>
+
+                  <p class="" style="border-top: 2px double #6c757d;"></p>
+                  <div class="d-flex align-items-center justify-content-between text-muted">
+                    <p class="text-primary fw-bold fs-6 small">
+                      {{ parserColumnValue('numberNoFractionCurrency', item.nilai_batas_bawah) }}
+                    </p>
+                    <!-- <p class="text-muted fw-semibold small text-uppercase mb-2">{{ item.nama_file_pengumuman_paket }}</p> -->
+                    <p class="text-muted fw-semibold small text-uppercase">{{ item.total_objek }} Objek</p>
+                  </div>
+                  
+                  <div class=" d-flex justify-content-between ">
+
+                    <span :class="item.current_timeline[0] ? item.current_timeline[0].status_paket_timeline === 'OPEN' ?' text-success' : item.current_timeline[0].status_paket_timeline === 'WAIT' ? ' text-info' : ' text-danger' : ' text-danger'" class="fw-bold tabular-nums small ">
+                      {{ moment(item?.current_timeline[0]?.start_date).format('DD MMM YYYY') }}
+                      -
+                      {{ moment(item?.current_timeline[0]?.end_date).format('DD MMM YYYY') }}
+                    </span>
+
+                  </div>
+                    <span class="small text-muted">
+                      {{item.current_timeline[0]  ? item.current_timeline[0]?.status_paket_timeline === 'OPEN' ? ' Paket Berlangsung': 'Paket Berakhir' : ' Paket Berakhir' }}
+                    </span>
+                  <div class="mt-1">
+                    <a :href="item.file_pengumuman_paket" target='_blank' class=" fw-semibold small text-uppercase text-primary text-hover-muted"> Download Pengumuman Paket</a>
+
+                  </div>
+                </div>
+
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- EMPTY STATE -->
+        <div v-else>
+          <div
+            v-if="themeMode === 'light'"
+            class="no-data-container bg-white"
+          >
+            <div class="no-data-icon">
+              <img :src="getAssetPath('media/illustrations/sigma-1/18.png')" class="w-25" />
+            </div>
+            <div class="no-data-message">“Oops, paket belum tersedia!”</div>
+            <div class="no-data-description">
+              “Mungkin belum ada paket baru atau paket saat ini masih berlangsung.”
+            </div>
+            <div class="no-data-description">
+              “Coba cek lagi nanti atau hubungi kami untuk informasi lebih lanjut.”
+            </div>
+          </div>
+
+          <div v-else class="no-data-container">
+            <div class="no-data-icon">
+              <img :src="getAssetPath('media/illustrations/sigma-1/18-dark.png')" class="w-25" />
+            </div>
+            <div class="no-data-message text-white">“Oops, paket belum tersedia!”</div>
+            <div class="no-data-description text-white">
+              “Mungkin belum ada paket baru atau paket saat ini masih berlangsung.”
+            </div>
+            <div class="no-data-description text-white">
+              “Coba cek lagi nanti atau hubungi kami untuk informasi lebih lanjut.”
+            </div>
+          </div>
+        </div>
+
+        <!-- PAGINATION -->
+        <div class="col-12 mt-5">
+          <div class="d-flex align-items-center gap-4">
+            <span class="text-white">{{ textpagination }}</span>
+            <el-pagination
+              size="small"
+              v-model:current-page="currentPage4"
+              v-model:page-size="pageSize4"
+              :page-sizes="[8, 16, 24, 32]"
+              :background="true"
+              layout="sizes, prev, pager, next, jumper"
+              :total="totalPagination"
+               @size-change="handleSizeChange"
+               @current-change="handleCurrentChange"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
  <script lang="ts">
  import { getAssetPath } from "@/core/helpers/assets";
  import { defineComponent, ref,onMounted } from "vue";
@@ -179,7 +345,7 @@ import moment from "moment";
      })
      const loading = ref(true)
      const currentPage4 = ref(1)
-     const pageSize4 = ref(6)
+     const pageSize4 = ref(8)
      const background = ref(true)
      const section = ref(null);
      const optSortTime = ref([
@@ -194,7 +360,15 @@ import moment from "moment";
      const totalPagination = ref<number>(0)
  
      const dataList = ref<any>({
-       data:[]
+      data:[
+        {current_timeline:[
+          {
+            nama_timeline:'',
+            start_date:'',
+            end_date:''
+          }]
+        }
+      ]
      });
      const sendData = ref<any>(
        {
@@ -345,6 +519,7 @@ import moment from "moment";
        getAssetPath,
        parserColumnValue,
        rndNumber,
+       moment,
        loading,
        optionsSelectCari,
        sortFilterValue,
@@ -465,5 +640,58 @@ import moment from "moment";
     /* color: #666; */
     margin-top: 10px;
 }
+
+.card-hover .overlay-layer {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  display: flex;
+  visibility: hidden;
+  transition: all 0.35s ease;
+  backdrop-filter: blur(3px);
+  }
+
+  /* saat hover gambar */
+  .card-hover:hover .overlay-layer {
+  opacity: 1;
+  visibility: visible;
+  }
+
+  .card-hover img {
+  transition: transform 0.6s ease;
+  }
+
+  /* efek zoom kecil pada gambar */
+  .card-hover:hover img {
+  transform: scale(1.08);
+  }
+
+  /* tombol di dalam overlay */
+  .card-hover .btn-light {
+    background-color: #f8fafc;
+    color: #1e293b;
+    border: none;
+    transition: all 0.25s ease;
+  }
+
+  .card-hover .btn-light:hover {
+    background-color: #0d6efd;
+    color: #548dff;
+    transform: translateY(-2px);
+  }
+  .bg-gradient-reklame {
+    background: linear-gradient(180deg, #4c89c2 0%, #06bc85 100%);
+  }
+  .hover-primary {
+    transition: all 0.2s ease-in-out;
+    cursor: pointer;
+  }
+
+  .hover-primary:hover {
+    background-color: #0d6efd !important; /* primary */
+    color: #fff !important;               /* teks jadi putih */
+    border-color: #7c8da6 !important;
+  }
  </style>
  

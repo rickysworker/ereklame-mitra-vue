@@ -27,12 +27,12 @@
         <ErrorMessage name="npwp" class="fv-plugins-message-container invalid-feedback"></ErrorMessage>
       </div>
       <div class="fv-row mb-10">
-        <div class="d-flex flex-stack mb-2">
+        <!-- <div class="d-flex flex-stack mb-2">
           <label class="form-label fw-bold text-gray-900 fs-6 mb-0">Password</label>
           <router-link to="/password-reset" class="link-primary fs-6 fw-bold">
             Lupa Password ?
           </router-link>
-        </div>
+        </div> -->
         <Field tabindex="2" v-model="formData.password" name="password" v-slot="{ value, field, errorMessage }">
           <el-input type="password" :model-value="value" v-bind="field" :validate-event="false"
             placeholder="Isikan Password" show-password size="large" />
