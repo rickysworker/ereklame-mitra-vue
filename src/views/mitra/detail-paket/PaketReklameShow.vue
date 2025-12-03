@@ -140,26 +140,71 @@
                   border
                   :header-cell-style="setHeaderStyle()"
                 >
-                  <el-table-column prop="index" label="No" width="100">
+                  <el-table-column prop="index" label="No" width="80">
                     <template #default="scope">
-                      <div>{{ scope.$index + 1 }}</div>
+                      <div class="text-center">{{ scope.$index + 1 }}</div>
                     </template>
                   </el-table-column>
+
+                  <el-table-column prop="index" label="Point">
+                    <template #default="scope">
+                      <ul class="bid-list">
+                        <li v-if="scope.row.is_rev_deskripsi === '1'">
+                          <span class="dot"></span>
+                          <span class="text">
+                            <strong>Deskripsi - Direvisi</strong>
+                          </span>
+                        </li>
+
+                        <li v-if="scope.row.is_rev_masa_sewa === '1'">
+                          <span class="dot"></span>
+                          <span class="text">
+                            <strong>Masa Sewa - Direvisi</strong> 
+                          </span>
+                        </li>
+
+                        <li v-if="scope.row.is_rev_nilai_batas === '1'">
+                          <span class="dot"></span>
+                          <span class="text">
+                            <strong>Nilai Batas - Direvisi</strong> 
+                          </span>
+                        </li>
+
+                        <li v-if="scope.row.is_rev_timeline === '1'">
+                          <span class="dot"></span>
+                          <span class="text">
+                            <strong>Timeline - Direvisi</strong> 
+                          </span>
+                        </li>
+
+                        <!-- fallback kalau tidak ada revisi di semua flag -->
+                       
+                      </ul>
+                    </template>
+                  </el-table-column>
+
                   <el-table-column
                     prop="file_revisi.file_name"
                     label="File Name"
+                    min-width="200"
                   >
                     <template #default="scope">
                       <a
                         :href="scope.row.file_revisi.url"
                         download
                         target="_blank"
+                        class="file-link"
                       >
                         {{ scope.row.file_revisi.file_name }}
                       </a>
                     </template>
                   </el-table-column>
-                  <el-table-column prop="deskripsi_revisi" label="Keterangan" />
+
+                  <el-table-column
+                    prop="deskripsi_revisi"
+                    label="Keterangan"
+                    min-width="220"
+                  />
                 </el-table>
               </div>
             </el-tab-pane>
@@ -786,7 +831,7 @@ export default defineComponent({
             page: 1,
             filter_fields: [
               {
-                field_name: "paket_id",
+                field_name: "guid_paket",
                 operator: "=",
                 value: idPaket.value,
               },
@@ -1121,5 +1166,78 @@ export default defineComponent({
   color: white; /* Change text color on hover */
   box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1); /* Add shadow on hover */
   transition: all 0.3s ease; /* Smooth transition for hover effect */
+}
+.bid-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* item list */
+.bid-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: #111827;
+  background: #f9fafb;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+  transition: 0.15s ease-in-out;
+}
+
+.bid-list li:hover {
+  background: #eef2ff;
+}
+
+/* dot indicator */
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  margin-top: 4px;
+  background: #2563eb; /* accent */
+  flex-shrink: 0;
+}
+
+/* teks */
+.text strong {
+  font-weight: 600;
+  color: #1d4ed8;
+}
+
+/* empty state */
+.empty-state {
+  justify-content: flex-start;
+  background: #fdf2f2;
+  border-style: dashed;
+  border-color: #fecaca;
+  color: #b91c1c;
+}
+
+.empty-icon {
+  font-size: 0.9rem;
+  margin-top: 1px;
+}
+
+/* link file */
+.file-link {
+  font-size: 0.82rem;
+  color: #2563eb;
+  text-decoration: none;
+  word-break: break-all;
+}
+
+.file-link:hover {
+  text-decoration: underline;
+}
+
+/* center nomor kolom No */
+.text-center {
+  text-align: center;
 }
 </style>

@@ -28,7 +28,9 @@
             <a href="#" class="text-dark text-hover-primary fs-6 fw-bold">{{
               item.title
             }}</a>
-            <span class="text-muted fw-semobold text-truncated" >{{ item.description }}</span>
+
+            <div class="fs-7 fs-md-6 text-muted" v-html=" item.description.slice(0,100)"></div>
+            <!-- <span class="text-muted fw-semobold text-truncated" >{{ item.description.slice(0,100) }}..</span> -->
           </div>
           <!--end::Text-->
         </div>

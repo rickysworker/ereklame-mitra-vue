@@ -155,7 +155,7 @@
             <div v-loading="loadingAanwijzing" class="d-flex flex-column flex-md-row flex-wrap flex-md-nowrap align-items-start">
               <div v-if="infoAanwijzing?.content != ''" class="mb-3 mb-md-0 fw-semibold text-wrap w-100">
                 <h5 class="text-dark fw-bold mb-3 mt-3">Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>,</h5>
-                <div>Selamat Anda lolos dalam tahap verifikasi dan dapat melanjutkan ke tahap Aanwijzing.</div>
+                <div>Selamat Anda lolos dalam tahap verifikasi dan dapat melanjutkan ke tahap Penawaran Jaminan.</div>
                 
                 <div class="card-body border rounded border-warning mb-5 mt-2" style="background-color: white;">
                   <div  v-html="infoAanwijzing?.content" ></div>
@@ -253,7 +253,7 @@
                 <h5 class="text-dark fw-bold mb-3 mt-3">Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>,</h5>
                 
                 <div class="card-body border rounded border-warning mb-5 mt-2" style="background-color: white;">
-                  <div v-html="infoKondisiExisting?.content"></div>{{ infoKondisiExisting }}
+                  <div v-html="infoKondisiExisting?.content"></div>
                 </div>
                 <div>
                   <label>Berikut rundown peninjauan kondisi existing : <a :href='infoKondisiExisting?.file_url' class="badge badge-light-primary" target="_blank">{{ infoKondisiExisting?.filename }} </a></label>
@@ -715,14 +715,9 @@
                 </p>
               </div>
             </div>
-          </div>
-          <div v-if="status && !statusDone" class="notice d-flex bg-light-primary rounded border-secondary border w-100 flex-shrink-0 p-2" >
-            <span class="svg-icon svg-icon-2tx svg-icon-primary me-4  ">
-              <inline-svg
-                :src="getAssetPath('media/icons/duotune/coding/cod002.svg')"
-              />
-            </span>
-            <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
+          </div>  
+          <penawaran v-if="status && !statusDone" :batas_bawah_number="batas_bawah_number"></penawaran>
+            <!-- <div class="d-flex flex-stack flex-grow-1 flex-wrap flex-md-nowrap ">
               <div class="mb-3 mb-md-0 fw-semobold text-wrap">
                 <h6 class="text-dark fw-bold ">
                   Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>,
@@ -748,8 +743,8 @@
                   <a href="#"> Dokumen penawaran.pdf </a>
                 </div>
               </div>
-            </div>
-          </div>
+            </div> -->
+          
           <div v-if="status && statusDone" class="notice d-flex bg-light-success rounded border-secondary border w-100 flex-shrink-0 p-2" >
             <span class="svg-icon svg-icon-2tx svg-icon-success me-4  ">
               <inline-svg
@@ -854,7 +849,7 @@
                 </h6>
                 <label class="text-dark">Selamat, Anda dinyatakan sebagai Pemenang Pemilihan Mitra Sewa Titik Reklame
 Pengumuman Pemenang Pemilihan Mitra Sewa Titik Reklame sudah dapat diunduh.</label><br>
-                <label class="text-dark ">SK Kepala BPAD : </label>
+                <!-- <label class="text-dark ">SK Kepala BPAD : </label> -->
                 <a :href=dataSKPenetapan?.file_penetapan_pemenang?.url class="badge badge-light-primary" target="blank" download>{{dataSKPenetapan?.file_penetapan_pemenang.file_name}}</a>, 
                 <label class="text-dark mt-2">Mohon menunggu tahap selanjutnya.</label>
               </div>
@@ -1512,10 +1507,6 @@ Pengumuman Pemenang Pemilihan Mitra Sewa Titik Reklame sudah dapat diunduh.</lab
             </div>
           </template>
       </el-dialog>
-
-      <penawaran>
-
-      </penawaran>
   </div>
   <!-- end Popup -->
 </template>

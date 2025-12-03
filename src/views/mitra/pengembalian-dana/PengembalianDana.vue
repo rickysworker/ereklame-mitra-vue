@@ -65,7 +65,7 @@
                                                     <div>  
                                                         <el-tooltip class="item" effect="dark" :content="menu.deskripsi" placement="bottom">
 
-                                                            <span v-html="menu.deskripsi" class="mt-2 fs-8" style="margin-right: 5px;color: grey;"></span>
+                                                            <span v-html="menu.deskripsi.slice(0,300) + '.'" class="mt-2 fs-8" style="margin-right: 5px;color: grey;"></span>
                                                         </el-tooltip>
                                                     </div>
                                                 </div>

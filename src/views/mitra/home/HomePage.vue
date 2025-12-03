@@ -11,6 +11,7 @@
     </div>
 
     <DiscoverPaketReklame />
+    <PaketBidding @lihat-semua="goToReklameList"/>
     <PaketSedangTayang @lihat-semua="goToReklameList"/>
     <PaketPeninjauan @lihat-semua="goToReklameList"/>
     <PaketAnwijzing @lihat-semua="goToReklameList"/>
@@ -35,6 +36,7 @@ import PaketPeninjauan from "./contents/PaketPeninjauan.vue";
 import PaketSedangTayang from "./contents/PaketSedangTayang.vue";
 
 import { useRouter } from "vue-router";
+import PaketBidding from "./contents/PaketBidding.vue";
 
 export default defineComponent({
   name: "mitra-homepage",
@@ -43,7 +45,8 @@ export default defineComponent({
     PaketSegeraTayang,
     PaketAnwijzing,
     PaketPeninjauan,
-    PaketSedangTayang
+    PaketSedangTayang,
+    PaketBidding
 },
   setup() {
     const rndNumber = () => {
