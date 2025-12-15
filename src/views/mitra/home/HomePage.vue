@@ -11,11 +11,42 @@
     </div>
 
     <DiscoverPaketReklame />
-    <PaketBidding @lihat-semua="goToReklameList"/>
-    <PaketSedangTayang @lihat-semua="goToReklameList"/>
-    <PaketPeninjauan @lihat-semua="goToReklameList"/>
-    <PaketAnwijzing @lihat-semua="goToReklameList"/>
-    <PaketSegeraTayang @lihat-semua="goToReklameList"/>
+    <PaketBidding @lihat-semua="goToReklameList"  @data-length="getDatalength"/>
+    <PaketSedangTayang @lihat-semua="goToReklameList"  @data-length="getDatalength"/>
+    <PaketPeninjauan @lihat-semua="goToReklameList"  @data-length="getDatalength"/>
+    <PaketAnwijzing @lihat-semua="goToReklameList" @data-length="getDatalength"/>
+    <PaketSegeraTayang @lihat-semua="goToReklameList"  @data-length="getDatalength"/>
+
+    <div v-if="lengthdata === 0">
+      <div
+        v-if="themeMode === 'light'"
+        class="no-data-container bg-white"
+      >
+        <div class="no-data-icon">
+          <img :src="getAssetPath('media/illustrations/sigma-1/18.png')" class="w-25" />
+        </div>
+        <div class="no-data-message">“Oops, paket belum tersedia!”</div>
+        <div class="no-data-description">
+          “Mungkin belum ada paket baru atau paket saat ini masih berlangsung.”
+        </div>
+        <div class="no-data-description">
+          “Coba cek lagi nanti atau hubungi kami untuk informasi lebih lanjut.”
+        </div>
+      </div>
+
+      <div v-else class="no-data-container">
+        <div class="no-data-icon">
+          <img :src="getAssetPath('media/illustrations/sigma-1/18-dark.png')" class="w-25" />
+        </div>
+        <div class="no-data-message text-white">“Oops, paket belum tersedia!”</div>
+        <div class="no-data-description text-white">
+          “Mungkin belum ada paket baru atau paket saat ini masih berlangsung.”
+        </div>
+        <div class="no-data-description text-white">
+          “Coba cek lagi nanti atau hubungi kami untuk informasi lebih lanjut.”
+        </div>
+      </div>
+    </div>
     <div class="mt-10 text-center">
       <el-button tabindex="3" color="#e9f3ff" :loading="false" size="large" @click="goToReklameList('penyampaian_dok_persyaratan')" id="kt_sign_in_submit_1">
         Tampilkan lebih banyak
@@ -26,7 +57,7 @@
       
 <script lang="ts">
 import { getAssetPath } from "@/core/helpers/assets";
-import { defineComponent, ref,onMounted } from "vue";
+import { defineComponent, ref,onMounted,computed } from "vue";
 
 import DiscoverPaketReklame from "./contents/DiscoverPaketReklame.vue";
 import ApiService from "@/core/services/ApiService";
@@ -37,6 +68,7 @@ import PaketSedangTayang from "./contents/PaketSedangTayang.vue";
 
 import { useRouter } from "vue-router";
 import PaketBidding from "./contents/PaketBidding.vue";
+import { themeMode } from '@/core/helpers/config'
 
 export default defineComponent({
   name: "mitra-homepage",
@@ -71,7 +103,8 @@ export default defineComponent({
       },
       
     ]);
-
+    const lengthdata = ref(0)
+    const totalBidder = computed(() => Number(lengthdata.value)  ?? 0) 
     const carouselData = ref<any>([])
 
     onMounted(async() => {
@@ -119,6 +152,9 @@ export default defineComponent({
       
     }
 
+    const getDatalength = (payload) => {
+      lengthdata.value = payload
+    };
     const goToReklameList = (payload) => {
       // console.log(payload)
       route.push(`reklame-list/${payload}`);
@@ -126,7 +162,11 @@ export default defineComponent({
     return {
       getAssetPath,
       carouselData,
+      getDatalength,
       loading,
+      totalBidder,
+      themeMode,
+      lengthdata,
       goToReklameList
     };
   },

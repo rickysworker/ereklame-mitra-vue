@@ -152,18 +152,10 @@
                 :src="getAssetPath('media/icons/duotune/general/gen003.svg')"
               />
             </span>
-            <div v-loading="loadingAanwijzing" class="d-flex flex-column flex-md-row flex-wrap flex-md-nowrap align-items-start">
-              <div v-if="infoAanwijzing?.content != ''" class="mb-3 mb-md-0 fw-semibold text-wrap w-100">
+            <div  class="d-flex flex-column flex-md-row flex-wrap flex-md-nowrap align-items-start">
+              <div  class="mb-3 mb-md-0 fw-semibold text-wrap w-100">
                 <h5 class="text-dark fw-bold mb-3 mt-3">Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>,</h5>
-                <div>Selamat Anda lolos dalam tahap verifikasi dan dapat melanjutkan ke tahap Penawaran Jaminan.</div>
-                
-                <div class="card-body border rounded border-warning mb-5 mt-2" style="background-color: white;">
-                  <div  v-html="infoAanwijzing?.content" ></div>
-                </div>
-              </div>
-              <div v-else class="mb-3 mb-md-0 fw-semibold text-wrap w-100">
-                <h5 class="text-dark fw-bold mb-3 mt-3">Halo <span class="text-decoration-underline"> {{dataUser.nama_perusahaan}} </span>,</h5>
-                <p>Selamat Anda lolos dalam tahap verifikasi dan dapat melanjutkan ke tahap Aanwijzing namun informasi Aanwijzing belum dapat di tampilkan, silahkan menunggu kembali.</p>
+                <p>Selamat Anda lolos dalam tahap verifikasi dan dapat melanjutkan ke Pembayaran Uang Jaminan.</p>
               </div>
             </div>
           </div>

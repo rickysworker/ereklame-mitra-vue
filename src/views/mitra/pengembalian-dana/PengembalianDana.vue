@@ -285,8 +285,13 @@ export default defineComponent({
         const payloads = ref<any>({
             "filter_fields" : [
             ],
-            search_by:'',
-            serach:''
+            "page": 1,                    // optional, default: 1
+            "item_per_page": 10,          // optional, default: 10
+            "sort_by": "created_at",      // optional, default: "created_at"
+            "sort": "DESC",                // optional, default: "ASC"
+            "search": null,               // optional, default: null
+            "search_by": null,            // optional, default: null
+
         });
 
         const optionsSelectCari = ref<any>(

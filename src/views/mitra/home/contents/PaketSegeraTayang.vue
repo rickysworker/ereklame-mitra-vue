@@ -1,5 +1,5 @@
 <template>
-    <div class="position-relative rounded-4 p-3 mt-10 p-md-4 bg-gradient-tayang">
+    <div v-if="dataList.length > 0" class="position-relative rounded-4 p-3 mt-10 p-md-4 bg-gradient-tayang">
         <div class="d-flex flex-wrap align-items-center gap-2 gap-md-3 mb-3">
             <h2 class="text-white-80 fs-5 fw-semibold mb-0 me-auto">
                 Paket Reklame Segera Tayang
@@ -140,6 +140,7 @@
     peninjauan_kondisi_existing: { start_date: Date }
   }
   
+  const emit = defineEmits(["lihat-semua","data-length"])
   const loading = ref(true)
   const dataList = ref<Card[]>([])
   const currentPage = ref(1)
@@ -191,6 +192,7 @@
         const per = info.item_per_page ?? perPage.value
         totalPages.value = Math.max(1, Math.ceil(totalItems.value / per))
         currentPage.value = info.current_page ?? page
+        emit('data-length',dataList.value.length)
       } else {
         dataList.value = []
       }

@@ -1,5 +1,5 @@
 <template>
-  <div class="position-relative rounded-4 p-3 mt-10 p-md-4 bg-gradient-biding">
+  <div v-if="dataList.length > 0" class="position-relative rounded-4 p-3 mt-10 p-md-4 bg-gradient-biding">
       <div class="d-flex flex-wrap align-items-center gap-2 gap-md-3 mb-3">
           <h2 class="text-black fs-5 fw-semibold mb-0 me-auto">
               Paket Bidding Berlangsung
@@ -92,7 +92,7 @@
                 <span
                     class="position-absolute bottom-0 end-0 m-2 px-3 py-1 rounded-pill bg-light-danger
                         text-danger text-hover-danger fw-semibold small shadow-sm">
-                    Tersisa ⏱ {{ convertSeconds(Number(item?.bidding_session?.seconds_remaining)) }} 
+                    Tersisa ⏱ {{ formatCountdown(Number(item?.bidding_session?.seconds_remaining)) }} 
                 </span>
 
           </div>
@@ -126,7 +126,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
+import { ref, onMounted,onBeforeUnmount } from 'vue'
 import ApiService from '@/core/services/ApiService'
 import moment from 'moment'
 import { CircleCheckFilled, Plus, QuestionFilled } from '@element-plus/icons-vue'
@@ -152,6 +152,7 @@ type Card = {
   penyerahan_dokumen_persyaratan: { start_date: Date,end_date:Date }
 }
 
+const emit = defineEmits(["lihat-semua","data-length"])
 const loading = ref(true)
 const dataList = ref<Card[]>([])
 const currentPage = ref(1)
@@ -204,6 +205,8 @@ async function loadDataList(page: number) {
       const per = info.item_per_page ?? perPage.value
       totalPages.value = Math.max(1, Math.ceil(totalItems.value / per))
       currentPage.value = info.current_page ?? page
+        emit('data-length',dataList.value.length)
+      startCountdown()
     } else {
       dataList.value = []
     }
@@ -239,61 +242,6 @@ function fmtCurrency(n: number) {
     maximumFractionDigits: 0
   }).format(n)
 }
-async function handleMinat(item) {
-  const data = {
-    guid_paket: item.guid_paket,
-  }
-
-  try {
-    const resp = await ApiService.post('/mitra/minat-paket/submit', data)
-    console.log(resp)
-
-    if (resp.status === 200) {
-      ElNotification({
-        title: 'Selesai',
-        message: resp.data.message ?? 'Berhasil disimpan',
-        type: 'success',
-        duration: 1500,
-      })
-
-      // 🔥 Update langsung UI (hide button)
-      item.user_is_minat = true
-
-    } else {
-      ElNotification({
-        title: 'Gagal',
-        message: resp.data.message ?? 'Gagal memproses permintaan',
-        type: 'error',
-        duration: 1500,
-      })
-    }
-
-  } catch (error:any) {
-    // console.error(error)
-
-    ElNotification({
-      title: 'Error',
-      message: error?.response?.data?.message || 'Terjadi kesalahan, silahkan coba lagi',
-      type: 'error',
-      duration: 1500,
-    })
-
-  } finally {
-    // Jika butuh loading spinner, bisa ditaruh di sini
-  }
-}
-function convertSeconds(sec: number) {
-        const s = Math.max(0, Math.floor(sec));
-        const days = Math.floor(s / 86400);
-        const hours = Math.floor((s % 86400) / 3600);
-        const minutes = Math.floor((s % 3600) / 60);
-        const seconds = s % 60;  
-        const hh = String(hours).padStart(2, '0')
-        const mm = String(minutes).padStart(2, '0')
-        const ss = String(seconds).padStart(2, '0')
-        return `${days} hari ${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}:${String(ss).padStart(2, '0')}`;
-
-}
 function gotoReklameBidding() {
   router.push('/my-reklame?cfgMenu=submit-dokumen-penawaran')
 }
@@ -302,7 +250,67 @@ function MuatUlang() {
   loadDataList(1)
 }
 
+const clientSeconds = ref(0)
+
+const formatCountdown = (rawSeconds: number | undefined | null) => {
+  let seconds = Number(rawSeconds ?? 0)
+
+  if (Number.isNaN(seconds) || seconds < 0) seconds = 0
+
+  const days = Math.floor(seconds / 86400)
+  const hours = Math.floor((seconds % 86400) / 3600)
+  const minutes = Math.floor((seconds % 3600) / 60)
+  const secs = seconds % 60
+
+  const hh = String(hours).padStart(2, "0")
+  const mm = String(minutes).padStart(2, "0")
+  const ss = String(secs).padStart(2, "0")
+
+  if (days > 0) {
+    return `${days} hari ${hh}:${mm}:${ss}`
+  }
+
+  return `${hh}:${mm}:${ss}`
+}
+
+const timerId = ref<number | null>(null)
+
+const startCountdown = () => {
+  // stop timer lama kalau ada
+  if (timerId.value) {
+    clearInterval(timerId.value)
+    timerId.value = null
+  }
+
+  if (!dataList.value.length) return
+
+  timerId.value = window.setInterval(() => {
+    let stillRunning = false
+
+    dataList.value.forEach((card) => {
+      const raw = Number(card.bidding_session?.seconds_remaining ?? 0)
+
+      if (raw > 0) {
+        // kurangi 1 detik per item
+        card.bidding_session.seconds_remaining = (raw - 1) as any
+        stillRunning = true
+      }
+    })
+
+    // kalau semua sudah 0, matikan timer
+    if (!stillRunning && timerId.value) {
+      clearInterval(timerId.value)
+      timerId.value = null
+    }
+  }, 1000)
+}
+
 onMounted(() => loadDataList(1))
+
+
+onBeforeUnmount(() => {
+  if (timerId.value) clearInterval(timerId.value)
+})
 </script>
 
 <style scoped>
