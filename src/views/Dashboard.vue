@@ -89,6 +89,7 @@
       <Widget10 className="h-md-100" />
     </div>
     <!--end::Col-->
+    <!-- update -->
   </div>
   <!--end::Row-->
 </template>
